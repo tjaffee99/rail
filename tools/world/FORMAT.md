@@ -26,6 +26,15 @@ tools/make_tiles.py build/full.json build/geometry.pickle                -> data
 
 `build/` is not committed. `build/DATE` holds the data date shown on the site (YYYY-MM-DD).
 
+## Monthly rebuild
+
+`tools/monthly.sh WORK` runs the whole pipeline above from the latest planet on a mirror (`stream_planet.py` streams it in
+resumable 512 MB ranges, a few in parallel), with the China extract, the Wikidata caches (WD_DIR=WORK/wd) and the site's
+ids (`state/ids.json.gz` from the last build, else `site_state.py` rebuilds them from data/), and writes WORK/out/data and
+`WORK/report.md` (`diff_site.py`: lines added, removed and changed). Review the report (a removed line whose stations
+are no longer served is a loss to explain: a closure, or a relation to force), then `tools/monthly.sh WORK --deploy`,
+commit and push. About 3 h on 4 cores / 15 GB RAM / 30 GB disk, most of it the two planet passes and the Wikidata fetch.
+
 ## Audits: drops, forced lines, coverage
 
 - `tools/world/ref/drops.json` `{key: why}`: what the builder leaves out. A key is an OSM relation id, or `"w<way id>"`

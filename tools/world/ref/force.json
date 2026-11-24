@@ -206,5 +206,8 @@
 "1347541": "oceania_europe_west missing-lines audit: Wangerooger Inselbahn: Westanleger – Wangerooge [DE] Year-round DB island railway connecting the ferry pier to the village, timed to every ferry: real transit, not a heritage line (cluster 2461). OSM has only this route=railway relation (no stops), so the bui",
 "2728509": "oceania_europe_west missing-lines audit: Dorfbahn Serfaus (U-Bahn Serfaus): Parkplatz – Seilbahn [AT] Free village people mover (cable-hauled, air-cushion underground line) that works as transit between the car park, the village centre and the lifts all year (cluster 794, 4 stations). It is cable-ha",
 "7168320": "TRC Central Line Dar es Salaam – Mwanza passenger trains: was dropped only after the TAZARA commuter line put Tanzania over the mapped-services threshold",
-"w23939837": "TRC Manyoni – Singida branch: kept as before (dropped only by the mapped-services threshold)"
+"w23939837": "TRC Manyoni – Singida branch: kept as before (dropped only by the mapped-services threshold)",
+"1953708": "Kotoden Nagao Line (Takamatsu): running; its stations carry too few passenger tags for the fallback (Nov 2026 rebuild)",
+"199016": "Bockabanan Nässjö – Hultsfred: Krösatåg passenger trains (Nässjö – Oskarshamn); the track relation reads as freight (Nov 2026 rebuild)",
+"199020": "Berga – Oskarshamn: Krösatåg passenger trains Nässjö – Oskarshamn (Nov 2026 rebuild)"
 }
