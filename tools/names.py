@@ -372,7 +372,7 @@ NOT_PUBLIC = {
 # China Railway lines without passenger trains (2026-09 audit against the 12306 station list and timetable queries):
 # none of their stations sells tickets or sees a train, or the stations are served only by other lines; by native name.
 NO_PASSENGER = {**dict.fromkeys(
-    ['遵小线', '张建线', '坪岚线', '中马线', '湖大线', '南票线', '归连线', '林新线', '郭查铁路', '郭白铁路', '柴达尔线', '范辛铁路',
+    ['西昂线', '遵小线', '张建线', '坪岚线', '中马线', '湖大线', '南票线', '归连线', '林新线', '郭查铁路', '郭白铁路', '柴达尔线', '范辛铁路',
      '黄公线', '紫云线', '云浮支线', '轮北线', '前贾铁路', '黄格线', '天潜线', '红一线', '双湟线', '锡北线', '芦草沟线', '镇瑞线',
      '禹亳铁路', '铁灵线', '朝杞铁路', '久永线', '双雷线', '黄石山南线', '静静铁路', '沙鲅线', '团杉线', '永嘉线', '沙浔线', '丰沛线',
      '玉门南线', '石林线', '爱伊线', '博八线', '草官线', '金沙线', '来合铁路', '乐德线', '乌吉线', '东平铁路', '吕临铁路', '天仙线',

@@ -32,7 +32,14 @@ def bilingual(n):
     """'九龍坑 Kau Lung Hang' -> ('九龍坑', 'Kau Lung Hang'); other names -> (name, '')"""
     m = re.fullmatch(r'(.*[一-鿿）)])\s+([A-Za-z][\x20-\x7e’]*)', n or '')
     return (m.group(1), m.group(2)) if m and cjk(m.group(1)) else (n or '', '')
-def zh_of(t): return t.get('name:zh') or t.get('name:zh-Hans') or (bilingual(t['name'])[0] if cjk(t.get('name')) else None) or t.get('name:zh-Hant') or t.get('name') or ''
+def split_route(n): return re.split(r'\s*(?:[:：>]|==>|=>|->|<=>|\s-\s|\s\()', n or '')[0].strip()
+def zh_of(t):
+    """The Chinese name: name:zh, else the Chinese part of name; name itself when name:zh gives another number
+    (Changchun's Line 5 master: name 长春轨道交通5号线, name:zh 长春轨道交通6号线)."""
+    nm = bilingual(t['name'])[0] if cjk(t.get('name')) else None
+    zh = t.get('name:zh') or t.get('name:zh-Hans')
+    if zh and nm and re.findall(r'\d+', zh) != re.findall(r'\d+', nm): return nm
+    return zh or nm or t.get('name:zh-Hant') or t.get('name') or ''
 def en_of(t):
     en = t.get('name:en') or ''
     if not en and t.get('name'): en = bilingual(t['name'])[1] if cjk(t['name']) else t['name']
@@ -304,14 +311,16 @@ for rid, m in masters:
     k = urban_kind(m['tags'])
     if not k: continue
     routes = [RELS[ref] for typ, ref, role in m['members'] if typ == 'r' and ref in RELS]
-    if routes: groups.append((k, m['tags'], routes))
+    mt = m['tags']
+    if routes and not (zh_of(mt) or mt.get('name:en')):     # a master without a name (Changchun's Line 7): its routes'
+        mt = dict(mt, name=split_route(zh_of(routes[0]['tags'])) or routes[0]['tags'].get('name', ''))
+    if routes: groups.append((k, mt, routes))
 for rid, r in RELS.items():
     t = r['tags']
     if t.get('type') == 'route' and rid not in in_master:
         k = urban_kind(t)
         if k: groups.append((k, t, [r]))
 
-def split_route(n): return re.split(r'\s*(?:[:：>]|==>|=>|->|<=>|\s-\s|\s\()', n or '')[0].strip()
 def clean_name(n, net):
     """'2 白云北路 - 中兴路' -> '贵阳轨道交通2号线'; 'APM: 1号航站楼 => 2号航站楼' -> 'APM'; drop '地铁 ' prefixes."""
     n = re.sub(r'^(?:地铁|轻轨|有轨|有轨电车)\s+', '', n or '')
@@ -319,6 +328,7 @@ def clean_name(n, net):
     n = split_route(n)
     n = n.replace('1️⃣', '1')
     if re.fullmatch(r'(?i:line\s*)?[A-Z]?\d+', n): n = net + re.sub(r'(?i)line\s*', '', n) + '号线'
+    n = re.sub(r'(轨道交通|地铁|轻轨)(\d+)$', r'\1\2号线', n)     # '合肥轨道交通6' -> '合肥轨道交通6号线'
     return n if cjk(n) else ''
 # one line per name: directions and branches mapped as relations of their own ("22号线（白云机场方向）",
 # "蓉2号线（支线）", "八达岭地面缆车（上行）", "A→B" and "B→A") join the line of that name and network nearby

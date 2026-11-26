@@ -113,8 +113,20 @@ def complete(l):
     """A two-stop 'A–B' line whose ends are A and B ('防东铁路': 防城港北 – 东兴市)."""
     a, b = S[l[6][0]][0], S[l[6][-1]][0]
     return len(l[1]) > 2 and {a[:1], b[:1]} == {l[1][0], l[1][1]}
+# OSM renames lines 'X铁路' -> 'X线' ('汉丹铁路' -> '汉丹线', '广深港高速铁路' -> '广深港高速线'); the tables here use the old
+# names, so a renamed line takes back the name they know (its English name, its freight or not-public verdict)
+KNOWN = set(LINE_EN) | set(LINE_ZH) | set(NOT_PUBLIC) | set(NO_PASSENGER) | set(URBAN)
+def known_name(zh):
+    sec = re.fullmatch(r'(.+?)(（[^（）]+—[^（）]+）)', zh)          # a section: '龙龙高速线（古田会址—武平）'
+    if sec: return known_name(sec.group(1)) + sec.group(2)
+    if zh in KNOWN or zh.endswith(('号线', '支线', '联络线')): return zh
+    for a, b in (('高速线', '高速铁路'), ('城际线', '城际铁路'), ('客专线', '客运专线'), ('线', '铁路')):
+        if zh.endswith(a) and zh[:-len(a)] + b in KNOWN: return zh[:-len(a)] + b
+    if zh.endswith('铁路') and zh[:-2] + '线' in set(NOT_PUBLIC) | set(NO_PASSENGER): return zh[:-2] + '线'   # and back
+    return zh
 for i, l in enumerate(L):
     if l[10]: continue
+    l[1] = known_name(l[1])
     if l[1] in LINE_ZH: l[1] = LINE_ZH[l[1]]
     zh, en = re.sub(r'（[^（）]+—[^（）]+）$', '', l[1]), l[2]       # a section of a line (build_network.py sections()) as its line
     # lines mostly outside China (North Korea's Pyongui and Hambuk lines) belong to the world data

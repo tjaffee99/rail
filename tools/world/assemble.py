@@ -27,7 +27,8 @@ Overrides (tools/world/ref/overrides.json): hand-checked corrections applied bef
 
 Stable ids (--prev): a line keeps its id when it has the most OSM route relations in common with a line of the
 previous build (world), else the same native name, kind and terminal names, else the only line of that name and
-kind (China, and world lines whose relations were remapped), in the same country; a station keeps its id when
+kind (China, and world lines whose relations were remapped), else the only line of that kind between the same two
+terminals (renamed or turned round), in the same country; a station keeps its id when
 the previous build had one of that native name within 300 m (unnamed: 30 m) in the same country. Ids no line or
 station takes stay as tombstones (a line hidden with no stations and country -1, a station with no lines and
 country -1: the site never reaches them); new lines and stations get new ids in one more shard per country
@@ -218,6 +219,16 @@ def stable(lkey, skey):
     P = json.load(open(PREV if PREV.endswith('.json') else os.path.join(PREV, 'ids.json')))
     PL, PS = P['lines'], P['stations']
     lnew, taken = {}, set()
+    # a line the previous build no longer showed (a tombstone, by its full.json) is not taken back while a line it
+    # showed has the same kind and terminals: a line renamed and renamed back keeps the id it has now
+    full = os.path.join(PREV if os.path.isdir(PREV) else os.path.dirname(PREV), 'full.json')
+    dead = set()
+    if os.path.exists(full):
+        FL = json.load(open(full))['lines']
+        def ends(k): n, kind, a, b = (k[1].split('|') + ['', '', '', ''])[:4]; return (k[0], kind, frozenset((a, b))) if a and b and a != b else None
+        live = {ends(k) for i, k in enumerate(PL) if i < len(FL) and FL[i][0] and ends(k)}
+        dead = {i for i, k in enumerate(PL) if (i >= len(FL) or not FL[i][0]) and ends(k) in live}
+        taken |= dead
     def claim(new, cand):          # cand: (score, provisional, old id), best first
         for _, o, i in sorted(cand):
             if o not in new and i not in taken: new[o] = i; taken.add(i)
@@ -235,6 +246,15 @@ def stable(lkey, skey):
             if o not in lnew: new[f(k)].append(o)
         for key, os_ in new.items():
             if not loose or len(os_) == len(old.get(key, ())) == 1: claim(lnew, [((0,), o, i) for o, i in zip(os_, old.get(key, ()))])
+    # a line renamed ('汉丹铁路' -> '汉丹线', '合肥轨道交通6' -> '6号线') or turned round: the only line of its country and
+    # kind between the same two terminals (China's lines have no relations to match by)
+    def ends(k): n, kind, a, b = (k[1].split('|') + ['', '', '', ''])[:4]; return (k[0], kind, frozenset((a, b))) if a and b and a != b else None
+    old, new = defaultdict(list), defaultdict(list)
+    for i, k in enumerate(PL):
+        if i not in taken and ends(k): old[ends(k)].append(i)
+    for o, k in lkey.items():
+        if o not in lnew and ends(k): new[ends(k)].append(o)
+    claim(lnew, [((0,), os_[0], old[key][0]) for key, os_ in new.items() if len(os_) == len(old.get(key, ())) == 1])
     snew, taken = {}, set()
     grid = defaultdict(list)
     for i, k in enumerate(PS): grid[(k[0], k[1], math.floor(k[3] * 100))].append(i)
