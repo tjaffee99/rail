@@ -8,7 +8,7 @@ of the world comes from the planet (`tools/world/`). `tools/world/assemble.py` m
 
 ```
 planet-latest.osm.pbf (streamed twice, never stored)
-  pass 1  tools/world/planet_filter.sh   rail ways, rail route relations, station/stop/platform nodes, places -> planet1.pbf
+  pass 1  tools/world/planet_filter.sh   rail ways, rail route relations, station/stop/platform nodes, station areas, places -> planet1.pbf
           tools/world/planet_ids.py      node ids of those ways + relation member nodes                   -> planet_ids.txt
   pass 2  osmium getid                   those nodes, with locations                                       -> planet2.pbf
           osmium merge planet1 planet2                                                                    -> merged.pbf
@@ -31,7 +31,8 @@ tools/make_tiles.py build/full.json build/geometry.pickle                -> data
 `tools/monthly.sh WORK` runs the whole pipeline above from the latest planet on a mirror (`stream_planet.py` streams it in
 resumable 512 MB ranges, a few in parallel), with the China extract, the Wikidata caches (WD_DIR=WORK/wd) and the site's
 ids (`state/ids.json.gz` from the last build, else `site_state.py` rebuilds them from data/), and writes WORK/out/data and
-`WORK/report.md` (`diff_site.py`: lines added, removed and changed). Review the report (a removed line whose stations
+`WORK/report.md` (`diff_site.py`: lines added, removed and changed, stations added to and removed from kept lines; and
+the infill candidates of build/world/infill.tsv, below). Review the report (a removed line whose stations
 are no longer served is a loss to explain: a closure, or a relation to force), then `tools/monthly.sh WORK --deploy`,
 commit and push. About 3 h on 4 cores / 15 GB RAM / 30 GB disk, most of it the two planet passes and the Wikidata fetch.
 
@@ -50,6 +51,14 @@ commit and push. About 3 h on 4 cores / 15 GB RAM / 30 GB disk, most of it the t
   (stable across builds), judged like mapped ones; a network (over 6 dead ends or 1,200 km) is left out.
 - A railway relation along the track of a service `drops.json` leaves out as not running (closed, suspended, freight,
   tourist; not a duplicate) is left out too, so a suspended service's track does not resurface as a line.
+- **Stations** (new infill stations and extensions): the build lists in `build/world/infill.tsv` every station on an
+  urban route's track (35 m, between two of its stops, 250 m+ from both) that no route stops within 150 m of, whatever
+  its name: a station opened since its relation was last edited (Sacramento's 7th & Railyards and Dos Rios, Oct 2026),
+  but as often one closed, not yet open (Pune's Baner stations, Nov 2026) or skipped by that service, so nothing is
+  added by itself. A confirmed one goes into `tools/world/ref/add_stops.json` `{relation id: [station node ids]}` for
+  each relation of the line (both directions); it is inserted where it adds the least distance. Stations mapped only
+  as an area have id 10**12 + way id. A new line whose stops and track are mapped without a relation goes into
+  `tools/world/ref/add.json` (stops in order, ways; Sarajevo's tram to Hrasnica, Sep 2026).
 - `tools/world/coverage_report.py <raw.pickle> <build dir> <out.json> [PREV build dir]`: per country the main-line track
   and the part lines use, every unused stretch (km, names, tags, nearby stations, the relations it is in) and every line
   with its track's and stations' tags. The regional audits of 2026-09-28 worked from it.
@@ -109,7 +118,8 @@ tiles are those a full run makes from the same `full.json`.
 ```
 relations {rid: {'tags': {...all tags}, 'members': [(type 'n'|'w'|'r', ref, role)]}}   type=route / route_master
 ways      {wid: (tags subset, coords float64[N,2] (lon, lat), refs int64[N])}           railway=rail|light_rail|subway|tram|monorail|narrow_gauge|funicular
-stations  {nid: (lon, lat, tags subset)}   railway=station|halt|stop|tram_stop|platform, rail public_transport nodes, rail route member nodes
+stations  {nid: (lon, lat, tags subset)}   railway=station|halt|stop|tram_stop|platform, rail public_transport nodes, rail route member nodes;
+          {10**12 + wid: ...}                stations mapped only as an area (way), at its centre, when no station node of that name is within 300 m
 places    {nid: (lon, lat, place, name, name:en, population)}                            place=city|town
 ```
 

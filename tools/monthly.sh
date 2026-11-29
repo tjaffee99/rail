@@ -79,4 +79,10 @@ if [ ! -s "$W/out/data/manifest.json" ]; then
   rm -f "$W/out/build/geometry.pickle"
 fi
 python3 tools/diff_site.py data "$W/out/data" "$W/report.md"
+# infill audit: stations on an urban line's track no line stops at (new stations not yet in their route relation; also
+# closed or unopened ones): check each, put confirmed ones in tools/world/ref/add_stops.json and rebuild the world step
+if [ -s build/world/infill.tsv ]; then
+  { echo; echo "## Infill candidates to check ($(cut -f4 build/world/infill.tsv | sort -u | wc -l) stations; tools/world/ref/add_stops.json)"; echo
+    awk -F'\t' '{print "- " $5 " " $3 " (node " $4 ") on " $2 " (relation " $1 ")"}' build/world/infill.tsv; } >> "$W/report.md"
+fi
 log "done: review $W/report.md, then tools/monthly.sh $W --deploy"

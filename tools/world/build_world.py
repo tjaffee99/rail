@@ -1086,6 +1086,44 @@ if CACHE:
 del RMEMO, RNEW
 log('routes processed', dict(nfill))
 
+# infill audit: a station on an urban route's track that no route stops at (a new station its relation has not been
+# given yet: Sacramento's 7th & Railyards on the Green Line, Oct 2026; no route stops within 150 m, whatever the name),
+# beside an urban route of its mode within 35 m, between the two stops where it adds the least distance, 250 m+ from
+# both and not past either end. Listed in infill.tsv for review (the monthly audit), not added: many are stations
+# closed or not yet open, or skipped by that service. A confirmed one goes into ref/add_stops.json.
+NOT_OPEN_ZH = re.compile(r'[（(]\s*(?:在建|预留|預留|待建|未开通|未開通|规划|規劃)\s*[）)]')
+SERVED = Grid(((n, *NODES[n][:2]) for r in R.values() for n in set(r['stops'])), 0.003)   # where any route stops
+MEMBER = {ref for r in RELS.values() for typ, ref, role in r['members'] if typ == 'n'}
+URB_R = [rid for rid, r in R.items() if r['mode'] in ('subway', 'light_rail', 'tram', 'monorail') and len(r['stops']) >= 2 and r['ways']]
+RGRID = defaultdict(set)                    # cell of 0.003 deg -> urban routes with track there
+for rid in URB_R:
+    P, _ = samples(R[rid]['ways'], 0.001)
+    for cx, cy in set(map(tuple, np.floor(P / 0.003).astype(np.int64).tolist())):
+        for i in (-1, 0, 1):
+            for j in (-1, 0, 1): RGRID[(cx + i, cy + j)].add(rid)
+INFILL = []
+for c, rids in list(RGRID.items()):
+    for n, lon, lat in SGRID.c.get(c, ()):
+        t = NODES[n][2]
+        if n in MEMBER or not is_urban_station(t) or not active(t) or lifecycle(t) or NOT_OPEN_ZH.search(t.get('name', '')): continue
+        if SERVED.near(lon, lat, 150) or re.match(r'.+?\D\s+0?\d{1,2}[A-Za-z]?$', sname(n)): continue     # a served station by another name; a pole
+        for rid in rids:
+            r = R[rid]
+            if r['exp'] or EXPRESS.search(r['t'].get('name', '')) or re.search(r'快速|快车|快線|急行|特急|快速', r['t'].get('name', '')): continue
+            if not (mode_ok(t, r['mode']) or r['mode'] == 'light_rail' and t.get('railway') == 'tram_stop'): continue
+            if dist_to_ways(r['ways'], lon, lat) > 35: continue
+            P = [NODES[x][:2] for x in r['stops']]
+            if min(metres(lon, lat, *p) for p in P) < 250: continue
+            gain, k = min((metres(*P[i], lon, lat) + metres(lon, lat, *P[i + 1]) - metres(*P[i], *P[i + 1]), i + 1) for i in range(len(P) - 1))
+            if gain > max(150, 0.25 * metres(*P[k - 1], *P[k])): continue
+            INFILL.append((rid, k, n))
+os.makedirs(OUT, exist_ok=True)
+with open(os.path.join(OUT, 'infill.tsv'), 'w') as f:       # for the audit report
+    for rid, k, n in sorted(set(INFILL)):
+        if country_code(*NODES[n][:2]) in EXCLUDE: continue
+        f.write(f"{rid}\t{R[rid]['t'].get('name')}\t{sname(n)}\t{n}\t{country_code(*NODES[n][:2])}\n")
+log('infill candidates (infill.tsv)', len({n for _, _, n in INFILL}), 'on', len({rid for rid, _, _ in INFILL}), 'routes')
+
 # ---------------------------------------------------------------- station records: one per place name
 for n, (lon, lat, t) in NODES.items():      # readings for Japanese names (translit.ja_latn)
     if KANA.search(t.get('name') or '') or HAN.search(t.get('name') or ''):
