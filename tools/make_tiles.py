@@ -375,11 +375,12 @@ log('line pieces joined along the rail network:', joined, f'({bridged} straight 
 del GRID, _routes
 
 # ---------------------------------------------------------------- ends
-# Relations often run on past their end stops (to a depot or yard, or along the rest of a railway line). Each line
-# keeps the shortest paths over its own track between consecutive stops (main route and branches) and all of its
-# track within 150 m of them (the other track of a double line, station tracks); of the rest, dead ends go (track
-# that meets the kept part in one place only: past a terminal, a depot spur) and other ways between two places of
-# the line stay (a paired track, a diversion). A way is cut at the node where it leaves. Pieces where the mapping
+# Relations often run on past their end stops (to a depot or yard, or along the rest of a railway line), and map both
+# tracks of a double line. Each line keeps the shortest paths over its own track between consecutive stops (main route
+# and branches; round a loop line, back to the first stop too), so it is drawn once: of the rest, track beside that
+# path (the other track of a double line, station tracks: most of it within 40 m) goes, as do dead ends (track that
+# meets the kept part in one place only: past a terminal, a depot spur); other track between two places of the line
+# 1 km+ apart stays (a diversion, a one-way loop). A way is cut at the node where it leaves. Pieces where the mapping
 # breaks (a stop off the track, consecutive stops on disconnected pieces) are left whole.
 def components(a, b, n):  # node labels of the graph with edges a-b: hook roots to the smaller one, then flatten
     comp = np.arange(n)
@@ -388,11 +389,11 @@ def components(a, b, n):  # node labels of the graph with edges a-b: hook roots 
         if (lo == hi).all(): return comp
         np.minimum.at(comp, hi, lo)
         while (comp[comp] != comp).any(): comp = comp[comp]
+TWIN = 40           # m: track this close to a line's path is the same line (its other track, station tracks)
 def ends(li):
     ws = [w for w in line_ways[li] if known(w)]
-    # (a loop has no ends to cut; and on one-way track its return runs on other track than the shortest path back: the
-    # Disneyland Monorail's second beam)
-    if not ws or L[li][8]: return {}
+    if not ws: return {}
+    loop = bool(L[li][8])
     R = [refs(w) for w in ws]; n = np.array([len(r) for r in R]); start = np.cumsum(n) - n
     P = np.concatenate([coords(w) for w in ws]); c = cosl(float(P[:, 1].mean()))
     ids, inv = np.unique(np.concatenate(R), return_inverse=True)
@@ -401,28 +402,49 @@ def ends(li):
     a, b = inv[s], inv[s + 1]
     comp = components(a, b, len(ids))
     adj = adjacency(a, b, np.hypot(*(pos[a] - pos[b]).T), np.arange(len(s)), len(ids))
-    snap = {}
+    # each stop on the nearest piece of track most of the line's stops are on, within 100 m of the nearest node (the two
+    # tracks of a double line mapped as two chains with no crossover, Beijing's Line 6: the stops on one of them)
+    dist = {}
     for x in {x for q in stop_lists(li) for x in q}:
-        d = np.hypot(*(pos - mxy(np.array([S[x][2:4]], np.float64), c)[0]).T); k = int(d.argmin())
-        if d[k] < 1500: snap[x] = k
-    pairs = {(p, q) for q_ in stop_lists(li) for p, q in zip(q_, q_[1:])} | ({(L[li][6][-1], L[li][6][0])} if L[li][8] and L[li][6] else set())
+        d = np.hypot(*(pos - mxy(np.array([S[x][2:4]], np.float64), c)[0]).T)
+        if d.min() < 1500: dist[x] = d
+    votes = Counter(cp for d in dist.values() for cp in set(comp[d < d.min() + 100].tolist()))
+    snap = {}
+    for x, d in dist.items():
+        ok = np.flatnonzero(d < d.min() + 100)
+        snap[x] = int(ok[np.lexsort((d[ok], comp[ok], -np.array([votes[int(cp)] for cp in comp[ok]])))[0]])   # (a tie: one piece for all)
+    pairs = {(p, q) for q_ in stop_lists(li) for p, q in zip(q_, q_[1:])} | ({(L[li][6][-1], L[li][6][0])} if loop and L[li][6] else set())
+    pairs = {tuple(sorted(pq)) for pq in pairs}     # one path per pair of stops, whichever way a list runs (the
+    # path back could take the other track of a double line)
     core, whole = np.zeros(len(s), bool), set(np.unique(comp).tolist()) - {int(comp[k]) for k in snap.values()}
     for p, q in pairs:
         if p in snap and q in snap and comp[snap[p]] == comp[snap[q]]:
             if snap[p] != snap[q]: core[list(dijkstra(adj, {snap[p]: 0.0}, {snap[q]}))] = True
         else: whole |= {int(comp[snap[x]]) for x in (p, q) if x in snap}
     if not core.any(): return {}
-    keep = np.isin(comp, list(whole))
-    keep[shapely.STRtree(shapely.linestrings(np.stack([pos[a[core]], pos[b[core]]], 1))).query(
-        shapely.points(pos), predicate='dwithin', distance=150)[0]] = True
-    gone = ~(keep[a] & keep[b])
-    if gone.any():
-        ga, gb = a[gone], b[gone]; lab = components(ga, gb, len(ids))
-        at = np.unique(np.r_[ga[keep[ga]], gb[keep[gb]]])        # where left-out track meets the kept part
-        nodes = np.unique(np.r_[ga, gb])
-        for l in np.unique(lab[at]):
-            if np.hypot(*np.ptp(pos[at[lab[at] == l]], 0)) > 1000: keep[nodes[lab[nodes] == l]] = True
-    ks = keep[a] & keep[b]
+    near = np.zeros(len(ids), bool)
+    near[shapely.STRtree(shapely.linestrings(np.stack([pos[a[core]], pos[b[core]]], 1))).query(
+        shapely.points(pos), predicate='dwithin', distance=TWIN)[0]] = True
+    lone = {int(comp[k]) for k in snap.values()}
+    whole = {cp for cp in whole if cp in lone or near[comp == cp].mean() < 0.8}     # not a stop-less twin of the path
+    whole_n = np.isin(comp, list(whole))
+    ks = core | whole_n[a]
+    gone = np.flatnonzero(~ks)
+    if len(gone):
+        on = whole_n.copy(); on[a[core]] = True; on[b[core]] = True
+        ga, gb = a[gone], b[gone]; ma, mb = on[ga], on[gb]
+        # pieces of the left-out track, split where they touch the kept part (each touch a node of its own)
+        ga2, gb2 = ga.copy(), gb.copy(); n0 = len(ids)
+        ga2[ma] = n0 + np.arange(ma.sum()); gb2[mb] = n0 + ma.sum() + np.arange(mb.sum())
+        lab = components(ga2, gb2, n0 + int(ma.sum() + mb.sum())); el = lab[ga2]
+        for l in np.unique(el):
+            e = el == l
+            at = np.r_[pos[ga[e & ma]], pos[gb[e & mb]]]
+            if len(at) < 2 or np.hypot(*np.ptp(at, 0)) <= 1000:
+                if not loop: continue                   # a dead end, a siding: past a terminal, a depot spur
+            nodes = np.r_[ga[e & ~ma], gb[e & ~mb]]
+            if not len(nodes) or near[nodes].mean() >= 0.8: continue       # beside the path: the other track
+            ks[gone[e]] = True                          # a diversion, a one-way loop between two places of the line
     out = {}
     for k, w in enumerate(ws):
         seg = ks[start[k] - k:start[k] - k + n[k] - 1]

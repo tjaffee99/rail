@@ -369,9 +369,11 @@ for k, t, routes, name in groups:
             found.sort(key=lambda n: project(path, NODES[n][0], NODES[n][1])[0]); stop_lists = [found]
     main = max(stop_lists, key=len) if stop_lists else []
     branches = []
+    ms = {station_for(x) for x in main}    # (by station: the two directions stop at different stop positions)
     for s in stop_lists:
-        if s is main or set(s) <= set(main) or set(s[::-1]) <= set(main): continue
-        if any(set(s) == set(b) for b in branches): continue
+        ss = {station_for(x) for x in s}
+        if s is main or ss <= ms: continue
+        if any(ss == {station_for(x) for x in b} for b in branches): continue
         branches.append(s)
     li = len(lines)
     def tag(k): return t.get(k) or next((r['tags'].get(k) for r in routes if r['tags'].get(k)), '') or ''
