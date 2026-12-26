@@ -35,11 +35,12 @@ KATA = {'メトロ': 'Metro', 'ライナー': 'Liner', 'ライン': 'Line', 'モ
         'ケーブル': 'Cable', 'シャトル': 'Shuttle', 'ニュー': 'New', 'シーサイド': 'Seaside', 'スカイツリー': 'Skytree', 'アーバンパーク': 'Urban Park',
         'ターミナル': 'Terminal', 'センター': 'Center', 'ポート': 'Port', 'タウン': 'Town', 'パーク': 'Park', 'ガーデン': 'Garden', 'ランド': 'Land',
         'ビーチ': 'Beach', 'ヒルズ': 'Hills', 'エアポート': 'Airport', 'リゾート': 'Resort', 'ディズニー': 'Disney', 'シティ': 'City', 'シテイ': 'City',
-        'スカイ': 'Sky', 'アクセス': 'Access', '新幹線': 'Shinkansen', '本線': 'Main Line', '支線': 'Branch Line', '地下鉄': 'Subway',
+        'ボートレース': 'Boat Race', 'スポーツ': 'Sports', 'モール': 'Mall', 'ケーブルカー': 'Cable Car', 'ホテル': 'Hotel', 'ミュースカイ': 'MU SKY', 'カナル': 'Canal', 'キャンパス': 'Campus', 'スタジアム': 'Stadium',
+        'ドーム': 'Dome', 'プラザ': 'Plaza', 'スカイ': 'Sky', 'アクセス': 'Access', '新幹線': 'Shinkansen', '本線': 'Main Line', '支線': 'Branch Line', '地下鉄': 'Subway',
         '電鉄': 'Electric Railway', '鉄道': 'Railway', '空港': 'Airport', '系統': 'Route', '線': 'Line', '駅前': 'Ekimae', '駅': '', '列車': '', '号': ''}
 _KATA = re.compile('(' + '|'.join(sorted(KATA, key=len, reverse=True)) + ')')
-JA = {}           # known readings: "鹿児島" -> "Kagoshima" (filled by build_world.py from the data)
-JA_MAX = [1]
+JA = {'江の島': 'Enoshima'}           # known readings: "鹿児島" -> "Kagoshima" (filled by build_world.py from the data)
+JA_MAX = [3]
 def ja_word(native, latn):
     """Record a mapped reading (station name:ja-Latn / name:en, place name:en) for ja_latn()."""
     latn = plain(re.sub(r'(?i)\s+(?:station|sta\.?)$|-eki$', '', latn or '').strip())

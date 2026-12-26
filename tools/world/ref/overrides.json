@@ -103,6 +103,7 @@
    "stops": [
     "Albury",
     "Wodonga",
+    "Chiltern",
     "Springhurst",
     "Wangaratta",
     "Benalla",
@@ -111,7 +112,7 @@
     "Avenel",
     "Seymour",
     "Broadmeadows",
-    "Southern Cross Station"
+    "Southern Cross"
    ]
   },
   {
@@ -122,12 +123,15 @@
     "Armadale",
     "Byford",
     "Mundijong",
+    "Serpentine",
+    "North Dandalup",
     "Pinjarra",
     "Waroona",
+    "Yarloop",
     "Cookernup",
     "Harvey",
     "Brunswick Junction",
-    "Picton Junction"
+    "Bunbury Terminal"
    ]
   },
   {
@@ -437,11 +441,6 @@
    "drop": true
   },
   {
-   "note": "stub: Nepal Relve [NP] connects to no other line (unmapped track, 3 stations, 13 km)",
-   "match": -343932022,
-   "drop": true
-  },
-  {
    "note": "stub: Karachi Sarkalr Rilue [PK] connects to no other line (unmapped track, 6 stations, 0 km)",
    "match": -26610690,
    "drop": true
@@ -674,31 +673,14 @@
    }
   },
   {
-   "note": "Hranice – Vsetín – Horní Lideč stopping trains: Horní Lideč is the terminus",
-   "match": -9000000146,
-   "stops": [
-    "Horní Lideč",
-    "Lidečko",
-    "Lužná u Vsetína",
-    "Valašská Polanka",
-    "Leskovec",
-    "Hustopeče nad Bečvou",
-    "Milotice nad Bečvou",
-    "Špičky",
-    "Teplice nad Bečvou",
-    "Hranice na Moravě město",
-    "Černotín"
-   ],
-   "set": {
-    "1": "Horní Lideč – Vsetín – Hranice na Moravě",
-    "2": "Horní Lideč – Vsetín – Hranice na Moravě"
-   }
-  },
-  {
    "note": "Ilanskaya – Reshoty – Tayshet suburban: starts at Ilanskaya (the stops west of it are the Kansk – Ilanskaya line's)",
    "match": -9000000209,
    "stops": [
     "Ilanskaya",
+    "Buzyuk",
+    "Dachnaya",
+    "Staynyy",
+    "Sulemka",
     "Verkhniy Ingash",
     "Ingashskaya",
     "Kurup",
@@ -706,6 +688,7 @@
     "Poyma",
     "Sharbysh",
     "Maksimovo",
+    "Tinskaya",
     "Pribylovo",
     "Dogadaevo",
     "4443 km",
@@ -715,14 +698,949 @@
     "Yurty",
     "Biryusinsk",
     "Tayshetka",
-    "Mamaevka",
-    "Timiryazeva",
-    "Avdyushino"
+    "Tayshet"
    ],
    "set": {
     "1": "Иланская – Решоты – Тайшет",
     "2": "Ilanskaya – Reshoty – Tayshet"
    }
+  },
+  {
+   "note": "Campobasso – Bojano suspended for works until at least 2028; trains reached Bojano again on 19 January 2026",
+   "match": 17974716,
+   "stops": [
+    "Bojano",
+    "Carpinone",
+    "Isernia",
+    "Roccaravindola",
+    "Venafro",
+    "Sesto Campano",
+    "Vairano-Caianello"
+   ]
+  },
+  {
+   "note": "Cosenza – Catanzaro: Rogliano – Soveria Mannelli suspended; the southern part is ref/add.json -9000000581",
+   "match": 4144351,
+   "stops": [
+    "Cosenza",
+    "Cosenza Monaco",
+    "Cosenza Centro",
+    "Cosenza Casali",
+    "Bosco",
+    "Pedace",
+    "Aprigliano",
+    "Piane Crati",
+    "Figline-Cellara",
+    "Mangone",
+    "Piano Lago",
+    "Santo Stefano di Rogliano",
+    "Rogliano"
+   ],
+   "set": {
+    "1": "Cosenza – Rogliano",
+    "2": "Cosenza – Rogliano"
+   }
+  },
+  {
+   "note": "Bosanski Šamac – Doboj – Maglaj has no passenger trains: the relation's southern part (ref/nodes.json cut)",
+   "match": 2676253,
+   "set": {
+    "1": "Maglaj – Sarajevo",
+    "2": "Maglaj – Sarajevo"
+   }
+  },
+  {
+   "note": "no passenger trains beyond Petrovo Novo to Tuzla",
+   "match": 2676489,
+   "set": {
+    "1": "Novi Grad – Banja Luka – Doboj – Petrovo Novo",
+    "2": "Novi Grad – Banja Luka – Doboj – Petrovo Novo"
+   }
+  },
+  {
+   "note": "Ankara – Istanbul YHT railway: the track, drawn as a high-speed train calling at every commuter halt; the YHT trains are lines of their own (world audit)",
+   "match": 1320476,
+   "drop": true
+  },
+  {
+   "note": "Frecciarossa Firenze – Roma: a piece of the Frecciarossa lines, with stops it runs past (world audit)",
+   "match": 1798723,
+   "drop": true
+  },
+  {
+   "note": "the classic Tashkent – Samarkand line, all stations (world audit)",
+   "match": 12209660,
+   "set": {
+    "0": "r"
+   }
+  },
+  {
+   "note": "Samarkand – Bukhara: the line with all its stations; the Afrosiyob is a train of its own (world audit)",
+   "match": 11757878,
+   "set": {
+    "0": "r",
+    "1": "Samarkand – Bukhara Railway",
+    "2": "Samarkand – Bukhara Railway"
+   }
+  },
+  {
+   "note": "Hajipur – Vaishali – Deoria of the Hajipur – Sugauli line: opened 2025, trains 75219-75222 (world audit)",
+   "match": 15824499,
+   "set": {
+    "1": "Hajipur – Sugauli Line",
+    "2": "Hajipur – Sugauli Line"
+   }
+  },
+  {
+   "note": "the part of Akola – Khandwa – Indore with trains (world audit)",
+   "match": 12737626,
+   "set": {
+    "1": "Amalakhurd – Sanawad",
+    "2": "Amalakhurd – Sanawad"
+   }
+  },
+  {
+   "note": "Öchsle, a museum railway (world audit)",
+   "match": -5087241,
+   "drop": true
+  },
+  {
+   "note": "Caracas Metro, not a suburban railway (world audit)",
+   "match": 5130934,
+   "set": {
+    "0": "m",
+    "2": "Caracas Metro Line 1"
+   }
+  },
+  {
+   "note": "Caracas Metro, not a suburban railway (world audit)",
+   "match": 3640375,
+   "set": {
+    "0": "m",
+    "2": "Caracas Metro Line 2"
+   }
+  },
+  {
+   "note": "Caracas Metro, not a suburban railway (world audit)",
+   "match": 3031307,
+   "set": {
+    "0": "m",
+    "2": "Caracas Metro Line 3"
+   }
+  },
+  {
+   "note": "Caracas Metro, not a suburban railway (world audit)",
+   "match": 2772730,
+   "set": {
+    "0": "m",
+    "2": "Caracas Metro Line 4"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": 421706,
+   "set": {
+    "2": "Cairo Metro Line 2"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": 2063304,
+   "set": {
+    "2": "Cairo Metro Line 3"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": 1368401,
+   "set": {
+    "2": "Line 4: Kheireddine – Tunis Marine"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": 1368621,
+   "set": {
+    "2": "Line 6: El Mourouj 4 – Tunis Marine"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": 1368402,
+   "set": {
+    "2": "Line 5: Intilaka – Place de Barcelone"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": 1368272,
+   "set": {
+    "2": "Line 3: Ibn Khaldoun – Place de Barcelone"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": 443307,
+   "set": {
+    "2": "Tehran Metro Line 4"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": 20088142,
+   "set": {
+    "2": "Maeklong Railway: Wongwian Yai – Maha Chai"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": 21917281,
+   "set": {
+    "2": "Bangkok – Kabin Buri"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": 21259101,
+   "set": {
+    "2": "Thonburi – Nakhon Pathom"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": 2668593,
+   "set": {
+    "2": "Fej Etameur – Tajerouine"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": 6168103,
+   "set": {
+    "2": "Tabriz Metro Line 1"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": 21261180,
+   "set": {
+    "2": "Etihad Rail"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": 4509023,
+   "set": {
+    "2": "Casablanca – Oued Zem"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": 5308947,
+   "set": {
+    "2": "Ghardimaou – Tunis"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": 2908768,
+   "set": {
+    "2": "Tlemcen – Maghnia – Ghazaouet"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": 6780746,
+   "set": {
+    "2": "Annaba – Tébessa"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": 5308946,
+   "set": {
+    "2": "Bizerte – Tunis"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": 6783500,
+   "set": {
+    "2": "Constantine – Annaba"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": 16003176,
+   "set": {
+    "2": "Annaba – Berrahal"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": 12294667,
+   "set": {
+    "2": "Tehran – Hashtgerd"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": 2603116,
+   "set": {
+    "2": "Mauritania Railway"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": 17056375,
+   "set": {
+    "2": "Northern Line: Phnom Penh – Poipet"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": -407659542,
+   "set": {
+    "2": "Karachi – Peshawar Railway Line"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": -55356077,
+   "set": {
+    "2": "Dhaka – Kolkata railway line"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": -821981467,
+   "set": {
+    "2": "Padma Bridge Rail Link"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": 5623319,
+   "set": {
+    "2": "Mashhad Urban Railway Line 2"
+   }
+  },
+  {
+   "note": "English name (world audit)",
+   "match": 2668592,
+   "set": {
+    "2": "Tunis – Kasserine"
+   }
+  },
+  {
+   "note": "a proper name for a line called only \"Line\" or \"Train\" (world audit)",
+   "match": 420335,
+   "set": {
+    "1": "Linha 1",
+    "2": "Line 1"
+   }
+  },
+  {
+   "note": "a proper name for a line called only \"Line\" or \"Train\" (world audit)",
+   "match": 6432700,
+   "set": {
+    "1": "Linha 4",
+    "2": "Line 4"
+   }
+  },
+  {
+   "note": "a proper name for a line called only \"Line\" or \"Train\" (world audit)",
+   "match": 21075860,
+   "set": {
+    "1": "Linha 2",
+    "2": "Line 2"
+   }
+  },
+  {
+   "note": "a proper name for a line called only \"Line\" or \"Train\" (world audit)",
+   "match": 1180910,
+   "set": {
+    "1": "Линия 1",
+    "2": "Line 1"
+   }
+  },
+  {
+   "note": "a proper name for a line called only \"Line\" or \"Train\" (world audit)",
+   "match": 12423296,
+   "set": {
+    "1": "Κιάτο – Αίγιο",
+    "2": "Kiato – Aigio"
+   }
+  },
+  {
+   "note": "a proper name for a line called only \"Line\" or \"Train\" (world audit)",
+   "match": 2736632,
+   "set": {
+    "1": "Funicolare Como–Brunate",
+    "2": "Como–Brunate Funicular"
+   }
+  },
+  {
+   "note": "a proper name for a line called only \"Line\" or \"Train\" (world audit)",
+   "match": 18344288,
+   "set": {
+    "1": "Funicular de Viseu",
+    "2": "Viseu Funicular"
+   }
+  },
+  {
+   "note": "a proper name for a line called only \"Line\" or \"Train\" (world audit)",
+   "match": 4287693,
+   "set": {
+    "1": "Funiculaire d'Isola 2000",
+    "2": "Isola 2000 Funicular"
+   }
+  },
+  {
+   "note": "a proper name for a line called only \"Line\" or \"Train\" (world audit)",
+   "match": 2258946,
+   "set": {
+    "1": "Funicolare di Catanzaro",
+    "2": "Catanzaro Funicular"
+   }
+  },
+  {
+   "note": "a proper name for a line called only \"Line\" or \"Train\" (world audit)",
+   "match": 6545828,
+   "set": {
+    "1": "Tramway d'Alger",
+    "2": "Algiers Tramway"
+   }
+  },
+  {
+   "note": "a proper name for a line called only \"Line\" or \"Train\" (world audit)",
+   "match": 285324,
+   "set": {
+    "1": "Linha 2",
+    "2": "Line 2"
+   }
+  },
+  {
+   "note": "a proper name for a line called only \"Line\" or \"Train\" (world audit)",
+   "match": 285322,
+   "set": {
+    "1": "Linha 1",
+    "2": "Line 1"
+   }
+  },
+  {
+   "note": "the Washington Luís branch of the Line 17 monorail, known only from the timetable (world audit)",
+   "match": -8226772435,
+   "set": {
+    "0": "l",
+    "1": "Linha 17 - Ouro: Washington Luís",
+    "2": "Linha 17 - Ouro: Washington Luís",
+    "3": "17",
+    "4": "#DE7C00",
+    "13": "Metrô de São Paulo"
+   }
+  },
+  {
+   "note": "no passenger trains west of Fallujah (also in drops.json, which takes the track out from the next build on)",
+   "match": -31242962,
+   "drop": true
+  },
+  {
+   "note": "no passenger trains west of Fallujah (also in drops.json, which takes the track out from the next build on)",
+   "match": -255643035,
+   "drop": true
+  },
+  {
+   "note": "no passenger trains beyond Kojokrom and Sekondi (also in drops.json, which takes the track out from the next build on)",
+   "match": -169474251,
+   "drop": true
+  },
+  {
+   "note": "Karpogory – Arkhangelsk: the same line drawn twice, this one with only some of its stops (world audit)",
+   "match": 5717999,
+   "drop": true
+  },
+  {
+   "note": "Zabaykalsk – Borzya: the same line drawn twice, this one with only some of its stops (world audit)",
+   "match": 20158370,
+   "drop": true
+  },
+  {
+   "note": "Vitsebsk – Smolensk: the same line drawn twice, this one with only some of its stops (world audit)",
+   "match": 17906852,
+   "drop": true
+  },
+  {
+   "note": "Aizu Railway Aizu Line: the same line drawn twice, this one with only some of its stops (world audit)",
+   "match": 1924550,
+   "drop": true
+  },
+  {
+   "note": "Ohmi Railway Main Line: the same line drawn twice, this one with only some of its stops (world audit)",
+   "match": 12004015,
+   "drop": true
+  },
+  {
+   "note": "Ohmi Railway Main Line: the same line drawn twice, this one with only some of its stops (world audit)",
+   "match": 12000312,
+   "drop": true
+  },
+  {
+   "note": "Samara tram 3, drawn a second time from the bare track (world audit)",
+   "match": -8535175015,
+   "drop": true
+  },
+  {
+   "note": "Sri Lanka Main Line: Enderamulla and Hunupitiya came as a second line of that name (Ragama – Baseline Road) (world audit)",
+   "match": 12988160,
+   "merge": [
+    -259451384
+   ],
+   "stops": [
+    "Badulla",
+    "Hali-Ela",
+    "Uduwara",
+    "Demodera",
+    "Ella",
+    "Kithalella",
+    "Heeloya",
+    "Kinigama",
+    "Bandarawela",
+    "Diyatalawa",
+    "Haputale",
+    "Idalgashinna",
+    "Ohiya",
+    "Pattipola",
+    "Nanu Oya",
+    "Kotagala",
+    "Hatton",
+    "Watawala",
+    "Nawalapitiya",
+    "Gampola",
+    "Weligalla",
+    "Gelioya",
+    "Koshinna",
+    "Peradeniya Jct.",
+    "Pilimatalawa",
+    "Gangoda",
+    "Rambukkana",
+    "Panaliya",
+    "Polgahawela Junction",
+    "Alawwa",
+    "Ambepussa",
+    "Botale",
+    "Wilwatta",
+    "Mirigama",
+    "Ganegoda",
+    "Pallewala",
+    "Keenawala",
+    "Wadurawa",
+    "Veyangoda",
+    "Heendeniya-Pattigoda",
+    "Megalegoda",
+    "Bemmulla",
+    "Daraluwa",
+    "Gampaha",
+    "Ganemulla",
+    "Walpola",
+    "Ragama",
+    "Horape",
+    "Enderamulla",
+    "Hunupitiya",
+    "Wanawasala",
+    "Kelaniya",
+    "Dematagoda",
+    "Maradana",
+    "Colombo Fort"
+   ]
+  },
+  {
+   "note": "Helsinki's Ring Rail Line: a loop from Helsinki by the airport, named after a stop half-way",
+   "match": 357191,
+   "set": {
+    "1": "Kehärata (P)",
+    "2": "Ring Rail Line (P)"
+   },
+   "loop": 1
+  },
+  {
+   "note": "Helsinki's Ring Rail Line: a loop from Helsinki by the airport, named after a stop half-way",
+   "match": 358139,
+   "set": {
+    "1": "Kehärata (I)",
+    "2": "Ring Rail Line (I)"
+   },
+   "loop": 1
+  },
+  {
+   "note": "JR Shikoku's Uzushio limited express, Okayama section: the local stations of the Seto-Ohashi Line had been filled in along its track",
+   "match": 12176978,
+   "stops": [
+    "宇多津",
+    "児島",
+    "岡山"
+   ],
+   "set": {
+    "0": "r"
+   }
+  },
+  {
+   "note": "JR Shikoku's Uzushio limited express, Takamatsu – Utazu: the local stations of the Yosan Line had been filled in along its track",
+   "match": 12141229,
+   "stops": [
+    "高松",
+    "坂出",
+    "宇多津"
+   ]
+  },
+  {
+   "note": "Thameslink TL3, like the other stopping Thameslink services of its length on the suburban network",
+   "match": 8646076,
+   "set": {
+    "0": "s"
+   }
+  },
+  {
+   "note": "Odakyu through service to the Chiyoda Line: a commuter railway, not a metro line",
+   "match": 10036862,
+   "set": {
+    "0": "s"
+   }
+  },
+  {
+   "note": "trains from Şabran end at Yalama; the halt at the border is served from Derbent only",
+   "match": -464533478,
+   "stops": [
+    "Şabran Stansiyası",
+    "Xaçmaz stansiyası",
+    "Xudat",
+    "Yalama"
+   ]
+  },
+  {
+   "note": "Baku metro line 2B, the shuttle to Khatai: the name in English was a word-for-word 'Separated section of the Green Line'",
+   "match": 7664611,
+   "set": {
+    "2": "Green Line: Cəfər Cabbarlı – Şah İsmayıl Xətai"
+   }
+  },
+  {
+   "note": "Muni S Shuttle: runs in the Market Street subway only; the F line's street stops above it had been filled in",
+   "match": 6071916,
+   "stops": [
+    "West Portal",
+    "Forest Hill",
+    "Castro",
+    "Church",
+    "Van Ness",
+    "Civic Center",
+    "Powell Street",
+    "Montgomery Street",
+    "Embarcadero"
+   ]
+  },
+  {
+   "note": "a slope car in a park, no railway",
+   "match": 9255286,
+   "drop": true
+  },
+  {
+   "note": "an inclined elevator",
+   "match": 18185186,
+   "drop": true
+  },
+  {
+   "note": "the turning loop round the Downtown Phoenix Hub, no line",
+   "match": 16056809,
+   "drop": true
+  },
+  {
+   "note": "the track that links Coburg to the high-speed line, no service",
+   "match": 7853496,
+   "drop": true
+  },
+  {
+   "note": "Algiers – Oran, the new alignment: track, no service of its own",
+   "match": 8298682,
+   "drop": true
+  },
+  {
+   "note": "Taiwan's east coast expresses: one of the relations lists Fenglin after Taitung",
+   "match": 3173038,
+   "stops": [
+    "樹林",
+    "板橋",
+    "臺北",
+    "松山",
+    "南港",
+    "汐止",
+    "七堵",
+    "礁溪",
+    "宜蘭",
+    "羅東",
+    "武塔",
+    "新城 (太魯閣)",
+    "花蓮",
+    "吉安",
+    "志學",
+    "壽豐",
+    "鳳林",
+    "光復",
+    "瑞穗",
+    "玉里",
+    "富里",
+    "池上",
+    "關山",
+    "鹿野",
+    "臺東",
+    "知本"
+   ]
+  },
+  {
+   "note": "Selketalbahn: trains start at Quedlinburg; Harzgerode and Hasselfelde are branches",
+   "match": 5735316,
+   "stops": [
+    "Quedlinburg",
+    "Quedlinburg-Quarmbeck",
+    "Bad Suderode",
+    "Gernrode (Harz)",
+    "Osterteich",
+    "Sternhaus-Haferfeld",
+    "Sternhaus-Ramberg",
+    "Mägdesprung",
+    "Drahtzug",
+    "Alexisbad",
+    "Silberhütte (Anh)",
+    "Straßberg-Glasebach",
+    "Straßberg (Harz)",
+    "Güntersberge",
+    "Friedrichshöhe",
+    "Albrechtshaus",
+    "Stiege",
+    "Birkenmoor",
+    "Eisfelder Talmühle"
+   ],
+   "branches": [
+    [
+     "Alexisbad",
+     "Harzgerode"
+    ],
+    [
+     "Stiege",
+     "Hasselfelde"
+    ]
+   ]
+  },
+  {
+   "note": "Paris, not Le Mans, is the end of these trains",
+   "match": 2826656,
+   "stops": [
+    "Gare Montparnasse",
+    "Le Mans",
+    "Laval",
+    "Vitré",
+    "Rennes",
+    "Dol-de-Bretagne",
+    "Saint-Malo"
+   ],
+   "set": {
+    "1": "TGV : Paris – Saint-Malo",
+    "2": "TGV: Paris – Saint-Malo"
+   }
+  },
+  {
+   "note": "Ajmer – Indore: Dr. Ambedkar Nagar (Mhow) lies beyond Indore",
+   "match": 11124662,
+   "stops": [
+    "Dhosawas",
+    "Ratlam Junction",
+    "Nauganwan",
+    "Pritam Nagar",
+    "Runija",
+    "Sundarabad",
+    "Barnagar",
+    "Pir Jhalar",
+    "Gautampura Road",
+    "Osra",
+    "Fatehabad Chandrawatiganj Junction",
+    "Ajnod",
+    "Balauda Takun",
+    "Palia",
+    "Lakshmibai Nagar",
+    "Indore Junction",
+    "Dr. Ambedkar Nagar"
+   ]
+  },
+  {
+   "note": "Kolomyia – Deliatyn: Yaremche is on the line beyond",
+   "match": -28654212,
+   "stops": [
+    "Коломия",
+    "Раківчик",
+    "Товмачик",
+    "Іванівці",
+    "Саджавка",
+    "Ланчин",
+    "Добротів",
+    "Делятин"
+   ]
+  },
+  {
+   "note": "Teresina: the extension to Altos is a plan; trains end at Todos os Santos (opened 2026)",
+   "match": 420628,
+   "stops": [
+    "Todos os Santos",
+    "Colorado",
+    "Itararé",
+    "Dirceu II",
+    "Parque Ideal",
+    "Renascença",
+    "Boa Esperança",
+    "São João",
+    "Frei Serafim",
+    "Matinha",
+    "Engenheiro Alberto Tavares Silva"
+   ]
+  },
+  {
+   "note": "KTX-Eum on the Jungang Line: a high-speed train like the others",
+   "match": -9000000611,
+   "set": {
+    "0": "h"
+   }
+  },
+  {
+   "note": "stations of the slow line beside the track had been filled in",
+   "match": 3209287,
+   "stops": [
+    "Genève-Cornavin",
+    "Bellegarde",
+    "Lyon Part-Dieu",
+    "Valence TGV Sud Rhône-Alpes",
+    "Avignon TGV",
+    "Aix-en-Provence TGV",
+    "Marseille Saint-Charles",
+    "Toulon",
+    "Les Arcs - Draguignan",
+    "Saint-Raphaël-Valescure",
+    "Cannes",
+    "Antibes",
+    "Nice-Ville"
+   ]
+  },
+  {
+   "note": "the same trains as 'TGV: Genève – Nice'",
+   "match": 5948662,
+   "drop": true
+  },
+  {
+   "note": "RER D stations beside the track had been filled in",
+   "match": 3227018,
+   "stops": [
+    "Gare de Lyon",
+    "Le Creusot TGV (Montceau - Montchanin)",
+    "Mâcon-Loché-TGV",
+    "Lyon Part-Dieu",
+    "Saint-Étienne Châteaucreux"
+   ],
+   "branches": [
+    [
+     "Lyon Part-Dieu",
+     "Lyon Perrache"
+    ]
+   ]
+  },
+  {
+   "note": "Ouigo does not call at Croix – Wasquehal",
+   "match": 5945164,
+   "stops": [
+    "Marne-la-Vallée - Chessy",
+    "Aéroport Charles de Gaulle 2 TGV",
+    "TGV Haute-Picardie",
+    "Roubaix",
+    "Tourcoing"
+   ]
+  },
+  {
+   "note": "EuroCity Direct Brussels – Lelystad",
+   "match": 1323488,
+   "stops": [
+    "Bruxelles-Midi - Brussel-Zuid",
+    "Bruxelles-Central - Brussel-Centraal",
+    "Bruxelles-Nord - Brussel-Noord",
+    "Brussels Airport-Zaventem",
+    "Mechelen",
+    "Antwerpen-Berchem",
+    "Antwerpen-Centraal",
+    "Noorderkempen",
+    "Breda",
+    "Rotterdam Centraal",
+    "Schiphol Airport",
+    "Amsterdam Zuid",
+    "Almere Centrum",
+    "Almere Buiten",
+    "Lelystad Centrum"
+   ],
+   "set": {
+    "1": "EuroCity Direct: Brussel-Zuid – Lelystad Centrum",
+    "2": "EuroCity Direct: Brussels – Lelystad"
+   }
+  },
+  {
+   "note": "the old line, not the high-speed trains",
+   "match": 12209660,
+   "set": {
+    "0": "r"
+   }
+  },
+  {
+   "note": "ITX-Maum and Mugunghwa trains, no KTX yet",
+   "match": -481557685,
+   "set": {
+    "0": "r"
+   }
+  },
+  {
+   "note": "Rapid Metro Gurgaon: the platform of the way back listed as a station of its own",
+   "match": 4481323,
+   "stops": [
+    "Sector 55–56",
+    "Sector 54 Chowk",
+    "Sector 53-54",
+    "Sector 42-43",
+    "DLF Phase 1",
+    "Sikanderpur",
+    "DLF Phase 2",
+    "Belvedere Towers",
+    "Cyber City",
+    "Moulsari Avenue",
+    "Phase 3 Station"
+   ]
+  },
+  {
+   "match": 4533789,
+   "why": "the same trains as the Léman Express L6 Bellegarde - Genève-Cornavin (4533789, stop for stop)",
+   "drop": true
+  },
+  {
+   "match_cn": "川藏铁路（成都西—雅安）|r",
+   "why": "the same track, stations and trains as 成雅线",
+   "drop": true
+  },
+  {
+   "match": 21916402,
+   "why": "train 10, the way back of train 9 Transcarpathia (21910183)",
+   "drop": true
+  },
+  {
+   "match": 22091334,
+   "why": "the way back of Kharkiv - Chełm (22088923)",
+   "drop": true
+  },
+  {
+   "match": 8922806,
+   "why": "the way back of the EuroCity Gdynia - Berlin (8922805)",
+   "drop": true
   }
  ],
  "logos": {

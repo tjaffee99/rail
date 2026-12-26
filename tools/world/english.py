@@ -66,9 +66,15 @@ def stn_clean(n):
         from translit import ABJAD, TIFINAGH
         src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_world.py')).read()
         _STN.update(re=re, ABJAD=ABJAD, TIFINAGH=TIFINAGH)
+        defs = {}                                        # every top-level name of the builder -> its node
         for node in ast.parse(src).body:
-            names = {node.name} if isinstance(node, ast.FunctionDef) else {t.id for t in getattr(node, 'targets', []) if isinstance(t, ast.Name)}
-            if names & {'first', 'STN_WORDS', 'PLATFORM', 'stn_name'}: exec(ast.get_source_segment(src, node), _STN)
+            for x in [node.name] if isinstance(node, ast.FunctionDef) else [t.id for t in getattr(node, 'targets', []) if isinstance(t, ast.Name)]: defs.setdefault(x, node)
+        need, todo = set(), ['stn_name']                 # stn_name and what it uses, in source order
+        while todo:
+            x = todo.pop()
+            if x in need or x in _STN or x not in defs: continue
+            need.add(x); todo += [y.id for y in ast.walk(defs[x]) if isinstance(y, ast.Name)]
+        for node in sorted({defs[x] for x in need}, key=lambda d: d.lineno): exec(ast.get_source_segment(src, node), _STN)
     return _STN['stn_name']({'name': n})
 def stationish(t):
     return t.get('railway') in ('station', 'halt', 'tram_stop', 'stop', 'platform') or t.get('public_transport') in ('station', 'stop_position', 'platform')
@@ -77,7 +83,7 @@ def stationish(t):
 def _chscript(ch):
     try: w = unicodedata.name(ch).split()
     except ValueError: return ''
-    if w[0] in ('HIRAGANA', 'KATAKANA') or ch in '々〆ヶ': return 'JAPANESE'
+    if w[0] in ('HIRAGANA', 'KATAKANA', 'KATAKANA-HIRAGANA') or ch in '々〆ヶ': return 'JAPANESE'
     if w[0] == 'CJK' or w[:2] == ['KANGXI', 'RADICAL']: return 'CJK'
     return {'MODIFIER': 'LATIN', 'OLD': '', 'NEW': 'TAI'}.get(w[0], w[0]) if ch.isalpha() else ''
 def script(s):
@@ -256,12 +262,21 @@ def english_station(native, tags=None, lon=None, lat=None, cc=''): return englis
 
 TH_COLOUR = {'แดง': 'Red', 'เขียว': 'Green', 'น้ำเงิน': 'Blue', 'ม่วง': 'Purple', 'ชมพู': 'Pink', 'เหลือง': 'Yellow', 'ส้ม': 'Orange', 'ทอง': 'Gold',
              'เขียวอ่อน': 'Light Green', 'เขียวเข้ม': 'Dark Green', 'แดงอ่อน': 'Light Red', 'แดงเข้ม': 'Dark Red', 'ฟ้า': 'Light Blue', 'เทา': 'Grey'}
+_LOCAL = re.compile('[\u0590-\u08ff\u0900-\u0e7f\u1000-\u109f\u1200-\u137f\u1780-\u17ff\ufb50-\ufdff\ufe70-\ufeff]+')      # Hebrew, Arabic, Indic, Thai, Burmese...
+_AR_ORD = {'الأول': 1, 'الاول': 1, 'الثاني': 2, 'الثانى': 2, 'الثالث': 3, 'الرابع': 4, 'الخامس': 5, 'السادس': 6, 'یک': 1, 'دو': 2, 'سه': 3, 'چهار': 4}
 def english_line(native, tags=None, cc=''):
     native, t = native or '', tags or {}
     if not native or latin(native): return native
     for k in ('name:en', 'int_name') + tuple(sorted(k for k in t if LATN_KEY.match(k))):
-        v = (t.get(k) or '').strip()
+        v = re.sub(r'\s*[(（][^()（）]*(?:[→↔⇒⇔⇄]|[-=]>)[^()（）]*[)）]\s*$', '', (t.get(k) or '')).strip()      # "... Enoshima Line (Ofuna → Shonan-Enoshima)"
         if v and latin(v) and re.search(r'[A-Za-z]', v): return v
+    # a name in two scripts ("Nador الناظور – Taourirt تاوريرت", "IRR Northern Line خط السكة الحديد الشمالية"): its Latin half
+    if ':' not in native and _LOCAL.search(native):
+        v = re.sub(r'\s{2,}', ' ', re.sub(r'\(\W*\)', '', _LOCAL.sub('', native))); v = re.sub(r'^[\W_]+|[\s\-–—,/:|(]+$', '', v)
+        if latin(v) and len(re.findall(r'[A-Za-z\u00c0-\u024f]{2,}', v)) >= 2: return v
+    m = re.fullmatch(r'(?:ال)?خط\s+(\S+)', native.strip())       # "الخط الثاني" -> "Line 2"
+    if m and m.group(1) in _AR_ORD: return f'Line {_AR_ORD[m.group(1)]}'
+    native = re.sub(r'(?:ال)?خط\s*([0-9٠-٩]+)', lambda m: f' Line {int(m.group(1))} ', native)
     n = re.sub(r'(\d+)\s*(?:호선|号线|號線|号線)', r' Line \1 ', native)                                   # "1호선" -> "Line 1"
     n = re.sub(r'สายสี(' + '|'.join(sorted(TH_COLOUR, key=len, reverse=True)) + ')', lambda m: ' ' + TH_COLOUR[m.group(1)] + ' Line ', n)
     return latinize(n, cc)
@@ -393,7 +408,7 @@ def indic_latn(s, sc):
     from indic_transliteration import sanscript
     s = s.replace('‍', '').replace('‌', '')
     if sc == 'BENGALI': s = s.translate(str.maketrans({'ড়': 'র', 'ঢ়': 'র', 'য়': 'য'})).replace('ড়', 'র').replace('ঢ়', 'র').replace('য়', 'য')
-    x = sanscript.transliterate(s, _IND[sc], sanscript.IAST).lower()
+    x = sanscript.transliterate(s, _IND[sc], sanscript.IAST).lower().replace('~', '')
     words = []
     for w in x.split():
         if sc in _SCHWA:
@@ -443,6 +458,7 @@ def latinize(s, cc=''):
     s = re.sub(r'\s+', ' ', (s or '').replace('«', '"').replace('»', '"')).strip()
     s = re.sub(r'(?<=[\u0370-\u04ff])[\u0300\u0301]', '', s)            # stress marks: "Убы́ть"
     if not s or latin(s): return s
+    if cc == 'UA': s = re.sub(r"(?<=[\u0400-\u04ff])['\u2019\u02bc`](?=[\u0400-\u04ff])", '', s)      # (Кам'янка: Kamianka)
     s = ' '.join(w.translate(HOMOGLYPH) if re.search('[а-яёіїєґА-ЯЁІЇЄҐ]', w) and not re.search(f'[^\\W\\d_{_HG}а-яёіїєґА-ЯЁІЇЄҐ]', w) else w
                  for w in s.split(' '))        # Latin look-alikes typed into a Cyrillic word ("Укрзалiзниця", "Tрамвай")
     toks = s.split(' ')
@@ -457,13 +473,16 @@ def latinize(s, cc=''):
     words = []
     for w in s.split():
         runs = []                                   # runs of one script; marks stay with their letter
+        ja = script(w) == 'JAPANESE'                # (kanji among kana: one word, so that known readings and katakana loanwords match)
         for ch in w:
             k = _chscript(ch)
+            if ja and k == 'CJK': k = 'JAPANESE'
             if not k and (unicodedata.category(ch)[0] == 'M' or ch in '\u200c\u200d') and runs: k = runs[-1][1]
             k = '' if k == 'LATIN' else k
             if runs and runs[-1][1] == k: runs[-1][0] += ch
             else: runs.append([ch, k])
         parts = [(_one(t, k, cc), 1) if k else (t, 0) for t, k in runs]
+        parts = [(p[:1].lower() + p[1:], x) if i and x and parts[i - 1][0][-1:] in "'\u2019\u02bc" and parts[i - 1][0] and runs[i][0][0].islower() else (p, x) for i, (p, x) in enumerate(parts)]     # (Об'ездная)
         words.append(''.join(p if not i or not (x or parts[i - 1][1]) or not (p[:1].isalnum() and parts[i - 1][0][-1:].isalnum()) else ' ' + p
                              for i, (p, x) in enumerate(parts)))          # "YRP Nobi", "Kusatsu 3 Ban"
     r = ' '.join(words) + (' Junction' if junction else '')

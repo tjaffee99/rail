@@ -17,6 +17,7 @@ Station record: [zh, en, lon, lat, kind, lines, transfers, complex, country]
 City record: [zh, en, lon, lat, population, urban lines]
 """
 import json, re, sys, os
+from collections import defaultdict
 sys.path.insert(0, os.path.dirname(__file__))
 import jieba, pypinyin
 from names import LINE_EN, LINE_ZH, URBAN, STATION_EN, FREIGHT, FREIGHT_AUDIT, NOT_PUBLIC, NO_PASSENGER
@@ -106,7 +107,7 @@ NONROUTE = re.compile(r'特大桥|大桥|隧道|动车段|动车所|动车走行
                       r'[\u4e00-\u9fff][A-H]\d线|示范段|宽轨')
 # closed, trackless (智轨), private campus, tourist and theme-park lines; public tourist lines are kept
 JUNK = re.compile(r'已停运|停运|智轨|华为|园区|观光|文旅|旅游|乐园|樂園|公园|公園|绿博园|花博|长隆|雪山|景区|小火车')
-PUBLIC_TOURIST = ('凤凰磁浮', '都江堰M-TR')
+PUBLIC_TOURIST = ('凤凰磁浮', '都江堰M-TR', '光谷空轨', '清远长隆磁浮', '清远磁浮', '丽江轨道交通', '丽江雪山')     # ticketed railways on a timetable, open to anyone
 KEEP_FEW = {'淮安有轨电车1号线'}
 HANGUL = re.compile(r'[가-힯]')
 def complete(l):
@@ -262,6 +263,91 @@ for l in L:
     l[6] = out
 print('stop lists re-sequenced:', reordered)
 
+# ---------------------------------------------------------------- stations with trains
+# 12306 lists every mainland station it sells a ticket to (state/12306.txt, fetched by tools/monthly.sh): stops of railway lines
+# that are not on it are passing loops, junctions and closed stations ("烟墩东" of the Lanzhou - Xinjiang high-speed line), and a
+# line with fewer than two on it carries no passengers (freight lines, a high-speed line still being built). Urban and
+# suburban lines sell their own tickets.
+TICKETED = os.path.join(ROOT, 'state', '12306.txt')
+SLOW = os.path.join(ROOT, 'state', 'slow_trains_cn.txt')
+OWN_TICKETS = ('芭石铁路',)
+ONE_STOP = {'同江线': '同江', '同江铁路': '同江', '图木舒克线': '图木舒克', '图木舒克铁路': '图木舒克', '茶卡线': '茶卡', '赤大白线': '乌丹', '赤大白铁路': '乌丹',
+            '新上线': '乌审旗', '新上铁路': '乌审旗', '阜六线': '霍邱', '阜六铁路': '霍邱', '火龙沟线': '长汀镇', '玉铁线': '博白', '玉铁铁路': '博白', '笕杭线': '杭州'}
+_TS = str.maketrans('龍東門陽縣灣廣長興豐華鄉橋濱鎮龜島馬鳳蘭寧銀飛雲戶圍樂貴', '龙东门阳县湾广长兴丰华乡桥滨镇龟岛马凤兰宁银飞云户围乐贵')
+def tname(n): return re.sub(r'(火车站|站)$', '', re.sub(r'[（(].*?[)）]', '', n).translate(_TS))
+if os.path.exists(TICKETED):
+    sold = {tname(x.strip()) for x in open(TICKETED, encoding='utf-8') if x.strip()}
+    # halts of the slow trains, whose tickets are sold on board: in the national timetable, not on 12306 (name, lon, lat)
+    slow = defaultdict(list)
+    for r in (open(SLOW, encoding='utf-8') if os.path.exists(SLOW) else ()):
+        n, x, y = r.rstrip('\n').split('\t'); slow[tname(n)].append((float(x), float(y)))
+    def here(x): return any(abs(a - S[x][2]) < .04 and abs(b - S[x][3]) < .03 for a, b in slow.get(tname(S[x][0]), ()))
+    def named(x):         # sold on 12306, and not another station of that name (嘉兴 in Gansu, 万荣 in Shanxi)
+        at = slow.get(tname(S[x][0]))
+        return tname(S[x][0]) in sold and (not at or any(abs(a - S[x][2]) < .4 and abs(b - S[x][3]) < .4 for a, b in at))
+    def served(x): return S[x][8] not in ('CN', '') or here(x) or i not in back and named(x)
+    # freight railways, stubs and spurs hidden above that do have a train: the timetable names stations found on no other line
+    FREIGHT_ENDS = {'神朔铁路': ('神木北', '府谷'), '海青铁路': ('平度西', '芝兰庄')}
+    back = set(); EVER = ('duplicate', 'outside', 'closed', 'airside', *NOT_PUBLIC.values())
+    def shown(x): return any(not L[j][10] and L[j][0] in 'hrs' for j in S[x][5])
+    lit = defaultdict(list)
+    for x in range(len(S)):
+        if shown(x): lit[tname(S[x][0])].append(x)
+    while True:
+        best = None
+        for i, l in enumerate(L):
+            if not l[10] or l[0] not in 'hrs' or reasons.get(i, '').startswith(EVER) and not reasons.get(i, '').startswith('freight'): continue
+            on = {x for q in [l[6]] + l[7] for x in q if here(x)}
+            new = [x for x in on if not any(dist(x, y) * 111000 < 3000 for y in lit[tname(S[x][0])])]
+            if new and (best is None or (len(new), len(on), l[9] or 0) > best[0]): best = ((len(new), len(on), l[9] or 0), i, new)
+        if not best: break
+        _, i, new = best; q = L[i][6]     # as far as its trains go: the stations found nowhere else, and the next one served on either side
+        only = FREIGHT_ENDS.get(L[i][1]); on = [x for x in q if (S[x][0] in only if only else here(x))]
+        at = [k for k, x in enumerate(on) if x in new]
+        if at:
+            a, b = at[0], at[-1]
+            if a and dist(on[a - 1], on[a]) * 111 < 160: a -= 1
+            if b + 1 < len(on) and dist(on[b], on[b + 1]) * 111 < 160: b += 1
+            if b > a:
+                for x in set(q) - set(on[a:b + 1]):
+                    if i in S[x][5]: S[x][5].remove(i)
+                L[i][6] = on[a:b + 1]
+        L[i][10] = 0; back.add(i); print('  has trains after all:', L[i][1], [S[x][0] for x in new], '|', reasons.pop(i, ''))
+        for q in [L[i][6]] + L[i][7]:
+            for x in q: lit[tname(S[x][0])].append(x)
+    cut = 0
+    def junction(y, l): return min((dist(y, z) for z in range(len(S)) if z not in l[6] and abs(S[z][2] - S[y][2]) < .5 and abs(S[z][3] - S[y][3]) < .5 and
+                                    any(L[j] is not l and not L[j][10] and L[j][0] in 'hr' for j in S[z][5])), default=1e9)
+    def keep(i, ok):
+        global cut
+        l = L[i]; gone = {x for q in [l[6]] + l[7] for x in q} - ok
+        l[6] = [x for x in l[6] if x in ok]; l[7] = [b for b in ([x for x in b if x in ok] for b in l[7]) if len(b) >= 2]
+        for x in gone:
+            if i in S[x][5]: S[x][5].remove(i)
+        cut += len(gone)
+        for q in [l[6]] + l[7]:           # one station twice ("嘉善" / "嘉善火车站")
+            for a, b in list(zip(q, q[1:])):
+                if a in q and b in q and tname(S[a][0]) == tname(S[b][0]) and dist(a, b) * 111000 < 1000:
+                    x = max((a, b), key=lambda y: len(S[y][0])); q.remove(x)
+                    if i in S[x][5]: S[x][5].remove(i)
+    lone = []
+    for i, l in enumerate(L):
+        if l[10] or l[0] not in 'hr' or l[1].startswith(OWN_TICKETS): continue
+        ok = {x for q in [l[6]] + l[7] for x in q if served(x)}      # served() looks at i
+        if L[i][1] in FREIGHT_ENDS and i in back: ok = set(l[6])
+        if len(ok & set(l[6])) < 2: lone.append((i, ok & set(l[6])))
+        else: keep(i, ok)
+    # a branch whose trains run on beyond its junction: from there to its one station (named above, or on no other line of the map)
+    first = {i for i, l in enumerate(L) if ONE_STOP.get(re.sub(r'（.*', '', l[1]))}; todo = {i for i, _ in lone}
+    for i, ok in sorted(lone, key=lambda t: t[0] not in first):
+        l = L[i]; x = ONE_STOP.get(re.sub(r'（.*', '', l[1])); at = [y for y in l[6] if S[y][0] == x] if x else \
+            [y for y in ok if here(y) and not any(j != i and j not in todo and not L[j][10] and L[j][0] in 'hr' for j in S[y][5])]
+        todo.discard(i)
+        if not at: hide(i, 'no trains on 12306'); continue
+        keep(i, {at[0], min((y for y in (l[6][0], l[6][-1]) if y != at[0]), key=lambda y: (not l[1].startswith('赤大白') or S[y][0] != '赤峰北', junction(y, l)))})
+        if not x: print('  kept for its one station:', l[1], [S[y][0] for y in l[6]])
+    print('stops without trains on 12306:', cut)
+
 # ---------------------------------------------------------------- names
 CN_NUM = {'一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9, '十': 10}
 def cn2int(s):
@@ -389,7 +475,7 @@ print('station complexes:', ncx)
 # all-lower-case words ("Chengxin\u00addadao", "Běishān", "硃山湖（北/南）", "Huo Jierte ق و ج ى ر ت ى", "kaili")
 import unicodedata
 def plain_en(en, zh):
-    en = (en or '').replace('\u00ad', '').replace('（', ' (').replace('）', ')')
+    en = (en or '').split(';')[-1].strip().replace('\u00ad', '').replace('（', ' (').replace('）', ')')
     en = ''.join(c for c in unicodedata.normalize('NFD', en) if not unicodedata.combining(c))
     en = re.sub(r"[^\x20-\x7e\u00c0-\u024f]", ' ', en)
     en = re.sub(r'\([^A-Za-z]*\)', '', re.sub(r'\s+', ' ', en)).strip()
@@ -397,6 +483,8 @@ def plain_en(en, zh):
     return ' '.join(w[:1].upper() + w[1:] if w[:1].islower() else w for w in en.split(' '))
 for st in S:
     if st[1] or st[0]: st[1] = plain_en(st[1], st[0])
+for l in L:        # out and back in one list, a loop closed twice: each stop once
+    if len(set(l[6])) < len(l[6]): l[6] = list(dict.fromkeys(l[6]))
 json.dump(d, open(P, 'w'), ensure_ascii=False, separators=(',', ':'))
 from collections import Counter
 print('hidden by curation:', Counter(v.split(' of ')[0] for v in reasons.values()))

@@ -14,6 +14,7 @@ Needs the raw planet pickle (~10 GB in memory: run under the heavy lock). For ea
                         its track's tags (km by usage / traffic mode / passenger / electrified, names, operators) and its
                         stations' tags (how many carry passenger evidence), 'new' when the PREV build did not have it
 """
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '.')); import rawio
 import json, math, pickle, re, sys, time
 from collections import Counter, defaultdict
 import numpy as np
@@ -34,7 +35,7 @@ if len(sys.argv) > 4:
     del pf
 CC = [c[0] for c in full['countries']]
 log('build loaded', len(full['lines']), 'lines')
-raw = pickle.load(open(sys.argv[1], 'rb')); W, N, R = raw['ways'], raw['stations'], raw['relations']
+raw = rawio.load(sys.argv[1]); W, N, R = raw['ways'], raw['stations'], raw['relations']
 log('raw loaded', len(W), 'ways')
 used = {int(w) for ws in geo for w in ws}
 log('ways used by lines', len(used))

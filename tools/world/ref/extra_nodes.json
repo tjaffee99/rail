@@ -1,0 +1,3674 @@
+{
+ "4000000000001": [
+  79.1355,
+  12.9729,
+  {
+   "railway": "station",
+   "name": "Katpadi Junction",
+   "train": "yes",
+   "ref": "KPD",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000002": [
+  73.8652,
+  25.6271,
+  {
+   "railway": "station",
+   "name": "Khamli Ghat",
+   "train": "yes",
+   "ref": "KBK",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000003": [
+  85.632,
+  25.2314,
+  {
+   "railway": "station",
+   "name": "Asthawan",
+   "train": "yes",
+   "ref": "ATWN",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000004": [
+  86.9868,
+  25.1731,
+  {
+   "railway": "halt",
+   "name": "Gonu Dham Halt",
+   "train": "yes",
+   "ref": "GIF",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000005": [
+  87.0,
+  25.0569,
+  {
+   "railway": "station",
+   "name": "Sanjha",
+   "train": "yes",
+   "ref": "SJJ",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000006": [
+  86.5616,
+  25.2946,
+  {
+   "railway": "station",
+   "name": "Rishikund",
+   "train": "yes",
+   "ref": "RIKD",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000007": [
+  86.8185,
+  24.7695,
+  {
+   "railway": "station",
+   "name": "Karjhausa",
+   "train": "yes",
+   "ref": "KARJ",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000008": [
+  86.6278,
+  25.2426,
+  {
+   "railway": "station",
+   "name": "Ghorghat",
+   "train": "yes",
+   "ref": "GOG",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000009": [
+  86.9943,
+  24.9918,
+  {
+   "railway": "station",
+   "name": "Pipradih",
+   "train": "yes",
+   "ref": "PPDI",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000010": [
+  86.8705,
+  25.2349,
+  {
+   "railway": "station",
+   "name": "Chhit Makhanpur",
+   "train": "yes",
+   "ref": "CTMP",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000011": [
+  86.682,
+  24.4907,
+  {
+   "railway": "halt",
+   "name": "Satsang Nagar Halt",
+   "train": "yes",
+   "ref": "SSNR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000012": [
+  79.4493,
+  18.8792,
+  {
+   "railway": "station",
+   "name": "Mancherial",
+   "train": "yes",
+   "ref": "MCI",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000013": [
+  82.0707,
+  27.1162,
+  {
+   "railway": "station",
+   "name": "Tikri",
+   "train": "yes",
+   "ref": "TRE",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000014": [
+  78.5551,
+  27.7465,
+  {
+   "railway": "station",
+   "name": "Marahra",
+   "train": "yes",
+   "ref": "MHA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000015": [
+  77.9358,
+  27.5737,
+  {
+   "railway": "station",
+   "name": "Mursan",
+   "train": "yes",
+   "ref": "MSN",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000016": [
+  77.789,
+  27.5534,
+  {
+   "railway": "station",
+   "name": "Raya",
+   "train": "yes",
+   "ref": "RAYA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000017": [
+  79.7917,
+  10.9317,
+  {
+   "railway": "station",
+   "name": "Tirunallaru",
+   "train": "yes",
+   "ref": "TXR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000018": [
+  76.5346,
+  24.355,
+  {
+   "railway": "station",
+   "name": "Pachola",
+   "train": "yes",
+   "ref": "PCHA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000019": [
+  78.0735,
+  28.7818,
+  {
+   "railway": "station",
+   "name": "Garhmuktesar",
+   "train": "yes",
+   "ref": "GMS",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000020": [
+  84.2828,
+  20.8045,
+  {
+   "railway": "station",
+   "name": "Boudh",
+   "train": "yes",
+   "ref": "BOUH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000021": [
+  84.1341,
+  20.7738,
+  {
+   "railway": "station",
+   "name": "Jharamunda",
+   "train": "yes",
+   "ref": "JRMA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000022": [
+  83.7824,
+  20.8191,
+  {
+   "railway": "station",
+   "name": "Narasinghgarh",
+   "train": "yes",
+   "ref": "NSGR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000023": [
+  83.9481,
+  20.8064,
+  {
+   "railway": "station",
+   "name": "Purunapani",
+   "train": "yes",
+   "ref": "PNPI",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000024": [
+  86.1563,
+  26.4369,
+  {
+   "railway": "station",
+   "name": "Lalit Lakshmipur",
+   "train": "yes",
+   "ref": "LLPR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000025": [
+  86.0191,
+  25.2701,
+  {
+   "railway": "halt",
+   "name": "Ganga Sahai Halt",
+   "train": "yes",
+   "ref": "GGSY",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000026": [
+  88.1924,
+  24.0804,
+  {
+   "railway": "halt",
+   "name": "Jivanti Halt",
+   "train": "yes",
+   "ref": "JVT",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000027": [
+  88.0986,
+  23.7499,
+  {
+   "railway": "station",
+   "name": "Jhamatpur Baharan",
+   "train": "yes",
+   "ref": "JHBN",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000028": [
+  88.1785,
+  23.9912,
+  {
+   "railway": "station",
+   "name": "Kanthaliya Road",
+   "train": "yes",
+   "ref": "KTLR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000029": [
+  85.7589,
+  25.4824,
+  {
+   "railway": "halt",
+   "name": "Railey English Halt",
+   "train": "yes",
+   "ref": "RLE",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000030": [
+  85.8808,
+  25.4046,
+  {
+   "railway": "halt",
+   "name": "Sivnar Halt",
+   "train": "yes",
+   "ref": "SIVN",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000031": [
+  85.2531,
+  25.5724,
+  {
+   "railway": "station",
+   "name": "Deedar Ganj",
+   "train": "yes",
+   "ref": "DDGJ",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000032": [
+  84.491,
+  25.5548,
+  {
+   "railway": "halt",
+   "name": "Ramanand Tiwari Halt",
+   "train": "yes",
+   "ref": "RNTE",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000033": [
+  84.0987,
+  25.57,
+  {
+   "railway": "halt",
+   "name": "Kushalpur Harnaha Halt",
+   "train": "yes",
+   "ref": "KPHH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000034": [
+  84.2546,
+  25.5673,
+  {
+   "railway": "halt",
+   "name": "Veer Kunwar Singh Dharauli Halt",
+   "train": "yes",
+   "ref": "VKDH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000035": [
+  85.9251,
+  24.1218,
+  {
+   "railway": "station",
+   "name": "Garea Bihar",
+   "train": "yes",
+   "ref": "GRBH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000036": [
+  81.5398,
+  26.257,
+  {
+   "railway": "station",
+   "name": "Kasimpur",
+   "train": "yes",
+   "ref": "KCJ",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000037": [
+  81.6139,
+  25.4951,
+  {
+   "railway": "station",
+   "name": "Saiyid Sarawan",
+   "train": "yes",
+   "ref": "SYWN",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000038": [
+  82.4739,
+  25.5641,
+  {
+   "railway": "station",
+   "name": "Barsathi",
+   "train": "yes",
+   "ref": "BSY",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000039": [
+  77.6835,
+  29.9131,
+  {
+   "railway": "station",
+   "name": "Sunehti Kharkhari",
+   "train": "yes",
+   "ref": "SNKE",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000040": [
+  78.8183,
+  27.9084,
+  {
+   "railway": "station",
+   "name": "Manpur Nagaria",
+   "train": "yes",
+   "ref": "MPG",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000041": [
+  84.6874,
+  26.7768,
+  {
+   "railway": "station",
+   "name": "Parsa Nagar",
+   "train": "yes",
+   "ref": "PRSN",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000042": [
+  93.0912,
+  25.6115,
+  {
+   "railway": "station",
+   "name": "Hatikhali",
+   "train": "yes",
+   "ref": "HTL",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000043": [
+  92.3785,
+  24.7882,
+  {
+   "railway": "halt",
+   "name": "Suprakandi Halt",
+   "train": "yes",
+   "ref": "SAKD",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000044": [
+  87.639,
+  26.3469,
+  {
+   "railway": "station",
+   "name": "Kaliaganj",
+   "train": "yes",
+   "ref": "KAGJ",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000045": [
+  88.006,
+  26.3506,
+  {
+   "railway": "halt",
+   "name": "Kadogaon Halt",
+   "train": "yes",
+   "ref": "KDGO",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000046": [
+  87.4403,
+  26.1514,
+  {
+   "railway": "station",
+   "name": "Rahamatpur",
+   "train": "yes",
+   "ref": "RHMP",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000047": [
+  93.9209,
+  27.1349,
+  {
+   "railway": "station",
+   "name": "Tipling",
+   "train": "yes",
+   "ref": "TPG",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000049": [
+  79.3874,
+  11.8119,
+  {
+   "railway": "station",
+   "name": "Kandambakkam",
+   "train": "yes",
+   "ref": "KDMD",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000051": [
+  76.0273,
+  15.6092,
+  {
+   "railway": "station",
+   "name": "Yelburga",
+   "train": "yes",
+   "ref": "YLBA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000052": [
+  76.0663,
+  15.636,
+  {
+   "railway": "station",
+   "name": "Hanamapur",
+   "train": "yes",
+   "ref": "HAPR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000053": [
+  75.9866,
+  15.4874,
+  {
+   "railway": "station",
+   "name": "Kukanur",
+   "train": "yes",
+   "ref": "KANR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000054": [
+  75.8366,
+  15.4159,
+  {
+   "railway": "station",
+   "name": "Halligudi",
+   "train": "yes",
+   "ref": "HAG",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000055": [
+  86.3818,
+  23.7869,
+  {
+   "railway": "station",
+   "name": "Baseria",
+   "train": "yes",
+   "ref": "BZE",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000056": [
+  86.9933,
+  23.2841,
+  {
+   "railway": "station",
+   "name": "Anchuri",
+   "train": "yes",
+   "ref": "ANCR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000057": [
+  87.1654,
+  23.179,
+  {
+   "railway": "halt",
+   "name": "Kalisen Halt",
+   "train": "yes",
+   "ref": "KISN",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000058": [
+  84.1179,
+  21.3094,
+  {
+   "railway": "station",
+   "name": "Hatibari",
+   "train": "yes",
+   "ref": "HATB",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000059": [
+  85.4975,
+  20.2037,
+  {
+   "railway": "halt",
+   "name": "Atri Halt",
+   "train": "yes",
+   "ref": "ATRI",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000060": [
+  85.6443,
+  20.1409,
+  {
+   "railway": "halt",
+   "name": "Taraboi Halt",
+   "train": "yes",
+   "ref": "TRBI",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000061": [
+  85.385,
+  20.1737,
+  {
+   "railway": "halt",
+   "name": "Sanapadar Halt",
+   "train": "yes",
+   "ref": "SAPD",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000065": [
+  88.9051,
+  22.6081,
+  {
+   "railway": "station",
+   "name": "Nimdanri",
+   "train": "yes",
+   "ref": "NMDR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000066": [
+  88.4099,
+  22.9084,
+  {
+   "railway": "station",
+   "name": "Garifa",
+   "train": "yes",
+   "ref": "GFAE",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000067": [
+  88.5854,
+  23.157,
+  {
+   "railway": "halt",
+   "name": "Coopers Halt",
+   "train": "yes",
+   "ref": "CPHT",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000068": [
+  87.9084,
+  23.3684,
+  {
+   "railway": "station",
+   "name": "Amarun",
+   "train": "yes",
+   "ref": "ARNB",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000069": [
+  80.3552,
+  22.5171,
+  {
+   "railway": "station",
+   "name": "Limarua",
+   "train": "yes",
+   "ref": "LMU",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000070": [
+  79.96,
+  23.0916,
+  {
+   "railway": "station",
+   "name": "Jamtara Paraswara",
+   "train": "yes",
+   "ref": "JPV",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000071": [
+  80.0146,
+  22.5559,
+  {
+   "railway": "halt",
+   "name": "Putarra Halt",
+   "train": "yes",
+   "ref": "PRTR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000072": [
+  80.2041,
+  21.5228,
+  {
+   "railway": "station",
+   "name": "Pratap Bagh",
+   "train": "yes",
+   "ref": "PRBG",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000073": [
+  78.5886,
+  27.5251,
+  {
+   "railway": "station",
+   "name": "Jawaharpur Kamsan",
+   "train": "yes",
+   "ref": "JWK",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000074": [
+  78.2592,
+  27.4159,
+  {
+   "railway": "station",
+   "name": "Shahanagar Timarua",
+   "train": "yes",
+   "ref": "SWW",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000075": [
+  78.4731,
+  27.4639,
+  {
+   "railway": "station",
+   "name": "Awa Garh",
+   "train": "yes",
+   "ref": "AWG",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000076": [
+  79.0653,
+  27.2268,
+  {
+   "railway": "station",
+   "name": "Mainpuri Kachehri",
+   "train": "yes",
+   "ref": "MPUE",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000077": [
+  78.8342,
+  27.1563,
+  {
+   "railway": "station",
+   "name": "Kosma",
+   "train": "yes",
+   "ref": "KOZ",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000078": [
+  78.7675,
+  27.1359,
+  {
+   "railway": "station",
+   "name": "Takha",
+   "train": "yes",
+   "ref": "TKHA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000079": [
+  79.2121,
+  27.2738,
+  {
+   "railway": "station",
+   "name": "Takhrau",
+   "train": "yes",
+   "ref": "TKRU",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000080": [
+  79.5691,
+  27.3642,
+  {
+   "railway": "station",
+   "name": "Shrimad Dwarakapuri",
+   "train": "yes",
+   "ref": "SRDW",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000081": [
+  78.6966,
+  27.1159,
+  {
+   "railway": "station",
+   "name": "Araon",
+   "train": "yes",
+   "ref": "AON",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000083": [
+  81.3115,
+  28.1127,
+  {
+   "railway": "station",
+   "name": "Nishangara",
+   "train": "yes",
+   "ref": "NSA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000084": [
+  81.3783,
+  28.0306,
+  {
+   "railway": "station",
+   "name": "Murthiha",
+   "train": "yes",
+   "ref": "MUH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000085": [
+  81.4208,
+  27.9988,
+  {
+   "railway": "station",
+   "name": "Kakraha Rest House",
+   "train": "yes",
+   "ref": "KARH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000086": [
+  87.8593,
+  24.7929,
+  {
+   "railway": "halt",
+   "name": "Bindubasini Halt",
+   "train": "yes",
+   "ref": "BDBS",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000087": [
+  84.6014,
+  25.4746,
+  {
+   "railway": "station",
+   "name": "Kasap",
+   "train": "yes",
+   "ref": "KAC",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000088": [
+  84.4565,
+  25.3446,
+  {
+   "railway": "halt",
+   "name": "Nagari Gram Halt",
+   "train": "yes",
+   "ref": "NGIM",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000089": [
+  85.0108,
+  25.2829,
+  {
+   "railway": "halt",
+   "name": "Seonan Halt",
+   "train": "yes",
+   "ref": "SONH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000090": [
+  84.9773,
+  25.0061,
+  {
+   "railway": "station",
+   "name": "Wanawar Koteshwarnath Dham",
+   "train": "yes",
+   "ref": "WKND",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000091": [
+  85.0723,
+  25.4094,
+  {
+   "railway": "halt",
+   "name": "Nema Halt",
+   "train": "yes",
+   "ref": "NEMA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000092": [
+  85.0449,
+  25.3672,
+  {
+   "railway": "halt",
+   "name": "Masaudhi Court Halt",
+   "train": "yes",
+   "ref": "MDCR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000093": [
+  85.2978,
+  25.4743,
+  {
+   "railway": "halt",
+   "name": "Gokulnagar Halt",
+   "train": "yes",
+   "ref": "XGN",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000094": [
+  85.4241,
+  25.0504,
+  {
+   "railway": "halt",
+   "name": "Sardar Patel Halt",
+   "train": "yes",
+   "ref": "SDPH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000095": [
+  85.5271,
+  25.1718,
+  {
+   "railway": "halt",
+   "name": "Tungi Halt",
+   "train": "yes",
+   "ref": "TNGI",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000096": [
+  85.3413,
+  25.368,
+  {
+   "railway": "halt",
+   "name": "Lachhubigha Halt",
+   "train": "yes",
+   "ref": "LUBA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000097": [
+  85.4468,
+  25.1003,
+  {
+   "railway": "halt",
+   "name": "Mahuri Halt",
+   "train": "yes",
+   "ref": "MH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000098": [
+  85.3201,
+  25.3861,
+  {
+   "railway": "station",
+   "name": "Sultanpur Gram",
+   "train": "yes",
+   "ref": "SLNG",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000099": [
+  85.2924,
+  25.4485,
+  {
+   "railway": "halt",
+   "name": "Naika Road Halt",
+   "train": "yes",
+   "ref": "NARD",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000100": [
+  85.4159,
+  24.8777,
+  {
+   "railway": "station",
+   "name": "Mohamadpur",
+   "train": "yes",
+   "ref": "MMDP",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000101": [
+  85.5315,
+  25.3008,
+  {
+   "railway": "halt",
+   "name": "Imlibigha Halt",
+   "train": "yes",
+   "ref": "IMBG",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000102": [
+  85.4181,
+  24.8599,
+  {
+   "railway": "station",
+   "name": "Hisua",
+   "train": "yes",
+   "ref": "HIS",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000103": [
+  85.3387,
+  24.9955,
+  {
+   "railway": "station",
+   "name": "Nekpur",
+   "train": "yes",
+   "ref": "NKPU",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000104": [
+  85.232,
+  25.0409,
+  {
+   "railway": "halt",
+   "name": "Harsingra Halt",
+   "train": "yes",
+   "ref": "HRSG",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000105": [
+  85.2781,
+  25.3361,
+  {
+   "railway": "halt",
+   "name": "Kamta Halt",
+   "train": "yes",
+   "ref": "KAMA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000106": [
+  84.41,
+  25.5604,
+  {
+   "railway": "halt",
+   "name": "Amar Shaheed Jagdeo Prasad Halt",
+   "train": "yes",
+   "ref": "ASJP",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000107": [
+  85.8913,
+  24.4092,
+  {
+   "railway": "halt",
+   "name": "Rakesh Bagh Halt",
+   "train": "yes",
+   "ref": "RHBH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000108": [
+  85.7658,
+  24.4276,
+  {
+   "railway": "halt",
+   "name": "Nawalshahi Halt",
+   "train": "yes",
+   "ref": "NWSI",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000109": [
+  86.5712,
+  24.279,
+  {
+   "railway": "halt",
+   "name": "Sugapahari Halt",
+   "train": "yes",
+   "ref": "SAPT",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000110": [
+  85.2858,
+  24.1986,
+  {
+   "railway": "station",
+   "name": "Kurhagada",
+   "train": "yes",
+   "ref": "KAGA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000111": [
+  85.4954,
+  24.8422,
+  {
+   "railway": "halt",
+   "name": "Chatar Halt",
+   "train": "yes",
+   "ref": "CTHT",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000112": [
+  85.9736,
+  25.1325,
+  {
+   "railway": "halt",
+   "name": "Kachhiyana Halt",
+   "train": "yes",
+   "ref": "KCYN",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000113": [
+  86.4793,
+  25.2764,
+  {
+   "railway": "station",
+   "name": "Sarobag",
+   "train": "yes",
+   "ref": "SRB",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000114": [
+  86.3047,
+  25.2057,
+  {
+   "railway": "station",
+   "name": "Ghogi Bariarpur",
+   "train": "yes",
+   "ref": "GIBP",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000115": [
+  80.5294,
+  26.4883,
+  {
+   "railway": "station",
+   "name": "Korari",
+   "train": "yes",
+   "ref": "KURO",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000116": [
+  80.8347,
+  26.2848,
+  {
+   "railway": "station",
+   "name": "Baiswara",
+   "train": "yes",
+   "ref": "BSWA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000117": [
+  81.8225,
+  25.5489,
+  {
+   "railway": "station",
+   "name": "Sarai Gopal",
+   "train": "yes",
+   "ref": "SPGL",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000118": [
+  80.6614,
+  26.3677,
+  {
+   "railway": "halt",
+   "name": "Kulha Halt",
+   "train": "yes",
+   "ref": "KULH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000119": [
+  80.6132,
+  26.399,
+  {
+   "railway": "station",
+   "name": "Tikauli Rawatpur",
+   "train": "yes",
+   "ref": "TKRP",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000120": [
+  80.9254,
+  26.2127,
+  {
+   "railway": "halt",
+   "name": "Nihasta Halt",
+   "train": "yes",
+   "ref": "NHF",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000121": [
+  81.1786,
+  25.9946,
+  {
+   "railway": "station",
+   "name": "Manjhlepur",
+   "train": "yes",
+   "ref": "MNJR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000122": [
+  80.7443,
+  26.3297,
+  {
+   "railway": "station",
+   "name": "Band Hamirpur",
+   "train": "yes",
+   "ref": "BAHP",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000123": [
+  80.767,
+  26.3183,
+  {
+   "railway": "station",
+   "name": "Indemau",
+   "train": "yes",
+   "ref": "IDM",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000124": [
+  81.0068,
+  26.1331,
+  {
+   "railway": "station",
+   "name": "Bahai",
+   "train": "yes",
+   "ref": "BYQ",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000125": [
+  81.2505,
+  25.9482,
+  {
+   "railway": "station",
+   "name": "Ishardaspur",
+   "train": "yes",
+   "ref": "IDS",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000126": [
+  81.2674,
+  25.9966,
+  {
+   "railway": "station",
+   "name": "Ramachandrapur",
+   "train": "yes",
+   "ref": "RCP",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000127": [
+  79.6182,
+  27.3257,
+  {
+   "railway": "station",
+   "name": "Yaqutganj",
+   "train": "yes",
+   "ref": "YAG",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000128": [
+  80.0381,
+  26.8784,
+  {
+   "railway": "halt",
+   "name": "Bakothikhas Halt",
+   "train": "yes",
+   "ref": "BKTS",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000129": [
+  79.6903,
+  27.1619,
+  {
+   "railway": "station",
+   "name": "Malikpur",
+   "train": "yes",
+   "ref": "MLKP",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000130": [
+  79.7804,
+  27.0991,
+  {
+   "railway": "station",
+   "name": "Khudlapur",
+   "train": "yes",
+   "ref": "KHDP",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000131": [
+  80.0034,
+  26.9497,
+  {
+   "railway": "halt",
+   "name": "Gangawapur Halt",
+   "train": "yes",
+   "ref": "GWP",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000132": [
+  80.0812,
+  26.7981,
+  {
+   "railway": "station",
+   "name": "Dhaursalar",
+   "train": "yes",
+   "ref": "DUO",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000133": [
+  82.399,
+  25.557,
+  {
+   "railway": "station",
+   "name": "Jarauna",
+   "train": "yes",
+   "ref": "JUA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000134": [
+  82.6805,
+  25.6551,
+  {
+   "railway": "station",
+   "name": "Salkhapur",
+   "train": "yes",
+   "ref": "SAF",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000135": [
+  82.7052,
+  25.6854,
+  {
+   "railway": "station",
+   "name": "Kajgaon Terhwan",
+   "train": "yes",
+   "ref": "KJTW",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000136": [
+  82.5298,
+  25.5729,
+  {
+   "railway": "station",
+   "name": "Bhanaur",
+   "train": "yes",
+   "ref": "VNN",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000137": [
+  82.5684,
+  25.5862,
+  {
+   "railway": "station",
+   "name": "Warigaon Newada",
+   "train": "yes",
+   "ref": "WRGN",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000138": [
+  81.1635,
+  26.1181,
+  {
+   "railway": "station",
+   "name": "Ubarni",
+   "train": "yes",
+   "ref": "UBN",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000139": [
+  81.1072,
+  26.084,
+  {
+   "railway": "station",
+   "name": "Radha Balampur",
+   "train": "yes",
+   "ref": "RDV",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000140": [
+  81.2028,
+  26.1426,
+  {
+   "railway": "station",
+   "name": "Suraj Kunda",
+   "train": "yes",
+   "ref": "SRJK",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000141": [
+  81.8644,
+  26.0965,
+  {
+   "railway": "halt",
+   "name": "Sahajipur Halt",
+   "train": "yes",
+   "ref": "SHJP",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000142": [
+  81.0775,
+  26.5223,
+  {
+   "railway": "station",
+   "name": "Shrirajnagar",
+   "train": "yes",
+   "ref": "SAGR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000143": [
+  81.924,
+  25.7453,
+  {
+   "railway": "station",
+   "name": "Dhirganj",
+   "train": "yes",
+   "ref": "DHRJ",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000144": [
+  81.8694,
+  25.5772,
+  {
+   "railway": "station",
+   "name": "Siwaith",
+   "train": "yes",
+   "ref": "SWE",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000145": [
+  82.7517,
+  25.6427,
+  {
+   "railway": "station",
+   "name": "Sarkoni",
+   "train": "yes",
+   "ref": "SIQ",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000146": [
+  82.0072,
+  25.8618,
+  {
+   "railway": "station",
+   "name": "Pirthiganj",
+   "train": "yes",
+   "ref": "PHV",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000147": [
+  82.1464,
+  25.6987,
+  {
+   "railway": "station",
+   "name": "Suwansa",
+   "train": "yes",
+   "ref": "SWS",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000148": [
+  80.5036,
+  27.3743,
+  {
+   "railway": "halt",
+   "name": "Ghori Halt",
+   "train": "yes",
+   "ref": "GHRI",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000149": [
+  80.4407,
+  27.3,
+  {
+   "railway": "station",
+   "name": "Beniganj",
+   "train": "yes",
+   "ref": "BEJ",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000150": [
+  80.3725,
+  27.2038,
+  {
+   "railway": "halt",
+   "name": "Gaju Halt",
+   "train": "yes",
+   "ref": "GAJU",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000151": [
+  80.3941,
+  27.2433,
+  {
+   "railway": "station",
+   "name": "Arseni",
+   "train": "yes",
+   "ref": "ASI",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000152": [
+  80.4154,
+  27.2739,
+  {
+   "railway": "halt",
+   "name": "Atwa Muthia Halt",
+   "train": "yes",
+   "ref": "ATW",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000153": [
+  80.5603,
+  27.4889,
+  {
+   "railway": "station",
+   "name": "Barmi",
+   "train": "yes",
+   "ref": "BRMX",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000154": [
+  80.428,
+  26.6915,
+  {
+   "railway": "station",
+   "name": "Methi Tikur",
+   "train": "yes",
+   "ref": "METR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000155": [
+  80.4623,
+  26.66,
+  {
+   "railway": "station",
+   "name": "Makhi",
+   "train": "yes",
+   "ref": "MKHI",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000156": [
+  80.2989,
+  26.8038,
+  {
+   "railway": "station",
+   "name": "Ugu",
+   "train": "yes",
+   "ref": "UGU",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000157": [
+  80.3543,
+  26.7439,
+  {
+   "railway": "station",
+   "name": "Safipur",
+   "train": "yes",
+   "ref": "SFPR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000158": [
+  80.143,
+  27.0809,
+  {
+   "railway": "station",
+   "name": "Farhatnagar",
+   "train": "yes",
+   "ref": "FRH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000159": [
+  80.2616,
+  26.8433,
+  {
+   "railway": "station",
+   "name": "Fatehpur Chaurasi",
+   "train": "yes",
+   "ref": "FTC",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000160": [
+  80.1766,
+  26.9875,
+  {
+   "railway": "station",
+   "name": "Ganjmuradabad",
+   "train": "yes",
+   "ref": "GJMB",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000161": [
+  80.103,
+  27.463,
+  {
+   "railway": "station",
+   "name": "Kaurha",
+   "train": "yes",
+   "ref": "KUF",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000162": [
+  80.0031,
+  27.6036,
+  {
+   "railway": "station",
+   "name": "Sharma",
+   "train": "yes",
+   "ref": "SHRM",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000163": [
+  78.4746,
+  28.3084,
+  {
+   "railway": "station",
+   "name": "Bhakrauli",
+   "train": "yes",
+   "ref": "BHKL",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000164": [
+  78.5809,
+  28.3701,
+  {
+   "railway": "station",
+   "name": "Pathakpur",
+   "train": "yes",
+   "ref": "PHX",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000165": [
+  78.1062,
+  27.9639,
+  {
+   "railway": "station",
+   "name": "Manzurgarhi",
+   "train": "yes",
+   "ref": "MZGI",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000166": [
+  78.7436,
+  28.4622,
+  {
+   "railway": "halt",
+   "name": "Majada Halt",
+   "train": "yes",
+   "ref": "MJHL",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000167": [
+  78.1409,
+  28.0056,
+  {
+   "railway": "station",
+   "name": "Godha",
+   "train": "yes",
+   "ref": "GDHA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000168": [
+  78.2652,
+  28.1498,
+  {
+   "railway": "station",
+   "name": "Dharampur",
+   "train": "yes",
+   "ref": "DMPR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000169": [
+  78.1545,
+  27.5323,
+  {
+   "railway": "station",
+   "name": "Pora",
+   "train": "yes",
+   "ref": "PORA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000170": [
+  78.286,
+  29.2624,
+  {
+   "railway": "station",
+   "name": "Amhera",
+   "train": "yes",
+   "ref": "ARH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000171": [
+  78.2729,
+  29.0147,
+  {
+   "railway": "halt",
+   "name": "Chuchela Kalan Halt",
+   "train": "yes",
+   "ref": "CLKN",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000172": [
+  78.191,
+  29.437,
+  {
+   "railway": "station",
+   "name": "Suaheri",
+   "train": "yes",
+   "ref": "SXQ",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000173": [
+  78.2781,
+  29.0791,
+  {
+   "railway": "halt",
+   "name": "Bagarpur Halt",
+   "train": "yes",
+   "ref": "BGRR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000174": [
+  78.2808,
+  29.2164,
+  {
+   "railway": "station",
+   "name": "Sisauna",
+   "train": "yes",
+   "ref": "SISN",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000175": [
+  78.2748,
+  29.0359,
+  {
+   "railway": "halt",
+   "name": "Bakaina Halt",
+   "train": "yes",
+   "ref": "BKNA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000176": [
+  78.1759,
+  29.4198,
+  {
+   "railway": "station",
+   "name": "Jhalra",
+   "train": "yes",
+   "ref": "JHH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000177": [
+  78.7922,
+  28.7023,
+  {
+   "railway": "station",
+   "name": "Farhedi",
+   "train": "yes",
+   "ref": "FRD",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000178": [
+  78.6127,
+  29.1179,
+  {
+   "railway": "station",
+   "name": "Mewa Nawada",
+   "train": "yes",
+   "ref": "MWE",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000179": [
+  78.7294,
+  28.8843,
+  {
+   "railway": "station",
+   "name": "Harthala",
+   "train": "yes",
+   "ref": "HRH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000180": [
+  78.7032,
+  28.9399,
+  {
+   "railway": "station",
+   "name": "Aghwanpur",
+   "train": "yes",
+   "ref": "AWP",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000182": [
+  83.7575,
+  26.9419,
+  {
+   "railway": "halt",
+   "name": "Matia Barghat Halt",
+   "train": "yes",
+   "ref": "MTBG",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000183": [
+  84.2924,
+  26.619,
+  {
+   "railway": "station",
+   "name": "Tinpheria",
+   "train": "yes",
+   "ref": "TPV",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000184": [
+  83.4082,
+  27.3911,
+  {
+   "railway": "station",
+   "name": "Barwa Kalan",
+   "train": "yes",
+   "ref": "BRSA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000185": [
+  83.3872,
+  27.3261,
+  {
+   "railway": "station",
+   "name": "Bhagirathpur",
+   "train": "yes",
+   "ref": "BHGP",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000186": [
+  83.3967,
+  27.361,
+  {
+   "railway": "station",
+   "name": "Naikot",
+   "train": "yes",
+   "ref": "NIT",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000187": [
+  80.1782,
+  28.486,
+  {
+   "railway": "station",
+   "name": "Udaypur Khurd",
+   "train": "yes",
+   "ref": "UDKN",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000188": [
+  79.8762,
+  28.6035,
+  {
+   "railway": "station",
+   "name": "Diyuri",
+   "train": "yes",
+   "ref": "DYU",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000189": [
+  85.3549,
+  26.0346,
+  {
+   "railway": "station",
+   "name": "Turki",
+   "train": "yes",
+   "ref": "TUR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000190": [
+  83.7772,
+  26.2828,
+  {
+   "railway": "halt",
+   "name": "Sisai Gulabrai Halt",
+   "train": "yes",
+   "ref": "SSGR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000191": [
+  82.3652,
+  25.3002,
+  {
+   "railway": "station",
+   "name": "Sarai Jagdish",
+   "train": "yes",
+   "ref": "SJGH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000192": [
+  84.0064,
+  25.8023,
+  {
+   "railway": "station",
+   "name": "Jigni Khas",
+   "train": "yes",
+   "ref": "JGKS",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000193": [
+  83.1218,
+  26.0162,
+  {
+   "railway": "station",
+   "name": "Sarai Rani",
+   "train": "yes",
+   "ref": "RKS",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000194": [
+  83.1838,
+  26.0382,
+  {
+   "railway": "halt",
+   "name": "Sidhari Halt",
+   "train": "yes",
+   "ref": "SDHA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000195": [
+  83.4655,
+  25.8465,
+  {
+   "railway": "station",
+   "name": "Naik Dih",
+   "train": "yes",
+   "ref": "NAKD",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000196": [
+  83.5257,
+  25.902,
+  {
+   "railway": "station",
+   "name": "Paniara",
+   "train": "yes",
+   "ref": "PNRA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000197": [
+  79.0095,
+  29.2983,
+  {
+   "railway": "station",
+   "name": "Gaushala",
+   "train": "yes",
+   "ref": "GWS",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000198": [
+  79.1664,
+  28.0706,
+  {
+   "railway": "station",
+   "name": "Mallannagar",
+   "train": "yes",
+   "ref": "MQW",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000199": [
+  77.6735,
+  27.3915,
+  {
+   "railway": "station",
+   "name": "Bhainsa",
+   "train": "yes",
+   "ref": "BSA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000200": [
+  78.2851,
+  27.6671,
+  {
+   "railway": "halt",
+   "name": "Bastoi Halt",
+   "train": "yes",
+   "ref": "BTRO",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000201": [
+  77.7268,
+  27.2404,
+  {
+   "railway": "halt",
+   "name": "Khera Sandhan Halt",
+   "train": "yes",
+   "ref": "KHSN",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000202": [
+  86.3865,
+  26.4658,
+  {
+   "railway": "halt",
+   "name": "Sardar Ballabhbhai Patel Halt",
+   "train": "yes",
+   "ref": "SBBP",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000203": [
+  86.1149,
+  26.3729,
+  {
+   "railway": "halt",
+   "name": "Mangarpatti Halt",
+   "train": "yes",
+   "ref": "MGPI",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000204": [
+  86.0831,
+  26.2996,
+  {
+   "railway": "halt",
+   "name": "Salempur Halt",
+   "train": "yes",
+   "ref": "SPRN",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000205": [
+  86.5933,
+  25.9268,
+  {
+   "railway": "halt",
+   "name": "Nandlalee Halt",
+   "train": "yes",
+   "ref": "NDLH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000206": [
+  86.61,
+  26.056,
+  {
+   "railway": "halt",
+   "name": "Vinaekma Halt",
+   "train": "yes",
+   "ref": "BNKM",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000207": [
+  86.4202,
+  25.6034,
+  {
+   "railway": "station",
+   "name": "Kamthan",
+   "train": "yes",
+   "ref": "KMHN",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000208": [
+  86.1409,
+  25.7386,
+  {
+   "railway": "halt",
+   "name": "Bairpur Halt",
+   "train": "yes",
+   "ref": "BAPN",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000209": [
+  86.0637,
+  25.7488,
+  {
+   "railway": "halt",
+   "name": "Mabbi Halt",
+   "train": "yes",
+   "ref": "MABB",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000210": [
+  86.3245,
+  25.5316,
+  {
+   "railway": "halt",
+   "name": "Paharjagangaur Halt",
+   "train": "yes",
+   "ref": "PRGA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000211": [
+  85.665,
+  26.4902,
+  {
+   "railway": "halt",
+   "name": "Bachharpur Halt",
+   "train": "yes",
+   "ref": "BCPR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000212": [
+  85.7865,
+  26.3697,
+  {
+   "railway": "station",
+   "name": "Muraitha",
+   "train": "yes",
+   "ref": "MRTA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000213": [
+  85.8464,
+  26.276,
+  {
+   "railway": "station",
+   "name": "Tektar",
+   "train": "yes",
+   "ref": "TQR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000214": [
+  85.0657,
+  26.8366,
+  {
+   "railway": "station",
+   "name": "Jaimurtinagar",
+   "train": "yes",
+   "ref": "JMM",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000215": [
+  85.5747,
+  26.5564,
+  {
+   "railway": "station",
+   "name": "Parsauni",
+   "train": "yes",
+   "ref": "PSZ",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000216": [
+  85.3888,
+  26.6784,
+  {
+   "railway": "halt",
+   "name": "Mohini Mandal Halt",
+   "train": "yes",
+   "ref": "MMDL",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000217": [
+  85.7699,
+  26.3848,
+  {
+   "railway": "halt",
+   "name": "Debrabandhauli Halt",
+   "train": "yes",
+   "ref": "DBLI",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000218": [
+  85.6526,
+  26.5086,
+  {
+   "railway": "station",
+   "name": "Awapur",
+   "train": "yes",
+   "ref": "AWPR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000219": [
+  85.1622,
+  26.7903,
+  {
+   "railway": "halt",
+   "name": "Ramrupnagar Halt",
+   "train": "yes",
+   "ref": "RRNH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000220": [
+  85.7228,
+  26.4406,
+  {
+   "railway": "halt",
+   "name": "Chandauna Halt",
+   "train": "yes",
+   "ref": "CNX",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000221": [
+  85.4459,
+  26.6316,
+  {
+   "railway": "halt",
+   "name": "Tapaswinarayan Nagar Halt",
+   "train": "yes",
+   "ref": "TNNH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000222": [
+  92.9314,
+  24.8218,
+  {
+   "railway": "station",
+   "name": "Ranigaon",
+   "train": "yes",
+   "ref": "RNGN",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000223": [
+  92.2041,
+  24.3856,
+  {
+   "railway": "station",
+   "name": "Nadiapur",
+   "train": "yes",
+   "ref": "NPU",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000224": [
+  88.076,
+  25.1999,
+  {
+   "railway": "halt",
+   "name": "Mahananda Bridge Halt",
+   "train": "yes",
+   "ref": "MBC",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000225": [
+  95.3331,
+  27.2364,
+  {
+   "railway": "station",
+   "name": "Balimara",
+   "train": "yes",
+   "ref": "BTZ",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000226": [
+  95.221,
+  27.1381,
+  {
+   "railway": "station",
+   "name": "Baruanagar",
+   "train": "yes",
+   "ref": "BRNR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000227": [
+  79.7246,
+  10.9534,
+  {
+   "railway": "station",
+   "name": "Ambagarattur",
+   "train": "yes",
+   "ref": "ABT",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000228": [
+  79.7713,
+  10.9509,
+  {
+   "railway": "station",
+   "name": "Pattakudi",
+   "train": "yes",
+   "ref": "PCD",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000229": [
+  77.1303,
+  12.6431,
+  {
+   "railway": "station",
+   "name": "Settihally",
+   "train": "yes",
+   "ref": "SET",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000230": [
+  77.573,
+  8.27945,
+  {
+   "railway": "station",
+   "name": "Kaval Kinaru",
+   "train": "yes",
+   "ref": "KVLK",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000232": [
+  83.1995,
+  20.3377,
+  {
+   "railway": "station",
+   "name": "Sikir",
+   "train": "yes",
+   "ref": "SFK",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000233": [
+  78.9559,
+  21.3757,
+  {
+   "railway": "station",
+   "name": "Malegaon Vyenku",
+   "train": "yes",
+   "ref": "MGVK",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000234": [
+  78.854,
+  21.541,
+  {
+   "railway": "halt",
+   "name": "Paradsinga Halt",
+   "train": "yes",
+   "ref": "PSK",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000235": [
+  78.8912,
+  21.4704,
+  {
+   "railway": "station",
+   "name": "Kelod",
+   "train": "yes",
+   "ref": "KLOD",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000236": [
+  78.8715,
+  21.5204,
+  {
+   "railway": "halt",
+   "name": "Saonga Halt",
+   "train": "yes",
+   "ref": "SZH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000237": [
+  79.4516,
+  22.0484,
+  {
+   "railway": "station",
+   "name": "Matradham",
+   "train": "yes",
+   "ref": "MADM",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000238": [
+  79.3041,
+  22.0538,
+  {
+   "railway": "halt",
+   "name": "Kapurdha Halt",
+   "train": "yes",
+   "ref": "KPDH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000239": [
+  79.4122,
+  22.0517,
+  {
+   "railway": "station",
+   "name": "Pipardahi",
+   "train": "yes",
+   "ref": "PED",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000240": [
+  79.3351,
+  22.0488,
+  {
+   "railway": "station",
+   "name": "Samaswara",
+   "train": "yes",
+   "ref": "SMSR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000241": [
+  79.1542,
+  22.0539,
+  {
+   "railway": "station",
+   "name": "Jhilmili",
+   "train": "yes",
+   "ref": "JLY",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000242": [
+  77.8145,
+  21.238,
+  {
+   "railway": "station",
+   "name": "Riddhapur",
+   "train": "yes",
+   "ref": "RDHR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000243": [
+  86.4915,
+  24.7412,
+  {
+   "railway": "station",
+   "name": "Ghorparan",
+   "train": "yes",
+   "ref": "GHN",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000244": [
+  84.6025,
+  25.5485,
+  {
+   "railway": "halt",
+   "name": "Mahatbania Halt",
+   "train": "yes",
+   "ref": "MTBH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000245": [
+  85.3822,
+  26.1809,
+  {
+   "railway": "station",
+   "name": "Jubbasahani",
+   "train": "yes",
+   "ref": "JUBS",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000246": [
+  85.482,
+  26.3183,
+  {
+   "railway": "halt",
+   "name": "Benipurgram Halt",
+   "train": "yes",
+   "ref": "BPGR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000247": [
+  87.2777,
+  25.4773,
+  {
+   "railway": "halt",
+   "name": "Sameli Halt",
+   "train": "yes",
+   "ref": "SIHT",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000248": [
+  86.9825,
+  25.3909,
+  {
+   "railway": "halt",
+   "name": "Bagrigram Halt",
+   "train": "yes",
+   "ref": "BIGH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000249": [
+  85.005,
+  26.4678,
+  {
+   "railway": "halt",
+   "name": "Kuria Halt",
+   "train": "yes",
+   "ref": "KXRA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000250": [
+  84.921,
+  26.5378,
+  {
+   "railway": "station",
+   "name": "Bangari",
+   "train": "yes",
+   "ref": "BGAR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000251": [
+  85.4674,
+  24.827,
+  {
+   "railway": "halt",
+   "name": "Garobigha Halt",
+   "train": "yes",
+   "ref": "GBHA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000252": [
+  84.0648,
+  25.047,
+  {
+   "railway": "station",
+   "name": "Baraw More",
+   "train": "yes",
+   "ref": "BMHT",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000253": [
+  85.2394,
+  25.2543,
+  {
+   "railway": "halt",
+   "name": "Rambhawan Halt",
+   "train": "yes",
+   "ref": "RPWN",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000254": [
+  85.2506,
+  25.2732,
+  {
+   "railway": "halt",
+   "name": "Junair Halt",
+   "train": "yes",
+   "ref": "JAR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000255": [
+  86.6998,
+  26.2583,
+  {
+   "railway": "station",
+   "name": "Baijnath Andoli",
+   "train": "yes",
+   "ref": "VDNP",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000256": [
+  86.312,
+  26.2366,
+  {
+   "railway": "station",
+   "name": "Mithila Deep",
+   "train": "yes",
+   "ref": "MTLP",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000257": [
+  86.3896,
+  26.26,
+  {
+   "railway": "halt",
+   "name": "Nemua Halt",
+   "train": "yes",
+   "ref": "NEUA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000258": [
+  86.4181,
+  26.2694,
+  {
+   "railway": "station",
+   "name": "Chikna",
+   "train": "yes",
+   "ref": "CKNA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000259": [
+  86.5117,
+  26.294,
+  {
+   "railway": "halt",
+   "name": "Parsa Basuari Halt",
+   "train": "yes",
+   "ref": "PRBR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000260": [
+  86.6215,
+  26.1666,
+  {
+   "railway": "station",
+   "name": "Kadampura",
+   "train": "yes",
+   "ref": "KDRA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000261": [
+  86.7216,
+  26.2736,
+  {
+   "railway": "halt",
+   "name": "Chand Pipar Halt",
+   "train": "yes",
+   "ref": "CAC",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000262": [
+  85.6067,
+  25.2214,
+  {
+   "railway": "station",
+   "name": "Malti",
+   "train": "yes",
+   "ref": "MLTI",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000263": [
+  86.637,
+  24.3971,
+  {
+   "railway": "station",
+   "name": "Arjun Nagar",
+   "train": "yes",
+   "ref": "ANMP",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000264": [
+  87.127,
+  23.6665,
+  {
+   "railway": "station",
+   "name": "Tapasi",
+   "train": "yes",
+   "ref": "TOP",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000265": [
+  87.148,
+  23.6313,
+  {
+   "railway": "station",
+   "name": "Sonachara",
+   "train": "yes",
+   "ref": "SSCR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000266": [
+  87.1138,
+  23.6953,
+  {
+   "railway": "station",
+   "name": "Ikra Junction",
+   "train": "yes",
+   "ref": "IKRA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000267": [
+  86.9652,
+  23.7374,
+  {
+   "railway": "station",
+   "name": "Chinchuria",
+   "train": "yes",
+   "ref": "CCR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000268": [
+  77.377,
+  29.5484,
+  {
+   "railway": "halt",
+   "name": "Usmanpur Dehat Halt",
+   "train": "yes",
+   "ref": "UPRD",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000269": [
+  82.0132,
+  26.7526,
+  {
+   "railway": "station",
+   "name": "Salarpur",
+   "train": "yes",
+   "ref": "SLRP",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000270": [
+  81.4619,
+  26.8981,
+  {
+   "railway": "station",
+   "name": "Saidkhanpur",
+   "train": "yes",
+   "ref": "SYK",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000271": [
+  81.7934,
+  26.7568,
+  {
+   "railway": "station",
+   "name": "Gauriyamau",
+   "train": "yes",
+   "ref": "GMU",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000272": [
+  82.1091,
+  26.3164,
+  {
+   "railway": "station",
+   "name": "Dwarkaganj",
+   "train": "yes",
+   "ref": "DWJ",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000273": [
+  82.1188,
+  26.4696,
+  {
+   "railway": "station",
+   "name": "Chaure Bazar",
+   "train": "yes",
+   "ref": "CHBR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000274": [
+  81.8911,
+  25.6361,
+  {
+   "railway": "station",
+   "name": "Dayalpur",
+   "train": "yes",
+   "ref": "DLPR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000275": [
+  81.2809,
+  26.6674,
+  {
+   "railway": "station",
+   "name": "Tirbediganj",
+   "train": "yes",
+   "ref": "TEG",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000276": [
+  77.4994,
+  28.6795,
+  {
+   "railway": "station",
+   "name": "Adhyatmik Nagar",
+   "train": "yes",
+   "ref": "AKNR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000277": [
+  77.7044,
+  28.7196,
+  {
+   "railway": "station",
+   "name": "Kastla Kasambad",
+   "train": "yes",
+   "ref": "KKMB",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000278": [
+  79.9845,
+  26.4791,
+  {
+   "railway": "station",
+   "name": "Roshan Mau",
+   "train": "yes",
+   "ref": "RMW",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000279": [
+  78.9451,
+  26.8383,
+  {
+   "railway": "station",
+   "name": "Sarai Bhopat",
+   "train": "yes",
+   "ref": "SB",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000280": [
+  79.3604,
+  26.7224,
+  {
+   "railway": "halt",
+   "name": "Ghasara Halt",
+   "train": "yes",
+   "ref": "GHSR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000281": [
+  80.6253,
+  26.0738,
+  {
+   "railway": "station",
+   "name": "Kanspur Gugauli",
+   "train": "yes",
+   "ref": "KSQ",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000282": [
+  80.3603,
+  26.4278,
+  {
+   "railway": "station",
+   "name": "Chandari",
+   "train": "yes",
+   "ref": "CNBI",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000283": [
+  80.4803,
+  26.2527,
+  {
+   "railway": "station",
+   "name": "Prempur",
+   "train": "yes",
+   "ref": "PMPR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000284": [
+  80.4307,
+  26.3574,
+  {
+   "railway": "station",
+   "name": "Rooma",
+   "train": "yes",
+   "ref": "RXM",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000287": [
+  78.98,
+  26.875,
+  {
+   "railway": "station",
+   "name": "Baidpur",
+   "train": "yes",
+   "ref": "BPUR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000288": [
+  78.9692,
+  27.0895,
+  {
+   "railway": "station",
+   "name": "Bhujia",
+   "train": "yes",
+   "ref": "BUJA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000289": [
+  78.936,
+  27.0135,
+  {
+   "railway": "station",
+   "name": "Karhal",
+   "train": "yes",
+   "ref": "KAHL",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000290": [
+  74.957,
+  33.9277,
+  {
+   "railway": "halt",
+   "name": "Ratnipora Halt",
+   "train": "yes",
+   "ref": "RPAP",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000291": [
+  82.8626,
+  25.6676,
+  {
+   "railway": "station",
+   "name": "Gangauli",
+   "train": "yes",
+   "ref": "GNGL",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000292": [
+  77.5186,
+  16.5297,
+  {
+   "railway": "station",
+   "name": "Makthal",
+   "train": "yes",
+   "ref": "MKTL",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000293": [
+  87.0328,
+  23.2553,
+  {
+   "railway": "station",
+   "name": "Keshra Katjuridanga",
+   "train": "yes",
+   "ref": "KJRG",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000294": [
+  87.5465,
+  22.9511,
+  {
+   "railway": "station",
+   "name": "Barogopinathpur",
+   "train": "yes",
+   "ref": "BRIP",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000295": [
+  88.0039,
+  23.1209,
+  {
+   "railway": "station",
+   "name": "Habaspur",
+   "train": "yes",
+   "ref": "HPUR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000296": [
+  87.7696,
+  23.122,
+  {
+   "railway": "station",
+   "name": "Kaiyar",
+   "train": "yes",
+   "ref": "KYB",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000297": [
+  87.9984,
+  23.1156,
+  {
+   "railway": "station",
+   "name": "Gramdadpur",
+   "train": "yes",
+   "ref": "GMDP",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000298": [
+  88.0243,
+  23.132,
+  {
+   "railway": "station",
+   "name": "Mustapha Chak",
+   "train": "yes",
+   "ref": "MFCK",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000299": [
+  87.987,
+  23.1052,
+  {
+   "railway": "station",
+   "name": "Berugram",
+   "train": "yes",
+   "ref": "BUGM",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000300": [
+  87.7682,
+  21.9173,
+  {
+   "railway": "station",
+   "name": "Gholbagda",
+   "train": "yes",
+   "ref": "GHDA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000301": [
+  79.7514,
+  21.7275,
+  {
+   "railway": "station",
+   "name": "Paunia",
+   "train": "yes",
+   "ref": "PUNA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000302": [
+  79.9298,
+  21.7881,
+  {
+   "railway": "halt",
+   "name": "Kochewahi Halt",
+   "train": "yes",
+   "ref": "KFX",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000303": [
+  81.0772,
+  20.4915,
+  {
+   "railway": "halt",
+   "name": "Salhaitola Halt",
+   "train": "yes",
+   "ref": "SHIT",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000304": [
+  81.3328,
+  21.0987,
+  {
+   "railway": "halt",
+   "name": "Pauwara Halt",
+   "train": "yes",
+   "ref": "PUWA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000305": [
+  80.1914,
+  21.3886,
+  {
+   "railway": "halt",
+   "name": "Gankhera Halt",
+   "train": "yes",
+   "ref": "GKT",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000306": [
+  80.1823,
+  21.3044,
+  {
+   "railway": "halt",
+   "name": "Pindkepar Halt",
+   "train": "yes",
+   "ref": "PQH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000307": [
+  75.646,
+  18.9949,
+  {
+   "railway": "station",
+   "name": "Rajuri",
+   "train": "yes",
+   "ref": "RJIN",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000308": [
+  75.4233,
+  18.9808,
+  {
+   "railway": "station",
+   "name": "Jatnandur",
+   "train": "yes",
+   "ref": "JTNU",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000309": [
+  87.06,
+  24.7434,
+  {
+   "railway": "station",
+   "name": "Pandetola",
+   "train": "yes",
+   "ref": "PETA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000310": [
+  72.0282,
+  24.2523,
+  {
+   "railway": "station",
+   "name": "Odhava",
+   "train": "yes",
+   "ref": "OHV",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000311": [
+  82.8746,
+  27.4511,
+  {
+   "railway": "station",
+   "name": "Mahadev Buzurg",
+   "train": "yes",
+   "ref": "MHBG",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000312": [
+  86.8776,
+  26.3041,
+  {
+   "railway": "station",
+   "name": "Ram Bishanpur",
+   "train": "yes",
+   "ref": "RBQ",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000313": [
+  87.0425,
+  26.3528,
+  {
+   "railway": "station",
+   "name": "Chhatapur Road",
+   "train": "yes",
+   "ref": "CTU",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000314": [
+  87.212,
+  26.316,
+  {
+   "railway": "halt",
+   "name": "Chakardaha Halt",
+   "train": "yes",
+   "ref": "CRDA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000315": [
+  86.7832,
+  26.3031,
+  {
+   "railway": "halt",
+   "name": "Narpatganj Murli Halt",
+   "train": "yes",
+   "ref": "NRPM",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000316": [
+  87.1416,
+  26.3197,
+  {
+   "railway": "station",
+   "name": "Deviganj",
+   "train": "yes",
+   "ref": "DGZ",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000317": [
+  84.2738,
+  26.4477,
+  {
+   "railway": "station",
+   "name": "Salarkhurd",
+   "train": "yes",
+   "ref": "SRKR",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000318": [
+  84.2811,
+  26.4297,
+  {
+   "railway": "halt",
+   "name": "Lain Bazar Halt",
+   "train": "yes",
+   "ref": "LB",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000319": [
+  87.0295,
+  25.7446,
+  {
+   "railway": "halt",
+   "name": "Mahikhand Halt",
+   "train": "yes",
+   "ref": "MIKD",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000320": [
+  87.3476,
+  25.8426,
+  {
+   "railway": "station",
+   "name": "Alinagar Tola",
+   "train": "yes",
+   "ref": "ATX",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000321": [
+  87.058,
+  25.8794,
+  {
+   "railway": "station",
+   "name": "Rupauli",
+   "train": "yes",
+   "ref": "RPLY",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000322": [
+  86.1637,
+  26.0609,
+  {
+   "railway": "halt",
+   "name": "Benipur Halt",
+   "train": "yes",
+   "ref": "BPAH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000323": [
+  86.1552,
+  26.094,
+  {
+   "railway": "halt",
+   "name": "Maa Jagdamba Nawada Halt",
+   "train": "yes",
+   "ref": "MJNS",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000324": [
+  86.1466,
+  26.1087,
+  {
+   "railway": "halt",
+   "name": "Baigani Halt",
+   "train": "yes",
+   "ref": "BIGN",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000325": [
+  86.1922,
+  26.0012,
+  {
+   "railway": "halt",
+   "name": "Neuri Halt",
+   "train": "yes",
+   "ref": "NUIH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000326": [
+  86.123,
+  26.1537,
+  {
+   "railway": "halt",
+   "name": "Jagdishpur Halt",
+   "train": "yes",
+   "ref": "JPAH",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000327": [
+  93.8182,
+  26.0624,
+  {
+   "railway": "station",
+   "name": "Chongajan",
+   "train": "yes",
+   "ref": "CJA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000328": [
+  92.7979,
+  26.3699,
+  {
+   "railway": "station",
+   "name": "Puranigudam",
+   "train": "yes",
+   "ref": "PUQ",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000329": [
+  87.6178,
+  25.3652,
+  {
+   "railway": "halt",
+   "name": "Baghmara Halt",
+   "train": "yes",
+   "ref": "BHMA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000330": [
+  87.2709,
+  26.2743,
+  {
+   "railway": "station",
+   "name": "Dholbaja",
+   "train": "yes",
+   "ref": "DLZ",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000331": [
+  95.4914,
+  27.5291,
+  {
+   "railway": "station",
+   "name": "Bara Hapjan",
+   "train": "yes",
+   "ref": "BPJ",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000332": [
+  84.9809,
+  26.8939,
+  {
+   "railway": "station",
+   "name": "Pachpokharia",
+   "train": "yes",
+   "ref": "PPK",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000333": [
+  23.8245,
+  42.4035,
+  {
+   "name": "Стамболово",
+   "train": "yes",
+   "name:en": "Stambolovo",
+   "railway": "halt"
+  }
+ ],
+ "4000000000334": [
+  24.0466,
+  42.2124,
+  {
+   "name": "Благой Захариев",
+   "train": "yes",
+   "name:en": "Blagoy Zahariev",
+   "railway": "halt"
+  }
+ ],
+ "4000000000335": [
+  25.6268,
+  44.9104,
+  {
+   "name": "Bucșani",
+   "train": "yes",
+   "railway": "halt"
+  }
+ ],
+ "4000000000336": [
+  18.8106,
+  48.5473,
+  {
+   "name": "Žiar nad Hronom zastávka",
+   "train": "yes",
+   "railway": "halt"
+  }
+ ],
+ "4000000000337": [
+  18.3077,
+  63.4284,
+  {
+   "name": "Mellansel",
+   "train": "yes",
+   "railway": "station"
+  }
+ ],
+ "4000000000338": [
+  100.019,
+  13.4229,
+  {
+   "name": "บางกระบูน",
+   "train": "yes",
+   "name:en": "Bang Krabun",
+   "railway": "halt"
+  }
+ ],
+ "4000000000339": [
+  -84.209,
+  10.0085,
+  {
+   "name": "Alajuela",
+   "train": "yes",
+   "railway": "station"
+  }
+ ],
+ "4000000000341": [
+  93.0475,
+  26.7479,
+  {
+   "railway": "station",
+   "name": "Nizchatia",
+   "train": "yes",
+   "ref": "NCA",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000342": [
+  86.204,
+  25.031,
+  {
+   "railway": "station",
+   "name": "Bhalui",
+   "train": "yes",
+   "ref": "BFM",
+   "operator": "Indian Railways"
+  }
+ ],
+ "4000000000343": [
+  61.8372,
+  37.5975,
+  {
+   "railway": "station",
+   "name": "Mary",
+   "train": "yes",
+   "operator": "Türkmendemirýollary"
+  }
+ ],
+ "4000000000344": [
+  -15.8716,
+  14.853,
+  {
+   "railway": "station",
+   "name": "Touba",
+   "train": "yes",
+   "operator": "Chemins de fer du Sénégal"
+  }
+ ],
+ "4000000000345": [
+  -15.9724,
+  14.7842,
+  {
+   "railway": "station",
+   "name": "Dalla Ngabou",
+   "train": "yes",
+   "operator": "Chemins de fer du Sénégal"
+  }
+ ],
+ "4000000000346": [
+  2.2108,
+  36.2633,
+  {
+   "name": "Khemis Miliana",
+   "name:ar": "خميس مليانة",
+   "railway": "station",
+   "public_transport": "station",
+   "train": "yes",
+   "operator": "SNTF"
+  }
+ ]
+}

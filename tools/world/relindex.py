@@ -3,9 +3,10 @@ centre.
 
     python3 tools/world/relindex.py <raw_world.pickle> <relations.json>
 """
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '.')); import rawio
 import json, pickle, sys
 import numpy as np
-raw = pickle.load(open(sys.argv[1], 'rb'))
+raw = rawio.load(sys.argv[1])
 R, W, N = raw['relations'], raw['ways'], raw['stations']
 out = []
 for rid, r in R.items():

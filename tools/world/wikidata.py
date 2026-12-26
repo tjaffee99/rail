@@ -113,7 +113,6 @@ _last = [0.0]
 def sparql(q, tries=6):
     """Rows of a query as dicts of plain values; waits ~1 s between queries, backs off on 429 / 5xx / timeouts."""
     for k in range(tries):
-        time.sleep(max(0, 1.0 - (time.time() - _last[0])))
         req = urllib.request.Request('https://query.wikidata.org/sparql', data=urllib.parse.urlencode({'query': q}).encode(),
                                      headers={'User-Agent': UA, 'Accept': 'application/sparql-results+json'})
         try:
@@ -128,6 +127,13 @@ def sparql(q, tries=6):
         except (TimeoutError, OSError, ValueError) as e:
             _last[0] = time.time(); log('  retry', type(e).__name__, str(e)[:80]); time.sleep(10 * (k + 1))
     raise TimeoutError('query failed %d times' % tries)
+def sparql_many(queries, workers=4):
+    """Rows of each query, in order, a few at a time (the service allows five per address); None for one that failed."""
+    from concurrent.futures import ThreadPoolExecutor
+    def one(q):
+        try: return sparql(q)
+        except (TimeoutError, urllib.error.HTTPError) as e: log('  query failed', type(e).__name__, q[:80].replace('\n', ' ')); return None
+    with ThreadPoolExecutor(workers) as ex: yield from ex.map(one, queries)
 def batched(xs, n):
     xs = list(xs)
     for i in range(0, len(xs), n): yield xs[i:i + n]
@@ -153,9 +159,11 @@ def fetch_items(nodes):
         todo = sorted(want - set(items), key=lambda q: int(q[1:]))
         if not todo: break
         log('items', len(items), 'cached,', len(todo), 'to fetch')
-        for n, qs in enumerate(batched(todo, 250)):
+        parts = list(batched(todo, 250))
+        for n, (qs, rows) in enumerate(zip(parts, sparql_many(_items_query(qs, langs) for qs in parts))):
             got = defaultdict(lambda: ['', {}, None, None, 0, ''])
-            for r in sparql(_items_query(qs, langs)):
+            if rows is None: rows = [r for q2 in batched(qs, 50) for r in sparql(_items_query(q2, langs))]
+            for r in rows:
                 g = got[qid(r['i'])]
                 if r['p'].startswith('l:'): g[1][r['p'][2:]] = r['v']
                 elif r['p'] == 'c' and g[2] is None and 'Point(' in r['v'] and '<' not in r['v']: g[2], g[3] = point(r['v'])
@@ -167,7 +175,7 @@ def fetch_items(nodes):
                 g[0] = next((ls[l] for l in EN if latin(ls.get(l, '')) and re.search('[A-Za-z]', ls.get(l, ''))), '')
                 for l in EN: ls.pop(l, None)
                 items[q] = g
-            if n % 20 == 19: write('items.json', items)
+            if n % 60 == 59: write('items.json', items); log('  items', len(items))
         write('items.json', items)
     log('items', len(items))
 
@@ -184,8 +192,7 @@ def fetch_near(ccs):
     """Every Wikidata station with coordinates of these countries, with its English and native labels."""
     cls, cq = read('classes.json', []), country_qids()
     main = [c for c in ('Q55488', 'Q928830', 'Q55678', 'Q2175765', 'Q10476836') if c in cls]
-    for cc in ccs:
-        if os.path.exists(path('near', cc + '.json')) or cc not in cq: continue
+    def country(cc):
         langs = list(EN) + [l for l in LANGS.get(cc, []) if l not in EN]
         out = {}
         for group in [[c] for c in main] + [[c for c in cls if c not in main]]:
@@ -204,20 +211,28 @@ def fetch_near(ccs):
             g[3] = next((ls[l] for l in EN if latin(ls.get(l, '')) and re.search('[A-Za-z]', ls.get(l, ''))), '')
             for l in EN: ls.pop(l, None)
         write(os.path.join('near', cc + '.json'), list(out.values()))
-        log('near', cc, len(out))
+        return cc, len(out)
+    from concurrent.futures import ThreadPoolExecutor
+    todo = [cc for cc in ccs if cc in cq and not os.path.exists(path('near', cc + '.json'))]
+    with ThreadPoolExecutor(4) as ex:
+        for cc, n in ex.map(country, todo):
+            if n > 300: log('near', cc, n)
 
 def fetch_places(names):
     """Items with coordinates whose label in the country's languages is exactly the name: {(name, cc)} -> places.json."""
     pl = read('places.json', {})
     todo = sorted({(n, cc) for n, cc in names if n + '|' + cc not in pl})
     log('places', len(pl), 'cached,', len(todo), 'to fetch')
-    for k, part in enumerate(batched(todo, 120)):
+    jobs = []
+    for part in batched(todo, 120):
         vals, back = [], {}
         for n, cc in part:
             for l in [l for l in LANGS.get(cc, []) if l in NONLATIN] or ['ru']:
                 vals.append(lit(n, l)); back[(n, l)] = cc
-        rows = sparql('SELECT ?s ?i ?c ?en WHERE { VALUES ?s { %s } ?i rdfs:label ?s; wdt:P625 ?c . '
-                      'OPTIONAL { ?i rdfs:label ?en FILTER(LANG(?en) = "en") } }' % ' '.join(vals))
+        jobs.append((part, back, 'SELECT ?s ?i ?c ?en WHERE { VALUES ?s { %s } ?i rdfs:label ?s; wdt:P625 ?c . '
+                     'OPTIONAL { ?i rdfs:label ?en FILTER(LANG(?en) = "en") } }' % ' '.join(vals)))
+    for k, ((part, back, _), rows) in enumerate(zip(jobs, sparql_many(j[2] for j in jobs))):
+        if rows is None: continue
         for n, cc in part: pl[n + '|' + cc] = []
         for r in rows:
             lon, lat = point(r['c'])
@@ -225,7 +240,7 @@ def fetch_places(names):
             for (n, l), cc in back.items():
                 if n == r['s'] and [qid(r['i']), round(lon, 5), round(lat, 5), r['en']] not in pl[n + '|' + cc]:
                     pl[n + '|' + cc].append([qid(r['i']), round(lon, 5), round(lat, 5), r['en']])
-        if k % 20 == 19: write('places.json', pl); log('  places', len(pl))
+        if k % 80 == 79: write('places.json', pl); log('  places', len(pl))
     write('places.json', pl)
 
 OPKEYS = ('operator', 'network', 'brand')
@@ -249,9 +264,10 @@ def fetch_ops(qs):
         todo = sorted(set(qs) - set(ops), key=lambda q: int(q[1:]))
         if not todo: break
         log('ops', len(ops), 'cached,', len(todo), 'to fetch')
-        for part in batched(todo, 100):
+        parts = list(batched(todo, 100))
+        for part, rows in zip(parts, sparql_many(_OP_Q % ' '.join('wd:' + q for q in part) for part in parts)):
             got = defaultdict(lambda: defaultdict(list))
-            for r in sparql(_OP_Q % ' '.join('wd:' + q for q in part)):
+            for r in rows if rows is not None else sparql(_OP_Q % ' '.join('wd:' + q for q in part)):
                 v = r['v']
                 got[qid(r['i'])][r['p']].append((v, r.get('rank', ''), r.get('end', ''), r.get('start', '')) if r['p'] in ('logo', 'small') else
                                                  qid(v) if v.startswith('http://www.wikidata.org/entity/') else v)
@@ -290,14 +306,18 @@ def fetch_opnames(pairs):
     hits = read('ophits.json', {})
     todo = sorted({(n, cc) for n, cc in pairs if n + '|' + cc not in hits})
     log('ophits', len(hits), 'cached,', len(todo), 'to fetch')
-    for k, part in enumerate(batched(todo, 30)):
+    jobs = []
+    for part in batched(todo, 30):
         vals, back = set(), defaultdict(set)
         for n, cc in part:
-            hits[n + '|' + cc] = []
             for v in op_variants(n):
                 for l in ['en', 'mul'] + LANGS.get(cc, [])[:4]:
                     vals.add(lit(v, l)); back[v].add(n + '|' + cc)
-        for r in sparql('SELECT DISTINCT ?s ?i WHERE { VALUES ?s { %s } ?i rdfs:label|skos:altLabel ?s }' % ' '.join(sorted(vals))):
+        jobs.append((part, back, 'SELECT DISTINCT ?s ?i WHERE { VALUES ?s { %s } ?i rdfs:label|skos:altLabel ?s }' % ' '.join(sorted(vals))))
+    for k, ((part, back, _), rows) in enumerate(zip(jobs, sparql_many(j[2] for j in jobs))):
+        if rows is None: continue
+        for n, cc in part: hits[n + '|' + cc] = []
+        for r in rows:
             for key in back.get(r['s'], ()):
                 if qid(r['i']) not in hits[key]: hits[key].append(qid(r['i']))
         if k % 20 == 19: write('ophits.json', hits)
@@ -323,14 +343,16 @@ def fetch_search(pairs, short=False):
     found = read('opsearch.json', {}); sfx = '|short' if short else ''     # short: the first words of the unmatched ones
     todo = sorted({(n, cc) for n, cc in pairs if n + '|' + cc + sfx not in found})
     log('opsearch', len(found), 'cached,', len(todo), 'to fetch', sfx)
-    for k, part in enumerate(batched(todo, 8)):
+    jobs = []
+    for part in batched(todo, 8):
         vals, back = set(), defaultdict(set)
         for n, cc in part:
             for v in search_variants(n, short):
                 for l in dict.fromkeys([x for x in LANGS.get(cc, []) if x != 'mul'][:2] + ['en']):
                     vals.add('(%s "%s")' % (json.dumps(v, ensure_ascii=False), l)); back[(v, l)].add(n + '|' + cc)
-        try: rows = sparql(_SEARCH_Q % ' '.join(sorted(vals))) if vals else []
-        except (TimeoutError, urllib.error.HTTPError) as e: log('  search failed', type(e).__name__, part[:2]); continue
+        jobs.append((part, back, _SEARCH_Q % ' '.join(sorted(vals)) if vals else 'SELECT ?s WHERE { VALUES ?s { } }'))
+    for k, ((part, back, _), rows) in enumerate(zip(jobs, sparql_many(j[2] for j in jobs))):
+        if rows is None: continue
         for n, cc in part: found[n + '|' + cc + sfx] = []
         for r in rows:
             for key in back.get((r['s'], r['l']), ()):
@@ -343,9 +365,10 @@ def fetch_labels(qs):
     lab = read('oplabels.json', {})
     todo = sorted(set(qs) - set(lab), key=lambda q: int(q[1:]))
     log('oplabels', len(lab), 'cached,', len(todo), 'to fetch')
-    for part in batched(todo, 60):
+    parts = list(batched(todo, 60))
+    for part, rows in zip(parts, sparql_many('SELECT ?i ?v WHERE { VALUES ?i { %s } ?i rdfs:label|skos:altLabel ?v }' % ' '.join('wd:' + q for q in part) for part in parts)):
         got = defaultdict(set)
-        for r in sparql('SELECT ?i ?v WHERE { VALUES ?i { %s } ?i rdfs:label|skos:altLabel ?v }' % ' '.join('wd:' + q for q in part)):
+        for r in rows or ():
             got[qid(r['i'])].add(r['v'])
         for q in part: lab[q] = sorted(got.get(q, ()))
     write('oplabels.json', lab)
@@ -356,10 +379,11 @@ def fetch_sitelinks(qs):
     sl = read('sitelinks.json', {}); ops = read('ops.json', {}); iso = {v: k for k, v in country_qids().items()}
     todo = sorted(set(qs) - set(sl), key=lambda q: int(q[1:]))
     log('sitelinks', len(sl), 'cached,', len(todo), 'to fetch')
-    for part in batched(todo, 150):
+    parts = list(batched(todo, 150))
+    for part, rows in zip(parts, sparql_many('SELECT ?i ?w ?t WHERE { VALUES ?i { %s } ?a schema:about ?i; schema:isPartOf ?w; schema:name ?t . '
+                                             'FILTER(STRENDS(STR(?w), ".wikipedia.org/")) }' % ' '.join('wd:' + q for q in part) for part in parts)):
         for q in part: sl[q] = {}
-        for r in sparql('SELECT ?i ?w ?t WHERE { VALUES ?i { %s } ?a schema:about ?i; schema:isPartOf ?w; schema:name ?t . '
-                        'FILTER(STRENDS(STR(?w), ".wikipedia.org/")) }' % ' '.join('wd:' + q for q in part)):
+        for r in rows or ():
             q, lang = qid(r['i']), r['w'].split('//')[1].split('.')[0]
             want = {'en'} | {l.split('-')[0] for c in (ops.get(q) or {}).get('cc', []) for l in LANGS.get(iso.get(c, ''), [])}
             if lang in want: sl[q][lang] = r['t']
@@ -607,6 +631,8 @@ def fetch_wikilogos(titles):
     wl = read('wikilogos.json', {})
     todo = sorted(set(titles) - set(wl) - {''})
     log('wikilogos', len(wl), 'cached,', len(todo), 'to fetch')
+    if todo and not wapi({'action': 'query', 'meta': 'siteinfo'}, tries=2):
+        log('  the Wikipedia API refuses this address: the logos of the published site stand in (wiki_logo)'); return wl
     def mapped(q, xs):          # requested title -> the page title the answer uses (normalised, redirected)
         m = {n['from']: n['to'] for n in q.get('normalized', [])}; r = {n['from']: n['to'] for n in q.get('redirects', [])}
         return {x: r.get(m.get(x, x), m.get(x, x)) for x in xs}
@@ -638,7 +664,13 @@ def fetch_wikilogos(titles):
 def wiki_logo(title):
     """120 px url of the infobox logo of a Wikipedia article (wikilogos.json; wkey(lang, title)): '' when it has none,
     None when it was not looked up."""
-    if 'wl' not in _C: _C['wl'] = read('wikilogos.json', {})
+    if 'wl' not in _C:
+        _C['wl'] = read('wikilogos.json', {})
+        # Wikipedia's API refuses some addresses (429 for shared cloud ones): the logo the published site has for the item
+        f = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'logos.json')
+        for k, v in (json.load(open(f)) if os.path.exists(f) else {}).items():
+            if k.startswith('wd:') and v.get('url'):
+                for l, t in wikis(k[3:]): _C['wl'].setdefault(wkey(l, t), v['url'])
     return _C['wl'].get(title)
 
 def national(rels, country_code):

@@ -32,7 +32,9 @@ def bilingual(n):
     """'九龍坑 Kau Lung Hang' -> ('九龍坑', 'Kau Lung Hang'); other names -> (name, '')"""
     m = re.fullmatch(r'(.*[一-鿿）)])\s+([A-Za-z][\x20-\x7e’]*)', n or '')
     return (m.group(1), m.group(2)) if m and cjk(m.group(1)) else (n or '', '')
-def split_route(n): return re.split(r'\s*(?:[:：>]|==>|=>|->|<=>|\s-\s|\s\()', n or '')[0].strip()
+def split_route(n):
+    m = re.split(r'\s*(?:[:：>]|==>|=>|->|<=>|\s-\s|\s\()', n or '')[0].strip()
+    return re.sub(r'(?<=线)\s+\S{2,8}$', '', m) if m != (n or '').strip() else m      # '光谷空轨旅游线 九峰山->龙泉山'
 def zh_of(t):
     """The Chinese name: name:zh, else the Chinese part of name; name itself when name:zh gives another number
     (Changchun's Line 5 master: name 长春轨道交通5号线, name:zh 长春轨道交通6号线)."""
@@ -315,17 +317,24 @@ for rid, m in masters:
     if routes and not (zh_of(mt) or mt.get('name:en')):     # a master without a name (Changchun's Line 7): its routes'
         mt = dict(mt, name=split_route(zh_of(routes[0]['tags'])) or routes[0]['tags'].get('name', ''))
     if routes: groups.append((k, mt, routes))
+TRAINS = defaultdict(list)       # single trains mapped as routes of their own ("S1344：金山卫 -> 莘庄", ninety a day): one line per operator
 for rid, r in RELS.items():
     t = r['tags']
     if t.get('type') == 'route' and rid not in in_master:
         k = urban_kind(t)
-        if k: groups.append((k, t, [r]))
+        if k and re.fullmatch(r'[A-Z]{0,2}\d{3,5}', t.get('ref') or '') and t.get('operator'): TRAINS[(k, t.get('network'), t['operator'])].append(r)
+        elif k: groups.append((k, t, [r]))
+for (k, net_, op), rs in TRAINS.items():
+    m = re.search(r'(?:上海|北京|广州|深圳|武汉|成都)([一-鿿]{2,4}铁路)', op) or re.search(r'^([一-鿿]{2,4}铁路)', op)
+    if len(rs) < 3: groups += [(k, r['tags'], [r]) for r in rs]; continue
+    groups.append((k, {'name': m.group(1) if m else net_ or op, 'network': net_ or '', 'operator': op, 'colour': next((r['tags'].get('colour') for r in rs if r['tags'].get('colour')), '')},
+                   sorted(rs, key=lambda r: -len(r['members']))))
 
 def clean_name(n, net):
     """'2 白云北路 - 中兴路' -> '贵阳轨道交通2号线'; 'APM: 1号航站楼 => 2号航站楼' -> 'APM'; drop '地铁 ' prefixes."""
     n = re.sub(r'^(?:地铁|轻轨|有轨|有轨电车)\s+', '', n or '')
     n = re.sub(r'^(?i:line\s*)?([A-Z]?\d+)\s.*', r'\1', n)
-    n = split_route(n)
+    m = split_route(n); n = re.sub(r'(?<=线)\s+\S{2,8}$', '', m) if m != n else m      # '光谷空轨旅游线 九峰山->龙泉山'
     n = n.replace('1️⃣', '1')
     if re.fullmatch(r'(?i:line\s*)?[A-Z]?\d+', n): n = net + re.sub(r'(?i)line\s*', '', n) + '号线'
     n = re.sub(r'(轨道交通|地铁|轻轨)(\d+)$', r'\1\2号线', n)     # '合肥轨道交通6' -> '合肥轨道交通6号线'

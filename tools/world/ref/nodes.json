@@ -1,0 +1,3410 @@
+{
+ "cut": {
+  "2676253": [
+   [
+    "Doboj",
+    "Maglaj"
+   ]
+  ],
+  "1874894": [
+   [
+    "吉松",
+    "人吉温泉"
+   ],
+   [
+    "吉松",
+    "人吉"
+   ]
+  ]
+ },
+ "number": {
+  "11298772": "12842",
+  "11299100": "12841",
+  "11217578": "12721",
+  "11217579": "12722"
+ },
+ "not": {
+  "7168318": [
+   "Dar es Salaam TAZARA"
+  ],
+  "7168320": [
+   "Dar es Salaam TAZARA"
+  ],
+  "8486486": [
+   "Dar es Salaam TAZARA"
+  ],
+  "1112787": [
+   "Kelso"
+  ],
+  "10646253": [
+   "Kelso"
+  ],
+  "10646254": [
+   "Kelso"
+  ],
+  "10133722": [
+   "Dar es Salaam",
+   "Kamata",
+   "Old Central",
+   "Old Central Railway Station"
+  ],
+  "17929127": [
+   "Кравари",
+   "Жабени"
+  ],
+  "12487148": [
+   "草津南",
+   "商工センター入口",
+   "宮島ボートレース場",
+   "広電宮島口"
+  ],
+  "1839656": [
+   "倉敷市"
+  ],
+  "1839695": [
+   "トロッコ嵯峨",
+   "トロッコ嵐山",
+   "出雲科学館パークタウン前"
+  ],
+  "1868056": [
+   "豊川稲荷"
+  ],
+  "1874894": [
+   "人吉温泉",
+   "人吉"
+  ],
+  "1874896": [
+   "人吉"
+  ],
+  "1921059": [
+   "関目成育",
+   "関目高殿"
+  ],
+  "12645510": [
+   "宇奈月温泉"
+  ],
+  "1926309": [
+   "西武秩父"
+  ],
+  "11958105": [
+   "鳥居前"
+  ],
+  "20977821": [
+   "五所川原"
+  ],
+  "3304273": [
+   "上熊谷"
+  ],
+  "1952693": [
+   "鳥羽街道"
+  ],
+  "11680902": [
+   "花隈"
+  ],
+  "1860623": [
+   "北大宮",
+   "曽根田",
+   "美術館図書館前"
+  ],
+  "14303806": [
+   "葭川公園"
+  ],
+  "21708108": [
+   "下新田"
+  ],
+  "18285012": [
+   "原"
+  ],
+  "1860848": [
+   "益生",
+   "烏森",
+   "黄金"
+  ],
+  "1868295": [
+   "津新町"
+  ],
+  "4669039": [
+   "中滑川",
+   "浜加積",
+   "早月加積",
+   "越中中村",
+   "電鉄魚津"
+  ],
+  "17351158": [
+   "スポーツ公園",
+   "新福井",
+   "福井口",
+   "越前武生"
+  ],
+  "11135411": [
+   "高松"
+  ],
+  "1855762": {
+   "高松": 6887308113
+  },
+  "1839669": {
+   "山陽姫路": 265895565
+  },
+  "9583743": [
+   "難波"
+  ],
+  "1390134": [
+   "North Philadelphia",
+   "Chinatown",
+   "Logan"
+  ],
+  "1388638": [
+   "City Hall",
+   "North Philadelphia",
+   "Chinatown"
+  ],
+  "1388637": [
+   "North Philadelphia",
+   "Chinatown",
+   "Logan"
+  ],
+  "1388640": [
+   "Chinatown",
+   "Logan"
+  ],
+  "207401": [
+   "Lincoln Harbor"
+  ],
+  "1353697": [
+   "Broadway",
+   "Andrew",
+   "Savin Hill",
+   "North Quincy",
+   "Wollaston",
+   "Quincy Adams"
+  ],
+  "1353691": [
+   "Broadway",
+   "Andrew",
+   "Savin Hill",
+   "North Quincy",
+   "Wollaston",
+   "Quincy Adams"
+  ],
+  "1353693": [
+   "Broadway"
+  ],
+  "1287719": [
+   "La Verne/Fairplex"
+  ],
+  "17726065": [
+   "Madeleine Caulier"
+  ],
+  "17725931": [
+   "Madeleine Caulier"
+  ],
+  "369441": [
+   "Charenton - Écoles"
+  ],
+  "3227018": [
+   "Charenton - Écoles"
+  ],
+  "54009": [
+   "Rethen/Steinfeld"
+  ],
+  "77908": [
+   "Stadtgrenze",
+   "Widhalmstraße"
+  ],
+  "5867234": [
+   "府中"
+  ],
+  "2610270": [
+   "Statuto Capolinea"
+  ],
+  "2622309": [
+   "Statuto Capolinea"
+  ],
+  "-481557685": [
+   "원시"
+  ],
+  "5926414": [
+   "Croix - Wasquehal"
+  ],
+  "280689": [
+   "أم المصريين"
+  ],
+  "18372713": {
+   "الشروق": 12269139466
+  },
+  "5642497": [
+   "Sassuolo Terminal"
+  ],
+  "7369741": [
+   "شهید رئیسی مشهد"
+  ],
+  "9277501": [
+   "Zazpikaleak / Casco Viejo - Bilbao",
+   "Zazpikaleak / Casco Viejo"
+  ],
+  "3622939": [
+   "Поштова площа"
+  ],
+  "3622940": [
+   "Поштова площа"
+  ],
+  "3622941": [
+   "Поштова площа"
+  ],
+  "6357829": [
+   "Ardwick",
+   "Mauldeth Road",
+   "Burnage",
+   "East Didsbury",
+   "Heald Green"
+  ],
+  "22923109": {
+   "หัวหมาก": 11052599118
+  }
+ },
+ "drop": {
+  "5227817810": "a goods yard: Sousse Marchandise [TN]",
+  "5234855950": "a goods yard: Nabeul Marchandise [TN]",
+  "1000462725803": "a signal box: Cabine B [MZ]",
+  "13114450588": "closed, not open yet or no passenger station: Hospital Ezeiza [AR]",
+  "13114450589": "closed, not open yet or no passenger station: Hospital Ezeiza [AR]",
+  "13118628596": "closed, not open yet or no passenger station: Hospital Ezeiza [AR]",
+  "314137117": "no train stops here (decommissioned 2012): Patsch [AT]",
+  "1267914450": "no train stops here (decommissioned): Unterberg-Stefansbrücke [AT]",
+  "316937087": "no train stops here: Buchberg am Kamp [AT]",
+  "2508310560": "no train stops here: Gerling im Pinzgau [AT]",
+  "2525441106": "no train stops here: Gerling im Pinzgau [AT]",
+  "3508434064": "no train stops here: Gerling im Pinzgau [AT]",
+  "33204411": "no train stops here: Langkampfen [AT]",
+  "2455696719": "no train stops here: Langkampfen [AT]",
+  "3004389282": "no train stops here: Langkampfen [AT]",
+  "2298338684": "no train stops here: Traboch-Timmersdorf [AT]",
+  "3549196857": "no train stops here: Traboch-Timmersdorf [AT]",
+  "3890138854": "no train stops here: Villach Hbf Autoreisezug [AT]",
+  "1179318108": "no train stops here: Záhorská Ves [AT]",
+  "10969934565": "no train stops here: Záhorská Ves [AT]",
+  "1001168491838": "no train stops here (decommissioned 1996): Tailem Bend [AU]",
+  "1863235862": "no train stops here (decommissioned): Wallerawang [AU]",
+  "6205410527": "no train stops here: Cardup [AU]",
+  "3004832223": "no train stops here: Inverleigh [AU]",
+  "6040600900": "no train stops here: Moondyne [AU]",
+  "6180731930": "no train stops here: Picton Junction [AU]",
+  "6040297707": "no train stops here: West Merredin [AU]",
+  "1820798721": "no passenger trains around Tuzla [BA]",
+  "11200791377": "no passenger trains around Tuzla [BA]",
+  "14335798135": "no passenger trains around Tuzla [BA]",
+  "2544343844": "closed, not open yet or no passenger station: Bahadurabad Ghat [BD]",
+  "6235279715": "closed, not open yet or no passenger station: Gaidghat Old Station [BD]",
+  "2986092767": "no train stops here (decommissioned 1984): Braibant [BE]",
+  "4704951146": "line without passenger trains: Galabovo [BG]",
+  "13254055155": "line without passenger trains: Galabovo [BG]",
+  "2589580366": "line without passenger trains: Lyubenova Mahala [BG]",
+  "13254055159": "line without passenger trains: Lyubenova Mahala [BG]",
+  "1695364046": "line without passenger trains: Lyubenovo Predavatelna [BG]",
+  "13254055156": "line without passenger trains: Lyubenovo Predavatelna [BG]",
+  "2589458858": "line without passenger trains: Lyubenovo [BG]",
+  "13254055157": "line without passenger trains: Lyubenovo [BG]",
+  "1164728871": "line without passenger trains: Radnevo [BG]",
+  "13254055158": "line without passenger trains: Radnevo [BG]",
+  "2319381637": "no train stops here: Belo pole [BG]",
+  "12197646039": "no train stops here: Chestovo [BG]",
+  "9761900044": "no train stops here: Dalga Laka [BG]",
+  "663857026": "no train stops here: Divdyadovo [BG]",
+  "3076842981": "no train stops here: Divdyadovo [BG]",
+  "11197397564": "no train stops here: Divdyadovo [BG]",
+  "1001208192421": "no train stops here: Dragoil [BG]",
+  "769581276": "no train stops here: Dropla [BG]",
+  "4515424048": "no train stops here: Ezerovo-spirka [BG]",
+  "6749749020": "no train stops here: General Kolevo [BG]",
+  "2297271253": "no train stops here: Ivankovtsi [BG]",
+  "13254093644": "no train stops here: Ivankovtsi [BG]",
+  "2256051766": "no train stops here: Kochevo [BG]",
+  "8098401535": "no train stops here: Kochevo [BG]",
+  "8098401536": "no train stops here: Kochevo [BG]",
+  "2321516422": "no train stops here: Krivnya [BG]",
+  "8104609490": "no train stops here: Krivnya [BG]",
+  "12640902764": "no train stops here: Lomets [BG]",
+  "2322391230": "no train stops here: Moryak [BG]",
+  "2323229215": "no train stops here: Nevestino [BG]",
+  "3210539089": "no train stops here: Nevestino [BG]",
+  "13927150313": "no train stops here: Nevestino [BG]",
+  "1858353544": "no train stops here: Rakovski [BG]",
+  "2322379312": "no train stops here: Ravna [BG]",
+  "2328288832": "no train stops here: Sinagovtsi - Gurkovo [BG]",
+  "8063904007": "no train stops here: Sinagovtsi - Gurkovo [BG]",
+  "8462467508": "no train stops here: Slana Bara [BG]",
+  "2329903222": "no train stops here: Stamo Kostov [BG]",
+  "3072107646": "no train stops here: Stamo Kostov [BG]",
+  "9163292858": "no train stops here: Umlyak [BG]",
+  "539444661": "no train stops here: Velino [BG]",
+  "1425996138": "no train stops here: Veljkovo [BG]",
+  "11191228950": "no train stops here: Yagoda [BG]",
+  "2323291568": "no train stops here: Yasenovets [BG]",
+  "3122137749": "no train stops here (closed): Sandweid [CH]",
+  "3246715564": "no train stops here (closed): Sandweid [CH]",
+  "3246715594": "no train stops here (closed): Sandweid [CH]",
+  "12837201056": "no train stops here (closed): Vernier-Meyrin Cargo [CH]",
+  "1044651311": "no train stops here (decommissioned): Le Seignat [CH]",
+  "2836876123": "no train stops here (decommissioned): Ribellasca [CH]",
+  "13927852342": "no train stops here (decommissioned): Ribellasca [CH]",
+  "978348895": "line without passenger trains: Bohunice [CZ]",
+  "303400559": "line without passenger trains: Cetkovice [CZ]",
+  "5282656245": "line without passenger trains: Cetkovice [CZ]",
+  "274863812": "line without passenger trains: Chvalešovice [CZ]",
+  "978349097": "line without passenger trains: Chvalešovice [CZ]",
+  "274773741": "line without passenger trains: Holečkov [CZ]",
+  "5282656251": "line without passenger trains: Knínice u Boskovic [CZ]",
+  "14096127846": "line without passenger trains: Knínice u Boskovic [CZ]",
+  "978349138": "line without passenger trains: Lhota pod Horami [CZ]",
+  "274773696": "line without passenger trains: Libějovice [CZ]",
+  "274773729": "line without passenger trains: Malovice u Netolic [CZ]",
+  "274773844": "line without passenger trains: Netolice [CZ]",
+  "274773795": "line without passenger trains: Netolice zastávka [CZ]",
+  "274863881": "line without passenger trains: Temelín [CZ]",
+  "5673497187": "line without passenger trains: Týn nad Vltavou [CZ]",
+  "978349061": "line without passenger trains: Záboří u Číčenic [CZ]",
+  "978349174": "line without passenger trains: Újezdec u Číčenic [CZ]",
+  "13046723354": "line without passenger trains: Újezdec u Číčenic [CZ]",
+  "303400606": "line without passenger trains: Šebetov [CZ]",
+  "5282656250": "line without passenger trains: Šebetov [CZ]",
+  "324392809": "no train stops here: Bohdašín [CZ]",
+  "340105475": "no train stops here: Bohuslavice nad Úpou [CZ]",
+  "9218764645": "no train stops here: Bošice zastávka [CZ]",
+  "276040974": "no train stops here: Bílá Voda [CZ]",
+  "266096942": "no train stops here: Denětice [CZ]",
+  "324526652": "no train stops here: Dědov [CZ]",
+  "276041079": "no train stops here: Heroltice [CZ]",
+  "2569625902": "no train stops here: Holetice [CZ]",
+  "5677756925": "no train stops here: Kalná Voda [CZ]",
+  "268273745": "no train stops here: Kostelec u Heřmanova Městce [CZ]",
+  "268273699": "no train stops here: Kostelec u Heřmanova Městce-Písník [CZ]",
+  "257929321": "no train stops here: Lidečko [CZ]",
+  "2907887670": "no train stops here: Lidečko [CZ]",
+  "13056590078": "no train stops here: Lidečko [CZ]",
+  "276041023": "no train stops here: Mlýnický Dvůr [CZ]",
+  "208518685": "no train stops here: Stebno [CZ]",
+  "269773704": "no train stops here: Toušice [CZ]",
+  "5677756928": "no train stops here: Trutnov-Poříčí [CZ]",
+  "11613749826": "no train stops here: Trutnov-Poříčí [CZ]",
+  "790333217": "no train stops here: Velká Jesenice [CZ]",
+  "302114148": "no train stops here: Velké Opatovice [CZ]",
+  "5282656244": "no train stops here: Velké Opatovice [CZ]",
+  "344379405": "no train stops here: Vendolí [CZ]",
+  "269773789": "no train stops here: Zásmuky [CZ]",
+  "340093276": "no train stops here: Řešetova Lhota [CZ]",
+  "276041130": "no train stops here: Štíty [CZ]",
+  "1000100880468": "a platform of Radebeul Ost [DE]",
+  "6553012199": "closed, not open yet or no passenger station: Lörrach Autoreisezug Terminal [DE]",
+  "318886306": "closed, not open yet or no passenger station: Thansüß [DE]",
+  "427695429": "closed, not open yet or no passenger station: Thansüß [DE]",
+  "10860366284": "no train stops here (decommissioned): Altenschwand [DE]",
+  "8898730221": "no train stops here (decommissioned): Grafling [DE]",
+  "3175310459": "no train stops here (decommissioned): Mühlhausen (Wern) [DE]",
+  "10826877944": "no train stops here (decommissioned): Parkstein-Hütten [DE]",
+  "1245683210": "no train stops here (decommissioned): Wahnebergen [DE]",
+  "1245683253": "no train stops here (decommissioned): Wahnebergen [DE]",
+  "2971523346": "no train stops here (decommissioned): Wenden-Bechtsbüttel [DE]",
+  "3634151850": "no train stops here (decommissioned): Wenden-Bechtsbüttel [DE]",
+  "10904859508": "no train stops here (decommissioned): Würzburg Rbf [DE]",
+  "9656562838": "no train stops here: Bremen Utbremen [DE]",
+  "9656562839": "no train stops here: Bremen Utbremen [DE]",
+  "14077433832": "no train stops here: Eversberg [DE]",
+  "1398962499": "no train stops here: Herzog Juliushütte [DE]",
+  "2997921595": "no train stops here: Herzog Juliushütte [DE]",
+  "9894833287": "no train stops here: Lubmin Personenbahnhof [DE]",
+  "1851784895": "no train stops here: Lüneburg Nord [DE]",
+  "810748288": "no train stops here: Sassnitz Fährhafen [DE]",
+  "4244821776": "no train stops here: Sassnitz Fährhafen [DE]",
+  "2824462793": "no train stops here: Seebad Lubmin [DE]",
+  "14077433687": "no train stops here: Wennemen [DE]",
+  "1949257668": "no train stops here (decommissioned): Tvis [DK]",
+  "8491516246": "no train stops here (never used): Rødby [DK]",
+  "8511588796": "no train stops here (never used): Rødby [DK]",
+  "8511588797": "no train stops here (never used): Rødby [DK]",
+  "5987802700": "no train stops here: Østeraadalen [DK]",
+  "8172085397": "no train stops here: Østeraadalen [DK]",
+  "8326246961": "no train stops here (closed): Estación de Mercancías Madrid - Abroñigal [ES]",
+  "338888796": "no train stops here (decommissioned 2013): Louredo-Os Valos [ES]",
+  "14174331674": "no train stops here (decommissioned 2013): Louredo-Os Valos [ES]",
+  "7747890740": "no train stops here (decommissioned): Abla y Abrucena [ES]",
+  "1001342433987": "no train stops here (decommissioned): Biurrun Campanas [ES]",
+  "1000692649047": "no train stops here (decommissioned): Carrascal [ES]",
+  "7564287754": "no train stops here (decommissioned): Casariche [ES]",
+  "7564287755": "no train stops here (decommissioned): Casariche [ES]",
+  "4361537723": "no train stops here (decommissioned): Castiello [ES]",
+  "8051540823": "no train stops here (decommissioned): Castiello [ES]",
+  "8698895690": "no train stops here (decommissioned): Cuarte de Huerva [ES]",
+  "1000561189401": "no train stops here (decommissioned): Estació de Santa Madalena de Pulpis [ES]",
+  "1001121044333": "no train stops here (decommissioned): Estación de Las Infantas [ES]",
+  "1000391398900": "no train stops here (decommissioned): Estación de Malvedo [ES]",
+  "1000392944058": "no train stops here (decommissioned): Estación de Sanchidrián [ES]",
+  "7567538144": "no train stops here (decommissioned): Fuente de Piedra [ES]",
+  "1000548172753": "no train stops here (decommissioned): Garinoain [ES]",
+  "7747890775": "no train stops here (decommissioned): Huéneja-Dólar [ES]",
+  "6189880102": "no train stops here (decommissioned): La Fuente de San Esteban-Boadilla [ES]",
+  "10940277281": "no train stops here (decommissioned): La Fuente de San Esteban-Boadilla [ES]",
+  "5342946982": "no train stops here (decommissioned): La Palma - Pozo Estrecho [ES]",
+  "2039722300": "no train stops here (decommissioned): Puente Genil [ES]",
+  "7567538147": "no train stops here (decommissioned): Puente Genil [ES]",
+  "4338272266": "no train stops here (decommissioned): Santa Magdalena de Pulpis [ES]",
+  "7221024121": "no train stops here (decommissioned): Santa Magdalena de Pulpis [ES]",
+  "7221024122": "no train stops here (decommissioned): Santa Magdalena de Pulpis [ES]",
+  "1702273020": "no train stops here (decommissioned): Villar de Chinchilla [ES]",
+  "6329564870": "no train stops here: A Gudiña [ES]",
+  "5254632552": "no train stops here: Alcolea de Córdoba [ES]",
+  "7752653219": "no train stops here: Alcolea de Córdoba [ES]",
+  "1000661288833": "no train stops here: Antiga estació d'Alcossebre [ES]",
+  "1000830421169": "no train stops here: Antigua estación de Las Madrigueras [ES]",
+  "2090086360": "no train stops here: Arrúbal [ES]",
+  "11393157285": "no train stops here: Callosa de Segura-Cox [ES]",
+  "11393157286": "no train stops here: Callosa de Segura-Cox [ES]",
+  "1000491621368": "no train stops here: Callosa de Segura-Cox [ES]",
+  "1000480922932": "no train stops here: Can Mercader [ES]",
+  "7508510461": "no train stops here: Caparroso [ES]",
+  "14072946437": "no train stops here: Chapela [ES]",
+  "2328131198": "no train stops here: Erustes [ES]",
+  "985942118": "no train stops here: Espinosa de Villagonzalo [ES]",
+  "1000157986453": "no train stops here: Estacion de Chinchilla Nueva [ES]",
+  "5342775859": "no train stops here: Gabinete de Circulación Elx Mercaderíes [ES]",
+  "1001093501551": "no train stops here: Gabiria [ES]",
+  "186271022": "no train stops here: La Granja de San Vicente [ES]",
+  "7567538145": "no train stops here: La Roda de Andalucía [ES]",
+  "7567538146": "no train stops here: La Roda de Andalucía [ES]",
+  "14144040822": "no train stops here: La Tenería (2027) [ES]",
+  "259183803": "no train stops here: Les Palmes [ES]",
+  "7221315780": "no train stops here: Les Palmes [ES]",
+  "10729450654": "no train stops here: Les Palmes [ES]",
+  "10729450655": "no train stops here: Les Palmes [ES]",
+  "2090104052": "no train stops here: Lodosa [ES]",
+  "2467417940": "no train stops here: Montabliz [ES]",
+  "7564281361": "no train stops here: Montilla [ES]",
+  "7564281362": "no train stops here: Montilla [ES]",
+  "7564281363": "no train stops here: Montilla [ES]",
+  "7564281364": "no train stops here: Montilla [ES]",
+  "1000553494404": "no train stops here: Monòver [ES]",
+  "2091462887": "no train stops here: Noain-Aeropuerto / Aireportua [ES]",
+  "2775356776": "no train stops here: Ourense-San Francisco [ES]",
+  "13473968936": "no train stops here: Ourense-San Francisco [ES]",
+  "13453190999": "no train stops here: PAET Riu Sec [ES]",
+  "9052542707": "no train stops here: Padrón-Barbanza [ES]",
+  "9052542708": "no train stops here: Padrón-Barbanza [ES]",
+  "1000552368952": "no train stops here: Pozo Cañada [ES]",
+  "2089759574": "no train stops here: Recajo [ES]",
+  "982482763": "no train stops here: Silleda [ES]",
+  "48221055": "no train stops here: Villadangos [ES]",
+  "1000479866826": "a platform of Helsinki station [FI]",
+  "1000008137144": "a platform of Helsinki station [FI]",
+  "4248989440": "no train stops here: Pasila autojuna-asema [FI]",
+  "14407586996": "a closed line's old station: Cosne [FR]",
+  "1000508788115": "no train stops here (decommissioned 1990): Gare de Lamativie [FR]",
+  "555157947": "no train stops here (decommissioned 2000): Hanvec [FR]",
+  "4327750939": "no train stops here (decommissioned 2000): Hanvec [FR]",
+  "1057034487": "no train stops here (decommissioned 2011): Brion-près-Thouet [FR]",
+  "3468359393": "no train stops here (decommissioned 2011): La Gauterie [FR]",
+  "1001191674640": "no train stops here (decommissioned 2013): Blesme - Haussignémont [FR]",
+  "261165042": "no train stops here (decommissioned 2015): Hunspach [FR]",
+  "2135199255": "no train stops here (decommissioned 2017): Berre [FR]",
+  "2449862987": "no train stops here (decommissioned 2017): Berre [FR]",
+  "9861996669": "no train stops here (decommissioned 2017): Berre [FR]",
+  "3470363393": "no train stops here (decommissioned 2018): Bourth [FR]",
+  "2501389625": "no train stops here (decommissioned 2018): Rai-Aube [FR]",
+  "1604874860": "no train stops here (decommissioned 2018): Saint-Germain - Saint-Rémy [FR]",
+  "3470364093": "no train stops here (decommissioned 2018): Tillières [FR]",
+  "715499838": "no train stops here (decommissioned 2019): Le Merlerault [FR]",
+  "2409011314": "no train stops here (decommissioned 2019): Le Merlerault [FR]",
+  "12334928884": "no train stops here (decommissioned 2019): Sillery [FR]",
+  "4225160996": "no train stops here (decommissioned 2023): Crissé [FR]",
+  "2742270532": "no train stops here (decommissioned 2023): Louverné [FR]",
+  "4226893120": "no train stops here (decommissioned 2023): Louverné [FR]",
+  "4336905209": "no train stops here (decommissioned 2023): Louverné [FR]",
+  "8330279696": "no train stops here (decommissioned 2023): Rouessé-Vassé [FR]",
+  "1000226306296": "no train stops here (decommissioned): Carantilly [FR]",
+  "6121183551": "no train stops here (decommissioned): Fenouillet-Saint-Alban [FR]",
+  "2075996228": "no train stops here (decommissioned): Glos-Montfort [FR]",
+  "2077764933": "no train stops here (decommissioned): Glos-Montfort [FR]",
+  "1099955932": "no train stops here (decommissioned): Labarthe-Inard [FR]",
+  "4163343101": "no train stops here (decommissioned): Labarthe-Inard [FR]",
+  "8519453918": "no train stops here (decommissioned): Labarthe-Inard [FR]",
+  "712596842": "no train stops here (decommissioned): Lestelle [FR]",
+  "4163285103": "no train stops here (decommissioned): Lestelle [FR]",
+  "8519453919": "no train stops here (decommissioned): Lestelle [FR]",
+  "254351592": "no train stops here (decommissioned): Liart [FR]",
+  "3079057544": "no train stops here (decommissioned): Liart [FR]",
+  "3872622187": "no train stops here (decommissioned): Liart [FR]",
+  "4290857010": "no train stops here (decommissioned): Liart [FR]",
+  "4347679845": "no train stops here (decommissioned): Saint-Didier-sur-Arroux [FR]",
+  "4347679849": "no train stops here (decommissioned): Saint-Didier-sur-Arroux [FR]",
+  "1000464508387": "no train stops here (decommissioned): Saint-Pierre-du-Vauvray [FR]",
+  "13074156497": "no train stops here (decommissioned): Trémentines [FR]",
+  "393874164": "no train stops here (decommissioned): Virville-Manneville [FR]",
+  "4076822991": "no train stops here (decommissioned): Virville-Manneville [FR]",
+  "6269679530": "no train stops here (decommissioned): Virville-Manneville [FR]",
+  "1954826502": "no train stops here: Argy [FR]",
+  "637671490": "no train stops here: Beaucroissant [FR]",
+  "2343566247": "no train stops here: Beaucroissant [FR]",
+  "3074082004": "no train stops here: Beaucroissant [FR]",
+  "2429421464": "no train stops here: Garchizy [FR]",
+  "9400272034": "no train stops here: Garchizy [FR]",
+  "9400272035": "no train stops here: Garchizy [FR]",
+  "1001544567915": "no train stops here: Hall des voyageurs [FR]",
+  "1001178165467": "no train stops here: Halte de Mirandol [FR]",
+  "1001178165466": "no train stops here: Halte des courtils [FR]",
+  "1960034853": "no train stops here: Heugnes [FR]",
+  "14162656763": "no train stops here: La Foulquetière [FR]",
+  "246653499": "no train stops here: La Marche [FR]",
+  "4339483978": "no train stops here: La Marche [FR]",
+  "8334210858": "no train stops here: La Marche [FR]",
+  "1057034847": "no train stops here: Luché - Touarsais - Sainte-Gemme [FR]",
+  "1109453595": "no train stops here: Ossun [FR]",
+  "2543228910": "no train stops here: Ossun [FR]",
+  "8519451216": "no train stops here: Ossun [FR]",
+  "9169944992": "no train stops here: Pointe de Grave [FR]",
+  "13340851046": "no train stops here: Pointe de Grave [FR]",
+  "6581607474": "no train stops here: Terminal 2E - Portes K [FR]",
+  "1531934480": "no train stops here: Vraincourt [FR]",
+  "2416226291": "no train stops here: Vraincourt [FR]",
+  "10771309458": "no train stops here: Vraincourt [FR]",
+  "1041358793": "no train stops here: Écueillé [FR]",
+  "5940260651": "no train stops here (decommissioned): Darley Dale [GB]",
+  "11575779303": "no train stops here (decommissioned): Darley Dale [GB]",
+  "11575779304": "no train stops here (decommissioned): Darley Dale [GB]",
+  "29647307": "no train stops here (decommissioned): Groombridge [GB]",
+  "939099925": "no train stops here (decommissioned): Rowsley South [GB]",
+  "7354611861": "no train stops here (decommissioned): Rowsley South [GB]",
+  "12827447742": "no train stops here: 1861 Shed Platform [GB]",
+  "13243463190": "no train stops here: Erskine Halt [GB]",
+  "13113036938": "no train stops here: Haughhouse Halt [GB]",
+  "5177806338": "no train stops here: Matlock Riverside [GB]",
+  "3859688699": "no train stops here: Oxford Road [GB]",
+  "4933196813": "no train stops here: Polegate Oaks [GB]",
+  "7815576089": "no train stops here: Shildon Museum Platform [GB]",
+  "246491694": "no train stops here: Totnes Riverside [GB]",
+  "6935875234": "no train stops here: Woodside Halt [GB]",
+  "1115889409": "no train stops here: Solin Širina [HR]",
+  "12207491610": "no train stops here: Sveti Kajo [HR]",
+  "8925624383": "Táska forgalmi kitérő: a passing place, no stop [HU]",
+  "503723504": "line without passenger trains: Berekfürdő [HU]",
+  "10177815247": "line without passenger trains: Berekfürdő [HU]",
+  "497138625": "line without passenger trains: Csenger [HU]",
+  "1260955784": "line without passenger trains: Győrtelek [HU]",
+  "1260955751": "line without passenger trains: Győrtelek alsó [HU]",
+  "11112174014": "line without passenger trains: Karcag-Ipartelep [HU]",
+  "1065129983": "line without passenger trains: Karcag-Vásártér [HU]",
+  "13336796571": "line without passenger trains: Karcag-Vásártér [HU]",
+  "1212434688": "line without passenger trains: Kunmadaras [HU]",
+  "1260955709": "line without passenger trains: Porcsalma-Tyukod [HU]",
+  "2972302401": "line without passenger trains: Pusztakettős [HU]",
+  "10225137883": "line without passenger trains: Pusztakettős [HU]",
+  "1952176529": "line without passenger trains: Tiszafüred-Gyártelep [HU]",
+  "9448488925": "line without passenger trains: Tiszafüred-Gyártelep [HU]",
+  "1212435057": "line without passenger trains: Tiszaszentimre [HU]",
+  "1212434201": "line without passenger trains: Tiszaszőlős [HU]",
+  "1260955738": "line without passenger trains: Ököritófülpös [HU]",
+  "6382044532": "no train stops here (decommissioned): Chľaba zastávka [HU]",
+  "6382044533": "no train stops here (decommissioned): Chľaba zastávka [HU]",
+  "12712878325": "no train stops here (decommissioned): Chľaba zastávka [HU]",
+  "1257864998": "no train stops here: Abaújkér [HU]",
+  "1065129679": "no train stops here: Attala [HU]",
+  "1065130840": "no train stops here: Baté [HU]",
+  "92752325": "no train stops here: Becehegy [HU]",
+  "14152288804": "no train stops here: Becehegy [HU]",
+  "1065130005": "no train stops here: Belezna [HU]",
+  "337738774": "no train stops here: Berekhát [HU]",
+  "3912853755": "no train stops here: Berente [HU]",
+  "10968027734": "no train stops here: Berente-Rendező [HU]",
+  "25925540": "no train stops here: Bodolyabér [HU]",
+  "1065130536": "no train stops here: Bogárzó [HU]",
+  "1257865061": "no train stops here: Boldogkőváralja [HU]",
+  "1913185902": "no train stops here: Bušince [HU]",
+  "1065129960": "no train stops here: Bánhalma-Halastó [HU]",
+  "10223953766": "no train stops here: Bánhalma-Halastó [HU]",
+  "410909651": "no train stops here: Bölcske [HU]",
+  "1065130718": "no train stops here: Ceglédi szállások [HU]",
+  "3629949217": "no train stops here: Center [HU]",
+  "268215869": "no train stops here: Center alsó [HU]",
+  "1065129623": "no train stops here: Csoma-Szabadi [HU]",
+  "1065129926": "no train stops here: Csugar [HU]",
+  "5599736000": "no train stops here: Csugar [HU]",
+  "4188974134": "no train stops here: Császárszállás [HU]",
+  "9481428078": "no train stops here: Csépa [HU]",
+  "13338115493": "no train stops here: Csépa [HU]",
+  "410909455": "no train stops here: Dunaföldvár [HU]",
+  "410909773": "no train stops here: Dunakömlőd [HU]",
+  "801053660": "no train stops here: Dunaújváros külső [HU]",
+  "10223546804": "no train stops here: Dunaújváros külső [HU]",
+  "9481638129": "no train stops here: Eger Téglagyár [HU]",
+  "410909357": "no train stops here: Előszállás [HU]",
+  "8437526247": "no train stops here: Fehérvárcsurgó [HU]",
+  "1065129527": "no train stops here: Fityeház [HU]",
+  "1257865052": "no train stops here: Fony [HU]",
+  "1065129572": "no train stops here: Gyömöre [HU]",
+  "13992816207": "no train stops here: Gyömöre [HU]",
+  "8499896811": "no train stops here: Győrszemere [HU]",
+  "13992816205": "no train stops here: Győrszemere [HU]",
+  "13992816206": "no train stops here: Győrszemere [HU]",
+  "1257865070": "no train stops here: Gönc [HU]",
+  "1257865049": "no train stops here: Göncruszka [HU]",
+  "71481263": "no train stops here: Hajmáskér-Újtelep [HU]",
+  "9508197125": "no train stops here: Halipuszta [HU]",
+  "93800920": "no train stops here: Hanság-Nagyerdő [HU]",
+  "1257865017": "no train stops here: Hejce-Vilmány [HU]",
+  "576265963": "no train stops here: Hugyag [HU]",
+  "7281105660": "no train stops here: Hugyag [HU]",
+  "342860139": "no train stops here: Kakasszék [HU]",
+  "1065129391": "no train stops here: Kaposhomok [HU]",
+  "2825009908": "no train stops here: Kapospula [HU]",
+  "1065130049": "no train stops here: Kismindszenti út [HU]",
+  "3602868818": "no train stops here: Kisnémedi [HU]",
+  "8373790224": "no train stops here: Kisrárós [HU]",
+  "1065130009": "no train stops here: Kistőke [HU]",
+  "1065130381": "no train stops here: Kolontár [HU]",
+  "1257865064": "no train stops here: Korlát-Vizsoly [HU]",
+  "467080035": "no train stops here: Kádárta [HU]",
+  "2508608604": "no train stops here: Lenti-Gyöngyvirág utca [HU]",
+  "73838860": "no train stops here: Lesencetomaj [HU]",
+  "576266387": "no train stops here: Litke [HU]",
+  "7281105663": "no train stops here: Litke [HU]",
+  "8373790251": "no train stops here: Litke [HU]",
+  "576266093": "no train stops here: Ludányhalászi [HU]",
+  "7281105661": "no train stops here: Ludányhalászi [HU]",
+  "8364795167": "no train stops here: Ludányhalászi [HU]",
+  "9480929156": "no train stops here: Miskolc-Repülőtér [HU]",
+  "619723827": "no train stops here: Moha [HU]",
+  "619723825": "no train stops here: Moha-Rakodó [HU]",
+  "4223413356": "no train stops here: Mátravidéki Erőmű [HU]",
+  "4223413357": "no train stops here: Mátravidéki Erőmű [HU]",
+  "4223413363": "no train stops here: Mátravidéki Erőmű [HU]",
+  "1065129356": "no train stops here: Mátéházapuszta [HU]",
+  "9849963679": "no train stops here: Mátéházapuszta [HU]",
+  "409634206": "no train stops here: Mórágy-Alsónána [HU]",
+  "1065130307": "no train stops here: Nagycsécs [HU]",
+  "10224033973": "no train stops here: Nagycsécs [HU]",
+  "14140757406": "no train stops here: Nagycsécs [HU]",
+  "94290654": "no train stops here: Nagykapornak [HU]",
+  "8399367686": "no train stops here: Nagymacs [HU]",
+  "94730742": "no train stops here: Nagypeterd [HU]",
+  "14188637649": "no train stops here: Nagypeterd [HU]",
+  "467097189": "no train stops here: Nagyrécse [HU]",
+  "3159360767": "no train stops here: Nyíregyháza-Északi kitérő [HU]",
+  "73838717": "no train stops here: Nyírlak [HU]",
+  "576266210": "no train stops here: Nógrádszakál [HU]",
+  "6587532407": "no train stops here: Nógrádszakál [HU]",
+  "8355400406": "no train stops here: Nógrádszakál [HU]",
+  "7687930285": "no train stops here: Paks [HU]",
+  "10302797979": "no train stops here: Paks-Dunapart [HU]",
+  "94743614": "no train stops here: Porrogszentkirály [HU]",
+  "11282216048": "no train stops here: Pázmáneum [HU]",
+  "13913199211": "no train stops here: Pázmáneum [HU]",
+  "2048535484": "no train stops here: Ráróspuszta [HU]",
+  "7281105662": "no train stops here: Ráróspuszta [HU]",
+  "8369190251": "no train stops here: Ráróspuszta [HU]",
+  "1065130479": "no train stops here: Sajónémeti [HU]",
+  "1212434713": "no train stops here: Sajószentpéter-Piactér [HU]",
+  "4256318208": "no train stops here: Szabadkígyós [HU]",
+  "1212434941": "no train stops here: Szelevény [HU]",
+  "1065129364": "no train stops here: Szentgál [HU]",
+  "10578407347": "no train stops here: Szentkozma [HU]",
+  "6414519792": "no train stops here: Szécsény [HU]",
+  "8353555761": "no train stops here: Szécsény [HU]",
+  "8353555770": "no train stops here: Szécsény [HU]",
+  "338959269": "no train stops here: Sáferkút [HU]",
+  "10177712080": "no train stops here: Sáferkút [HU]",
+  "71480953": "no train stops here: Sárpentele [HU]",
+  "9629540519": "no train stops here: Sárpentele [HU]",
+  "445817987": "no train stops here: Sárpilis-Várdomb [HU]",
+  "467080026": "no train stops here: Sárszentmihály [HU]",
+  "467097187": "no train stops here: Sávoly [HU]",
+  "1066558282": "no train stops here: Tardosi Kőbányák [HU]",
+  "9819657206": "no train stops here: Tardosi Kőbányák [HU]",
+  "1065129977": "no train stops here: Taszár [HU]",
+  "1212434327": "no train stops here: Tiszasas [HU]",
+  "1065129380": "no train stops here: Tiszaug [HU]",
+  "411400141": "no train stops here: Tiszaug-Tiszahídfő [HU]",
+  "1065130020": "no train stops here: Tisztavíz [HU]",
+  "10236411416": "no train stops here: Ziliz [HU]",
+  "269708984": "no train stops here: Zsujta [HU]",
+  "10236114219": "no train stops here: Ágfalva [HU]",
+  "575887929": "no train stops here: Égerláp [HU]",
+  "1065130166": "no train stops here: Ócsai szőlők [HU]",
+  "576265929": "no train stops here: Őrhalom [HU]",
+  "7281105659": "no train stops here: Őrhalom [HU]",
+  "11828181188": "Jolarpettai Junction mapped twice, as \"Railway Station\" [IN]",
+  "11150049345": "a level crossing (ST Fatak) [IN]",
+  "14270348902": "closed, not open yet or no passenger station: Sircilla [IN]",
+  "2304880634": "closed, not open yet or no passenger station: Binario 1 tronco Sud [IT]",
+  "1279759981": "closed, not open yet or no passenger station: Cosenza Campanella [IT]",
+  "10248885249": "no train stops here (being built): Palermo Papireto [IT]",
+  "10555402943": "no train stops here (being built): Palermo Papireto [IT]",
+  "7821114755": "no train stops here (closed): Guardiaregia [IT]",
+  "1619249491": "no train stops here (decommissioned): Roma Casilina [IT]",
+  "376298380": "no train stops here (not in operation): P.M. Settimo-Tavagnasco [IT]",
+  "2363324103": "no train stops here (not in operation): Siena Zona Industriale [IT]",
+  "11017417543": "no train stops here (not in operation): Siena Zona Industriale [IT]",
+  "728669927": "no train stops here (not in operation): Valdibrana [IT]",
+  "1775033881": "no train stops here: Bari Parco Nord [IT]",
+  "376298932": "no train stops here: Cantalupo [IT]",
+  "3028174907": "no train stops here: Ceriano Laghetto Parco delle Groane [IT]",
+  "3306286954": "no train stops here: Ceriano Laghetto Parco delle Groane [IT]",
+  "7791956212": "no train stops here: Ceriano Laghetto Parco delle Groane [IT]",
+  "1000240775684": "no train stops here: Ex stazione di Campochiaro [IT]",
+  "2490889503": "no train stops here: Faè-Fortogna [IT]",
+  "6817158883": "no train stops here: Faè-Fortogna [IT]",
+  "10103109715": "no train stops here: Lercara Diramazione [IT]",
+  "10103109716": "no train stops here: Lercara Diramazione [IT]",
+  "1898580156": "no train stops here: P.M. Chambave [IT]",
+  "904481035": "no train stops here: Ponzana [IT]",
+  "9198462022": "Chūō Shinkansen, not open: Gifu Prefecture [JP]",
+  "1000668462611": "a footbridge: Kakegawa [JP]",
+  "11542331390": "closed, not open yet or no passenger station: Hakubutsukanchuo [JP]",
+  "264239387": "no train stops here (abandoned 2023): Hiratsuto [JP]",
+  "1001126426715": "no train stops here (being built): Ono Ura [JP]",
+  "265913448": "no train stops here (not in operation): Masaki [JP]",
+  "265909633": "no train stops here (not in operation): Naraguchi [JP]",
+  "265909635": "no train stops here (not in operation): Nishihitoyoshi [JP]",
+  "265908658": "no train stops here (not in operation): Okoba [JP]",
+  "265909639": "no train stops here (not in operation): Watari [JP]",
+  "265915961": "no train stops here (not in operation): Yatake [JP]",
+  "9198419007": "no train stops here (proposed): Nagano Prefecture [JP]",
+  "12985575683": "no train stops here: Datian [JP]",
+  "2754278066": "no train stops here: Deyama [JP]",
+  "3646980540": "no train stops here: Deyama [JP]",
+  "8076220034": "no train stops here: Deyama [JP]",
+  "11542331391": "no train stops here: Hakubutsukankita [JP]",
+  "13469758867": "no train stops here: Hiranogawa [JP]",
+  "2754278058": "no train stops here: Kami-Ohiradai [JP]",
+  "7879922424": "no train stops here: Kami-Ohiradai [JP]",
+  "8076213403": "no train stops here: Kami-Ohiradai [JP]",
+  "13469758868": "no train stops here: Kami-memuro [JP]",
+  "264204213": "no train stops here: Sennindai [JP]",
+  "2936989929": "no train stops here: Sennindai [JP]",
+  "8079360658": "no train stops here: Sennindai [JP]",
+  "12985575684": "no train stops here: Shimoda [JP]",
+  "3896887791": "a numbered passing loop, no passenger station: Разъезд №148 [KG]",
+  "7933863141": "closed, not open yet or no passenger station: Hagik [KR]",
+  "7933863142": "closed, not open yet or no passenger station: Hagik [KR]",
+  "7933863143": "closed, not open yet or no passenger station: Hagik [KR]",
+  "1001195319980": "closed, not open yet or no passenger station: Heukseongni [KR]",
+  "14289193567": "closed, not open yet or no passenger station: Jusan [KR]",
+  "12192769459": "closed, not open yet or no passenger station: Naepo [KR]",
+  "10035188180": "closed, not open yet or no passenger station: Ojeong [KR]",
+  "1001207701664": "Kyzyltan mapped twice [KZ]",
+  "7112939665": "a numbered passing loop, no passenger station: 697 км пост [KZ]",
+  "2402191437": "a numbered passing loop, no passenger station: Raz'ezd No 30 [KZ]",
+  "2401153286": "a numbered passing loop, no passenger station: Razezd No 27 [KZ]",
+  "3798774849": "a numbered passing loop, no passenger station: ЖД разъезд №9 [KZ]",
+  "2629462970": "a numbered passing loop, no passenger station: Обгонный пункт 112 км [KZ]",
+  "3821180613": "a numbered passing loop, no passenger station: Обгонный пункт №75 [KZ]",
+  "3839504286": "a numbered passing loop, no passenger station: Обгонный пункт №80 [KZ]",
+  "3839507625": "a numbered passing loop, no passenger station: Обгонный пункт №86 [KZ]",
+  "4297279715": "a numbered passing loop, no passenger station: Разъезд 42 [KZ]",
+  "13804319901": "a numbered passing loop, no passenger station: Разъезд 42 [KZ]",
+  "13804319902": "a numbered passing loop, no passenger station: Разъезд 42 [KZ]",
+  "3016356001": "a numbered passing loop, no passenger station: Разъезд № 12-Г [KZ]",
+  "4036867230": "a numbered passing loop, no passenger station: Разъезд № 12-Г [KZ]",
+  "3805455712": "a numbered passing loop, no passenger station: Разъезд № 17 [KZ]",
+  "7081966486": "a numbered passing loop, no passenger station: Разъезд № 19 [KZ]",
+  "2402414981": "a numbered passing loop, no passenger station: Разъезд № 22 [KZ]",
+  "3788135867": "a numbered passing loop, no passenger station: Разъезд №14 [KZ]",
+  "3844305462": "a numbered passing loop, no passenger station: Разъезд №312 [KZ]",
+  "3785196920": "a numbered passing loop, no passenger station: Разъезд №38 [KZ]",
+  "3784996817": "a numbered passing loop, no passenger station: Разъезд №463 [KZ]",
+  "3785005866": "a numbered passing loop, no passenger station: Разъезд №464 [KZ]",
+  "3757049101": "a numbered passing loop, no passenger station: разъезд 87 [KZ]",
+  "2406513186": "a numbered passing loop, no passenger station: разъезд № 15 [KZ]",
+  "3839488238": "a numbered passing loop, no passenger station: разъезд №1 [KZ]",
+  "3798772880": "a numbered passing loop, no passenger station: разъезд №16 [KZ]",
+  "2713538325": "a numbered passing loop, no passenger station: разъезд №60 [KZ]",
+  "2795798707": "a numbered passing loop, no passenger station: рзд. 142 км [KZ]",
+  "2797591360": "a numbered passing loop, no passenger station: рзд. №12 [KZ]",
+  "2797591052": "a numbered passing loop, no passenger station: рзд. №15 [KZ]",
+  "4041813397": "a numbered passing loop, no passenger station: рзд. №15 [KZ]",
+  "3804136098": "a numbered passing loop, no passenger station: рзд. №157 [KZ]",
+  "3784701365": "a numbered passing loop, no passenger station: рзд. №16 [KZ]",
+  "8983179644": "a numbered passing loop, no passenger station: рзд. №33 [KZ]",
+  "3802524483": "a numbered passing loop, no passenger station: рзд. №4 [KZ]",
+  "3785008716": "a numbered passing loop, no passenger station: рзд. №461 [KZ]",
+  "2789985942": "a numbered passing loop, no passenger station: рзд. №465 [KZ]",
+  "2789197880": "a numbered passing loop, no passenger station: рзд. №467 [KZ]",
+  "2789197940": "a numbered passing loop, no passenger station: рзд. №468 [KZ]",
+  "3784806775": "a numbered passing loop, no passenger station: рзд. №469 [KZ]",
+  "3784799275": "a numbered passing loop, no passenger station: рзд. №472 [KZ]",
+  "534088716": "a numbered passing loop, no passenger station: рзд. №6 [KZ]",
+  "3804144194": "a numbered passing loop, no passenger station: рзд. №60 [KZ]",
+  "3798776018": "a numbered passing loop, no passenger station: рзд. №7 [KZ]",
+  "7088031758": "a numbered passing loop, no passenger station: № 1 [KZ]",
+  "7112738493": "a numbered passing loop, no passenger station: № 10 [KZ]",
+  "7086730061": "a numbered passing loop, no passenger station: № 13 [KZ]",
+  "7085837606": "a numbered passing loop, no passenger station: № 162 [KZ]",
+  "7085794462": "a numbered passing loop, no passenger station: № 192 бп [KZ]",
+  "7088050109": "a numbered passing loop, no passenger station: № 2 [KZ]",
+  "7085948329": "a numbered passing loop, no passenger station: № 21 [KZ]",
+  "7084612728": "a numbered passing loop, no passenger station: № 21 [KZ]",
+  "7080021604": "a numbered passing loop, no passenger station: № 21 [KZ]",
+  "7084527407": "a numbered passing loop, no passenger station: № 24 [KZ]",
+  "2714060728": "a numbered passing loop, no passenger station: № 26 темір жол айрығы [KZ]",
+  "7088135406": "a numbered passing loop, no passenger station: № 3 [KZ]",
+  "7080019048": "a numbered passing loop, no passenger station: № 30 [KZ]",
+  "7111380459": "a numbered passing loop, no passenger station: № 305 [KZ]",
+  "7085739612": "a numbered passing loop, no passenger station: № 307 [KZ]",
+  "7085755671": "a numbered passing loop, no passenger station: № 307 [KZ]",
+  "7111215119": "a numbered passing loop, no passenger station: № 31 [KZ]",
+  "7085837204": "a numbered passing loop, no passenger station: № 310 [KZ]",
+  "7085821132": "a numbered passing loop, no passenger station: № 311 [KZ]",
+  "2783607570": "a numbered passing loop, no passenger station: № 315 [KZ]",
+  "7080018354": "a numbered passing loop, no passenger station: № 32 [KZ]",
+  "3785198019": "a numbered passing loop, no passenger station: № 36-темір жол айрығы [KZ]",
+  "3797972129": "a numbered passing loop, no passenger station: № 4 [KZ]",
+  "7084525563": "a numbered passing loop, no passenger station: № 43 [KZ]",
+  "7084528168": "a numbered passing loop, no passenger station: № 45 [KZ]",
+  "2401441504": "a numbered passing loop, no passenger station: № 47-темір жол айрығы [KZ]",
+  "7086722843": "a numbered passing loop, no passenger station: № 5 [KZ]",
+  "7083691182": "a numbered passing loop, no passenger station: № 51 [KZ]",
+  "7070314453": "a numbered passing loop, no passenger station: № 6 темір жол айрығы [KZ]",
+  "7069557345": "a numbered passing loop, no passenger station: № 64 [KZ]",
+  "7069535834": "a numbered passing loop, no passenger station: № 65 [KZ]",
+  "7081817842": "a numbered passing loop, no passenger station: № 70 [KZ]",
+  "7086747541": "a numbered passing loop, no passenger station: № 8 [KZ]",
+  "2614550375": "a numbered passing loop, no passenger station: № 9 темір жол айрығы [KZ]",
+  "4064729698": "a numbered passing loop, no passenger station: №1-темір жол айрығы [KZ]",
+  "7069392424": "a numbered passing loop, no passenger station: №107-А [KZ]",
+  "7069407978": "a numbered passing loop, no passenger station: №11-темір жол айрығы [KZ]",
+  "3788742150": "a numbered passing loop, no passenger station: №115 басып озу пункті [KZ]",
+  "7418937994": "a numbered passing loop, no passenger station: №16 жол айрығы [KZ]",
+  "3788144774": "a numbered passing loop, no passenger station: №18 темір жол айрығы [KZ]",
+  "4064729712": "a numbered passing loop, no passenger station: №189-темір жол айрығы [KZ]",
+  "2628530255": "a numbered passing loop, no passenger station: №20-темір жол айрығы [KZ]",
+  "7085896599": "a numbered passing loop, no passenger station: №22-темір жол айрығы [KZ]",
+  "3802527777": "a numbered passing loop, no passenger station: №3-темір жол айрығы [KZ]",
+  "3792621586": "a numbered passing loop, no passenger station: №33 темір жол айрығы [KZ]",
+  "3804121887": "a numbered passing loop, no passenger station: №33-темір жол айрығы [KZ]",
+  "534097287": "a numbered passing loop, no passenger station: №41-темір жол айрығы [KZ]",
+  "7084508165": "a numbered passing loop, no passenger station: №43-темір жол айрығы [KZ]",
+  "4064729711": "a numbered passing loop, no passenger station: №460 темір жол төсемі [KZ]",
+  "2300867314": "a numbered passing loop, no passenger station: №87-темір жол айрығы \"Алтықұдық\" [KZ]",
+  "8973984445": "a numbered passing loop, no passenger station: №87-темір жол айрығы \"Алтықұдық\" [KZ]",
+  "7069214468": "a numbered passing loop, no passenger station: №91-темір жол айрығы [KZ]",
+  "7069203270": "a numbered passing loop, no passenger station: №92-темір жол айрығы [KZ]",
+  "2389957515": "a numbered passing loop, no passenger station: №99-темір жол айрығы [KZ]",
+  "8570395076": "line without passenger trains (decommissioned): Jonaitiškiai [LT]",
+  "2225646507": "line without passenger trains: Tauragė [LT]",
+  "8570348681": "line without passenger trains: Tytuvėnai [LT]",
+  "8570339670": "line without passenger trains: Viduklė [LT]",
+  "3161755455": "no train stops here (decommissioned 2003): Radžiūnai [LT]",
+  "8581743982": "no train stops here (decommissioned 2013): Lukšiai [LT]",
+  "2876015750": "no train stops here: Bajorai [LT]",
+  "6638679732": "no train stops here: Bajorai [LT]",
+  "1584569152": "no train stops here: Bygailiai [LT]",
+  "3805448718": "no train stops here: Dotnuva [LT]",
+  "7609835587": "no train stops here: Dotnuva [LT]",
+  "4131315933": "no train stops here: Gimbogala [LT]",
+  "1562292763": "no train stops here: Gudžiūnai [LT]",
+  "3161775435": "no train stops here: Kalotė [LT]",
+  "7610194515": "no train stops here: Kalotė [LT]",
+  "7610194516": "no train stops here: Kalotė [LT]",
+  "3161755148": "no train stops here: Karsakiškis [LT]",
+  "1716521852": "no train stops here: Pagiriai [LT]",
+  "301943955": "no train stops here: Sausiai [LT]",
+  "1728856869": "no train stops here: Tindžiuliai [LT]",
+  "1659033632": "no train stops here: Zokniai [LT]",
+  "298335144": "no train stops here: Žeimiai [LT]",
+  "1497220017": "no train stops here (closed): Daudzeva [LV]",
+  "573215794": "no train stops here (closed): Daugava [LV]",
+  "60679281": "no train stops here (closed): Kandava [LV]",
+  "1386389199": "no train stops here (closed): Menta [LV]",
+  "11016167528": "no train stops here (closed): Naujene [LV]",
+  "60679285": "no train stops here (closed): Sabile [LV]",
+  "1386389051": "no train stops here (closed): Sece [LV]",
+  "1497353160": "no train stops here (closed): Sēlpils [LV]",
+  "9087715792": "no train stops here (closed): Ventspils II [LV]",
+  "7804438008": "no train stops here (decommissioned): Brenguļi [LV]",
+  "7804350256": "no train stops here (decommissioned): Bāle [LV]",
+  "428937629": "no train stops here (decommissioned): Džūkste [LV]",
+  "443688930": "no train stops here (decommissioned): Garoza [LV]",
+  "59834456": "no train stops here (decommissioned): Glūda [LV]",
+  "443688901": "no train stops here (decommissioned): Iecava [LV]",
+  "1427507098": "no train stops here (decommissioned): Lāčplēsis [LV]",
+  "61846939": "no train stops here (decommissioned): Līvbērze [LV]",
+  "443688911": "no train stops here (decommissioned): Misa [LV]",
+  "60679278": "no train stops here (decommissioned): Pūre [LV]",
+  "7804438004": "no train stops here (decommissioned): Saule [LV]",
+  "1427507094": "no train stops here (decommissioned): Taurkalne [LV]",
+  "60679362": "no train stops here (decommissioned): Ugāle [LV]",
+  "60679336": "no train stops here (decommissioned): Usma [LV]",
+  "1427507162": "no train stops here (decommissioned): Vecumnieki [LV]",
+  "7623760243": "no train stops here: Elkšķene [LV]",
+  "194292068": "no train stops here: Indra [LV]",
+  "60679295": "no train stops here: Līči [LV]",
+  "5783720034": "no train stops here: Spāre [LV]",
+  "60679289": "no train stops here: Stende [LV]",
+  "9087748531": "no train stops here: Zvāre [LV]",
+  "2901483962": "no train stops here (closed 2006): Sandermosen [NO]",
+  "36425444": "no train stops here (closed 2012): Monsrud [NO]",
+  "2897582427": "no train stops here (closed 2012): Monsrud [NO]",
+  "5709339834": "no train stops here (closed): Aspedammen [NO]",
+  "2742861169": "no train stops here (closed): Asper [NO]",
+  "2811386274": "no train stops here (closed): Bekkelaget [NO]",
+  "2966426891": "no train stops here (closed): Berg [NO]",
+  "5594658995": "no train stops here (closed): Bergheim [NO]",
+  "5594658996": "no train stops here (closed): Bergheim [NO]",
+  "5596700100": "no train stops here (closed): Bergseng [NO]",
+  "5596700291": "no train stops here (closed): Bergseng [NO]",
+  "2752527069": "no train stops here (closed): Bergsvika [NO]",
+  "2773190859": "no train stops here (closed): Bergsvika [NO]",
+  "5594217619": "no train stops here (closed): Bjørkevoll [NO]",
+  "4800703040": "no train stops here (closed): Brennhaug [NO]",
+  "4800703043": "no train stops here (closed): Brennhaug [NO]",
+  "297983274": "no train stops here (closed): Brøttum [NO]",
+  "5596700066": "no train stops here (closed): Brøttum [NO]",
+  "5594450657": "no train stops here (closed): Dalane [NO]",
+  "5594450658": "no train stops here (closed): Dalane [NO]",
+  "5594450672": "no train stops here (closed): Dalane [NO]",
+  "31376071": "no train stops here (closed): Daler [NO]",
+  "1336437223": "no train stops here (closed): Dilling [NO]",
+  "5709159949": "no train stops here (closed): Disenå [NO]",
+  "4800645497": "no train stops here (closed): Drivstua [NO]",
+  "5596700297": "no train stops here (closed): Drivstua [NO]",
+  "2756896859": "no train stops here (closed): Espa [NO]",
+  "2756896861": "no train stops here (closed): Espa [NO]",
+  "915581572": "no train stops here (closed): Fagerhaug [NO]",
+  "5596700284": "no train stops here (closed): Fagerhaug [NO]",
+  "5594658994": "no train stops here (closed): Fagernut [NO]",
+  "5594662241": "no train stops here (closed): Fagernut [NO]",
+  "5594450709": "no train stops here (closed): Fidjetun [NO]",
+  "5596700234": "no train stops here (closed): Fokstua [NO]",
+  "5596700293": "no train stops here (closed): Fokstua [NO]",
+  "4556482033": "no train stops here (closed): Fron [NO]",
+  "4801012849": "no train stops here (closed): Fron [NO]",
+  "31375286": "no train stops here (closed): Geithus [NO]",
+  "5594659010": "no train stops here (closed): Gulsvik [NO]",
+  "5594662244": "no train stops here (closed): Gulsvik [NO]",
+  "3122567926": "no train stops here (closed): Gvarv [NO]",
+  "3122567931": "no train stops here (closed): Gvarv [NO]",
+  "5709339839": "no train stops here (closed): Haug [NO]",
+  "3269232610": "no train stops here (closed): Helldalsmo [NO]",
+  "5594451722": "no train stops here (closed): Helldalsmo [NO]",
+  "5594217597": "no train stops here (closed): Helleland [NO]",
+  "5594218123": "no train stops here (closed): Helleland [NO]",
+  "4748834854": "no train stops here (closed): Hen [NO]",
+  "5594450651": "no train stops here (closed): Herefoss [NO]",
+  "5594450652": "no train stops here (closed): Herefoss [NO]",
+  "5594217592": "no train stops here (closed): Heskestad [NO]",
+  "5594218121": "no train stops here (closed): Heskestad [NO]",
+  "2883839782": "no train stops here (closed): Hjuksebø [NO]",
+  "2883839783": "no train stops here (closed): Hjuksebø [NO]",
+  "5402584536": "no train stops here (closed): Hol [NO]",
+  "5594662248": "no train stops here (closed): Hol [NO]",
+  "5596700248": "no train stops here (closed): Hundorp [NO]",
+  "5596700249": "no train stops here (closed): Hundorp [NO]",
+  "5709339841": "no train stops here (closed): Ingedal [NO]",
+  "5712103005": "no train stops here (closed): Jensrud [NO]",
+  "5596700056": "no train stops here (closed): Jessnes [NO]",
+  "5596700290": "no train stops here (closed): Jessnes [NO]",
+  "2961682270": "no train stops here (closed): Kornsjø [NO]",
+  "3016297714": "no train stops here (closed): Krekling [NO]",
+  "198065680": "no train stops here (closed): Langstein [NO]",
+  "2089667828": "no train stops here (closed): Langstein [NO]",
+  "5709339835": "no train stops here (closed): Lisleby [NO]",
+  "4801512589": "no train stops here (closed): Losna [NO]",
+  "5596700296": "no train stops here (closed): Losna [NO]",
+  "4917260247": "no train stops here (closed): Lyser [NO]",
+  "4917260271": "no train stops here (closed): Lyser [NO]",
+  "3099155579": "no train stops here (closed): Magnor [NO]",
+  "3099155615": "no train stops here (closed): Magnor [NO]",
+  "5709159950": "no train stops here (closed): Matrand [NO]",
+  "2670845681": "no train stops here (closed): Meheia [NO]",
+  "5595130552": "no train stops here (closed): Midtsandan [NO]",
+  "5595130553": "no train stops here (closed): Midtsandan [NO]",
+  "3145667921": "no train stops here (closed): Nakksjø [NO]",
+  "3145667922": "no train stops here (closed): Nakksjø [NO]",
+  "5596700050": "no train stops here (closed): Nypan [NO]",
+  "5596700289": "no train stops here (closed): Nypan [NO]",
+  "5594450655": "no train stops here (closed): Oggevatn [NO]",
+  "5594450707": "no train stops here (closed): Oggevatn [NO]",
+  "5709339829": "no train stops here (closed): Onsøy [NO]",
+  "5709339715": "no train stops here (closed): Rolvsøy [NO]",
+  "2443139577": "no train stops here (closed): Roven [NO]",
+  "2752526789": "no train stops here (closed): Rudshøgda [NO]",
+  "5596700287": "no train stops here (closed): Rudshøgda [NO]",
+  "2986569883": "no train stops here (closed): Saggrenda [NO]",
+  "2786413537": "no train stops here (closed): Sand [NO]",
+  "2779927194": "no train stops here (closed): Sander [NO]",
+  "5709339838": "no train stops here (closed): Sandesund [NO]",
+  "2580696502": "no train stops here (closed): Sandvatn [NO]",
+  "5551484082": "no train stops here (closed): Selåsvatn [NO]",
+  "5551484099": "no train stops here (closed): Selåsvatn [NO]",
+  "249593941": "no train stops here (closed): Sem [NO]",
+  "2779722311": "no train stops here (closed): Seterstøa [NO]",
+  "599962198": "no train stops here (closed): Sjoa [NO]",
+  "5596700093": "no train stops here (closed): Sjoa [NO]",
+  "5709339840": "no train stops here (closed): Skjeberg [NO]",
+  "5709373901": "no train stops here (closed): Skollenborg [NO]",
+  "5594450680": "no train stops here (closed): Skorstøl [NO]",
+  "5594450710": "no train stops here (closed): Skorstøl [NO]",
+  "5712251497": "no train stops here (closed): Skotselv [NO]",
+  "1291093054": "no train stops here (closed): Skotterud [NO]",
+  "33044639": "no train stops here (closed): Sokna [NO]",
+  "4906817008": "no train stops here (closed): Sokna [NO]",
+  "2759272081": "no train stops here (closed): Steinsrud [NO]",
+  "2759272083": "no train stops here (closed): Steinsrud [NO]",
+  "1350362131": "no train stops here (closed): Søberg [NO]",
+  "5596700023": "no train stops here (closed): Søberg [NO]",
+  "2716886031": "no train stops here (closed): Tretten [NO]",
+  "4710194147": "no train stops here (closed): Tretten [NO]",
+  "5594662240": "no train stops here (closed): Trolldalen [NO]",
+  "5594662223": "no train stops here (closed): Tunga [NO]",
+  "5594662224": "no train stops here (closed): Tunga [NO]",
+  "5712251498": "no train stops here (closed): Tyristrand [NO]",
+  "5594217617": "no train stops here (closed): Ualand [NO]",
+  "4796906269": "no train stops here (closed): Ulsberg [NO]",
+  "5596700302": "no train stops here (closed): Ulsberg [NO]",
+  "2881983944": "no train stops here (closed): Valebø [NO]",
+  "5440780581": "no train stops here (closed): Veme [NO]",
+  "5594662238": "no train stops here (closed): Veme [NO]",
+  "197705311": "no train stops here (closed): Vålåsjø [NO]",
+  "5553393565": "no train stops here (closed): Vålåsjø [NO]",
+  "3099160276": "no train stops here (closed): Åbogen [NO]",
+  "31375855": "no train stops here (closed): Åmot [NO]",
+  "5596699203": "no train stops here (closed): Øyer [NO]",
+  "5596700282": "no train stops here (closed): Øyer [NO]",
+  "2982892214": "no train stops here (closed): Øysteinstul [NO]",
+  "36425532": "no train stops here (decommissioned 2006): Bjørgeseter [NO]",
+  "5148364153": "no train stops here (decommissioned): Bingsfos [NO]",
+  "287962276": "no train stops here (decommissioned): Fåberg [NO]",
+  "4750674568": "no train stops here (decommissioned): Fåberg [NO]",
+  "5596700047": "no train stops here (decommissioned): Ottestad [NO]",
+  "5596700285": "no train stops here (decommissioned): Ottestad [NO]",
+  "1820624776": "no train stops here: Barkåker [NO]",
+  "449109920": "no train stops here: Dalsbotn haldeplass [NO]",
+  "9082503065": "no train stops here: Dalsbotn haldeplass [NO]",
+  "298016502": "no train stops here: Fåvang [NO]",
+  "5596700240": "no train stops here: Fåvang [NO]",
+  "4381896050": "no train stops here: Grovane [NO]",
+  "5594450689": "no train stops here: Grovane [NO]",
+  "5594450690": "no train stops here: Grovane [NO]",
+  "5594450717": "no train stops here: Grovane [NO]",
+  "4746636626": "no train stops here: Hensmoen [NO]",
+  "5542796337": "no train stops here: Hove [NO]",
+  "5596700236": "no train stops here: Hove [NO]",
+  "5594450685": "no train stops here: Langemyr [NO]",
+  "5594450711": "no train stops here: Langemyr [NO]",
+  "2897222106": "no train stops here: Nordtangen [NO]",
+  "5596700266": "no train stops here: Sel [NO]",
+  "5596700300": "no train stops here: Sel [NO]",
+  "2395120032": "no train stops here: Strandlykkja [NO]",
+  "2395120034": "no train stops here: Strandlykkja [NO]",
+  "31376093": "no train stops here: Sundland [NO]",
+  "2759272237": "no train stops here: Sørli [NO]",
+  "623356606": "line without passenger trains (decommissioned 2006): Frombork [PL]",
+  "11099899323": "line without passenger trains (decommissioned 2006): Frombork [PL]",
+  "11099899534": "line without passenger trains (decommissioned 2013): Tolkmicko [PL]",
+  "11099899535": "line without passenger trains (decommissioned 2013): Tolkmicko [PL]",
+  "9322168845": "line without passenger trains (decommissioned): Wierzbno [PL]",
+  "11063995226": "line without passenger trains (decommissioned): Wierzbno [PL]",
+  "11063995231": "line without passenger trains (decommissioned): Wierzbno [PL]",
+  "11063995261": "line without passenger trains: Bobowicko [PL]",
+  "11064703578": "line without passenger trains: Bobowicko [PL]",
+  "3846891208": "line without passenger trains: Policko [PL]",
+  "11064703562": "line without passenger trains: Policko [PL]",
+  "598175398": "line without passenger trains: Pszczew [PL]",
+  "11064700675": "line without passenger trains: Pszczew [PL]",
+  "3945431822": "line without passenger trains: Święty Kamień [PL]",
+  "11099899383": "line without passenger trains: Święty Kamień [PL]",
+  "1824645087": "no train stops here (decommissioned): Lubiewo [PL]",
+  "6348562348": "no train stops here (decommissioned): Lubiewo [PL]",
+  "6348562349": "no train stops here (decommissioned): Lubiewo [PL]",
+  "3792770183": "no train stops here (decommissioned): Niekłonice [PL]",
+  "12604298029": "no train stops here (decommissioned): Osowiec Śląski [PL]",
+  "2152135478": "no train stops here (decommissioned): Recław [PL]",
+  "6348562361": "no train stops here (decommissioned): Recław [PL]",
+  "6348562362": "no train stops here (decommissioned): Recław [PL]",
+  "1909714869": "no train stops here (decommissioned): Regulice [PL]",
+  "12042191953": "no train stops here (decommissioned): Siemianice [PL]",
+  "12042191954": "no train stops here (decommissioned): Siemianice [PL]",
+  "12042191955": "no train stops here (decommissioned): Siemianice [PL]",
+  "1744504173": "no train stops here (decommissioned): Ustrzyki Dolne [PL]",
+  "1729229717": "no train stops here: Brachów [PL]",
+  "5677280478": "no train stops here: Gdynia Cisowa Elektrowozownia SKM [PL]",
+  "5677487323": "no train stops here: Gdynia Cisowa Elektrowozownia SKM [PL]",
+  "3619882141": "no train stops here: Lesko Łukawica [PL]",
+  "2137484614": "no train stops here: Nowy Zagórz [PL]",
+  "13250672013": "no train stops here: Nowy Zagórz [PL]",
+  "13250672014": "no train stops here: Nowy Zagórz [PL]",
+  "13250672015": "no train stops here: Nowy Zagórz [PL]",
+  "12033767581": "no train stops here: Runowo [PL]",
+  "13951858716": "no train stops here: Runowo [PL]",
+  "13951858717": "no train stops here: Runowo [PL]",
+  "295374382": "no train stops here: Solniki Wielkie [PL]",
+  "13643741977": "no train stops here: Solniki Wielkie [PL]",
+  "14138227931": "no train stops here: Solniki Wielkie [PL]",
+  "684107255": "no train stops here: Sosnowiec Południowy [PL]",
+  "10567112401": "no train stops here: Sosnowiec Południowy [PL]",
+  "10567112402": "no train stops here: Sosnowiec Południowy [PL]",
+  "2235203324": "no train stops here: Starachowice Wschodnie Wąskotorowe [PL]",
+  "260872794": "no train stops here: Strzebielewo [PL]",
+  "13201154132": "no train stops here: Strzebielewo [PL]",
+  "13201154245": "no train stops here: Strzebielewo [PL]",
+  "4032562218": "no train stops here: Studzianka [PL]",
+  "11096946767": "no train stops here: Studzianka [PL]",
+  "5144602720": "no train stops here: Szałamaje [PL]",
+  "10676996824": "no train stops here: Uherce [PL]",
+  "12173057662": "no train stops here: Winnica [PL]",
+  "2639614947": "no train stops here: Wojtal [PL]",
+  "12037644919": "no train stops here: Łebień [PL]",
+  "12037644920": "no train stops here: Łebień [PL]",
+  "12037644921": "no train stops here: Łebień [PL]",
+  "10106765381": "no train stops here: Łąg Południowy [PL]",
+  "1001370991325": "the interchange square of Trzcianka station [PL]",
+  "2399862208": "!museum railway: Przeworsk Wąski [PL]",
+  "2393623277": "no train stops here: Mouriscas [PT]",
+  "6499605060": "no train stops here: Mouriscas [PT]",
+  "7877721526": "line without passenger trains (decommissioned): Fălciu Nord [RO]",
+  "5117215202": "line without passenger trains: Beiuș [RO]",
+  "12595808117": "line without passenger trains: București Progresu [RO]",
+  "13121238957": "line without passenger trains: București Progresu [RO]",
+  "13249512578": "line without passenger trains: București Vest [RO]",
+  "2657763952": "line without passenger trains: Bălănoaia [RO]",
+  "12199371098": "line without passenger trains: Băneasa Giurgiu [RO]",
+  "2657762635": "line without passenger trains: Cetatea [RO]",
+  "2657767492": "line without passenger trains: Chiriacu [RO]",
+  "4807987549": "line without passenger trains: Comana [RO]",
+  "13894923940": "line without passenger trains: Comana [RO]",
+  "14269072579": "line without passenger trains: Comana [RO]",
+  "2104459267": "line without passenger trains: Căpâlna halta [RO]",
+  "12199401224": "line without passenger trains: Daia Hm [RO]",
+  "2657775959": "line without passenger trains: Drăgănești-Vlașca [RO]",
+  "2104456228": "line without passenger trains: Dumbrava Bihor [RO]",
+  "12199393522": "line without passenger trains: Frățești [RO]",
+  "7883389476": "line without passenger trains: Fălciu [RO]",
+  "545942324": "line without passenger trains: Ginta [RO]",
+  "1192494720": "line without passenger trains: Giurgiu [RO]",
+  "8459432617": "line without passenger trains: Giurgiu [RO]",
+  "8459432618": "line without passenger trains: Giurgiu [RO]",
+  "8694248830": "line without passenger trains: Giurgiu [RO]",
+  "14268040259": "line without passenger trains: Giurgiu [RO]",
+  "255441744": "line without passenger trains: Grădiștea [RO]",
+  "11959050020": "line without passenger trains: Grădiștea [RO]",
+  "3150244881": "line without passenger trains: Holod Vest [RO]",
+  "7515860039": "line without passenger trains: Holod Vest [RO]",
+  "3150246119": "line without passenger trains: Holod [RO]",
+  "2192523766": "line without passenger trains: Ioaniș [RO]",
+  "7527033310": "line without passenger trains: Ioaniș [RO]",
+  "12197335618": "line without passenger trains: Jilava [RO]",
+  "12199515879": "line without passenger trains: Mihai Bravu [RO]",
+  "7883417866": "line without passenger trains: Murgeni [RO]",
+  "2657765210": "line without passenger trains: Oncești [RO]",
+  "3150243472": "line without passenger trains: Râpa [RO]",
+  "2657776271": "line without passenger trains: Rădulești [RO]",
+  "7771148140": "line without passenger trains: Rădulești [RO]",
+  "2657775840": "line without passenger trains: Răsuceni [RO]",
+  "12199713574": "line without passenger trains: Sintești hc [RO]",
+  "2657767169": "line without passenger trains: Stănești [RO]",
+  "7447205683": "line without passenger trains: Stănești [RO]",
+  "3150244286": "line without passenger trains: Sudrigiu [RO]",
+  "7859263624": "line without passenger trains: Sudrigiu [RO]",
+  "521354946": "line without passenger trains: Tabanu hc [RO]",
+  "2657770435": "line without passenger trains: Toporu [RO]",
+  "7888477132": "line without passenger trains: Toporu [RO]",
+  "2657778643": "line without passenger trains: Târnavele [RO]",
+  "2104459268": "line without passenger trains: Uileacu Beiuș [RO]",
+  "904032497": "line without passenger trains: Urviș [RO]",
+  "2104483005": "line without passenger trains: Vașcău [RO]",
+  "12197343658": "line without passenger trains: Vidra [RO]",
+  "12199688736": "line without passenger trains: Vlad Țepeș hc [RO]",
+  "6536784795": "line without passenger trains: Vârteju [RO]",
+  "7856839692": "line without passenger trains: Ștei [RO]",
+  "2104456224": "no train stops here: Argeșel [RO]",
+  "8000510760": "no train stops here: Bistrița Neamț [RO]",
+  "3152837945": "no train stops here: Bucu [RO]",
+  "1000691410870": "no train stops here: Calafat Fluvială [RO]",
+  "3144222562": "no train stops here: Cobuz h [RO]",
+  "8476421213": "no train stops here: Cobuz h [RO]",
+  "3144475904": "no train stops here: Codru [RO]",
+  "1378795171": "no train stops here: Criva [RO]",
+  "6271339239": "no train stops here: Dobra [RO]",
+  "8036333599": "no train stops here: Dobra [RO]",
+  "8219473514": "no train stops here: Galați Bazin [RO]",
+  "8218717155": "no train stops here: Galați Brateș [RO]",
+  "8150747115": "no train stops here: Galați Largă Frontieră [RO]",
+  "8222421749": "no train stops here: Galați Largă [RO]",
+  "8166752354": "no train stops here: Galați Transbordare [RO]",
+  "1000449799525": "no train stops here: Gara Prundeni [RO]",
+  "7464841574": "no train stops here: Ghergheasa [RO]",
+  "14394517919": "no train stops here: Halta Timişoara Centru [RO]",
+  "14394517921": "no train stops here: Halta Timişoara Centru [RO]",
+  "14394738376": "no train stops here: Halta Timişoara Centru [RO]",
+  "2729101561": "no train stops here: Holdea [RO]",
+  "7515901416": "no train stops here: Holdea [RO]",
+  "7515901417": "no train stops here: Holdea [RO]",
+  "9552564783": "no train stops here: Horticola h [RO]",
+  "7598720390": "no train stops here: Nemeșești [RO]",
+  "3152840633": "no train stops here: Ograda [RO]",
+  "7640515916": "no train stops here: Ograda [RO]",
+  "339067170": "no train stops here: PO Feleag [RO]",
+  "13008744953": "no train stops here: Punct de oprire Lalașinț [RO]",
+  "13008744954": "no train stops here: Punct de oprire Lalașinț [RO]",
+  "13008744955": "no train stops here: Punct de oprire Lalașinț [RO]",
+  "775583991": "no train stops here: Pârșcoveni Haltă [RO]",
+  "2614134404": "no train stops here: Saligny Grupa Est [RO]",
+  "8178010047": "no train stops here: Stație tehnică de pasageri [RO]",
+  "3137206412": "no train stops here: Sânnicolau Nord [RO]",
+  "2104351104": "no train stops here: Udresti hc [RO]",
+  "6431419245": "no train stops here: Vicov Motel [RO]",
+  "3149579152": "no train stops here: Vicșani [RO]",
+  "1001196751687": "no train stops here: Vâlcele [RO]",
+  "4418228583": "a freight station of Moscow's Little Ring, beside the MCC [RU]",
+  "54626031": "a freight station of Moscow's Little Ring, beside the MCC [RU]",
+  "220196839": "a freight station of Moscow's Little Ring, beside the MCC [RU]",
+  "220203803": "a freight station of Moscow's Little Ring, beside the MCC [RU]",
+  "266426836": "a freight station of Moscow's Little Ring, beside the MCC [RU]",
+  "1062135937": "a freight station of Moscow's Little Ring, beside the MCC [RU]",
+  "1062487275": "a freight station of Moscow's Little Ring, beside the MCC [RU]",
+  "1405332172": "a freight station of Moscow's Little Ring, beside the MCC [RU]",
+  "1387795431": "closed, not open yet or no passenger station: Kanatchikovo [RU]",
+  "2012837198": "closed, not open yet or no passenger station: Lazurnaya [RU]",
+  "358166282": "closed, not open yet or no passenger station: Lazurnaya [RU]",
+  "2012837194": "closed, not open yet or no passenger station: Lazurnaya [RU]",
+  "308408658": "no train stops here (closed): Oskarshamn [SE]",
+  "13704889641": "no train stops here (closed): Oskarshamn [SE]",
+  "32914122": "no train stops here (decommissioned 2017): Karlberg [SE]",
+  "1502970661": "no train stops here (decommissioned 2017): Karlberg [SE]",
+  "1502970932": "no train stops here (decommissioned 2017): Karlberg [SE]",
+  "1502971252": "no train stops here (decommissioned 2017): Karlberg [SE]",
+  "88888426": "no train stops here (decommissioned): Hillerstorp [SE]",
+  "3373887947": "no train stops here (decommissioned): Hillerstorp [SE]",
+  "13704889240": "no train stops here (decommissioned): Hillerstorp [SE]",
+  "1863296473": "no train stops here (decommissioned): Hultanäs [SE]",
+  "1817645089": "no train stops here (decommissioned): Triabo [SE]",
+  "1561670150": "no train stops here (decommissioned): Virserum [SE]",
+  "3830025063": "no train stops here (decommissioned): Åseda [SE]",
+  "2195524374": "no train stops here: Almvik [SE]",
+  "2195470519": "no train stops here: Fästad [SE]",
+  "11443769799": "no train stops here: Gussi [SE]",
+  "251358020": "no train stops here: Lerot [SE]",
+  "1561728573": "no train stops here: Målilla sanatorium [SE]",
+  "857718848": "no train stops here: Skäret [SE]",
+  "32930335": "no train stops here: Storfors [SE]",
+  "14255212207": "no train stops here: Storfors [SE]",
+  "41402956": "no train stops here: Äng [SE]",
+  "9921174990": "no train stops here: Äng [SE]",
+  "251357755": "no train stops here: Ås [SE]",
+  "1667606602": "no train stops here: Åtorp [SE]",
+  "5629904070": "closed, not open yet or no passenger station: Toh Guan [SG]",
+  "14247254755": "closed, not open yet or no passenger station: Toh Guan [SG]",
+  "861343786": "no train stops here: Batuje [SI]",
+  "861343829": "no train stops here: Kamnje [SI]",
+  "979608956": "no train stops here: Trbonje [SI]",
+  "11632351361": "no train stops here: Trbonje [SI]",
+  "11746659220": "no train stops here: Vrtojba [SI]",
+  "846567927": "no train stops here (closed): Prievidza nákladná stanica [SK]",
+  "27069313": "no train stops here (decommissioned 2011): Šiatorská Bukovinka [SK]",
+  "73609712": "no train stops here: Abovce [SK]",
+  "1174954255": "no train stops here: Behynce [SK]",
+  "73327593": "no train stops here: Belina [SK]",
+  "1833175132": "no train stops here: Betliar [SK]",
+  "1174954184": "no train stops here: Biskupová [SK]",
+  "1837793579": "no train stops here: Bohúňovo [SK]",
+  "9518851450": "no train stops here: Bolešov [SK]",
+  "9518851451": "no train stops here: Borčice [SK]",
+  "278622623": "no train stops here: Brezová pod Bradlom [SK]",
+  "12905611397": "no train stops here: Brezová pod Bradlom [SK]",
+  "6792201612": "no train stops here: Brezová pod Bradlom zastávka [SK]",
+  "26727214": "no train stops here: Brunovce [SK]",
+  "4759561076": "no train stops here: Brunovce [SK]",
+  "11083379174": "no train stops here: Brunovce [SK]",
+  "1829892169": "no train stops here: Budkovce [SK]",
+  "1829892167": "no train stops here: Budkovce ŠRT [SK]",
+  "1165717830": "no train stops here: Bystrany na Spiši [SK]",
+  "5911193431": "no train stops here: Bzovská Lehôtka [SK]",
+  "10186137920": "no train stops here: Bzovská Lehôtka [SK]",
+  "5911365538": "no train stops here: Bzovík [SK]",
+  "10186137888": "no train stops here: Bzovík [SK]",
+  "8285988425": "no train stops here: Bíňa zastávka [SK]",
+  "1914194443": "no train stops here: Cinobaňa [SK]",
+  "1182896570": "no train stops here: Debraď [SK]",
+  "677212666": "no train stops here: Demjata [SK]",
+  "1384312177": "no train stops here: Diakovce [SK]",
+  "1403132243": "no train stops here: Dobrá Niva [SK]",
+  "10186137933": "no train stops here: Dobrá Niva [SK]",
+  "287964570": "no train stops here: Dobrá Niva zastávka [SK]",
+  "5911193430": "no train stops here: Dobrá Niva zastávka [SK]",
+  "1833208797": "no train stops here: Dobšiná [SK]",
+  "455085658": "no train stops here: Dolný Harmanec [SK]",
+  "3156021000": "no train stops here: Domaníky [SK]",
+  "10186137874": "no train stops here: Domaníky [SK]",
+  "4759561119": "no train stops here: Drahovce zastávka [SK]",
+  "11955661035": "no train stops here: Drahovce zastávka [SK]",
+  "11955661036": "no train stops here: Drahovce zastávka [SK]",
+  "1829892172": "no train stops here: Drahňov [SK]",
+  "481258301": "no train stops here: Dražovce [SK]",
+  "1107980487": "no train stops here: Drienovec [SK]",
+  "73467009": "no train stops here: Dubovec [SK]",
+  "1910817004": "no train stops here: Dudince [SK]",
+  "10186137835": "no train stops here: Dudince [SK]",
+  "9518851444": "no train stops here: Dulov [SK]",
+  "1839989857": "no train stops here: Dvorianky [SK]",
+  "5911365540": "no train stops here: Dvorníky [SK]",
+  "8281513157": "no train stops here: Dvorníky [SK]",
+  "705471322": "no train stops here: Dvorníky-Zádiel [SK]",
+  "1829892175": "no train stops here: Dúbravka [SK]",
+  "2491929922": "no train stops here: Gbely zastávka [SK]",
+  "3350963368": "no train stops here: Gbely zastávka [SK]",
+  "73632161": "no train stops here: Gemer [SK]",
+  "1837793580": "no train stops here: Gemerská Hôrka [SK]",
+  "1252066275": "no train stops here: Gemerská Hôrka zastávka [SK]",
+  "27269872": "no train stops here: Gemerská Panica [SK]",
+  "1833208804": "no train stops here: Gemerská Poloma [SK]",
+  "1910252501": "no train stops here: Gemerský Milhosť [SK]",
+  "619336618": "no train stops here: Geča [SK]",
+  "1833208807": "no train stops here: Gočovo [SK]",
+  "1297441499": "no train stops here: Gyňov [SK]",
+  "1913228848": "no train stops here: Harichovce [SK]",
+  "455085604": "no train stops here: Harmanec [SK]",
+  "1829892179": "no train stops here: Hatalov [SK]",
+  "1775900679": "no train stops here: Henckovce [SK]",
+  "6752957278": "no train stops here: Hlboké [SK]",
+  "527380938": "no train stops here: Hontianske Nemce [SK]",
+  "10186137885": "no train stops here: Hontianske Nemce [SK]",
+  "1910789060": "no train stops here: Hontianske Tesáre [SK]",
+  "10186137869": "no train stops here: Hontianske Tesáre [SK]",
+  "395698852": "no train stops here: Horná Streda [SK]",
+  "4759561085": "no train stops here: Horná Streda [SK]",
+  "11083402269": "no train stops here: Horná Streda [SK]",
+  "9518851443": "no train stops here: Horovce [SK]",
+  "6792201611": "no train stops here: Hradište pod Vrátnom [SK]",
+  "1831154548": "no train stops here: Hrinište [SK]",
+  "8190562673": "no train stops here: Hrinište [SK]",
+  "10248405258": "no train stops here: Hrinište [SK]",
+  "1910817006": "no train stops here: Hrkovce [SK]",
+  "10186137822": "no train stops here: Hrkovce [SK]",
+  "1910252502": "no train stops here: Hucín [SK]",
+  "576266406": "no train stops here: Ipolytarnóc [SK]",
+  "6587478235": "no train stops here: Ipolytarnóc [SK]",
+  "1332187407": "no train stops here: Jablonov nad Turňou [SK]",
+  "7400854416": "no train stops here: Jablonové [SK]",
+  "1182896602": "no train stops here: Jasov [SK]",
+  "441721022": "no train stops here: Jelenec [SK]",
+  "1910252519": "no train stops here: Jelšava [SK]",
+  "1910252522": "no train stops here: Jelšavská Teplica [SK]",
+  "1833129806": "no train stops here: Jovice [SK]",
+  "8170930709": "no train stops here: Kalonda [SK]",
+  "1174953520": "no train stops here: Kapince [SK]",
+  "1914194445": "no train stops here: Katarínska Huta [SK]",
+  "1165717885": "no train stops here: Katúň [SK]",
+  "10802591706": "no train stops here: Kaňová [SK]",
+  "11926340488": "no train stops here: Kaňová [SK]",
+  "1297436351": "no train stops here: Kechnec [SK]",
+  "9405037123": "no train stops here: Komárno zriaďovacia stanica [SK]",
+  "277670185": "no train stops here: Kostiviarska [SK]",
+  "1829892182": "no train stops here: Krišovská Liesková [SK]",
+  "6588759042": "no train stops here: Krupina [SK]",
+  "10186137910": "no train stops here: Krupina [SK]",
+  "5911193427": "no train stops here: Krupina predmestie [SK]",
+  "10186137913": "no train stops here: Krupina predmestie [SK]",
+  "278114771": "no train stops here: Kuchyňa [SK]",
+  "10607619710": "no train stops here: Kuchyňa [SK]",
+  "1314169395": "no train stops here: Kunova Teplica [SK]",
+  "604236605": "no train stops here: Ladice [SK]",
+  "1831154587": "no train stops here: Laškovce [SK]",
+  "10248405238": "no train stops here: Laškovce [SK]",
+  "1914720420": "no train stops here: Lednické Rovne [SK]",
+  "27137421": "no train stops here: Lenartovce [SK]",
+  "1913228854": "no train stops here: Levoča [SK]",
+  "1918892380": "no train stops here: Lozorno [SK]",
+  "6649247706": "no train stops here: Lozorno [SK]",
+  "1910399754": "no train stops here: Lubeník [SK]",
+  "431622671": "no train stops here: Madunice [SK]",
+  "11955661011": "no train stops here: Madunice [SK]",
+  "11955661012": "no train stops here: Madunice [SK]",
+  "1174953327": "no train stops here: Malé Ripňany [SK]",
+  "1913185904": "no train stops here: Malé Straciny [SK]",
+  "1174953597": "no train stops here: Malé Zálužie [SK]",
+  "8171377866": "no train stops here: Maša [SK]",
+  "11127526872": "no train stops here: Maťovce ŠRT [SK]",
+  "1182896404": "no train stops here: Medzev [SK]",
+  "1831154614": "no train stops here: Michalovce zastávka [SK]",
+  "10248405211": "no train stops here: Michalovce zastávka [SK]",
+  "8294228057": "no train stops here: Mikušovce [SK]",
+  "1839989863": "no train stops here: Milhostov [SK]",
+  "929178755": "no train stops here: Mládzovo [SK]",
+  "890712210": "no train stops here: Mokrá Lúka [SK]",
+  "1910383966": "no train stops here: Muránska Dlhá Lúka [SK]",
+  "1910383970": "no train stops here: Muráň [SK]",
+  "1831154629": "no train stops here: Nacina Ves [SK]",
+  "10248390502": "no train stops here: Nacina Ves [SK]",
+  "1833175134": "no train stops here: Nadabula [SK]",
+  "517166240": "no train stops here: Neded [SK]",
+  "990178477": "no train stops here: Nedožery [SK]",
+  "11975152166": "no train stops here: Nemčanka [SK]",
+  "447855974": "no train stops here: Nitrianske Pravno [SK]",
+  "1833208817": "no train stops here: Nižná Slaná [SK]",
+  "1833208814": "no train stops here: Nižná Slaná obec [SK]",
+  "1174954402": "no train stops here: Nové Sady [SK]",
+  "678178920": "no train stops here: Ochtiná [SK]",
+  "430268047": "no train stops here: Orlov [SK]",
+  "73467044": "no train stops here: Orávka [SK]",
+  "6792201613": "no train stops here: Osuské [SK]",
+  "1839989864": "no train stops here: Parchovany [SK]",
+  "678178861": "no train stops here: Pašková [SK]",
+  "243481283": "no train stops here: Pernek pri Zohore [SK]",
+  "10969934569": "no train stops here: Pernek pri Zohore [SK]",
+  "1831154647": "no train stops here: Petrovce nad Laborcom [SK]",
+  "10248390507": "no train stops here: Petrovce nad Laborcom [SK]",
+  "242434963": "no train stops here: Plavecké Podhradie [SK]",
+  "10969934571": "no train stops here: Plavecké Podhradie [SK]",
+  "3324860220": "no train stops here: Podhorany [SK]",
+  "5911193429": "no train stops here: Podzámčok [SK]",
+  "8270211416": "no train stops here: Podzámčok [SK]",
+  "101194316": "no train stops here: Polomka - Hámor [SK]",
+  "26727218": "no train stops here: Považany [SK]",
+  "4759561072": "no train stops here: Považany [SK]",
+  "11083459263": "no train stops here: Považany [SK]",
+  "1182896119": "no train stops here: Počkaj [SK]",
+  "408430421": "no train stops here: Pravenec [SK]",
+  "9518851445": "no train stops here: Pruské [SK]",
+  "1831154673": "no train stops here: Pusté Čemerné [SK]",
+  "10248390489": "no train stops here: Pusté Čemerné [SK]",
+  "1174954145": "no train stops here: Radošina [SK]",
+  "73327614": "no train stops here: Radzovce [SK]",
+  "9527723448": "no train stops here: Raková-Zemanov [SK]",
+  "8170932991": "no train stops here: Rapovce [SK]",
+  "472955778": "no train stops here: Remäta [SK]",
+  "9507981149": "no train stops here: Remäta [SK]",
+  "7084407482": "no train stops here: Revúca [SK]",
+  "1910383977": "no train stops here: Revúcka Lehota [SK]",
+  "73609717": "no train stops here: Riečka [SK]",
+  "27173642": "no train stops here: Rimavská Seč [SK]",
+  "1314174590": "no train stops here: Rochovce [SK]",
+  "11422318522": "no train stops here: Rohožník [SK]",
+  "1837768661": "no train stops here: Roštár [SK]",
+  "1833175137": "no train stops here: Rožňava mesto [SK]",
+  "107166028": "no train stops here: Rožňava predmestie [SK]",
+  "1839989865": "no train stops here: Sačurov [SK]",
+  "9518851447": "no train stops here: Sedmerovec [SK]",
+  "1839989866": "no train stops here: Sečovce [SK]",
+  "1839989867": "no train stops here: Sečovská Polianka [SK]",
+  "1297436835": "no train stops here: Seňa [SK]",
+  "1829740524": "no train stops here: Slančík ŠRT [SK]",
+  "5911365541": "no train stops here: Slatina [SK]",
+  "10186137832": "no train stops here: Slatina [SK]",
+  "1837768662": "no train stops here: Slavec jaskyňa [SK]",
+  "1314175060": "no train stops here: Slavošovce [SK]",
+  "1314170251": "no train stops here: Slavošovce obec [SK]",
+  "1828757422": "no train stops here: Slažany [SK]",
+  "276599292": "no train stops here: Sološnica [SK]",
+  "10969934570": "no train stops here: Sološnica [SK]",
+  "503380110": "no train stops here: Spišské Podhradie [SK]",
+  "936884406": "no train stops here: Stará Kremnička [SK]",
+  "429296471": "no train stops here: Sása-Pliešovce [SK]",
+  "10186137928": "no train stops here: Sása-Pliešovce [SK]",
+  "1910817007": "no train stops here: Terany [SK]",
+  "10186137839": "no train stops here: Terany [SK]",
+  "9460099192": "no train stops here: Tešedíkovo [SK]",
+  "1829912872": "no train stops here: Trebišov ŠRT [SK]",
+  "7822429271": "no train stops here: Trenčianska Teplá zastávka [SK]",
+  "9517090282": "no train stops here: Trenčianska Teplá zastávka [SK]",
+  "5077264724": "no train stops here: Trenčianske Teplice sídlisko [SK]",
+  "11926340471": "no train stops here: Trenčianske Teplice sídlisko [SK]",
+  "611601418": "no train stops here: Trenčianske Teplice zastávka [SK]",
+  "10767168676": "no train stops here: Trenčianske Teplice zastávka [SK]",
+  "10767205181": "no train stops here: Trenčianske Teplice zastávka [SK]",
+  "11926336368": "no train stops here: Trenčianske Teplice zastávka [SK]",
+  "5911365542": "no train stops here: Tupá [SK]",
+  "10186137825": "no train stops here: Tupá [SK]",
+  "4460106421": "no train stops here: Turzovka zastávka [SK]",
+  "6710866914": "no train stops here: Turzovka zastávka [SK]",
+  "455085414": "no train stops here: Uľanka [SK]",
+  "10839964673": "no train stops here: Vernár [SK]",
+  "1830876562": "no train stops here: Veľké Kapušany [SK]",
+  "1829927005": "no train stops here: Veľké Kapušany zastávka [SK]",
+  "4759562628": "no train stops here: Veľké Kostoľany [SK]",
+  "205287986": "no train stops here: Veľké Ripňany [SK]",
+  "3472114943": "no train stops here: Veľký Krtíš [SK]",
+  "1837768663": "no train stops here: Vidová [SK]",
+  "1833208820": "no train stops here: Vlachovo [SK]",
+  "457846830": "no train stops here: Vlachovo obec [SK]",
+  "9460098998": "no train stops here: Vlčany [SK]",
+  "1829892199": "no train stops here: Vojany [SK]",
+  "1829892186": "no train stops here: Vojany ŠRT [SK]",
+  "1839989870": "no train stops here: Vojčice [SK]",
+  "1828665117": "no train stops here: Volkovce [SK]",
+  "1839989871": "no train stops here: Vranov - Ortáše [SK]",
+  "1839989872": "no train stops here: Vranov nad Topľou predmestie [SK]",
+  "1179318278": "no train stops here: Vysoká pri Morave [SK]",
+  "10969934566": "no train stops here: Vysoká pri Morave [SK]",
+  "1179318157": "no train stops here: Vysoká pri Morave zastávka [SK]",
+  "11990584984": "no train stops here: Vysoká pri Morave zastávka [SK]",
+  "1837810325": "no train stops here: Včelince [SK]",
+  "1828665119": "no train stops here: Zlaté Moravce závody [SK]",
+  "1828665118": "no train stops here: Zlaté Moravce-Prílepy [SK]",
+  "101194496": "no train stops here: Závadka nad Hronom zastávka [SK]",
+  "1174953881": "no train stops here: Čab-Sila [SK]",
+  "1174953923": "no train stops here: Čab-Sila zastávka [SK]",
+  "8219836178": "no train stops here: Čirč [SK]",
+  "1837795165": "no train stops here: Čoltovo [SK]",
+  "455085135": "no train stops here: Čremošné [SK]",
+  "27137447": "no train stops here: Štrkovec [SK]",
+  "1837769168": "no train stops here: Štítnik [SK]",
+  "1837769164": "no train stops here: Štítnik mesto [SK]",
+  "454329864": "no train stops here: Švedlár zastávka [SK]",
+  "27318668": "no train stops here: Žiar nad Hronom zastávka [SK]",
+  "4175301900": "no train stops here: Žiar nad Hronom zastávka [SK]",
+  "10211975382": "no train stops here: Žiar nad Hronom zastávka [SK]",
+  "9460099132": "no train stops here: Žihárec [SK]",
+  "9460099051": "no train stops here: Žihárec zastávka [SK]",
+  "11599091133": "no train stops here: Žilina-Teplička tranzitná skupina [SK]",
+  "1828757731": "no train stops here: Žirany [SK]",
+  "259723396": "Chitlada, the royal station: no public trains [TH]",
+  "2718634602": "a numbered passing loop, no passenger station: 126-njy duralga [TM]",
+  "2718407411": "a numbered passing loop, no passenger station: 129-njy duralga [TM]",
+  "3885729051": "a numbered passing loop, no passenger station: 170-nji duralga [TM]",
+  "1000696441314": "a numbered passing loop, no passenger station: 50-nji razýezd [TM]",
+  "1000696440302": "a numbered passing loop, no passenger station: 51-nji razýezd [TM]",
+  "1000530973349": "a numbered passing loop, no passenger station: 61-nji duralga [TM]",
+  "1000835399921": "a numbered passing loop, no passenger station: 72-nji duralga [TM]",
+  "3884567919": "a numbered passing loop, no passenger station: 87-nji duralga [TM]",
+  "1584542557": "a numbered passing loop, no passenger station: Razyezd No. 161 [TM]",
+  "1000627111685": "a numbered passing loop, no passenger station: Razyezd № 57 [TM]",
+  "3883327243": "a numbered passing loop, no passenger station: Rzd. No 1 [TM]",
+  "1187827845": "a numbered passing loop, no passenger station: Rzd. No 100 [TM]",
+  "2980026653": "a numbered passing loop, no passenger station: Rzd. No 103 [TM]",
+  "3883321423": "a numbered passing loop, no passenger station: Rzd. No 105 [TM]",
+  "3883144727": "a numbered passing loop, no passenger station: Rzd. No 112 [TM]",
+  "2718798393": "a numbered passing loop, no passenger station: Rzd. No 124 [TM]",
+  "3884581999": "a numbered passing loop, no passenger station: Rzd. No 76 [TM]",
+  "3883322921": "a numbered passing loop, no passenger station: Rzd. No 97 [TM]",
+  "7659925527": "a numbered passing loop, no passenger station: Rzd. No. 103 [TM]",
+  "5317033351": "closed, not open yet or no passenger station: Altınşehir [TR]",
+  "5317033352": "closed, not open yet or no passenger station: Altınşehir [TR]",
+  "5317033353": "closed, not open yet or no passenger station: Altınşehir [TR]",
+  "12112964591": "closed, not open yet or no passenger station: Babaeski YHT [TR]",
+  "1927956410": "closed, not open yet or no passenger station: Gürçeşme [TR]",
+  "13898418238": "closed, not open yet or no passenger station: Gürçeşme [TR]",
+  "10710061338": "closed, not open yet or no passenger station: Kumsmall AVM [TR]",
+  "10712096838": "closed, not open yet or no passenger station: Kumsmall AVM [TR]",
+  "12112984240": "closed, not open yet or no passenger station: Lüleburgaz YHT [TR]",
+  "12575293078": "closed, not open yet or no passenger station: Lüleburgaz YHT [TR]",
+  "12575293089": "closed, not open yet or no passenger station: Lüleburgaz YHT [TR]",
+  "12575293095": "closed, not open yet or no passenger station: Lüleburgaz YHT [TR]",
+  "12575297612": "closed, not open yet or no passenger station: Lüleburgaz YHT [TR]",
+  "12575297618": "closed, not open yet or no passenger station: Lüleburgaz YHT [TR]",
+  "11303773825": "closed, not open yet or no passenger station: İMES [TR]",
+  "6932388169": "closed, not open yet or no passenger station: İMES [TR]",
+  "9016846909": "closed, not open yet or no passenger station: İMES [TR]",
+  "14244737430": "closed, not open yet or no passenger station: Pingzhen [TW]",
+  "14244737431": "closed, not open yet or no passenger station: Pingzhen [TW]",
+  "14244739700": "closed, not open yet or no passenger station: Pingzhen [TW]",
+  "1231943662": "no train stops here: Fangye [TW]",
+  "9266053946": "no train stops here: Fangye [TW]",
+  "9266053947": "no train stops here: Fangye [TW]",
+  "1741147817": "no train stops here: Guzhuang [TW]",
+  "9166483202": "no train stops here: Guzhuang [TW]",
+  "9166483203": "no train stops here: Guzhuang [TW]",
+  "5933525113": "Vovnopriadylna Fabryka: mothballed, trams pass through [UA]",
+  "631319614": "no train stops here (closed): Mishawum [US]",
+  "7005457607": "no train stops here (closed): Mishawum [US]",
+  "7110605536": "no train stops here (closed): Mishawum [US]",
+  "946391075": "no train stops here (decommissioned 2020): Hastings [US]",
+  "7005445691": "no train stops here (decommissioned 2020): Hastings [US]",
+  "12001758927": "no train stops here (decommissioned 2020): Hastings [US]",
+  "12001758928": "no train stops here (decommissioned 2020): Hastings [US]",
+  "11221771874": "no train stops here (decommissioned 2020): Plimptonville [US]",
+  "12001773091": "no train stops here (decommissioned 2020): Plimptonville [US]",
+  "1000107201400": "no train stops here: Barber Junction [US]",
+  "1001087339024": "no train stops here: Hyde Park Station [US]",
+  "170430840": "no train stops here: Lexington [US]",
+  "7180053064": "no train stops here: Lexington [US]",
+  "12350948065": "a freight point, no passenger station: Qorovulbazar neft ombori [UZ]",
+  "12350948058": "a freight point, no passenger station: Qorovulbazar neftni qayta ishlash zavodi [UZ]",
+  "12350948075": "a freight point, no passenger station: Qorovulbozor-tovar [UZ]",
+  "12170269583": "a freight point, no passenger station: № 2 nazorat punkti [UZ]",
+  "8328328365": "a numbered passing loop, no passenger station: 42 temir yo'l raz`ezdi [UZ]",
+  "8329137262": "a numbered passing loop, no passenger station: No 13 [UZ]",
+  "1546827935": "a numbered passing loop, no passenger station: No 14 [UZ]",
+  "12320449309": "a numbered passing loop, no passenger station: No 140 [UZ]",
+  "12320449195": "a numbered passing loop, no passenger station: No 141 [UZ]",
+  "1591120107": "a numbered passing loop, no passenger station: No 142 [UZ]",
+  "12350948039": "a numbered passing loop, no passenger station: No 143 [UZ]",
+  "1586931900": "a numbered passing loop, no passenger station: No 145 [UZ]",
+  "1555456344": "a numbered passing loop, no passenger station: No 146 [UZ]",
+  "1555439184": "a numbered passing loop, no passenger station: No 148 [UZ]",
+  "12456420818": "a numbered passing loop, no passenger station: No 149 [UZ]",
+  "246039423": "a numbered passing loop, no passenger station: No 16 [UZ]",
+  "12451325385": "a numbered passing loop, no passenger station: No 162 [UZ]",
+  "1584542555": "a numbered passing loop, no passenger station: No 163 [UZ]",
+  "12435265100": "a numbered passing loop, no passenger station: No 165 [UZ]",
+  "1553853821": "a numbered passing loop, no passenger station: No 18 [UZ]",
+  "8336380380": "a numbered passing loop, no passenger station: No 19 [UZ]",
+  "8336380391": "a numbered passing loop, no passenger station: No 20 [UZ]",
+  "8336333318": "a numbered passing loop, no passenger station: No 21 [UZ]",
+  "1553890540": "a numbered passing loop, no passenger station: No 23 [UZ]",
+  "1553902932": "a numbered passing loop, no passenger station: No 28 [UZ]",
+  "1553902942": "a numbered passing loop, no passenger station: No 29 [UZ]",
+  "1555385080": "a numbered passing loop, no passenger station: No 30 [UZ]",
+  "1555385089": "a numbered passing loop, no passenger station: No 31 [UZ]",
+  "1591258033": "a numbered passing loop, no passenger station: No 32 [UZ]",
+  "1591258026": "a numbered passing loop, no passenger station: No 33 [UZ]",
+  "1588286758": "a numbered passing loop, no passenger station: No 36 [UZ]",
+  "1588286774": "a numbered passing loop, no passenger station: No 38 [UZ]",
+  "1586949445": "a numbered passing loop, no passenger station: No 39 [UZ]",
+  "1597396473": "a numbered passing loop, no passenger station: No 41 [UZ]",
+  "1546816323": "a numbered passing loop, no passenger station: No 6 [UZ]",
+  "1546816350": "a numbered passing loop, no passenger station: No 9 [UZ]",
+  "1591203103": "a numbered passing loop, no passenger station: No139 [UZ]",
+  "1588243852": "a numbered passing loop, no passenger station: Rzd. No 48 [UZ]",
+  "247314599": "a numbered passing loop, no passenger station: Разъезд № 47 [UZ]",
+  "12334354107": "a numbered passing loop, no passenger station: Таракиёт. рзд. 304 км [UZ]",
+  "3740987088": "a numbered passing loop, no passenger station: рзд. 306 км [UZ]",
+  "1695086778": "no train stops here: Kalotina Zapad [BG]",
+  "14022668773": "!an entrance: Entrada Estación Intermodal, Palma [ES]",
+  "54631742": "!speedway demolished, no event trains: Auto Club Speedway [US]",
+  "2218101370": "!speedway demolished, no event trains: Auto Club Speedway [US]",
+  "1793989734": "!old place, 1.3 km from the stop: Doodlakine [AU]",
+  "13338270441": "!twice on the line: Gaura [IN]",
+  "330398316": "!900 m from the stop: Кошта [RU]",
+  "1917024510": "!station of a logging railway beside it: Вохтога-2 [RU]",
+  "11193026636": "!twice on the line: Даниловское [RU]",
+  "2073467304": "!twice on the line: Даниловское [RU]",
+  "6851442203": "!customs yard: Dewele [ET]",
+  "1000809971740": "!customs yard: Dewele [ET]",
+  "10581590533": "!twice on the line: Байсерке [KZ]",
+  "2964250652": "!old place: Pescăruș [RO]",
+  "13397874629": "!stop position 900 m from the station: Kisszállás [HU]",
+  "13397874630": "!stop position 900 m from the station: Kisszállás [HU]",
+  "2583957309": "!twice on the line: Choum [MR]",
+  "4314660390": "!1.5 km from the station: Ballari Cantonment [IN]",
+  "13362137293": "!twice on the line: Turekala Road [IN]",
+  "12973813046": "!twice on the line: Sathajagat [IN]",
+  "2683354072": "!twice on the line: Tham Krasae [TH]",
+  "7765040771": "!stop position 1.7 km from the halt: Привітне [UA]",
+  "12061235045": "!old place: Serdang [ID]",
+  "1810911969": "!at Viswanath Chariali, 11 km from its place: Nizchatia [IN]",
+  "3146409821": "!old place: Carasa [RO]",
+  "13731717863": "!twice on the line: Nawada [IN]",
+  "3881750308": "!freight depot: Isaka Dry Port [TZ]",
+  "4256054313": "!twice on the line: Makutopora [TZ]",
+  "690549778": "!no train stops: Подмосковная [RU]",
+  "5354170048": "!twice on the line: Muara Gula [ID]",
+  "7023387763": "!twice on the line: 18 км [UA]",
+  "12438617823": "!platform 2, 900 m from the station: Friedrichsfeld (Niederrhein) [DE]",
+  "13363159408": "!mapped at Balahapur Halt, 4 km off: Mananpur [IN]",
+  "13316137894": "!far end of the yard, 900 m from the platforms: Serdang [ID]",
+  "13316137895": "!far end of the yard, 900 m from the platforms: Serdang [ID]",
+  "13316137896": "!far end of the yard, 900 m from the platforms: Serdang [ID]",
+  "13316137897": "!far end of the yard, 900 m from the platforms: Serdang [ID]",
+  "13316137898": "!far end of the yard, 900 m from the platforms: Serdang [ID]",
+  "14196634891": "! the station mapped twice: Rumaitha [IQ]"
+ },
+ "en": {
+  "Kaduy station of Oktyabrskaya railway": "Kaduy",
+  "Guryevsk new train station": "Guryevsk-Novy",
+  "474 km railway station track post": "474 km",
+  "Sportivnaya station of Ufa": "Sportivnaya",
+  "Chet Samian old railway station": "Chet Samian (old)",
+  "Chet Samian old": "Chet Samian (old)",
+  "Takasaki Station of Commerce pre-university": "Takasaki University of Commerce",
+  "Saidaiji-cho Okayama Arts and Crafts Theater Harenowa-mae": "Saidaiji-cho",
+  "Potma, Zubovo-Polyansky District, Republic of Mordovia": "Potma",
+  "East Railway Station": "Khavar",
+  "Haramain High Speed Railway - Al-Sulimaniyah - Jeddah": "Al-Sulimaniyah (Jeddah)",
+  "Haramain High Speed Railway - King Abdulaziz International Airport": "King Abdulaziz International Airport",
+  "Saugor Railway Station P...... 2": "Saugor",
+  "Railway station -Vantharumoolai": "Vantharumoolai",
+  "Thar Line_Yone Thar": "Thar Line - Yone Thar",
+  "Rilue Astishn": "Lahore Railway Station",
+  "Dumiat": "Damietta"
+ },
+ "set": {
+  "7142969941": {
+   "name": "23rd Street-Baruch College"
+  },
+  "7630588808": {
+   "name": "23rd Street-Baruch College"
+  },
+  "2523735999": {
+   "name": "Snowdon Summit"
+  },
+  "1983698031": {
+   "name": "Llanberis"
+  },
+  "1000769690792": {
+   "name": "Dar es Salaam"
+  },
+  "440137926": {
+   "name": "Dar es Salaam TAZARA"
+  },
+  "8914937072": {
+   "name": "Matipwili"
+  },
+  "8736426767": {
+   "name": "Usa River"
+  },
+  "1000248970809": {
+   "name": "Maputo"
+  },
+  "8058806356": {
+   "name": "Lahore Railway Station",
+   "name:en": "Lahore Railway Station"
+  },
+  "9116396458": {
+   "name": "Ingahuasi"
+  },
+  "9116396443": {
+   "name": "Huarisca"
+  },
+  "9114100248": {
+   "name": "Cuenca"
+  },
+  "1065879198": {
+   "name": "Chilca"
+  },
+  "1000613160872": {
+   "name": "Lupi Viejo"
+  },
+  "1000615036279": {
+   "name": "Libmanan"
+  },
+  "9377781404": {
+   "name:en": "Jaynagar"
+  },
+  "13535718079": {
+   "name:en": "Loharpatti"
+  },
+  "9377781473": {
+   "name:en": "Janakpur"
+  },
+  "26674374": {
+   "name:en": "Yangon Central"
+  },
+  "14209017783": {
+   "name:en": "Goteik"
+  },
+  "30548883": {
+   "name": "Santolaya",
+   "name:en": null
+  },
+  "246396993": {
+   "name": "Krantivira Sangolli Rayanna (Bengaluru)",
+   "name:en": null
+  },
+  "247644578": {
+   "name": "Boksburg East",
+   "name:en": null
+  },
+  "247644855": {
+   "name": "Van Riebeeckpark",
+   "name:en": null
+  },
+  "250420083": {
+   "name": "Del Viso",
+   "name:en": "Del Viso"
+  },
+  "253385915": {
+   "name": "臺北",
+   "name:en": "Taipei"
+  },
+  "254011000": {
+   "name": "Oued Smar",
+   "name:en": "Oued Smar"
+  },
+  "256671289": {
+   "name": "P&R Pantelimon",
+   "name:en": null
+  },
+  "270007340": {
+   "name": "天文館通",
+   "name:en": "Tenmonkan-dōri"
+  },
+  "270032083": {
+   "name": "電鉄富山駅・エスタ前",
+   "name:en": "Dentetsu-Toyama-eki Esta-mae"
+  },
+  "281417979": {
+   "name": "下高井戸",
+   "name:en": "Shimo-takaido"
+  },
+  "289873377": {
+   "name": "Ерейментау",
+   "name:en": "Ereymentau"
+  },
+  "315864075": {
+   "name": "下高井戸",
+   "name:en": "Shimo-takaido"
+  },
+  "411303684": {
+   "funicular": "yes",
+   "train": null
+  },
+  "411303687": {
+   "funicular": "yes",
+   "train": null
+  },
+  "428678599": {
+   "name": "Genève-Cornavin",
+   "name:en": null
+  },
+  "452815422": {
+   "name": "関",
+   "name:en": "Seki"
+  },
+  "670134699": {
+   "name": "Union Station",
+   "name:en": null
+  },
+  "806588782": {
+   "name": "Krantivira Sangolli Rayanna (Bengaluru)",
+   "name:en": null
+  },
+  "806588784": {
+   "name": "Krantivira Sangolli Rayanna (Bengaluru)",
+   "name:en": null
+  },
+  "806588786": {
+   "name": "Krantivira Sangolli Rayanna (Bengaluru)",
+   "name:en": null
+  },
+  "806588787": {
+   "name": "Krantivira Sangolli Rayanna (Bengaluru)",
+   "name:en": null
+  },
+  "806588788": {
+   "name": "Krantivira Sangolli Rayanna (Bengaluru)",
+   "name:en": null
+  },
+  "806588789": {
+   "name": "Krantivira Sangolli Rayanna (Bengaluru)",
+   "name:en": null
+  },
+  "806588796": {
+   "name": "Krantivira Sangolli Rayanna (Bengaluru)",
+   "name:en": null
+  },
+  "806588798": {
+   "name": "Krantivira Sangolli Rayanna (Bengaluru)",
+   "name:en": null
+  },
+  "828998749": {
+   "disused": null
+  },
+  "831340862": {
+   "disused": null
+  },
+  "1236434006": {
+   "name": "ПівдГЗК",
+   "name:en": "Pivdhzk"
+  },
+  "1236434407": {
+   "name": "ПівдГЗК",
+   "name:en": "Pivdhzk"
+  },
+  "1251448801": {
+   "name": "Вул. І. Рабіна",
+   "name:en": "Vul. I. Rabina"
+  },
+  "1307094518": {
+   "disused": null
+  },
+  "1309986086": {
+   "name": "Jedeida",
+   "name:en": null
+  },
+  "1436699038": {
+   "name": "Jedeida",
+   "name:en": null
+  },
+  "1436699055": {
+   "name": "Jedeida",
+   "name:en": null
+  },
+  "1541473508": {
+   "name": "Genève-Cornavin",
+   "name:en": null
+  },
+  "1541473538": {
+   "name": "Genève-Cornavin",
+   "name:en": null
+  },
+  "1549433444": {
+   "name": "Genève-Cornavin",
+   "name:en": null
+  },
+  "1612461698": {
+   "name": "Clapham Junction",
+   "name:en": null
+  },
+  "1680702106": {
+   "disused": null
+  },
+  "1722803892": {
+   "disused": null
+  },
+  "1762989181": {
+   "name": "Центр надання адміністративних послуг",
+   "name:en": "Tsentr Nadannia Administratyvnykh Posluh"
+  },
+  "1811698403": {
+   "disused": null
+  },
+  "1825425942": {
+   "name": "Shakur Basti",
+   "name:en": "Shakurbasti"
+  },
+  "1858241659": {
+   "disused": null
+  },
+  "1907038875": {
+   "name": "Imatra",
+   "name:en": null
+  },
+  "2097643044": {
+   "name": "臺北",
+   "name:en": "Taipei"
+  },
+  "2129092124": {
+   "disused": null
+  },
+  "2279305298": {
+   "name": "Samarkand",
+   "name:en": null
+  },
+  "2388548343": {
+   "funicular": "yes",
+   "train": null
+  },
+  "2445099450": {
+   "name": "Saint-Cyr - Les Lecques - La Cadière",
+   "name:en": null
+  },
+  "2448739533": {
+   "name:en": "Istiqlol"
+  },
+  "2627665864": {
+   "name": "Youb",
+   "name:en": "Youb"
+  },
+  "2802113540": {
+   "name": "Del Viso",
+   "name:en": "Del Viso"
+  },
+  "2915704087": {
+   "name": "Bordei hc.",
+   "name:en": null
+  },
+  "3144215979": {
+   "name": "Gara Maglavit",
+   "name:en": null
+  },
+  "3333008585": {
+   "name": "U. Latina",
+   "name:en": null
+  },
+  "3515751439": {
+   "name": "Gmunden Hauptbahnhof"
+  },
+  "3866522251": {
+   "name": "South 25th Street",
+   "name:en": null
+  },
+  "3933501987": {
+   "name": "臺北",
+   "name:en": "Taipei"
+  },
+  "3941133525": {
+   "name": "إس تي سي",
+   "name:ar": "إس تي سي"
+  },
+  "4034464673": {
+   "name": "Zhanaözen",
+   "name:en": null
+  },
+  "4069770018": {
+   "name": "Ударник",
+   "name:en": "Udarnik"
+  },
+  "4097602233": {
+   "name": "Saco-Mar",
+   "name:en": "Saco-Mar"
+  },
+  "4101699515": {
+   "name": "Moçâmedes",
+   "name:en": "Moçâmedes"
+  },
+  "4460384861": {
+   "name": "110 St–Malcolm X Plaza",
+   "name:en": null
+  },
+  "4586116155": {
+   "name": "Altsasu–Pueblo",
+   "name:en": null
+  },
+  "4815451759": {
+   "name": "Λιβάδια Κερκίνης",
+   "name:en": "Livadia Kerkinis"
+  },
+  "4817385681": {
+   "name": "Νέο Πετρίτσι",
+   "name:en": "Neo Petritsi"
+  },
+  "4883927548": {
+   "name": "Σέρρες",
+   "name:en": "Serres"
+  },
+  "4890696636": {
+   "name": "Genève-Cornavin",
+   "name:en": null
+  },
+  "5191404483": {
+   "name": "United Nations",
+   "name:en": null
+  },
+  "5216939054": {
+   "name": "Вул. І. Рабіна",
+   "name:en": "Vul. I. Rabina"
+  },
+  "5235474033": {
+   "name": "Ақбұлақ",
+   "name:en": "Aqbulaq"
+  },
+  "5244929999": {
+   "name": "臺北",
+   "name:en": "Taipei"
+  },
+  "5273662388": {
+   "name": "Chengalpattu Junction",
+   "name:en": null
+  },
+  "5308750742": {
+   "public_transport": "station"
+  },
+  "5736699983": {
+   "name": "たけふ新",
+   "name:en": "Takefu-shin"
+  },
+  "5861246140": {
+   "name": "București Nord",
+   "name:en": null
+  },
+  "5861246141": {
+   "name": "București Nord",
+   "name:en": null
+  },
+  "5861246143": {
+   "name": "București Nord",
+   "name:en": null
+  },
+  "5861246144": {
+   "name": "București Nord",
+   "name:en": null
+  },
+  "5861246145": {
+   "name": "București Nord",
+   "name:en": null
+  },
+  "5861246146": {
+   "name": "București Nord",
+   "name:en": null
+  },
+  "5861246147": {
+   "name": "București Nord",
+   "name:en": null
+  },
+  "5861246148": {
+   "name": "București Nord",
+   "name:en": null
+  },
+  "5861246149": {
+   "name": "București Nord",
+   "name:en": null
+  },
+  "5861246150": {
+   "name": "București Nord",
+   "name:en": null
+  },
+  "5861246151": {
+   "name": "București Nord",
+   "name:en": null
+  },
+  "5861246152": {
+   "name": "București Nord",
+   "name:en": null
+  },
+  "5907694981": {
+   "name": "București Basarab",
+   "name:en": null
+  },
+  "5956416031": {
+   "name": "ПівдГЗК",
+   "name:en": "Pivdhzk"
+  },
+  "6167541023": {
+   "disused": null
+  },
+  "6215456871": {
+   "name": "সীতাকুন্ড",
+   "name:en": "Sitakunda"
+  },
+  "6229887081": {
+   "name": "臺北",
+   "name:en": "Taipei"
+  },
+  "6229887082": {
+   "name": "臺北",
+   "name:en": "Taipei"
+  },
+  "6229887790": {
+   "name": "臺北",
+   "name:en": "Taipei"
+  },
+  "6229887792": {
+   "name": "臺北",
+   "name:en": "Taipei"
+  },
+  "6256351238": {
+   "name": "Gmunden Hauptbahnhof"
+  },
+  "6409038254": {
+   "name": "2015 Building",
+   "name:en": "2015 Building"
+  },
+  "6497561537": {
+   "name": "العامرية",
+   "name:en": "El Amreya"
+  },
+  "6640744638": {
+   "name": "臺北",
+   "name:en": "Taipei"
+  },
+  "6733999870": {
+   "name": "Traralgon",
+   "name:en": null
+  },
+  "6851442203": {
+   "name": "Dewele",
+   "name:en": "Dewele"
+  },
+  "6860455976": {
+   "name": "天文館通",
+   "name:en": "Tenmonkan-dōri"
+  },
+  "7795885868": {
+   "name": "Tortuguitas",
+   "name:en": "Tortuguitas"
+  },
+  "7795885869": {
+   "name": "Tortuguitas",
+   "name:en": "Tortuguitas"
+  },
+  "8231372188": {
+   "name": "Jedeida",
+   "name:en": null
+  },
+  "8347217162": {
+   "name": "P&R Pantelimon",
+   "name:en": null
+  },
+  "8467912107": {
+   "name": "Gara Maglavit",
+   "name:en": null
+  },
+  "8710577838": {
+   "name": "București Nord",
+   "name:en": null
+  },
+  "9144397358": {
+   "name": "Boksburg East",
+   "name:en": null
+  },
+  "9168944948": {
+   "name": "Van Riebeeckpark",
+   "name:en": null
+  },
+  "9280145743": {
+   "name": "2015 Building",
+   "name:en": "2015 Building"
+  },
+  "9303551506": {
+   "name": "Chaouat",
+   "name:en": "Chaouat"
+  },
+  "9371203537": {
+   "disused": null
+  },
+  "9808631441": {
+   "name": "Magdanly",
+   "name:en": "Magdanly"
+  },
+  "9816498275": {
+   "name": "P&R Pantelimon",
+   "name:en": null
+  },
+  "10047171564": {
+   "name": "大村車両基地",
+   "name:en": "Ōmura-Sharyōkichi"
+  },
+  "10048545445": {
+   "name": "大村車両基地",
+   "name:en": "Ōmura-Sharyōkichi"
+  },
+  "10053766604": {
+   "name": "United Nations",
+   "name:en": null
+  },
+  "10608644165": {
+   "name": "Halta Sibiu",
+   "name:en": null
+  },
+  "10612726851": {
+   "name": "لالیاں",
+   "name:en": "Lalyan"
+  },
+  "10612726852": {
+   "name": "لالیاں",
+   "name:en": "Lalyan"
+  },
+  "10655973247": {
+   "name": "Youb",
+   "name:en": "Youb"
+  },
+  "10797298377": {
+   "name": "Moulay Slissen",
+   "name:en": "Moulay Slissen"
+  },
+  "10797298379": {
+   "name": "Youb",
+   "name:en": "Youb"
+  },
+  "10811935045": {
+   "disused": null,
+   "railway": "station",
+   "public_transport": "station"
+  },
+  "10819024659": {
+   "name": "নাটোর",
+   "name:en": "Natore"
+  },
+  "10946079482": {
+   "name": "Sirkazhi",
+   "name:en": null
+  },
+  "10989402187": {
+   "name": "বারাতাকিয়া",
+   "name:en": "Baratakia"
+  },
+  "11038627874": {
+   "name": "সীতাকুন্ড",
+   "name:en": "Sitakunda"
+  },
+  "11366598566": {
+   "name": "Zhanaözen",
+   "name:en": null
+  },
+  "11520105277": {
+   "name": "Ударник",
+   "name:en": "Udarnik"
+  },
+  "11572394116": {
+   "name": "ул. Сенчихина",
+   "name:en": "Ul. Senchikhina"
+  },
+  "11768527665": {
+   "name": "甲浦",
+   "name:en": "Kannoura",
+   "railway": "station",
+   "public_transport": "station"
+  },
+  "11919580953": {
+   "name": "ভাঙ্গা",
+   "name:en": "Bhanga"
+  },
+  "11919758357": {
+   "name": "Kurort Jonsdorf",
+   "name:en": null
+  },
+  "12043375503": {
+   "name": "কমলাপুর রেলওয়ে স্টেশন",
+   "name:en": "Kamalapur Railway Station"
+  },
+  "12159264576": {
+   "name": "Jeruakhera",
+   "name:en": null
+  },
+  "12200963982": {
+   "name": "کوئٹہ",
+   "name:en": "Quetta"
+  },
+  "12228171644": {
+   "disused": null
+  },
+  "12526496465": {
+   "name": "زاد محمود",
+   "name:en": "Zad Mahmud"
+  },
+  "12651966199": {
+   "name": "إس تي سي",
+   "name:ar": "إس تي سي"
+  },
+  "12651966200": {
+   "name": "إس تي سي",
+   "name:ar": "إس تي سي"
+  },
+  "12733800234": {
+   "name": "Kent Meydanı",
+   "name:en": null
+  },
+  "12993630830": {
+   "name": "Nidamanuru",
+   "name:en": null
+  },
+  "13121251703": {
+   "name": "București Nord",
+   "name:en": null
+  },
+  "13363045720": {
+   "name": "Naugarh",
+   "name:en": null
+  },
+  "13550837938": {
+   "name": "Traralgon",
+   "name:en": null
+  },
+  "13676710276": {
+   "name": "শিবগঞ্জ রেলওয়ে স্টেশন",
+   "name:en": "Shibganj"
+  },
+  "13758883853": {
+   "name": "電鉄富山駅・エスタ前",
+   "name:en": "Dentetsu-Toyama-eki Esta-mae"
+  },
+  "13820404793": {
+   "name": "Bobo-Dioulasso",
+   "name:en": null
+  },
+  "13898474173": {
+   "funicular": "yes",
+   "train": null
+  },
+  "13980002686": {
+   "name": "ကျည်ထောင်တန်ဘူတာ",
+   "name:en": "Kyi Daung Gan Station"
+  },
+  "13980002687": {
+   "name": "ကျည်ထောင်တန်ဘူတာ",
+   "name:en": "Kyi Daung Gan Station"
+  },
+  "14169818448": {
+   "name": "Las Segadas",
+   "name:en": null
+  },
+  "14389505800": {
+   "name": "Macherla",
+   "name:en": null
+  },
+  "14409958753": {
+   "name": "Yenidoğan",
+   "name:en": null
+  },
+  "14487387976": {
+   "name": "Oued Smar",
+   "name:en": "Oued Smar"
+  },
+  "14487387977": {
+   "name": "Oued Smar",
+   "name:en": "Oued Smar"
+  },
+  "14487387978": {
+   "name": "Oued Smar",
+   "name:en": "Oued Smar"
+  },
+  "14487387979": {
+   "name": "Oued Smar",
+   "name:en": "Oued Smar"
+  },
+  "1000024375046": {
+   "name": "Chan Sow Lin",
+   "name:en": "Chan Sow Lin"
+  },
+  "1000166608677": {
+   "name": "知多半田",
+   "name:en": "Chita-Handa"
+  },
+  "1000220451653": {
+   "name": "Арал теңізі",
+   "name:en": "Aral sea"
+  },
+  "1000255653005": {
+   "name": "Shomanay",
+   "name:en": "Shumanay"
+  },
+  "1000265386895": {
+   "name": "Ujo",
+   "name:en": null
+  },
+  "1000289904049": {
+   "name": "Szczepki",
+   "name:en": null
+  },
+  "1000307097916": {
+   "name": "CHEPE Estación Chihuahua",
+   "name:en": "CHEPE Chihuahua Station"
+  },
+  "1000315799622": {
+   "name": "Zhanaözen",
+   "name:en": null
+  },
+  "1000367942578": {
+   "name": "Doʻstlik",
+   "name:en": "Dustlik"
+  },
+  "1000419553951": {
+   "name": "Gare de Casa Oasis",
+   "name:en": null
+  },
+  "1000441199322": {
+   "name": "الرياض",
+   "name:en": "Riyadh North"
+  },
+  "1000441678600": {
+   "name": "Kunxoja",
+   "name:en": null
+  },
+  "1000474060457": {
+   "name": "زرند",
+   "name:en": "Zarand"
+  },
+  "1000517512359": {
+   "name:en": "Kumira"
+  },
+  "1000552808356": {
+   "name": "সীতাকুন্ড",
+   "name:en": "Sitakunda"
+  },
+  "1000586089314": {
+   "name": "たけふ新",
+   "name:en": "Takefu-shin"
+  },
+  "1000735174646": {
+   "name": "Moçâmedes",
+   "name:en": "Moçâmedes"
+  },
+  "1000738414050": {
+   "name": "亀崎",
+   "name:en": "Kamezaki"
+  },
+  "1000750964309": {
+   "name": "Boston Back Bay",
+   "name:en": null
+  },
+  "1000750964310": {
+   "name": "Boston Back Bay",
+   "name:en": null
+  },
+  "1000809971740": {
+   "name": "Dewele",
+   "name:en": "Dewele"
+  },
+  "1000812714851": {
+   "name": "New York Penn Station",
+   "name:en": "New York Penn Station"
+  },
+  "1000822306088": {
+   "name": "Chaouat",
+   "name:en": "Chaouat"
+  },
+  "1000864642709": {
+   "name": "Dar es Salaam SGR"
+  },
+  "1000912221957": {
+   "name": "Saco-Mar",
+   "name:en": "Saco-Mar"
+  },
+  "1001092713841": {
+   "name": "Demirlibahçe",
+   "name:en": null
+  },
+  "1001097923074": {
+   "name": "Соло-Тюбе",
+   "name:en": "Solo-Tyube"
+  },
+  "1001217710239": {
+   "name": "নাথেরপেটুয়া রেলওয়ে স্টেশন",
+   "name:en": "Natherpetua Train Station"
+  },
+  "1001262389048": {
+   "name": "関",
+   "name:en": "Seki"
+  },
+  "1001306417714": {
+   "name": "Sultanpur Lodi",
+   "name:en": null
+  },
+  "1001308949593": {
+   "name": "Mazhom",
+   "name:en": null
+  },
+  "1001416023748": {
+   "name": "কেরানীগঞ্জ",
+   "name:en": "Keraniganj"
+  },
+  "1001445229486": {
+   "name": "Циганська",
+   "name:en": "Tsyhanska"
+  },
+  "1001456297337": {
+   "name": "বদরগঞ্জ",
+   "name:en": "Badarganj"
+  },
+  "1001459889894": {
+   "name": "Переспа",
+   "name:en": "Perespa"
+  },
+  "1001496407404": {
+   "name": "Kathola",
+   "name:en": null
+  },
+  "1001595727065": {
+   "name": "Șerbești Bacău",
+   "name:en": null
+  },
+  "13300712121": {
+   "name": "Проспект Вахитова"
+  },
+  "13300712122": {
+   "name": "Проспект Вахитова"
+  },
+  "1861685340": {
+   "railway": "tram_stop"
+  },
+  "1861685339": {
+   "railway": "tram_stop"
+  },
+  "1889319393": {
+   "railway": "stop"
+  },
+  "10180312198": {
+   "railway": "stop"
+  },
+  "274883728": {
+   "railway": "halt"
+  },
+  "5311732618": {
+   "railway": "station"
+  },
+  "5861246139": {
+   "name": "București Nord"
+  },
+  "2521859428": {
+   "name": "Balasore"
+  },
+  "6795577809": {
+   "name": "Balasore"
+  },
+  "12176592915": {
+   "name": "Saugor"
+  },
+  "12176601319": {
+   "name": "Saugor"
+  },
+  "8851458966": {
+   "name": "Mobolaji Johnson"
+  },
+  "8851458967": {
+   "name": "Mobolaji Johnson"
+  },
+  "4903611350": {
+   "name": "Postojna"
+  },
+  "11197496810": {
+   "name": "Postojna"
+  },
+  "1550191573": {
+   "name": "Venezia Santa Lucia"
+  },
+  "6063640079": {
+   "name": "Venezia Santa Lucia"
+  },
+  "6063640080": {
+   "name": "Venezia Santa Lucia"
+  },
+  "6063640081": {
+   "name": "Venezia Santa Lucia"
+  },
+  "5215072398": {
+   "name": "Palma Estació Intermodal"
+  },
+  "5215072399": {
+   "name": "Palma Estació Intermodal"
+  },
+  "5215072402": {
+   "name": "Palma Estació Intermodal"
+  },
+  "5215072407": {
+   "name": "Palma Estació Intermodal"
+  },
+  "5263686386": {
+   "name": "Palma Estació Intermodal"
+  },
+  "255364785": {
+   "name": "Faur"
+  },
+  "8304916149": {
+   "name": "Faur"
+  },
+  "6332369113": {
+   "name": "Bugia Halt"
+  },
+  "12071018143": {
+   "name": "73 км"
+  },
+  "11516156822": {
+   "name": "Кочетовка-2"
+  },
+  "10960407391": {
+   "name": "Bisharpara Kodalia"
+  },
+  "5226556649": {
+   "name:en": "Malir Halt"
+  },
+  "3856394476": {
+   "name": "Patanpaha"
+  },
+  "12656812980": {
+   "name": "Patanpaha"
+  },
+  "2845388941": {
+   "name": "Шыңырау"
+  },
+  "7597064040": {
+   "name": "Maa Ahorwa Bhawani Dham"
+  },
+  "2687590617": {
+   "name": "Савёловская"
+  },
+  "2085211643": {
+   "name": "Berlin Hauptbahnhof"
+  },
+  "3253288878": {
+   "name": "Berlin Hauptbahnhof"
+  },
+  "4571439709": {
+   "name": "Lewisham"
+  },
+  "1000526205288": {
+   "name": "Ermita"
+  },
+  "10871750522": {
+   "name": "Estación Central"
+  },
+  "1847905894": {
+   "wikidata": "Q283196"
+  },
+  "2149761647": {
+   "wikidata": "Q283196"
+  },
+  "3589537637": {
+   "wikidata": "Q283196"
+  },
+  "3589537638": {
+   "wikidata": "Q283196"
+  },
+  "3589537639": {
+   "wikidata": "Q283196"
+  },
+  "3589537640": {
+   "wikidata": "Q283196"
+  },
+  "3589537641": {
+   "wikidata": "Q283196"
+  },
+  "3589537642": {
+   "wikidata": "Q283196"
+  },
+  "3589537643": {
+   "wikidata": "Q283196"
+  },
+  "3589537644": {
+   "wikidata": "Q283196"
+  },
+  "3589537645": {
+   "wikidata": "Q283196"
+  },
+  "3589537646": {
+   "wikidata": "Q283196"
+  },
+  "3589537647": {
+   "wikidata": "Q283196"
+  },
+  "3589537648": {
+   "wikidata": "Q283196"
+  },
+  "3589537649": {
+   "wikidata": "Q283196"
+  },
+  "3589537650": {
+   "wikidata": "Q283196"
+  },
+  "3589537651": {
+   "wikidata": "Q283196"
+  },
+  "3589537652": {
+   "wikidata": "Q283196"
+  },
+  "3589537653": {
+   "wikidata": "Q283196"
+  },
+  "3589537654": {
+   "wikidata": "Q283196"
+  },
+  "3589537655": {
+   "wikidata": "Q283196"
+  },
+  "3589537656": {
+   "wikidata": "Q283196"
+  },
+  "4409416417": {
+   "wikidata": "Q283196"
+  },
+  "6193732167": {
+   "wikidata": "Q283196"
+  },
+  "6193732169": {
+   "wikidata": "Q283196"
+  },
+  "7093706976": {
+   "wikidata": "Q283196"
+  },
+  "7093763087": {
+   "wikidata": "Q283196"
+  },
+  "7093763090": {
+   "wikidata": "Q283196"
+  },
+  "11329319854": {
+   "wikidata": "Q283196"
+  },
+  "11329319855": {
+   "wikidata": "Q283196"
+  },
+  "4756972843": {
+   "name": "Cinco Pinos"
+  },
+  "4756972844": {
+   "name": "Cinco Pinos"
+  },
+  "1251196051": {
+   "name:en": "14th st. Fontanskoyi dorohy"
+  },
+  "1749519504": {
+   "name:en": "9th st. Fontanskoyi dorohy"
+  },
+  "2441254638": {
+   "name:en": "9th st. Fontanskoyi dorohy"
+  },
+  "2441665891": {
+   "name:en": "9th st. Fontanskoyi dorohy"
+  },
+  "2540895062": {
+   "name:en": "9th st. Fontanskoyi dorohy"
+  },
+  "2794757472": {
+   "name:en": "5th Line St."
+  },
+  "2794759548": {
+   "name:en": "5th Line St."
+  },
+  "5218972862": {
+   "name:en": "14th st. Fontanskoyi dorohy"
+  },
+  "6293115778": {
+   "name:en": "Torfiana"
+  },
+  "8309701982": {
+   "name:en": "Torfiana"
+  },
+  "13964463668": {
+   "name:en": "Myohla"
+  },
+  "4757181460": {
+   "name": "Estación Central"
+  },
+  "4757181519": {
+   "name": "Estación Central"
+  },
+  "4757181520": {
+   "name": "Estación Central"
+  },
+  "6528513561": {
+   "name": "Estación Central"
+  },
+  "6528513562": {
+   "name": "Estación Central"
+  },
+  "6528513563": {
+   "name": "Estación Central"
+  },
+  "10991652861": {
+   "name": "Estación Central"
+  },
+  "1318398658": {
+   "name": "Huinganes"
+  },
+  "477540918": {
+   "name": "Montreux"
+  },
+  "5167563949": {
+   "name": "Montreux"
+  },
+  "9967383569": {
+   "name": "Montreux"
+  },
+  "9967383570": {
+   "name": "Montreux"
+  },
+  "9967383571": {
+   "name": "Montreux"
+  },
+  "9967383572": {
+   "name": "Montreux"
+  },
+  "279292106": {
+   "name": "Niagara Falls",
+   "name:en": "Niagara Falls"
+  },
+  "6167122984": {
+   "name": "Niagara Falls",
+   "name:en": "Niagara Falls"
+  },
+  "1000178356142": {
+   "name": "Niagara Falls",
+   "name:en": "Niagara Falls"
+  },
+  "14092187365": {
+   "name": "Берестин"
+  },
+  "14092187366": {
+   "name": "Берестин"
+  },
+  "14092187367": {
+   "name": "Берестин"
+  },
+  "14092187368": {
+   "name": "Берестин"
+  },
+  "14092187369": {
+   "name": "Берестин"
+  },
+  "1001355781550": {
+   "name": "Zlatna hcv."
+  },
+  "8999697114": {
+   "name": "Mananpur"
+  },
+  "4522132971": {
+   "name:en": "Kahamlytska Park R"
+  },
+  "3890745438": {
+   "name": "Gare d'Oran",
+   "name:en": "Oran"
+  },
+  "9064336194": {
+   "name": "Gare d'Oran",
+   "name:en": "Oran"
+  },
+  "306469787": {
+   "name:en": "Ibrahimabad"
+  },
+  "2671771171": {
+   "name:en": "Jamalpur Junction"
+  },
+  "3494309852": {
+   "name:en": "Daulatpur"
+  },
+  "3537382505": {
+   "name:en": "Birampur"
+  },
+  "4146906492": {
+   "name:en": "Solop"
+  },
+  "5752306686": {
+   "name:en": "Khulna Junction"
+  },
+  "6816903869": {
+   "name:en": "Rajshahi Court"
+  },
+  "10613937592": {
+   "name:en": "Monu"
+  },
+  "1000638925229": {
+   "name:en": "Banani"
+  },
+  "10789640834": {
+   "name": "Shahagola",
+   "name:en": "Shahagola"
+  },
+  "10796542501": {
+   "name": "Birkutsa",
+   "name:en": "Birkutsa"
+  },
+  "10796615976": {
+   "name": "Naldanga Hat",
+   "name:en": "Naldanga Hat"
+  },
+  "10925899530": {
+   "name": "Azim Nagar",
+   "name:en": "Azim Nagar"
+  },
+  "11192254346": {
+   "name": "Mannar",
+   "name:en": "Mannar"
+  },
+  "13149369628": {
+   "name": "Toronibari",
+   "name:en": "Toronibari"
+  }
+ },
+ "keep": [
+  [
+   -8.1913,
+   43.14526,
+   "Piñoi"
+  ],
+  [
+   -7.03586,
+   43.4913,
+   "Vilavedeye"
+  ],
+  [
+   -6.32929,
+   43.55003,
+   "Ballota Apeadero"
+  ],
+  [
+   -5.71772,
+   43.55524,
+   "Aboño/Musel"
+  ],
+  [
+   -5.56265,
+   43.37915,
+   "Reanes"
+  ],
+  [
+   -4.92294,
+   41.29118,
+   "Medina del Campo AV"
+  ],
+  [
+   -4.13566,
+   42.95102,
+   "Sopeña"
+  ],
+  [
+   -0.9852,
+   40.27321,
+   "Puerto del Escandón"
+  ],
+  [
+   -0.94,
+   41.67517,
+   "C.I.M. Zaragoza"
+  ],
+  [
+   -0.76381,
+   41.87719,
+   "Zuera"
+  ],
+  [
+   -0.74095,
+   40.11063,
+   "Rubielos de Mora"
+  ],
+  [
+   -0.72733,
+   42.31632,
+   "Riglos-Concilio"
+  ],
+  [
+   -0.68522,
+   38.91138,
+   "Vallada"
+  ],
+  [
+   -0.6427,
+   41.99613,
+   "Almudévar"
+  ],
+  [
+   -0.64124,
+   38.94275,
+   "Montesa"
+  ],
+  [
+   -0.48516,
+   38.97458,
+   "el Genovés"
+  ],
+  [
+   0.74778,
+   41.09591,
+   "els Guiamets"
+  ],
+  [
+   1.73787,
+   49.48169,
+   "Gournay - Ferrières"
+  ],
+  [
+   1.76443,
+   49.3567,
+   "Sérifontaine"
+  ],
+  [
+   2.31583,
+   48.83838,
+   "Paris Montparnasse 3 - Vaugirard"
+  ],
+  [
+   2.72904,
+   48.44815,
+   "Fontainebleau-Forêt"
+  ],
+  [
+   3.61499,
+   47.36306,
+   "Flez Cuzy Tannay"
+  ],
+  [
+   3.67732,
+   47.25481,
+   "Corbigny"
+  ],
+  [
+   4.20699,
+   46.90858,
+   "Brion-Laizy"
+  ],
+  [
+   4.29281,
+   46.95497,
+   "Autun"
+  ],
+  [
+   5.69997,
+   45.12519,
+   "Pont-de-Claix"
+  ],
+  [
+   10.2731,
+   63.28949,
+   "Melhus"
+  ],
+  [
+   12.07005,
+   55.62211,
+   "Roskilde Festivalplads"
+  ],
+  [
+   14.17271,
+   50.66955,
+   "Malé Březno zastávka"
+  ],
+  [
+   14.19765,
+   50.65878,
+   "Leština"
+  ],
+  [
+   14.21745,
+   50.64698,
+   "Zubrnice-Týniště"
+  ],
+  [
+   14.63167,
+   63.18696,
+   "Jamtli"
+  ],
+  [
+   14.93841,
+   49.3869,
+   "Křeč"
+  ],
+  [
+   14.94261,
+   49.38474,
+   "Střítež u Černovic"
+  ],
+  [
+   14.94578,
+   49.40666,
+   "Sudkův Důl"
+  ],
+  [
+   14.96545,
+   49.36226,
+   "Dobešov"
+  ],
+  [
+   14.96548,
+   49.37395,
+   "Černovice u Tábora"
+  ],
+  [
+   14.9843,
+   49.34165,
+   "Chválkov"
+  ],
+  [
+   15.00867,
+   49.32912,
+   "Benešov nad Lipou"
+  ],
+  [
+   15.03346,
+   49.19397,
+   "Dolní Radouň"
+  ],
+  [
+   15.04285,
+   49.3048,
+   "Včelnička"
+  ],
+  [
+   15.0507,
+   49.20121,
+   "Lovětín"
+  ],
+  [
+   15.05806,
+   49.21157,
+   "Lovětín obec"
+  ],
+  [
+   15.06261,
+   49.22352,
+   "Nekrasín"
+  ],
+  [
+   15.06665,
+   49.23696,
+   "Nová Včelnice"
+  ],
+  [
+   15.07473,
+   49.29485,
+   "Kamenice nad Lipou"
+  ],
+  [
+   15.07491,
+   49.26408,
+   "Žďár u Kamenice nad Lipou"
+  ],
+  [
+   15.07877,
+   49.1816,
+   "Jarošov nad Nežárkou"
+  ],
+  [
+   15.07965,
+   49.2812,
+   "Rodinov"
+  ],
+  [
+   15.09159,
+   49.13986,
+   "Blažejov"
+  ],
+  [
+   15.11106,
+   49.0192,
+   "Nová Bystřice"
+  ],
+  [
+   15.11443,
+   49.14361,
+   "Malý Ratmírov"
+  ],
+  [
+   15.12992,
+   57.64415,
+   "Hult"
+  ],
+  [
+   15.13491,
+   49.13411,
+   "Střížovice"
+  ],
+  [
+   15.13773,
+   49.02971,
+   "Albeř"
+  ],
+  [
+   15.15766,
+   49.06592,
+   "Senotín"
+  ],
+  [
+   15.15833,
+   49.04537,
+   "Hůrky"
+  ],
+  [
+   15.16282,
+   49.11199,
+   "Kunžak-Lomy"
+  ],
+  [
+   15.17096,
+   49.08235,
+   "Kaproun"
+  ],
+  [
+   15.27513,
+   57.64165,
+   "Bruzaholm"
+  ],
+  [
+   15.34377,
+   57.62894,
+   "Hjältevad"
+  ],
+  [
+   15.41736,
+   57.63441,
+   "Ingatorp"
+  ],
+  [
+   15.58499,
+   57.61617,
+   "Mariannelund"
+  ],
+  [
+   15.72041,
+   57.55199,
+   "Lönneberga"
+  ],
+  [
+   15.74301,
+   57.54259,
+   "Silverdalen"
+  ],
+  [
+   16.17332,
+   64.10793,
+   "Hoting Camping"
+  ],
+  [
+   18.25902,
+   68.4298,
+   "Vassijaure"
+  ],
+  [
+   18.325,
+   68.42364,
+   "Låktatjåkka"
+  ],
+  [
+   18.97437,
+   47.38792,
+   "Nagytétény"
+  ],
+  [
+   19.24079,
+   50.35047,
+   "Dąbrowa Górnicza Pogoria"
+  ],
+  [
+   19.35972,
+   65.98751,
+   "Piteälvsbron"
+  ],
+  [
+   19.39352,
+   65.73976,
+   "Auktsjaur"
+  ],
+  [
+   19.91268,
+   66.55351,
+   "Geografiska Polcirkeln"
+  ],
+  [
+   20.59516,
+   46.13531,
+   "Cenad"
+  ],
+  [
+   21.32437,
+   54.35715,
+   "Zheleznodorozhny"
+  ],
+  [
+   21.99708,
+   46.10218,
+   "Bârzava"
+  ],
+  [
+   22.04568,
+   46.05624,
+   "Bătuța"
+  ],
+  [
+   22.26434,
+   49.51345,
+   "Zagórz"
+  ],
+  [
+   23.48729,
+   50.24797,
+   "Werchrata"
+  ],
+  [
+   23.52601,
+   43.23187,
+   "Vratsa"
+  ],
+  [
+   23.53932,
+   43.22124,
+   "Vratsa"
+  ],
+  [
+   23.55437,
+   50.2616,
+   "Siedliska Tomaszowskie"
+  ],
+  [
+   23.66444,
+   42.58818,
+   "Vakarel"
+  ],
+  [
+   23.78418,
+   51.17208,
+   "Dorohusk"
+  ],
+  [
+   23.83512,
+   50.39422,
+   "Korchiv"
+  ],
+  [
+   23.88994,
+   50.39129,
+   "Staivka"
+  ],
+  [
+   24.22044,
+   53.94156,
+   "Uzbieraž"
+  ],
+  [
+   24.99198,
+   55.82636,
+   "Kupiškis"
+  ],
+  [
+   26.58204,
+   55.1512,
+   "Haduciški"
+  ]
+ ]
+}

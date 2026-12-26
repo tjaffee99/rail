@@ -10,6 +10,7 @@ Output (same layout as tools/extract_osm.py, but geometry is numpy to fit the wh
   places     {nid: (lon, lat, place, name, name:en, population)}      city and town nodes
 """
 import math, pickle, sys, time
+import rawio
 import numpy as np
 import osmium
 
@@ -30,17 +31,32 @@ def keep_tags(t):
         if k in NODE_KEYS or (k.startswith('name:') and k[5:] in NAME_LANGS): out[k] = v
     return out
 
+def platform_members(rels, stations, platforms, ways):
+    """Platforms mapped as an area or a line are stops only where a route lists (nearly) no others (Samara's trams, Toronto's
+    512, 2026): those become stop nodes at their centre, id AREA_ID + way id. -> how many routes got some."""
+    k = 0
+    for r in rels.values():
+        if r['tags'].get('type') != 'route': continue
+        p = [m for m in r['members'] if m[0] == 'w' and m[2].startswith('platform') and m[1] not in ways]
+        named = {stations[m[1]][2].get('name') for m in r['members'] if m[0] == 'n' and m[1] in stations} - {None}
+        if len(p) < 3 or len(named) >= 0.7 * len(p) or not any(m[1] in platforms for m in p): continue
+        for m in p:
+            if m[1] in platforms: stations[AREA_ID + m[1]] = platforms[m[1]]
+        r['members'] = [('n', AREA_ID + m[1], m[2]) if m in p and m[1] in platforms else m for m in r['members']]; k += 1
+    return k
+
 def main(src, dst):
     t0 = time.time()
-    rels, member_nodes = {}, set()
+    rels, member_nodes, plat = {}, set(), set()
     for r in osmium.FileProcessor(src, osmium.osm.RELATION):
         tp = r.tags.get('type')
         if tp in ('route', 'route_master'):
             members = [(m.type, m.ref, m.role) for m in r.members]
             rels[r.id] = {'tags': dict(r.tags), 'members': members}
             member_nodes.update(ref for typ, ref, role in members if typ == 'n')
+            if tp == 'route': plat.update(ref for typ, ref, role in members if typ == 'w' and role.startswith('platform'))
     print('relations', len(rels), round(time.time() - t0), 's', flush=True)
-    ways, stations, places, areas = {}, {}, {}, {}
+    ways, stations, places, areas, platforms = {}, {}, {}, {}, {}
     fp = osmium.FileProcessor(src, osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.EmptyTagFilter())
     for o in fp:
         if o.is_node():
@@ -52,13 +68,17 @@ def main(src, dst):
             pl = t.get('place')
             if pl in ('city', 'town'):
                 places[o.id] = (o.location.lon, o.location.lat, pl, t.get('name'), t.get('name:en'), t.get('population'))
+        elif o.id in plat and (o.tags.get('railway') == 'platform' or o.tags.get('public_transport') == 'platform'):
+            try: c = np.array([(n.lon, n.lat) for n in o.nodes], dtype=np.float64)
+            except osmium.InvalidLocationError: continue
+            platforms[o.id] = (float((c[:, 0].min() + c[:, 0].max()) / 2), float((c[:, 1].min() + c[:, 1].max()) / 2), keep_tags(o.tags))
         elif (o.tags.get('railway') in ('station', 'halt', 'tram_stop') or o.tags.get('public_transport') == 'station') and o.tags.get('name') and \
                 (o.tags.get('railway') in STN or any(o.tags.get(k) == 'yes' for k in RAILISH) or o.tags.get('station') in RAILISH):
             try: c = np.array([(n.lon, n.lat) for n in o.nodes], dtype=np.float64)
             except osmium.InvalidLocationError: continue
             if len(c) > 1 and (c[0] == c[-1]).all(): c = c[:-1]
             areas[AREA_ID + o.id] = (float(c[:, 0].mean()), float(c[:, 1].mean()), keep_tags(o.tags))
-        elif o.tags.get('railway') in ('rail', 'light_rail', 'subway', 'tram', 'monorail', 'narrow_gauge', 'funicular'):
+        elif o.tags.get('railway') in ('rail', 'light_rail', 'subway', 'tram', 'monorail', 'narrow_gauge', 'funicular', 'preserved'):
             try: c = np.array([(n.lon, n.lat) for n in o.nodes], dtype=np.float64)
             except osmium.InvalidLocationError: continue
             if len(c) < 2: continue
@@ -76,8 +96,9 @@ def main(src, dst):
                    for x, y in near.get((t['name'], round(lon + dx, 2), round(lat + dy, 2)), ())):
             stations[i] = (lon, lat, t); na += 1
     print('station areas', len(areas), 'added', na, flush=True)
+    print('platform areas', len(platforms), 'routes given them', platform_members(rels, stations, platforms, ways), flush=True)
     print('ways', len(ways), 'stations', len(stations), 'places', len(places), round(time.time() - t0), 's', flush=True)
-    pickle.dump({'relations': rels, 'ways': ways, 'stations': stations, 'places': places}, open(dst, 'wb'), protocol=5)
+    rawio.dump({'relations': rels, 'ways': ways, 'stations': stations, 'places': places}, dst)
 
 if __name__ == '__main__':
     main(sys.argv[1], sys.argv[2])

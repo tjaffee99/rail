@@ -39,7 +39,8 @@ commit and push. About 3 h on 4 cores / 15 GB RAM / 30 GB disk, most of it the t
 ## Audits: drops, forced lines, coverage
 
 - `tools/world/ref/drops.json` `{key: why}`: what the builder leaves out. A key is an OSM relation id, or `"w<way id>"`
-  for a *synthetic* relation (below) that has that way.
+  for a *synthetic* relation (below) that has that way, or `"n<node id>"` for a station no line is made to from a timetable
+  (museum railways).
 - `tools/world/ref/force.json` `{key: why}`: missing lines an audit found running. A relation id is taken by the fallback
   without its passenger-evidence, freight-name, closed and served-stretch tests (2 stations are enough), and a route=train
   relation is not rejected; `"w<way id>"` makes the unmapped track round that way a synthetic relation in any country
@@ -59,6 +60,30 @@ commit and push. About 3 h on 4 cores / 15 GB RAM / 30 GB disk, most of it the t
   each relation of the line (both directions); it is inserted where it adds the least distance. Stations mapped only
   as an area have id 10**12 + way id. A new line whose stops and track are mapped without a relation goes into
   `tools/world/ref/add.json` (stops in order, ways; Sarajevo's tram to Hrasnica, Sep 2026).
+  Its fields: `tags`, `stops` (station node ids, or `{"name", "lon", "lat"}` for one OSM lacks), `ways` and/or `track`
+  (polylines `[[lon, lat], ...]`, for track OSM still maps as under construction), `why`; `exact` (its stops are all its
+  stops), `replaces` (relation ids left out while it is shown), `from` / `until` (dates: a line that opens, or shuts for works).
+- `tools/world/ref/extra_nodes.json` `{id from 4 * 10**12: [lon, lat, tags]}`: stations a timetable serves that OSM does not
+  have (300 Indian halts, Dec 2026); `rawio.load` adds them to the planet's stations. Take one out once OSM has it.
+- `tools/world/ref/nodes.json`: stations checked by hand. `drop` `{node: why}` (no train stops there; it comes back by itself
+  once a timetable serves it), `set` `{node: tags}` (corrected names and tags; null removes a tag), `cut` (stretches of a
+  railway relation without trains), `keep` (stations no timetable knows that trains do call at), `not` (relation: stops of
+  another railway beside the line, by name, or {name: the line's own station}), `number` (relation of an Indian train that
+  lists too few stops and has no number in its name: its number, to take the stops from the timetable).
+- **What timetables say** (`tools/audit/`, all run by monthly.sh): `gtfs.py` fetches the public timetable feeds with trains (about 600) in
+  them, `cisjr.py` reads Czechia's; `evidence.py` lists their stops with the station registers of Japan and Switzerland;
+  `served.py` matches those to OSM stations -> `state/served.json.gz`, which build_world.py uses to keep stations with
+  trains, to put a served station that is on no line into the line that runs past it, and to make the line where there is
+  none (log: `timetable: ...`). `evidence_rules.py` has what does not count (buses, excursions, aerial lifts).
+- **After a build**: `score.py` (share of those stops that are on the map: 97% and up), `stations.py` (names that are none,
+  one station twice, stops out of order, a line drawn twice), `closed.py` (stations and lines no timetable knows where it knows
+  the neighbours: closed?), `reverse.py` (the same, by stop), `coverage.py` (track and Wikidata stations no line uses),
+  `foreign.py` (stops of another railway on a line: a subway station on a commuter line beside it), `openings.py` (recent
+  openings listed on urbanrail.net against the map).
+- **What counts as passenger transit**: a public timetable, tickets anyone can buy, public stations. Scenic railways run by a
+  transport operator and all public funiculars and rack railways are in; volunteer heritage lines, park and zoo trains,
+  children's railways, hotel, museum and airside shuttles, slope lifts and charter excursions are out, and so are lines
+  suspended for long. A stretch shut for engineering works stays.
 - `tools/world/coverage_report.py <raw.pickle> <build dir> <out.json> [PREV build dir]`: per country the main-line track
   and the part lines use, every unused stretch (km, names, tags, nearby stations, the relations it is in) and every line
   with its track's and stations' tags. The regional audits of 2026-09-28 worked from it.

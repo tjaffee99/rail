@@ -187,8 +187,14 @@ def overrides(L, S, G, key, find):
                 have = {}
                 for x in (x for i in [a] + bs for q in [L[i][6]] + L[i][7] for x in q):
                     for nm in S[x][:2]: have.setdefault(nm, x); have.setdefault(nm.casefold(), x)
-                stops = [have.get(n, have.get(n.casefold())) for n in o['stops']]
-                if None in stops: print('override:', o[key], 'stops not on the line:', [n for n, x in zip(o['stops'], stops) if x is None]); continue
+                def away(n):        # a stop only other lines have: the station of that name nearest to this line, up to 30 km away
+                    q = [(math.hypot((S[x][2] - S[y][2]) * math.cos(math.radians(S[x][3])), S[x][3] - S[y][3]), x) for x in range(len(S))
+                         if n in S[x][:2] and S[x][5] for y in set(have.values())]
+                    return min(q)[1] if q and min(q)[0] < 0.27 else None
+                pick = lambda n: have[n] if n in have else have[n.casefold()] if n.casefold() in have else away(n)
+                stops = [pick(n) for n in o['stops']]; brs = [[pick(n) for n in q] for q in o.get('branches', [])]
+                if None not in stops: stops += [None for q in brs if None in q]
+                if None in stops: print('override:', o[key], 'stops not on the line:', [n for n in dict.fromkeys(o['stops'] + [n for q in o.get('branches', []) for n in q]) if pick(n) is None]); continue
             for b in bs:
                 lb, main = L[b], L[a][6]
                 extra = [s for s in lb[6] if s not in main]
@@ -198,7 +204,7 @@ def overrides(L, S, G, key, find):
                 la[9] = (la[9] or 0) + (lb[9] or 0) * len(extra) // max(1, len(lb[6]))
                 G['geometry'][a] = list(G['geometry'][a]) + [w for w in G['geometry'][b] if w not in set(G['geometry'][a])]
                 lb[10] = 1
-            if 'stops' in o: la[6], la[7] = stops, []
+            if 'stops' in o: la[6], la[7] = stops, brs
             if 'loop' in o: la[8] = int(o['loop'])
             for k, v in o.get('set', {}).items(): la[int(k)] = v
 # a pale grey or white line colour (a service colour chosen for a dark timetable, e.g. #DCDDDE) vanishes on the light map:
@@ -285,6 +291,47 @@ def stable(lkey, skey):
           'tombstones', len(ids['lines']) - len(lkey), '· stations kept', len(skey) - sum(len(v[1]) for v in fresh.values()),
           'new', sum(len(v[1]) for v in fresh.values()), 'tombstones', len(ids['stations']) - len(skey), '· new shards', len(fresh))
     return lnew, snew, ids
+
+# ---- station names without the word for station: "Gare de Settat" -> Settat, "Şəki stansiyası" -> Şəki, "Mahattat Fanarah"
+# -> Fanarah, "Cârcea Hc." (halta comercială) -> Cârcea; railway stations and halts only (a tram stop "Gare de Vaise" is named
+# after the station beside it), and only a word at the very start or end with a place name left
+FR = r'(?i)^gare(?! (?:centrale|routi|sntf|du nord|du sud|part-dieu|tgv\b))(?: voyageurs?| de voyageurs| de passagers)?(?: ferroviaire)?(?: de la(?= )| de l’| de l\'| du(?= )| des(?= )| d’| d\'| de(?= ))? ?|(?<=\S)(?<!(?i:menzel)) gare$'
+STN_WORD = {cc: re.compile(rx) for ccs, rx in (
+    (('BF', 'CI', 'CM', 'CG', 'CD', 'GA', 'DJ', 'DZ', 'TN', 'MR', 'MA', 'ML', 'SN', 'BJ', 'TG', 'GN', 'NE', 'MG', 'CA'), FR),
+    (('AZ', 'IR', 'TM', 'UZ', 'GE'), r'(?i)(?: sərnişin)?(?: d[əe]mir ?yol[uı]?)? stansi[yý]as[ıiy]$| dayanacağı$|^stansiya |^istgah-e '),
+    (('EG', 'SY', 'SD', 'IQ', 'JO', 'SA', 'LY'), r'^Mahattat '),
+    (('RO', 'MD'), r'(?i) h[cm]?\.?$'),
+    (('BR',), r'(?i)^estação (?:de metrô |ferroviária (?:d[eoa] )?)?(?!d[aeo] )'),
+    (('PT',), r'(?i)^estação de '),
+    (('CO',), r'(?i)^estación del? metro (?:de )?'),
+    (('ES', 'CU', 'MX', 'AR', 'CL', 'PE', 'BO'), r'(?i)^estación de (?:ferrocarril(?:es)? (?:de )?)?(?!pasajeros|autobuses)'),
+    (('IT',), r'(?i)^stazione (?:ferroviaria )?di '),
+    (('RU', 'KZ', 'BY'), r'^Stantsiya (?!\d)'), (('UA',), r'^(?:Zaliznychna )?Stantsiia '),
+    (('VN',), r'^Ga '), (('SE',), r'^Station '), (('HR', 'BA', 'RS'), r'(?i) stajalište$'),
+    (('DE', 'AT', 'CH'), r'^(?:S\+U|S|U) (?=[A-ZÄÖÜ])|, Bahnhof$')) for cc in ccs}
+ODD_NAME = {('DE', 'Am Brill (Bgm.-Smidt-Straße), Bussteig/'): 'Am Brill (Bgm.-Smidt-Straße)', ('PH', 'Southbound - LRT-1 Central Terminal'): 'Central Terminal',
+            ('LK', 'meegoda'): 'Meegoda', ('UA', 'Platform 1117km'): 'Zatoka', ('AM', 'sp Solak'): 'Solak Halt', ('IN', 'Phase 3 Station'): 'Phase 3'}
+def plain_station(n, cc, kind):
+    rx = STN_WORD.get(cc)
+    if not rx or not n or kind in 'tl' or cc == 'SE' and kind == 'f' or not rx.search(n): return n
+    m = rx.sub('', n).strip(' ,-–')
+    return m[0].upper() + m[1:] if len(m) >= 3 and re.search(r'[^\W\d]{2}|\d km', m) else n
+def plain_names(stations, lines):
+    """The names above in place, in the names of the lines from A to B too; the native name as well where it was the same."""
+    new = {}
+    for i, s in enumerate(stations):
+        n = plain_station(s[1], s[8], s[4])
+        if s[8] == 'CA' and s[4] == 'm': n = re.sub(r'^Station (?=\w)', '', n)      # Montréal: Station Lionel-Groulx
+        if s[0].endswith(' спирка') and s[4] in 'rs' and 'alt' not in n and 'pirka' not in n: n += ' Halt'     # Bulgaria: Враца and Враца спирка, 1.6 km apart
+        if s[8] == 'MY': n = re.sub(r'^[A-Z]{2}\d{2} (?=\w\w)', '', n)                                        # KJ37 Putra Heights
+        n = ODD_NAME.get((s[8], n), n)
+        if n != s[1]: new[i] = (s[0], s[1], n); s[0], s[1] = n if s[0] == s[1] else s[0], n
+    for l in lines:
+        ch = [new[x] for x in dict.fromkeys(l[6] + [x for b in l[7] for x in b]) if x in new]
+        for k, mp in ((1, {a: n for a, b, n in ch if a == b}), (2, {b: n for a, b, n in ch})):
+            if mp: l[k] = ''.join(mp.get(t, t) for t in re.split(r'( – |: )', l[k]))
+    print('station names without the word for station:', len(new))
+    return new
 
 LEAN = arg('--lean', None)
 def geometry_of(name, path, network=None):
@@ -418,6 +465,7 @@ def main():
     skey = {o: [stations[o][8], stations[o][0], stations[o][2], stations[o][3], stations[o][4]] for o in s_order}
     ids = {'lines': [lkey[o] for o in l_order], 'stations': [skey[o] for o in s_order], 'shards': None}
     if PREV: lnew, snew, ids = stable(lkey, skey)
+    plain_names(stations, lines)          # (after the ids, whose keys are the names as mapped)
     c_used = sorted({lines[i][5] for i in range(len(lines)) if lines[i][5] >= 0} | set(range(china_c)))
     cnew = {o: n for n, o in enumerate(c_used)}
     L2, S2, G2 = [TOMB_L] * len(ids['lines']), [TOMB_S] * len(ids['stations']), [[]] * len(ids['lines'])

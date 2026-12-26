@@ -637,7 +637,7 @@ def naming(nm, cn):               # 2: the city's own station ("Nairobi", "Roma 
     if not named(nm, cn): return 0
     rest = re.sub(r'\([^)]*\)', '', nm[len(cn):]).strip(' -–—/,')   # "Frankfurt (Main) Hbf", not "Fukuoka (Tenjin)"
     if len(nm) == len(cn) or rest and CENTRAL.fullmatch(rest): return 2
-    return 0 if ord(cn[-1]) >= 0x2e80 and rest[0] not in '東西南北东中' else 1     # 大阪天満宮 is not named after 大阪
+    return 0 if ord(cn[-1]) >= 0x2e80 and rest[:1] not in '東西南北东中' else 1     # 大阪天満宮 is not named after 大阪
 
 # China, Hong Kong, Macau
 CGRID = defaultdict(list)
