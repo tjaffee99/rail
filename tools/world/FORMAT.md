@@ -40,7 +40,8 @@ commit and push. About 3 h on 4 cores / 15 GB RAM / 30 GB disk, most of it the t
 
 - `tools/world/ref/drops.json` `{key: why}`: what the builder leaves out. A key is an OSM relation id, or `"w<way id>"`
   for a *synthetic* relation (below) that has that way, or `"n<node id>"` for a station no line is made to from a timetable
-  (museum railways).
+  and that is put into no other line (the own stations of a museum railway). The words "duplicate" or "partial" in the reason
+  say that ordinary trains use the same track (a panorama train): without them the railway lines along it go as well.
 - `tools/world/ref/force.json` `{key: why}`: missing lines an audit found running. A relation id is taken by the fallback
   without its passenger-evidence, freight-name, closed and served-stretch tests (2 stations are enough), and a route=train
   relation is not rejected; `"w<way id>"` makes the unmapped track round that way a synthetic relation in any country
@@ -79,11 +80,15 @@ commit and push. About 3 h on 4 cores / 15 GB RAM / 30 GB disk, most of it the t
   one station twice, stops out of order, a line drawn twice), `closed.py` (stations and lines no timetable knows where it knows
   the neighbours: closed?), `reverse.py` (the same, by stop), `coverage.py` (track and Wikidata stations no line uses),
   `foreign.py` (stops of another railway on a line: a subway station on a commuter line beside it), `openings.py` (recent
-  openings listed on urbanrail.net against the map).
-- **What counts as passenger transit**: a public timetable, tickets anyone can buy, public stations. Scenic railways run by a
-  transport operator and all public funiculars and rack railways are in; volunteer heritage lines, park and zoo trains,
-  children's railways, hotel, museum and airside shuttles, slope lifts and charter excursions are out, and so are lines
-  suspended for long. A stretch shut for engineering works stays.
+  openings listed on urbanrail.net against the map). `not_stops.tsv` lists the stops of the timetables that were looked into and
+  are no gap (a cable car, a ferry port, a tourist line, on the map under another name): `score.py` leaves them out.
+- **What counts as passenger transit**: a public timetable, tickets anyone can buy, public stations. No tourist railways: out are
+  heritage and museum lines, trains run as an attraction (old railcars, summit railways for sightseers that shut in winter,
+  panorama trains over lines that have ordinary ones), lines with trains only on weekends and holidays of the season, park and
+  zoo trains, children's railways, hotel, museum and airside shuttles, slope lifts and charter excursions, and lines suspended
+  for long. In are public funiculars, scenic lines with ordinary trains all year (Flåm, Gornergrat, the Harz), long-distance
+  trains between cities, and a stretch shut for engineering works. A name rarely says which it is: `seasonal.py` counts the days
+  a year that trains call at a line's own stops, from a national timetable (run it once a year, when the new timetables are out).
 - `tools/world/coverage_report.py <raw.pickle> <build dir> <out.json> [PREV build dir]`: per country the main-line track
   and the part lines use, every unused stretch (km, names, tags, nearby stations, the relations it is in) and every line
   with its track's and stations' tags. The regional audits of 2026-09-28 worked from it.

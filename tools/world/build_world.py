@@ -484,13 +484,15 @@ PNAME = defaultdict(set)          # 1° cell -> skeys of place names (for city p
 for lon, lat, kind, name, en, pop in PLACES.values():
     for x in (name, en):
         if x: PNAME[(math.floor(lon), math.floor(lat))].add(skey(re.sub(r'(?:市|区|區|町|村)$', '', x)))
+STREETW = re.compile(r'avenue|ave|av|street|road|rd|boulevard|blvd|drive|lane|parade|terrace|crescent|highway|parkway|pike|turnpike')
 def mkey(name, lon, lat):
     """Name for matching stations: no city prefix, generic words, dots; central-station words as one:
     "London St. Pancras International" = "St Pancras", "Uppsala C" = "Uppsala central", "Praha hlavní nádraží" = "Hlavní nádraží"."""
     ws = [w for w in re.split(r'[\s\-–/,()]+', plain(name.lower()).replace('.', ' ').replace("'", '')) if w]
     near = set().union(*(PNAME.get((math.floor(lon) + i, math.floor(lat) + j), ()) for i in (-1, 0, 1) for j in (-1, 0, 1)))
     for k in (3, 2, 1):
-        if len(ws) > k and (skey(''.join(ws[:k])) in near or k == 1 and ws[0].endswith('s') and skey(ws[0][:-1]) in near): ws = ws[k:]; break
+        # (a street named after a town is no city prefix: Philadelphia's Baltimore Avenue & 42nd Street and Chester Avenue & 42nd Street)
+        if len(ws) > k and not STREETW.fullmatch(ws[k]) and (skey(''.join(ws[:k])) in near or k == 1 and ws[0].endswith('s') and skey(ws[0][:-1]) in near): ws = ws[k:]; break
     ws = ['central' if w in CENTRAL else w for w in ws if w not in GENERIC_STN] or ws
     return ' '.join(ws)
 def related(a, b):
@@ -2520,7 +2522,8 @@ log('after duplicates', len(cand), dict(ndup), Counter(c['kind'] for c in cand))
 
 # ---- confirmed stations still on no line: into the stopping lines on whose track they lie
 FAMK = {'rail': 'hrslm', 'metro': 'mlsrt', 'tram': 'tlsm', 'funicular': 'flr'}      # (kinds overlap: a light rail typed as rail)
-def conf_recs(): return {(station_for(n), fam): n for fam, ns in CONF.items() for n in ns if NODES[n][2].get('name') and active(NODES[n][2])}
+# (never the own stations of a tourist line an audit took off, "n<node>" in ref/drops.json: they would go to the next line that runs past)
+def conf_recs(): return {(station_for(n), fam): n for fam, ns in CONF.items() for n in ns if n not in NOLINE and NODES[n][2].get('name') and active(NODES[n][2])}
 if CONF:
     onk = defaultdict(set)
     for c in cand:

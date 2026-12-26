@@ -16,46 +16,6 @@
    }
   },
   {
-   "note": "Walt Disney World Monorail (master 4585872, split by build_world.py SPLIT_MASTERS): the Express runs non-stop between the Transportation and Ticket Center and the Magic Kingdom",
-   "match": 3203456,
-   "stops": [
-    "Transportation and Ticket Center",
-    "Magic Kingdom"
-   ],
-   "set": {
-    "1": "Express Monorail",
-    "2": "Express Monorail"
-   }
-  },
-  {
-   "note": "Walt Disney World Monorail: the Resort Monorail calls at the resorts on its loop round the Seven Seas Lagoon",
-   "match": 3203455,
-   "stops": [
-    "Transportation and Ticket Center",
-    "The Polynesian Village",
-    "The Grand Floridian",
-    "Magic Kingdom",
-    "Disney's Contemporary Resort"
-   ],
-   "loop": 1,
-   "set": {
-    "1": "Resort Monorail",
-    "2": "Resort Monorail"
-   }
-  },
-  {
-   "note": "Walt Disney World Monorail: the Epcot Monorail runs between the Transportation and Ticket Center and EPCOT",
-   "match": 3203449,
-   "stops": [
-    "Transportation and Ticket Center",
-    "EPCOT"
-   ],
-   "set": {
-    "1": "Epcot Monorail",
-    "2": "Epcot Monorail"
-   }
-  },
-  {
    "note": "Jerusalem – Tel Aviv high-speed line (A1): OSM maps it only as an outdated relation, forced in build_world.py FORCE",
    "match": 2752701,
    "set": {
@@ -306,31 +266,6 @@
    "drop": true
   },
   {
-   "note": "stub: Gandhipuram – Pocharam [IN] connects to no other line (unmapped track, 5 stations, 14 km)",
-   "match": -59827119,
-   "drop": true
-  },
-  {
-   "note": "stub: Tolasampatti – Mettur Dam [IN] connects to no other line (unmapped track, 3 stations, 20 km)",
-   "match": -84653681,
-   "drop": true
-  },
-  {
-   "note": "stub: Noamundi – Barbil [IN] connects to no other line (unmapped track, 3 stations, 21 km)",
-   "match": -160440235,
-   "drop": true
-  },
-  {
-   "note": "stub: Dekargaon – Thakurbari [IN] connects to no other line (unmapped track, 3 stations, 16 km)",
-   "match": -168274951,
-   "drop": true
-  },
-  {
-   "note": "stub: Ramdas – Dera Baba Nanak [IN] connects to no other line (unmapped track, 3 stations, 11 km)",
-   "match": -199784594,
-   "drop": true
-  },
-  {
    "note": "stub: Marikuppam – Chinnakotte [IN] connects to no other line (unmapped track, 5 stations, 10 km)",
    "match": -239053694,
    "drop": true
@@ -348,16 +283,6 @@
   {
    "note": "stub: Main Line: Pyeabhvy – Nneanrm [MM] connects to no other line (unmapped track, 2 stations, 19 km)",
    "match": -106790733,
-   "drop": true
-  },
-  {
-   "note": "stub: Kyaukpadaung – Mrephrukn [MM] connects to no other line (unmapped track, 2 stations, 37 km)",
-   "match": -110014064,
-   "drop": true
-  },
-  {
-   "note": "stub: Madaya – Oe Bo [MM] connects to no other line (unmapped track, 3 stations, 22 km)",
-   "match": -441285931,
    "drop": true
   },
   {
@@ -396,21 +321,6 @@
    "drop": true
   },
   {
-   "note": "stub: Kremenchuk-Romodan [UA] connects to no other line (unmapped track, 3 stations, 4 km)",
-   "match": -259223921,
-   "drop": true
-  },
-  {
-   "note": "stub: Bodakva – Sencha [UA] connects to no other line (unmapped track, 3 stations, 12 km)",
-   "match": -627457588,
-   "drop": true
-  },
-  {
-   "note": "stub: Samarkand-Qarshi [UZ] connects to no other line (unmapped track, 3 stations, 46 km)",
-   "match": -22821643,
-   "drop": true
-  },
-  {
    "note": "stub: Caminhos de Ferro de Benguela [AO] connects to no other line (unmapped track, 4 stations, 13 km)",
    "match": -109237853,
    "drop": true
@@ -433,11 +343,6 @@
   {
    "note": "stub: Jalur KA Bandara Kualanamu [ID] connects to no other line (unmapped track, 3 stations, 10 km)",
    "match": -257734507,
-   "drop": true
-  },
-  {
-   "note": "stub: Charduar – Bhalukpong [IN] connects to no other line (unmapped track, 3 stations, 26 km)",
-   "match": -69409845,
    "drop": true
   },
   {
@@ -481,26 +386,6 @@
    "drop": true
   },
   {
-   "note": "stub: Murli Halt – Rajmahal [IN] connects to no other line (unmapped track, 2 stations, 8 km)",
-   "match": -60739226,
-   "drop": true
-  },
-  {
-   "note": "stub: Kotdwara – Saneh Road [IN] connects to no other line (unmapped track, 2 stations, 10 km)",
-   "match": -104955022,
-   "drop": true
-  },
-  {
-   "note": "stub: Nimbahera – Gambhiri Road [IN] connects to no other line (unmapped track, 2 stations, 9 km)",
-   "match": -128763603,
-   "drop": true
-  },
-  {
-   "note": "stub: Ramtek – Amdi Halt [IN] connects to no other line (unmapped track, 2 stations, 6 km)",
-   "match": -133733249,
-   "drop": true
-  },
-  {
    "note": "stub: Makum Junction – Tirap Siding: Ledo – Margherita [IN] connects to no other line (unmapped track, 3 stations, 7 km)",
    "match": -482285958,
    "drop": true
@@ -521,11 +406,6 @@
    "drop": true
   },
   {
-   "note": "stub: Farooqabad – Bahalike [PK] connects to no other line (unmapped track, 2 stations, 15 km)",
-   "match": -186563454,
-   "drop": true
-  },
-  {
    "note": "stub: Rzd. No 1 – Babarap [TM] connects to no other line (unmapped track, 2 stations, 9 km)",
    "match": 9402464,
    "drop": true
@@ -541,11 +421,6 @@
    "drop": true
   },
   {
-   "note": "stub: Kremenchutskyi Khid: Perekopivka – Zasullia [UA] connects to no other line (unmapped track, 3 stations, 13 km)",
-   "match": -237296141,
-   "drop": true
-  },
-  {
    "note": "stub: Poltava-Kremenchuk: Kliushnyky – Mala Pereshchepynska [UA] connects to no other line (unmapped track, 8 stations, 18 km)",
    "match": -259573191,
    "drop": true
@@ -553,11 +428,6 @@
   {
    "note": "stub: Yaritagua – Chivacoa [VE] connects to no other line (unmapped track, 2 stations, 29 km)",
    "match": -30184810,
-   "drop": true
-  },
-  {
-   "note": "stub: Đường sắt Diêu Trì–Quy Nhơn [VN] connects to no other line (unmapped track, 2 stations, 10 km)",
-   "match": -151519448,
    "drop": true
   },
   {
@@ -582,11 +452,6 @@
     "Oum El Assel",
     "Tindouf"
    ]
-  },
-  {
-   "note": "Disneyland Monorail runs a loop: Tomorrowland - Downtown Disney - Tomorrowland",
-   "match": 1721168,
-   "loop": 1
   },
   {
    "note": "Tsugaru Line: trains run Aomori – Kanita; Kanita – Minmaya has been bus-replaced since the 2022 floods",
@@ -1641,6 +1506,29 @@
    "match": 8922806,
    "why": "the way back of the EuroCity Gdynia - Berlin (8922805)",
    "drop": true
+  },
+  {
+   "note": "the narrow gauge of Bakuriani, OSM names it after its train",
+   "match": 16243889,
+   "set": {
+    "1": "ბორჯომი – ბაკურიანი",
+    "2": "Borjomi – Bakuriani"
+   }
+  },
+  {
+   "note": "Marwar Junction - Khamli Ghat (52075 / 52076): Goram Ghat is the last stop before Khamli Ghat, not after it",
+   "match": -8929575186,
+   "stops": [
+    "Marwar Junction",
+    "Marwar Ranawas",
+    "Phulad",
+    "Goram Ghat",
+    "Khamli Ghat"
+   ],
+   "set": {
+    "1": "Marwar Junction – Khamli Ghat",
+    "2": "Marwar Junction – Khamli Ghat"
+   }
   }
  ],
  "logos": {

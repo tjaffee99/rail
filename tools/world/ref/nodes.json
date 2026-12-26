@@ -15,6 +15,36 @@
     "吉松",
     "人吉"
    ]
+  ],
+  "5516415": [
+   [
+    "Стефанешти",
+    "Лужани"
+   ]
+  ],
+  "16654057": [
+   [
+    "Хаціслаў",
+    "Вижва"
+   ]
+  ],
+  "20676736": [
+   [
+    "Церахоўка",
+    "Городня"
+   ]
+  ],
+  "10065104": [
+   [
+    "Ґнаденталь",
+    "Кароліна-Бугаз"
+   ]
+  ],
+  "4144351": [
+   [
+    "Rogliano",
+    "Soveria Mannelli"
+   ]
   ]
  },
  "number": {
@@ -260,7 +290,52 @@
   ],
   "22923109": {
    "หัวหมาก": 11052599118
-  }
+  },
+  "2168318": [
+   "Marina di Licola",
+   "Cuma",
+   "Lido Fusaro",
+   "Torregaveta"
+  ],
+  "2168319": [
+   "Marina di Licola",
+   "Cuma",
+   "Lido Fusaro",
+   "Torregaveta"
+  ],
+  "12148182": [
+   "Marina di Licola",
+   "Cuma",
+   "Lido Fusaro",
+   "Torregaveta"
+  ],
+  "5305834": [
+   "Lovosice zastávka"
+  ],
+  "7411483": [
+   "Strobelmühle",
+   "Zöblitz-Pobershau",
+   "Marienberg (Sachs)",
+   "Hüttengrund bei Pobershau"
+  ],
+  "8287849": [
+   "Strobelmühle",
+   "Zöblitz-Pobershau",
+   "Marienberg (Sachs)",
+   "Hüttengrund bei Pobershau"
+  ],
+  "1757314": [
+   "Москва-Сити"
+  ],
+  "15540610": [
+   "Москва-Сити"
+  ],
+  "16898468": [
+   "Москва-Сити"
+  ],
+  "16898469": [
+   "Москва-Сити"
+  ]
  },
  "drop": {
   "5227817810": "a goods yard: Sousse Marchandise [TN]",
@@ -463,11 +538,9 @@
   "7508510461": "no train stops here: Caparroso [ES]",
   "14072946437": "no train stops here: Chapela [ES]",
   "2328131198": "no train stops here: Erustes [ES]",
-  "985942118": "no train stops here: Espinosa de Villagonzalo [ES]",
   "1000157986453": "no train stops here: Estacion de Chinchilla Nueva [ES]",
   "5342775859": "no train stops here: Gabinete de Circulación Elx Mercaderíes [ES]",
   "1001093501551": "no train stops here: Gabiria [ES]",
-  "186271022": "no train stops here: La Granja de San Vicente [ES]",
   "7567538145": "no train stops here: La Roda de Andalucía [ES]",
   "7567538146": "no train stops here: La Roda de Andalucía [ES]",
   "14144040822": "no train stops here: La Tenería (2027) [ES]",
@@ -796,7 +869,6 @@
   "3821180613": "a numbered passing loop, no passenger station: Обгонный пункт №75 [KZ]",
   "3839504286": "a numbered passing loop, no passenger station: Обгонный пункт №80 [KZ]",
   "3839507625": "a numbered passing loop, no passenger station: Обгонный пункт №86 [KZ]",
-  "4297279715": "a numbered passing loop, no passenger station: Разъезд 42 [KZ]",
   "13804319901": "a numbered passing loop, no passenger station: Разъезд 42 [KZ]",
   "13804319902": "a numbered passing loop, no passenger station: Разъезд 42 [KZ]",
   "3016356001": "a numbered passing loop, no passenger station: Разъезд № 12-Г [KZ]",
@@ -821,7 +893,6 @@
   "3804136098": "a numbered passing loop, no passenger station: рзд. №157 [KZ]",
   "3784701365": "a numbered passing loop, no passenger station: рзд. №16 [KZ]",
   "8983179644": "a numbered passing loop, no passenger station: рзд. №33 [KZ]",
-  "3802524483": "a numbered passing loop, no passenger station: рзд. №4 [KZ]",
   "3785008716": "a numbered passing loop, no passenger station: рзд. №461 [KZ]",
   "2789985942": "a numbered passing loop, no passenger station: рзд. №465 [KZ]",
   "2789197880": "a numbered passing loop, no passenger station: рзд. №467 [KZ]",
@@ -865,7 +936,6 @@
   "7081817842": "a numbered passing loop, no passenger station: № 70 [KZ]",
   "7086747541": "a numbered passing loop, no passenger station: № 8 [KZ]",
   "2614550375": "a numbered passing loop, no passenger station: № 9 темір жол айрығы [KZ]",
-  "4064729698": "a numbered passing loop, no passenger station: №1-темір жол айрығы [KZ]",
   "7069392424": "a numbered passing loop, no passenger station: №107-А [KZ]",
   "7069407978": "a numbered passing loop, no passenger station: №11-темір жол айрығы [KZ]",
   "3788742150": "a numbered passing loop, no passenger station: №115 басып озу пункті [KZ]",
@@ -874,7 +944,6 @@
   "4064729712": "a numbered passing loop, no passenger station: №189-темір жол айрығы [KZ]",
   "2628530255": "a numbered passing loop, no passenger station: №20-темір жол айрығы [KZ]",
   "7085896599": "a numbered passing loop, no passenger station: №22-темір жол айрығы [KZ]",
-  "3802527777": "a numbered passing loop, no passenger station: №3-темір жол айрығы [KZ]",
   "3792621586": "a numbered passing loop, no passenger station: №33 темір жол айрығы [KZ]",
   "3804121887": "a numbered passing loop, no passenger station: №33-темір жол айрығы [KZ]",
   "534097287": "a numbered passing loop, no passenger station: №41-темір жол айрығы [KZ]",
@@ -1292,8 +1361,6 @@
   "14247254755": "closed, not open yet or no passenger station: Toh Guan [SG]",
   "861343786": "no train stops here: Batuje [SI]",
   "861343829": "no train stops here: Kamnje [SI]",
-  "979608956": "no train stops here: Trbonje [SI]",
-  "11632351361": "no train stops here: Trbonje [SI]",
   "11746659220": "no train stops here: Vrtojba [SI]",
   "846567927": "no train stops here (closed): Prievidza nákladná stanica [SK]",
   "27069313": "no train stops here (decommissioned 2011): Šiatorská Bukovinka [SK]",
@@ -1510,8 +1577,6 @@
   "11926336368": "no train stops here: Trenčianske Teplice zastávka [SK]",
   "5911365542": "no train stops here: Tupá [SK]",
   "10186137825": "no train stops here: Tupá [SK]",
-  "4460106421": "no train stops here: Turzovka zastávka [SK]",
-  "6710866914": "no train stops here: Turzovka zastávka [SK]",
   "455085414": "no train stops here: Uľanka [SK]",
   "10839964673": "no train stops here: Vernár [SK]",
   "1830876562": "no train stops here: Veľké Kapušany [SK]",
@@ -1692,7 +1757,581 @@
   "13316137896": "!far end of the yard, 900 m from the platforms: Serdang [ID]",
   "13316137897": "!far end of the yard, 900 m from the platforms: Serdang [ID]",
   "13316137898": "!far end of the yard, 900 m from the platforms: Serdang [ID]",
-  "14196634891": "! the station mapped twice: Rumaitha [IQ]"
+  "14196634891": "! the station mapped twice: Rumaitha [IQ]",
+  "2433331698": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Theri Sansi [PK]",
+  "6677556524": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Nizamabad [PK]",
+  "2433212973": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Chak Pirana [PK]",
+  "2433212971": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Choa Kariala [PK]",
+  "2433212970": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Sarai Alamgir [PK]",
+  "2433202114": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Kala [PK]",
+  "2433202113": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Kaluwal [PK]",
+  "2433202111": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Ratial [PK]",
+  "11633742021": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Bakrala [PK]",
+  "2433202108": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Tarki [PK]",
+  "11630358242": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Missa Keswal [PK]",
+  "2433202106": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Pindora [PK]",
+  "67173943": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Ghungrila [PK]",
+  "9581803356": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Mandra [PK]",
+  "11258198213": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Kaliamawan [PK]",
+  "2433164398": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Mankiala [PK]",
+  "11258115819": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Sihala [PK]",
+  "2433164395": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Lohi Bhir [PK]",
+  "1001482952884": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Mian Shamir [PK]",
+  "1001482946575": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Jan Muhammad Wala [PK]",
+  "1001482901092": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Chatiana [PK]",
+  "1001369227136": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Daban Wala [PK]",
+  "1001482790941": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Janiwala [PK]",
+  "1001482789684": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Nur Pur [PK]",
+  "1001482776065": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Kot Saleem Shaheed [PK]",
+  "1001482602456": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Pakka Anna [PK]",
+  "1001482601249": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Sar Shamir Road [PK]",
+  "1001482599739": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Abbaspur [PK]",
+  "1001482595853": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Risalewala [PK]",
+  "1001482588770": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Saman Abad [PK]",
+  "1001370682521": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Nishatabad [PK]",
+  "1001370817751": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Sahianwala [PK]",
+  "1001256979827": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Dar-ul-Ehsan [PK]",
+  "1001256135899": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Marh Balochan [PK]",
+  "13304631332": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Rattan [PK]",
+  "13304631331": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Nautheh [PK]",
+  "1001253348418": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Kaleke [PK]",
+  "1001244181238": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Gajar Gola [PK]",
+  "1001252952105": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Manchar Chatha [PK]",
+  "1001244519621": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Jamke Chatha [PK]",
+  "1001252845335": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Mansurwali [PK]",
+  "2160198093": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Nur [PK]",
+  "11623216707": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Kutbal [PK]",
+  "11622305363": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Gagan [PK]",
+  "11622200744": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Chauntra [PK]",
+  "11618695608": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Sohan Bridge [PK]",
+  "11614917804": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Samandwala [PK]",
+  "11613826097": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Baruli [PK]",
+  "4111630991": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Khnqah Sirajia [PK]",
+  "8991614869": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Kotla Jam [PK]",
+  "4317472741": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Sultan Karori [PK]",
+  "4317475930": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Notak [PK]",
+  "4936415686": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Rajan Shah [PK]",
+  "4936420518": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Pahar Pur [PK]",
+  "4319158597": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Muzaffarabad [PK]",
+  "4096901916": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Detha [PK]",
+  "4096901917": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Detha [PK]",
+  "12723596766": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Chak [PK]",
+  "12723659561": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Shah Nal [PK]",
+  "12723689032": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Admwahan [PK]",
+  "13362248037": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Sanzala [PK]",
+  "13362247803": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Dozan [PK]",
+  "13362247804": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Dozan [PK]",
+  "3955628032": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Hirok [PK]",
+  "3969545497": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Hirok [PK]",
+  "3969545499": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Hirok [PK]",
+  "13361876098": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Chidarzai [PK]",
+  "3966714675": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Peshi [PK]",
+  "3966714676": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Peshi [PK]",
+  "3966717519": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Kohsar [PK]",
+  "3966717520": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Kohsar [PK]",
+  "287977346": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Panir [PK]",
+  "3966714669": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Panir [PK]",
+  "3966714670": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Pehro Kunri [PK]",
+  "3966714671": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Pehro Kunri [PK]",
+  "287976007": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Mushkaf [PK]",
+  "3966714667": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Mushkaf [PK]",
+  "13361611035": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Nari Bank [PK]",
+  "3966714673": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Perak [PK]",
+  "3966714674": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Perak [PK]",
+  "13359409671": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Mithri [PK]",
+  "13359409650": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Lindsay [PK]",
+  "3966714658": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Damboli [PK]",
+  "3966714659": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Damboli [PK]",
+  "13359409578": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Moghari [PK]",
+  "13359409557": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Wazirani [PK]",
+  "3965127363": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Nuttall [PK]",
+  "3966714668": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Nuttall [PK]",
+  "13359409552": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Shori [PK]",
+  "3966714664": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Mangoli [PK]",
+  "3966714665": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Mangoli [PK]",
+  "3965893617": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Abad [PK]",
+  "3965893618": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Abad [PK]",
+  "3965893628": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Sultankot [PK]",
+  "3965893629": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Sultankot [PK]",
+  "3965893621": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Gosarji [PK]",
+  "3965893622": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Gosarji [PK]",
+  "3965893619": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Arian Road [PK]",
+  "3965893620": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Arian Road [PK]",
+  "1001528738041": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Chhor [PK]",
+  "13930842694": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Chhor Junction [PK]",
+  "13835554861": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Parchhi Ji Veri [PK]",
+  "353854806": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Khokhrapar [PK]",
+  "4104333346": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Airport [PK]",
+  "5226556649": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Malir [PK]",
+  "13306443777": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Malir [PK]",
+  "13306443776": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Jummah Goth [PK]",
+  "13368860506": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Gaddar [PK]",
+  "13368860471": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Gharo [PK]",
+  "13368681831": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Utram [PK]",
+  "13368681813": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Latif Chang [PK]",
+  "13306443775": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Meting [PK]",
+  "13368662261": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Ongar [PK]",
+  "878018461": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Bholari [PK]",
+  "13367887494": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Gidu [PK]",
+  "13357960633": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Shahidanwala [PK]",
+  "13357960649": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Rukanpur [PK]",
+  "13357960681": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Sirajwala [PK]",
+  "13357960745": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Jafarwala Halt [PK]",
+  "13357960721": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Kutabpur [PK]",
+  "13357960750": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Sukh Beas [PK]",
+  "13357960792": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Parvezwala [PK]",
+  "13357960799": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Jangal Mariala [PK]",
+  "11644854626": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Mehar Shah [PK]",
+  "12723558376": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: New Multan City [PK]",
+  "12723560202": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Piran Ghaib [PK]",
+  "11643634429": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Tatipur [PK]",
+  "1001374032243": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Kot Abbas Shaheed [PK]",
+  "1001482957358": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Sham Kot [PK]",
+  "2433646751": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Kacha Khuh [PK]",
+  "2433633685": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Kassowal [PK]",
+  "303789888": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Harappa [PK]",
+  "2433522640": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Yousafwala [PK]",
+  "2433508566": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Kissan [PK]",
+  "2433508565": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Renala Khurd [PK]",
+  "2433508564": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Akhtar Abad [PK]",
+  "2433508562": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Habib Abad [PK]",
+  "2433482220": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Changa Manga [PK]",
+  "2433482217": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Bhoe Asal [PK]",
+  "2433405826": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Premnagar [PK]",
+  "2433398693": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Jia Bagga [PK]",
+  "2433376132": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Kana Kacha [PK]",
+  "875866698": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Rumian [PK]",
+  "2432186131": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Sanjwal [PK]",
+  "2432186137": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Burhan [PK]",
+  "2433164392": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Sangjani [PK]",
+  "2433164394": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Madina-Tul-Hijjaj [PK]",
+  "11237159676": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Bucheri [PK]",
+  "9958165147": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Allahdino Sand [PK]",
+  "4090715683": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Lundo [PK]",
+  "13301120593": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Palijani [PK]",
+  "13301120584": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Pir Katpar [PK]",
+  "13301120591": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Oderolal [PK]",
+  "13301120592": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Wahab Shah [PK]",
+  "13301120583": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Tando Mustikhan [PK]",
+  "13301120590": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Jalal Marri [PK]",
+  "13301120582": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Begmanji [PK]",
+  "13306280318": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Mando Dairo [PK]",
+  "2808648732": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Sangi [PK]",
+  "13306280316": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Mahesar [PK]",
+  "13306280315": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Sarhad [PK]",
+  "13306280312": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Reti [PK]",
+  "13306280311": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Shaheed Haider Ali [PK]",
+  "13306280310": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Machi Goth [PK]",
+  "13306280308": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Adamshaba [PK]",
+  "4344550096": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Tarinda [PK]",
+  "4351908260": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Kotsamaba [PK]",
+  "4351908261": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Sahja [PK]",
+  "13306172822": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Jhetha Bhutta [PK]",
+  "13306172821": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Kalanchwala [PK]",
+  "1934348399": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Dilmurad [PK]",
+  "13350892803": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Thul-Nao [PK]",
+  "13350748339": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Bakhshapur [PK]",
+  "13348464933": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Rouhan [PK]",
+  "13316937453": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Badli Mazari [PK]",
+  "13316937454": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Badli Mazari [PK]",
+  "13316937429": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Muhammad Pur Diwan [PK]",
+  "13316937427": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Azmatwala [PK]",
+  "13316926494": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Yru Khosa [PK]",
+  "13316937408": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Paigah [PK]",
+  "11613746520": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Bijar [PK]",
+  "11613755001": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Mitha Tiwana [PK]",
+  "11613707922": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Madali [PK]",
+  "10612726851": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Lalyan [PK]",
+  "10612726852": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Lalyan [PK]",
+  "1000233729763": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Lalyan [PK]",
+  "2440113843": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Burj [PK]",
+  "10612726849": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Burj [PK]",
+  "10316608112": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Khudabad [PK]",
+  "10536170070": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Bubak Road [PK]",
+  "13367800406": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Channa Halt [PK]",
+  "13367800405": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Rahuja [PK]",
+  "869008724": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Bago Toro [PK]",
+  "13367800404": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Shah Murtaza [PK]",
+  "13367800407": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Shalmani [PK]",
+  "13351970904": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Bakhsh Jatoi [PK]",
+  "869018558": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Sann [PK]",
+  "13367780579": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Haider Bakhsh Jatoi [PK]",
+  "13351969296": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Mashori Sharif [PK]",
+  "13367800408": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Khjman [PK]",
+  "5442362549": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Manjhand [PK]",
+  "13367800409": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Khanot [PK]",
+  "253145577": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Budapur [PK]",
+  "13353567086": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Unarpur [PK]",
+  "8892125174": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Kalas Guraih [PK]",
+  "1000943128034": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Magneja [PK]",
+  "8732942995": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Naeem Ishfaq Shaheed [PK]",
+  "2447848975": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Mitha Lak [PK]",
+  "2447846964": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Qudratabad [PK]",
+  "1975133268": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Wilson pur [PK]",
+  "2445623579": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Pir Jand [PK]",
+  "13357659962": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Mujaldiwala [PK]",
+  "13357635367": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Amirpur [PK]",
+  "13357635343": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Sardar Jhandir [PK]",
+  "13357635328": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Ashraf Shah [PK]",
+  "13357467568": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Farm Noor Muhammad [PK]",
+  "13357467545": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Zafar Iqbal [PK]",
+  "13357467514": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Kussam Sar [PK]",
+  "13357467461": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Zahirnagar [PK]",
+  "13357448330": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Muhammad Nagar [PK]",
+  "13357282625": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Kot Pir Abdul Aziz [PK]",
+  "13357282574": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Pakka Sidhar [PK]",
+  "13357234344": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Gul Sher [PK]",
+  "13356172360": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Radkhanwala [PK]",
+  "13356172402": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Athilpur [PK]",
+  "13356172443": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Kasur Bypass [PK]",
+  "13314222868": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Khushal Garh [PK]",
+  "1973008158": "no train calls: not among the stations Pakistan Railways lists nor in a train's stops: Barwih [PK]",
+  "529942991": "no train calls: no train since 18 March 2020 (Stefaneshty - Luzhany): Kyseliv [UA]",
+  "322022237": "no train calls: no train since 18 March 2020 (Stefaneshty - Luzhany): Verenchanka [UA]",
+  "2285800259": "no train calls: no train since 18 March 2020 (Stefaneshty - Luzhany): Klivodyn [UA]",
+  "1918381191": "no train calls: no train since 18 March 2020 (Stefaneshty - Luzhany): Kitsman [UA]",
+  "264522755": "no train calls: no train since 18 March 2020 (Stefaneshty - Luzhany): Lashkivka [UA]",
+  "1457186391": "no train calls: no train across the border since March 2020; the Kovel locals turn at Vyzhva: Zabolottia [UA]",
+  "1457107240": "no train calls: no train across the border since March 2020; the Kovel locals turn at Vyzhva: Kraska [UA]",
+  "1457107245": "no train calls: no train across the border since March 2020; the Kovel locals turn at Vyzhva: Liutka [UA]",
+  "1457107243": "no train calls: no train across the border since March 2020; the Kovel locals turn at Vyzhva: Krymne [UA]",
+  "606547954": "no train calls: no train across the border since March 2020; the Kovel locals turn at Vyzhva: Chevel [UA]",
+  "6815715838": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Kohylnyk [UA]",
+  "6815715839": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Kohylnyk [UA]",
+  "6815715840": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Kohylnyk [UA]",
+  "2424022456": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Sarata [UA]",
+  "6816179644": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Sarata [UA]",
+  "6816179645": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Sarata [UA]",
+  "6816179642": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Sarata [UA]",
+  "6816179643": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Sarata [UA]",
+  "2424022605": "no train calls: no train since the bridge at Zatoka was hit in April 2022: 131 km [UA]",
+  "1001560795772": "no train calls: no train since the bridge at Zatoka was hit in April 2022: 131 Kilometr [UA]",
+  "6817045691": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Kulevcha [UA]",
+  "2424022455": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Kulevcha [UA]",
+  "6817045692": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Kulevcha [UA]",
+  "6817543439": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Kantemyr [UA]",
+  "6817543440": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Kantemyr [UA]",
+  "6817543441": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Kantemyr [UA]",
+  "2424022454": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Kantemyr [UA]",
+  "6817543436": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Kantemyr [UA]",
+  "6817543437": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Kantemyr [UA]",
+  "6817543438": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Kantemyr [UA]",
+  "1330095094": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Bilhorod-Dnistrovskyi [UA]",
+  "6817225252": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Bilhorod-Dnistrovskyi [UA]",
+  "6817225254": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Bilhorod-Dnistrovskyi [UA]",
+  "6817225255": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Bilhorod-Dnistrovskyi [UA]",
+  "6817225253": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Bilhorod-Dnistrovskyi [UA]",
+  "2425758507": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Tira [UA]",
+  "854518153": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Shabo [UA]",
+  "2425772908": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Pryberezhne [UA]",
+  "854518226": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Buhaz [UA]",
+  "1195667774": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Soniachna [UA]",
+  "1195667299": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Druzhba [UA]",
+  "2424313591": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Morska [UA]",
+  "2424313590": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Lymanska [UA]",
+  "9291197573": "no train calls: no train since the bridge at Zatoka was hit in April 2022: Lymanska [UA]",
+  "1602422647": "no train calls: the trains turn at Shklo-Starzhyska: Staryi Yar [UA]",
+  "1602422649": "no train calls: the trains turn at Shklo-Starzhyska: Yavoriv [UA]",
+  "2383703323": "no train calls: none since the bridge at Zatoka was hit in April 2022: Artsyz [UA]",
+  "2011619143": "no train calls: none since the bridge at Zatoka was hit in April 2022: Artsyz [UA]",
+  "2383703267": "no train calls: none since the bridge at Zatoka was hit in April 2022: Artsyz [UA]",
+  "2649543429": "no train calls (ukwiki station article): Kvitka (Zakr.) [UA]",
+  "3380495169": "no train calls (ukwiki station article): Pl. 85 km [UA]",
+  "3388929042": "no train calls (ukwiki station article): Amur [UA]",
+  "1387194312": "no train calls (ukwiki station article): 5 km [UA]",
+  "446675402": "no train calls (ukwiki station article): 25 km [UA]",
+  "1327733646": "no train calls (ukwiki station article): 34 km [UA]",
+  "446585210": "no train calls (ukwiki station article): 45 km [UA]",
+  "6222909719": "no train calls (ukwiki station article): 155 km (Koliinyi Post) [UA]",
+  "275213385": "no train calls (ukwiki station article): 167 km [UA]",
+  "345268925": "no train calls (ukwiki station article): 172 km [UA]",
+  "3394056907": "no train calls (ukwiki station article): Post 190 km [UA]",
+  "6222947605": "no train calls (ukwiki station article): Post 190 km [UA]",
+  "3377753946": "no train calls (ukwiki station article): 81 km [UA]",
+  "3376219093": "no train calls (ukwiki station article): Rozhanivka [UA]",
+  "602794864": "no train calls (ukwiki station article): Yahilnytsia [UA]",
+  "3376218020": "no train calls (ukwiki station article): Mukhavka [UA]",
+  "6903790219": "no train calls (ukwiki station article): Stankiv [UA]",
+  "1467499761": "no train calls (ukwiki station article): Dovhe-Morshynske [UA]",
+  "1387507770": "no train calls (ukwiki station article): Mineralna [UA]",
+  "6504586140": "no train calls (ukwiki station article): Ludyn [UA]",
+  "1408518020": "no train calls (ukwiki station article): Strashiv [UA]",
+  "1232668750": "no train calls (ukwiki station article): 118 km [UA]",
+  "1434334679": "no train calls (ukwiki station article): Staryi Vovchynets [UA]",
+  "3423383254": "no train calls (ukwiki station article): 5 km [UA]",
+  "2150468896": "no train calls (ukwiki station article): 99 km [UA]",
+  "6917917591": "no train calls (ukwiki station article): 805 km [UA]",
+  "3423226185": "no train calls (ukwiki station article): Paliivka [UA]",
+  "3377787429": "no train calls (ukwiki station article): Zhuravok [UA]",
+  "6255935283": "no train calls (ukwiki station article): Post 116 km [UA]",
+  "3377777760": "no train calls (ukwiki station article): Snov [UA]",
+  "1387194230": "no train calls (ukwiki station article): Krasnopillia [UA]",
+  "1387194231": "no train calls (ukwiki station article): Obvidna [UA]",
+  "1387194233": "no train calls (ukwiki station article): Kholodylna [UA]",
+  "313069681": "no train calls (ukwiki station article): Shynnyi [UA]",
+  "313070465": "no train calls (ukwiki station article): Myrnyi [UA]",
+  "305568836": "no train calls (ukwiki station article): Tunelna [UA]",
+  "3377877147": "no train calls (ukwiki station article): Sevastianivka [UA]",
+  "6942701258": "no train calls (ukwiki station article): 1213 km [UA]",
+  "13042258462": "no train calls (ukwiki station article): Zaliznychna Stantsiia 63 km [UA]",
+  "1388547745": "no train calls (ukwiki station article): Hreblia [UA]",
+  "3230677326": "no train calls (ukwiki station article): 52 km [UA]",
+  "3210872341": "no train calls (ukwiki station article): 50 km [UA]",
+  "6983511244": "no train calls (ukwiki station article): 82 km [UA]",
+  "1217586125": "no train calls (ukwiki station article): Tymanivka [UA]",
+  "6934478659": "no train calls (ukwiki station article): 80 km [UA]",
+  "6939593114": "no train calls (ukwiki station article): 112 km [UA]",
+  "1275870763": "no train calls (ukwiki station article): 21 km [UA]",
+  "3394199355": "no train calls (ukwiki station article): Ivashky [UA]",
+  "7195201478": "no train calls (ukwiki station article): 311 km [UA]",
+  "603038381": "no train calls (ukwiki station article): 79 km [UA]",
+  "1387194220": "closed (ukwiki station article): Voitsekhovo [UA]",
+  "5298715925": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Karangsari [ID]",
+  "7206399183": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Karangsari [ID]",
+  "7206401686": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Karangsari [ID]",
+  "1805734567": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Glenmore [ID]",
+  "12456130942": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Glenmore [ID]",
+  "14443590120": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Glenmore [ID]",
+  "1805734598": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Sumberwadung [ID]",
+  "8251932156": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Sumberwadung [ID]",
+  "12456279581": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Sumberwadung [ID]",
+  "1805529112": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Argopuro [ID]",
+  "14443590118": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Argopuro [ID]",
+  "14443590119": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Argopuro [ID]",
+  "5299765139": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Andir [ID]",
+  "11548942560": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Andir [ID]",
+  "11548942561": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Andir [ID]",
+  "1240420776": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Notog [ID]",
+  "1240420622": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Randegan [ID]",
+  "1347330266": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kalioso [ID]",
+  "1347330277": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Sumberlawang [ID]",
+  "12072071338": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Karangsono [ID]",
+  "12168399225": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Goprak [ID]",
+  "1258887766": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kaliwungu [ID]",
+  "11581451977": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kaliwungu [ID]",
+  "12165236186": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kaliwungu [ID]",
+  "1262692738": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Patukan [ID]",
+  "1262693015": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Sentolo [ID]",
+  "2434649934": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kedundang [ID]",
+  "1259618928": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Butuh [ID]",
+  "1259618961": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Prembun [ID]",
+  "1259618974": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Wonosari [ID]",
+  "5592098258": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Mangkang [ID]",
+  "12165237416": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Mangkang [ID]",
+  "12165237418": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Mangkang [ID]",
+  "1258963691": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Jerakah [ID]",
+  "12165237451": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Jerakah [ID]",
+  "12165237455": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Jerakah [ID]",
+  "5343347326": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Gembong [ID]",
+  "7551430932": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Surabayan [ID]",
+  "5345257234": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Bahlias [ID]",
+  "5345151223": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Dusun [ID]",
+  "5346096022": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Bunut [ID]",
+  "5767966559": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kutablang [ID]",
+  "7913388185": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Geurugok [ID]",
+  "1258968859": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Tanggung [ID]",
+  "3777693689": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Padas [ID]",
+  "1362181949": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Panunggalan [ID]",
+  "5333586634": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Sulur [ID]",
+  "1362217605": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kapuan [ID]",
+  "1363177695": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Tobo [ID]",
+  "1363179179": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kalitidu [ID]",
+  "1347473863": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Susuhan [ID]",
+  "1347473860": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Minggiran [ID]",
+  "5301565537": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Sengon [ID]",
+  "5301564793": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Sukorejo [ID]",
+  "5301563222": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Wonokerto [ID]",
+  "1228535106": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Tanjungrasa [ID]",
+  "5851233430": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Tanjungrasa [ID]",
+  "9161996467": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Tanjungrasa [ID]",
+  "1228535080": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Pabuaran [ID]",
+  "5851233423": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Pabuaran [ID]",
+  "9161996468": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Pabuaran [ID]",
+  "1228535120": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Pringkasap [ID]",
+  "5851233417": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Pringkasap [ID]",
+  "7849142889": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Pringkasap [ID]",
+  "1228535111": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Pasirbungur [ID]",
+  "5851233408": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Pasirbungur [ID]",
+  "9161996469": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Pasirbungur [ID]",
+  "5851233400": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Cikaum [ID]",
+  "9161996470": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Cikaum [ID]",
+  "1228535136": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Cikaum [ID]",
+  "1228535102": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Cipunegara [ID]",
+  "9161996465": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Cipunegara [ID]",
+  "9161996466": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Cipunegara [ID]",
+  "1228535114": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Cilegeh [ID]",
+  "7849153586": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Cilegeh [ID]",
+  "9965393456": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Cilegeh [ID]",
+  "1228535117": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kadokangabus [ID]",
+  "7849124392": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kadokangabus [ID]",
+  "12088858560": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kadokangabus [ID]",
+  "1228535143": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Telagasari [ID]",
+  "7849153588": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Telagasari [ID]",
+  "12088946091": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Telagasari [ID]",
+  "1228535085": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kertasemaya [ID]",
+  "7849142989": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kertasemaya [ID]",
+  "12091572859": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kertasemaya [ID]",
+  "7849124394": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Bangoduwa [ID]",
+  "1228563168": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Bangoduwa [ID]",
+  "12098656564": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Bangoduwa [ID]",
+  "1228563171": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Cangkring [ID]",
+  "7849124395": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Cangkring [ID]",
+  "12098989532": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Cangkring [ID]",
+  "1235401041": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Luwung [ID]",
+  "7849153591": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Sindanglaut [ID]",
+  "7835804385": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Larangan [ID]",
+  "7835804386": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Songgom [ID]",
+  "1240253272": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Linggapura [ID]",
+  "12048382010": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kretek [ID]",
+  "1240254095": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Patuguran [ID]",
+  "1240253542": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Karangsari [ID]",
+  "1240420641": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Karanggandul [ID]",
+  "12061280465": "closed with the line beyond Kuala Bingai: Besitang [ID]",
+  "5022489420": "closed with the line beyond Kuala Bingai: Pangkalan Brandan [ID]",
+  "6206868475": "closed with the line beyond Kuala Bingai: Tanjung Selamat [ID]",
+  "6206868476": "closed with the line beyond Kuala Bingai: Gebang [ID]",
+  "6206868474": "closed with the line beyond Kuala Bingai: Stabat [ID]",
+  "534631935": "closed with the line beyond Kuala Bingai: Tanjung Pura [ID]",
+  "12495400063": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Lembak [ID]",
+  "12495400064": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Karangenda [ID]",
+  "13045607401": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Karangenda [ID]",
+  "13045607402": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Karangenda [ID]",
+  "13045607403": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Karangenda [ID]",
+  "540078198": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Simpang [ID]",
+  "5354170051": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Banjarsari [ID]",
+  "7740108886": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Banjarsari [ID]",
+  "11160095349": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Banjarsari [ID]",
+  "5378436224": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Muara Gula [ID]",
+  "5354170047": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Ujan Mas [ID]",
+  "7740108988": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Ujan Mas [ID]",
+  "7764938198": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Penanggiran [ID]",
+  "12495400062": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Penimur [ID]",
+  "12088791783": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Tigagajah [ID]",
+  "12086836882": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kemelak [ID]",
+  "12086836974": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kemelak [ID]",
+  "12086836975": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kemelak [ID]",
+  "12086789770": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Sepancar [ID]",
+  "12086789801": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Sepancar [ID]",
+  "12086789802": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Sepancar [ID]",
+  "3151898398": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Belatung [ID]",
+  "5352283445": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kepayang [ID]",
+  "12088598821": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Sukamerindu [ID]",
+  "12203796211": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Gilas [ID]",
+  "3151898107": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Belimbing Airkaka [ID]",
+  "12088598820": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Air Asam [ID]",
+  "7764939096": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Durian [ID]",
+  "12203796202": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Sungai Tuha [ID]",
+  "12088598819": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kotabaru [ID]",
+  "5352283446": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Lubuk Rukam [ID]",
+  "5352305858": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Metur [ID]",
+  "5352305857": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Talang Baru [ID]",
+  "12203796200": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Way Pisang [ID]",
+  "5352283438": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Tanjungrajo [ID]",
+  "12157259447": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Cempaka [ID]",
+  "12156967380": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Candimas [ID]",
+  "12156967375": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kalibalangan [ID]",
+  "12156967374": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Blambangan Pagar [ID]",
+  "12151087089": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Rengas [ID]",
+  "14295288205": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Rengas [ID]",
+  "14295288206": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Rengas [ID]",
+  "12151087087": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Branti [ID]",
+  "12109639052": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Gedungratu [ID]",
+  "1347352057": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kebonromo [ID]",
+  "1347352060": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kedungbanteng [ID]",
+  "1347453557": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kedunggalar [ID]",
+  "1347453556": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Geneng [ID]",
+  "1347464501": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Babadan [ID]",
+  "1347464503": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Saradan [ID]",
+  "1347467266": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Bagor [ID]",
+  "1347469907": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Sukomoro [ID]",
+  "1347469905": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Baron [ID]",
+  "7849155585": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Karangkandri [ID]",
+  "1229991340": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kasugihan [ID]",
+  "1240420723": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Sikampuh [ID]",
+  "7849124397": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Sikampuh [ID]",
+  "1258980942": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kemranjen [ID]",
+  "1258980963": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Tambak [ID]",
+  "1258980933": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Ijo [ID]",
+  "1259618932": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Sruweng [ID]",
+  "535296011": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Lebakjero [ID]",
+  "1229557476": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Warungbandrek [ID]",
+  "1229557378": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Bumiwaluya [ID]",
+  "1229557303": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Cirahayu [ID]",
+  "1229557336": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Ciawi [ID]",
+  "1229611892": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Indihiang [ID]",
+  "7835805293": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Awipari [ID]",
+  "1229612634": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Manonjaya [ID]",
+  "9937223609": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Manonjaya [ID]",
+  "1229991278": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Bojong [ID]",
+  "7835805294": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Bojong [ID]",
+  "7477050460": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Karangpucung [ID]",
+  "7477050465": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Karangpucung [ID]",
+  "7477050467": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Karangpucung [ID]",
+  "7835804498": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Karangpucung [ID]",
+  "7476993739": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Langen [ID]",
+  "7476993740": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Langen [ID]",
+  "10781943452": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Langen [ID]",
+  "7476993738": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Langen [ID]",
+  "5774262788": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Meluwung [ID]",
+  "7965317986": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Meluwung [ID]",
+  "7849155185": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Cipari [ID]",
+  "1229991325": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kawunganten [ID]",
+  "12115335406": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kawunganten [ID]",
+  "12115335407": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kawunganten [ID]",
+  "7849142893": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Lebeng [ID]",
+  "1360626493": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Rejoso [ID]",
+  "1360005131": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Grati [ID]",
+  "1360005153": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Bayeman [ID]",
+  "298582714": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Leces [ID]",
+  "1360653438": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Ranuyoso [ID]",
+  "1360653431": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Malasan [ID]",
+  "298580451": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Randuagung [ID]",
+  "8072002122": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Jatiroto [ID]",
+  "12187899511": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Jatiroto [ID]",
+  "12437201955": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Jatiroto [ID]",
+  "1360725866": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Bangsalsari [ID]",
+  "1360725877": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Mangli [ID]",
+  "298576462": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Arjasa [ID]",
+  "298576238": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kotok [ID]",
+  "5345253528": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Bamban [ID]",
+  "5349461523": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Aek Loba [ID]",
+  "5349494021": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Teluk Dalam [ID]",
+  "5349493821": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Hengelo [ID]",
+  "5349477324": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Situngir [ID]",
+  "1236835818": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Waruduwur [ID]",
+  "10963661939": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Waruduwur [ID]",
+  "12147018708": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Waruduwur [ID]",
+  "1244940776": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Larangan [ID]",
+  "1244940858": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Surodadi [ID]",
+  "5333586627": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Surodadi [ID]",
+  "7893436485": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Surodadi [ID]",
+  "1244940788": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Petarukan [ID]",
+  "1244940845": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Sragi [ID]",
+  "1258888078": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Ujungnegoro [ID]",
+  "1258888624": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Kuripan [ID]",
+  "6158347802": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Krengseng [ID]",
+  "7893442186": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Tegowanu [ID]",
+  "5352194908": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Ledokombo [ID]",
+  "8072001329": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Garahan [ID]",
+  "5352194907": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Sempolan [ID]",
+  "8072002127": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Mrawan [ID]",
+  "1805529399": "no passenger train calls, crossing loop or freight only (idwiki station article, 2025 timetable): Singojuruh [ID]",
+  "9223497933": "List of railway stations in Thailand (en.wikipedia.org), December 2026: closed halt",
+  "9226834047": "List of railway stations in Thailand (en.wikipedia.org), December 2026: closed before 2008",
+  "3127053415": "List of railway stations in Thailand (en.wikipedia.org), December 2026: open for the 2003 Scout Jamboree only",
+  "8559239959": "List of railway stations in Thailand (en.wikipedia.org), December 2026: closed halt",
+  "12000624997": "List of railway stations in Thailand (en.wikipedia.org), December 2026: for scout camps only, no public trains call",
+  "1472157676": "Fenchuganj: closed (Bengali Wikipedia station article)",
+  "538973298": "station of the Sagano scenic railway: トロッコ亀岡",
+  "1186584021": "station of the museum railway: Amstetten (Württ) Alb-Bähnle",
+  "12486315978": "station of the museum railway: Amstetten (Württ) Alb-Bähnle",
+  "3312803808": "station of the museum railway: Białośliwie Wąskotorowe",
+  "10760597933": "!a crossing loop, no passenger trains in the timetable: Täsch Monte Rosa [CH]",
+  "11978457692": "!a crossing loop, no passenger trains in the timetable: Täsch Monte Rosa [CH]",
+  "8977739008": "!only the shuttle for sightseers to the Landwasser viaduct stops here: Alvaneu [CH]",
+  "12570975664": "!only the shuttle for sightseers to the Landwasser viaduct stops here: Alvaneu [CH]",
+  "12549142755": "!only the shuttle for sightseers to the Landwasser viaduct stops here: Schmitten GR Landwasserviadukt [CH]",
+  "12549142761": "!only the shuttle for sightseers to the Landwasser viaduct stops here: Schmitten GR Landwasserviadukt [CH]"
  },
  "en": {
   "Kaduy station of Oktyabrskaya railway": "Kaduy",
@@ -1711,7 +2350,8 @@
   "Railway station -Vantharumoolai": "Vantharumoolai",
   "Thar Line_Yone Thar": "Thar Line - Yone Thar",
   "Rilue Astishn": "Lahore Railway Station",
-  "Dumiat": "Damietta"
+  "Dumiat": "Damietta",
+  "Pind Dadn Khan": "Pind Dadan Khan"
  },
  "set": {
   "7142969941": {
@@ -2958,6 +3598,837 @@
   "13149369628": {
    "name": "Toronibari",
    "name:en": "Toronibari"
+  },
+  "1975085406": {
+   "name": "Buchiana",
+   "name:en": "Buchiana",
+   "railway": "station",
+   "train": "yes",
+   "abandoned": "",
+   "disused": ""
+  },
+  "1973008228": {
+   "name": "Safdarabad",
+   "name:en": "Safdarabad",
+   "railway": "station",
+   "train": "yes",
+   "abandoned": "",
+   "disused": ""
+  },
+  "10612527270": {
+   "name": "Tandlianwala",
+   "name:en": "Tandlianwala",
+   "railway": "station",
+   "train": "yes",
+   "abandoned": "",
+   "disused": ""
+  },
+  "1975085957": {
+   "name": "Shah Nikdur",
+   "name:en": "Shah Nikdur",
+   "railway": "station",
+   "train": "yes",
+   "abandoned": "",
+   "disused": ""
+  },
+  "3994569366": {
+   "name": "Rurala Railway Station",
+   "name:en": "Rurala Road",
+   "railway": "station",
+   "train": "yes",
+   "abandoned": "",
+   "disused": ""
+  },
+  "11747098702": {
+   "name": "کل موکل",
+   "name:en": "Kul Mokal",
+   "railway": "station",
+   "train": "yes",
+   "abandoned": "",
+   "disused": ""
+  },
+  "2447813891": {
+   "name": "Banna Mianwala",
+   "name:en": "Banna Mianwala",
+   "railway": "station",
+   "train": "yes",
+   "abandoned": "",
+   "disused": ""
+  },
+  "3742358257": {
+   "name": "Gunna Kalan RS",
+   "name:en": "Gunna Kalan",
+   "railway": "station",
+   "train": "yes",
+   "abandoned": "",
+   "disused": ""
+  },
+  "11258327495": {
+   "name": "Sulaimanabad",
+   "name:en": "Sulaimanabad",
+   "railway": "station",
+   "train": "yes",
+   "abandoned": "",
+   "disused": ""
+  },
+  "14087173479": {
+   "name": "Chichiki Malian",
+   "name:en": "Chichoki Mallian",
+   "railway": "station",
+   "train": "yes",
+   "abandoned": "",
+   "disused": ""
+  },
+  "13367312845": {
+   "name": "مديجي روڊ",
+   "name:en": "Madeji Road",
+   "railway": "station",
+   "train": "yes",
+   "abandoned": "",
+   "disused": ""
+  },
+  "13351438878": {
+   "name": "رک",
+   "name:en": "Ruk",
+   "railway": "station",
+   "train": "yes",
+   "abandoned": "",
+   "disused": ""
+  },
+  "2576518018": {
+   "name": "Msoun"
+  },
+  "972840691": {
+   "disused": ""
+  },
+  "3768200013": {
+   "disused": ""
+  },
+  "2626031787": {
+   "disused": ""
+  },
+  "11537932894": {
+   "disused": ""
+  },
+  "2892107067": {
+   "disused": ""
+  },
+  "206023835": {
+   "disused": ""
+  },
+  "300138516": {
+   "disused": ""
+  },
+  "12075936906": {
+   "disused": ""
+  },
+  "12075770159": {
+   "disused": ""
+  },
+  "12075770167": {
+   "disused": ""
+  },
+  "1041820200": {
+   "disused": ""
+  },
+  "2441708893": {
+   "disused": ""
+  },
+  "305385453": {
+   "disused": ""
+  },
+  "1390888218": {
+   "disused": ""
+  },
+  "2540014639": {
+   "name": "Снегиревка",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "48 км"
+  },
+  "12473322029": {
+   "name": "Снегиревка",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "48 км"
+  },
+  "3310600464": {
+   "name": "им. А. А. Фетцова",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "600 км"
+  },
+  "3781262814": {
+   "name": "им. А. А. Фетцова",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "600 км"
+  },
+  "7982734838": {
+   "name": "им. А. А. Фетцова",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "600 км"
+  },
+  "3749232504": {
+   "name": "Карцево",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "471 км"
+  },
+  "10539123808": {
+   "name": "Карцево",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "471 км"
+  },
+  "11381436582": {
+   "name": "Карцево",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "471 км"
+  },
+  "3427422122": {
+   "name": "Аладаш",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "2432 км"
+  },
+  "5705762836": {
+   "name": "Аладаш",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "2432 км"
+  },
+  "9489795602": {
+   "name": "Аладаш",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "2432 км"
+  },
+  "1388972068": {
+   "name": "Больница",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "2419 км"
+  },
+  "11516248739": {
+   "name": "Больница",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "2419 км"
+  },
+  "11516248740": {
+   "name": "Больница",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "2419 км"
+  },
+  "3427420995": {
+   "name": "Авадан",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "2429 км"
+  },
+  "5705762845": {
+   "name": "Авадан",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "2429 км"
+  },
+  "9489785312": {
+   "name": "Авадан",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "2429 км"
+  },
+  "3713960500": {
+   "name": "Новый Кяхулай",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "2290 км"
+  },
+  "11531814557": {
+   "name": "Новый Кяхулай",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "2290 км"
+  },
+  "11531814558": {
+   "name": "Новый Кяхулай",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "2290 км"
+  },
+  "11531770009": {
+   "name": "Красноармейск",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "2277 км"
+  },
+  "11531770010": {
+   "name": "Красноармейск",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "2277 км"
+  },
+  "11531770013": {
+   "name": "Красноармейск",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "2277 км"
+  },
+  "1381384240": {
+   "name": "мкр. Аэропорт",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "2408 км"
+  },
+  "11532311312": {
+   "name": "мкр. Аэропорт",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "2408 км"
+  },
+  "11532311313": {
+   "name": "мкр. Аэропорт",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "2408 км"
+  },
+  "3713981431": {
+   "name": "Могилевск",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "2206 км"
+  },
+  "11516499408": {
+   "name": "Могилевск",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "2206 км"
+  },
+  "11516499409": {
+   "name": "Могилевск",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "2206 км"
+  },
+  "206025997": {
+   "name": "Киреево",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "21 км"
+  },
+  "11392667773": {
+   "name": "Киреево",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "21 км"
+  },
+  "913504625": {
+   "name": "Казаково",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "722 км"
+  },
+  "4234078081": {
+   "name": "Казаково",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "722 км"
+  },
+  "10079594755": {
+   "name": "Казаково",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "722 км"
+  },
+  "6997376399": {
+   "name": "Буртасы",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "623 км"
+  },
+  "11397751763": {
+   "name": "Буртасы",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "623 км"
+  },
+  "11397751764": {
+   "name": "Буртасы",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "623 км"
+  },
+  "10624527895": {
+   "name": "Ильиновка",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "824 км"
+  },
+  "10624527965": {
+   "name": "Ильиновка",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "824 км"
+  },
+  "11608160020": {
+   "name": "Ильиновка",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "824 км"
+  },
+  "2139306110": {
+   "name": "Лесной",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "794 км"
+  },
+  "11608025874": {
+   "name": "Лесной",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "794 км"
+  },
+  "11608025875": {
+   "name": "Лесной",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "794 км"
+  },
+  "3445156192": {
+   "name": "Шланлыкулево",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "1400 км"
+  },
+  "11848492725": {
+   "name": "Шланлыкулево",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "1400 км"
+  },
+  "3445160199": {
+   "name": "Каргалытамак",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "Пост 1422 км"
+  },
+  "7593498596": {
+   "name": "Каргалытамак",
+   "name:ru": "",
+   "name:en": "",
+   "old_name": "Пост 1422 км"
+  },
+  "10632896823": {
+   "name": "Ra's el-Ash",
+   "name:en": "Ra's el-Ash"
+  },
+  "10673525315": {
+   "name": "أبو حماد",
+   "name:en": "Abu Hammad"
+  },
+  "10581752575": {
+   "name": "Mashtul",
+   "name:en": "Mashtul"
+  },
+  "10680199231": {
+   "name": "طابية العجرود",
+   "name:en": "Tabiyet el-Agrud"
+  },
+  "10618419554": {
+   "name": "Sahil",
+   "name:en": "Sahil"
+  },
+  "10680962316": {
+   "name": "جبل الجفرا",
+   "name:en": "Gebel el-Gefra"
+  },
+  "6132848326": {
+   "name": "Muwasalet el-Maks",
+   "name:en": "Muwasalet el-Maks"
+  },
+  "10549021787": {
+   "name": "Ghazal",
+   "name:en": "Ghazal"
+  },
+  "10657362291": {
+   "name": "Fayed",
+   "name:en": "Fayed"
+  },
+  "10576905431": {
+   "name": "الحلواصي",
+   "name:en": "Helwasi"
+  },
+  "10565230147": {
+   "name": "Tayyariya",
+   "name:en": "Tayyariya"
+  },
+  "4621674689": {
+   "name": "Edfu"
+  },
+  "10586781684": {
+   "name": "بوها المحطة",
+   "name:en": "El-Buha"
+  },
+  "2120516646": {
+   "name": "سيدي غازي",
+   "name:en": "Sidi Ghazi"
+  },
+  "1038549410": {
+   "name": "شباس الشهداء",
+   "name:en": "Shabbas"
+  },
+  "10565170884": {
+   "name": "منشأة أبو رية",
+   "name:en": "Munshat Abu Riya"
+  },
+  "10578508566": {
+   "name": "كفر سليم",
+   "name:en": "Kafr Selim"
+  },
+  "1039316492": {
+   "name": "عشما",
+   "name:en": "Ashma"
+  },
+  "10586876547": {
+   "name": "برقين",
+   "name:en": "Barqin"
+  },
+  "10588534380": {
+   "name": "البقلية",
+   "name:en": "El-Baqaliya"
+  },
+  "10581677984": {
+   "name": "Shubak",
+   "name:en": "Shubak"
+  },
+  "10576965659": {
+   "name": "شطانوف",
+   "name:en": "Shatanuf"
+  },
+  "10576245593": {
+   "name": "كفر طبلوها",
+   "name:en": "Kafr Tabluha"
+  },
+  "10565136858": {
+   "name": "كفر مساعد",
+   "name:en": "Kafr Musa'id"
+  },
+  "10576245625": {
+   "name": "طنبدي",
+   "name:en": "Tanbadi"
+  },
+  "10576965697": {
+   "name": "دروة",
+   "name:en": "Darwa"
+  },
+  "10586781704": {
+   "name": "كفر صقر",
+   "name:en": "Kafr Saqr"
+  },
+  "10673054066": {
+   "name": "القصاصين",
+   "name:en": "Qassasin"
+  },
+  "10581934270": {
+   "name": "العصلوجي",
+   "name:en": "El-Aslugi"
+  },
+  "10596082420": {
+   "name": "ابشان",
+   "name:en": "Abshan"
+  },
+  "395415551": {
+   "name": "المنشأة الكبرى",
+   "name:en": "Munsha el-Kubra"
+  },
+  "10588534360": {
+   "name": "الزريقي",
+   "name:en": "El-Zariqi"
+  },
+  "10604346596": {
+   "name": "منية السباع",
+   "name:en": "Minyet el-Saba'a"
+  },
+  "10578741227": {
+   "name": "Tahanub",
+   "name:en": "Tahanub"
+  },
+  "6015460262": {
+   "name": "ميت حديد",
+   "name:en": "Mit Hadid"
+  },
+  "10600864172": {
+   "name": "محلة مالك",
+   "name:en": "Muhallet Malik"
+  },
+  "10584158555": {
+   "name": "كفر الحاج عمر",
+   "name:en": "Kafr el-Hagg Omar"
+  },
+  "10598629255": {
+   "name": "نشرت",
+   "name:en": "Nashart"
+  },
+  "1039566953": {
+   "name": "البيرم",
+   "name:en": "El-Beirum"
+  },
+  "2120516647": {
+   "name": "الكركات",
+   "name:en": "Karakat"
+  },
+  "10576295383": {
+   "name": "الحامول",
+   "name:en": "Hamul"
+  },
+  "10600956382": {
+   "name": "عزبة أبو غنيمة",
+   "name:en": "Abu Ghaneima"
+  },
+  "10578759582": {
+   "name": "Kafr Shibeen",
+   "name:en": "Kafr Shibeen"
+  },
+  "10567179352": {
+   "name": "كفر داود",
+   "name:en": "Kafr Dawud"
+  },
+  "10576295355": {
+   "name": "شنوان",
+   "name:en": "Shanawan"
+  },
+  "1039398551": {
+   "name": "قبريط",
+   "name:en": "Qibrit"
+  },
+  "10604362701": {
+   "name": "الجديدة",
+   "name:en": "Gadidiya"
+  },
+  "10600864194": {
+   "name": "منية الأشراف",
+   "name:en": "Minyet el-Ishraf"
+  },
+  "10576081351": {
+   "name": "جروان",
+   "name:en": "Garawan"
+  },
+  "10598550524": {
+   "name": "المرابعين",
+   "name:en": "Muraba'in"
+  },
+  "10604376134": {
+   "name": "الزنكلون",
+   "name:en": "Zankalun"
+  },
+  "10604346582": {
+   "name": "شبلنجة",
+   "name:en": "Shiblanga"
+  },
+  "1040800255": {
+   "name": "المرساة والخشاسنة",
+   "name:en": "Khashashina"
+  },
+  "10559562920": {
+   "name": "زاوية عبد القادر",
+   "name:en": "Abd el-Qadir"
+  },
+  "1049926155": {
+   "name": "الكاب",
+   "name:en": "El-Kab"
+  },
+  "10604346562": {
+   "name": "Kum Halin",
+   "name:en": "Kum Halin"
+  },
+  "10588534357": {
+   "name": "شبرا قبالة",
+   "name:en": "Shubra Qabala"
+  },
+  "10576673939": {
+   "name": "رملة الإنجب",
+   "name:en": "Ramlet el-Ingib"
+  },
+  "10596062401": {
+   "name": "بيلا",
+   "name:en": "Bayala"
+  },
+  "10581934255": {
+   "name": "عزبة بردين",
+   "name:en": "Birdin"
+  },
+  "10685323980": {
+   "name": "العدوة",
+   "name:en": "El-Adwa"
+  },
+  "4492770063": {
+   "name": "Radasiya",
+   "name:en": "Radasiya"
+  },
+  "10588534352": {
+   "name": "طرانيس العرب",
+   "name:en": "Turanis el-Arab"
+  },
+  "2925632632": {
+   "name": "الحمام",
+   "name:en": "Hammam"
+  },
+  "10586781671": {
+   "name": "نزلة خيال",
+   "name:en": "Nazlet Khiyal"
+  },
+  "10593884388": {
+   "name": "ميت مرجا سلسيل",
+   "name:en": "Mit Marga Salsil"
+  },
+  "10578508544": {
+   "name": "Qanatir el-Kheiriya (Old)",
+   "name:en": "Qanatir el-Kheiriya (Old)"
+  },
+  "10581752579": {
+   "name": "Salmant",
+   "name:en": "Salmant"
+  },
+  "10578620879": {
+   "name": "Nawa",
+   "name:en": "Nawa"
+  },
+  "10600874457": {
+   "name": "شمشيرة",
+   "name:en": "Shamshira"
+  },
+  "1642185593": {
+   "name": "سنديون",
+   "name:en": "Sandyun"
+  },
+  "10598629208": {
+   "name": "المنشأة الصغرى",
+   "name:en": "Munsha el-Sughra"
+  },
+  "10578741203": {
+   "name": "El-Zahwiyein",
+   "name:en": "El-Zahwiyein"
+  },
+  "10576658161": {
+   "name": "كمشوش",
+   "name:en": "Kamshush"
+  },
+  "3745059198": {
+   "name": "نهطاي",
+   "name:en": "Nahtai"
+  },
+  "10600965369": {
+   "name": "الحماد الغربي",
+   "name:en": "Hammad"
+  },
+  "4492770060": {
+   "name": "El-Rumadi",
+   "name:en": "El-Rumadi"
+  },
+  "10604376120": {
+   "name": "القراقة",
+   "name:en": "Qaraqira"
+  },
+  "10593784483": {
+   "name": "شاوة",
+   "name:en": "Shawa"
+  },
+  "10583841959": {
+   "name": "شرشيمة",
+   "name:en": "Sharshima"
+  },
+  "10578741206": {
+   "name": "Kafr Taha",
+   "name:en": "Kafr Taha"
+  },
+  "5639657927": {
+   "name": "Abu el-Rish",
+   "name:en": "Abu el-Rish"
+  },
+  "1814704159": {
+   "name": "ذات الكوم",
+   "name:en": "Zat el-Kum"
+  },
+  "10565170844": {
+   "name": "Bulina",
+   "name:en": "Bulina"
+  },
+  "10578620851": {
+   "name": "كفر رمادة",
+   "name:en": "Kafr Ramada"
+  },
+  "10567093678": {
+   "name": "البريجات",
+   "name:en": "Barigat"
+  },
+  "10598550508": {
+   "name": "دقميرة",
+   "name:en": "Daqmira"
+  },
+  "10576636233": {
+   "name": "كفر السنابسة",
+   "name:en": "Kafr el-Sanabsa"
+  },
+  "10572300270": {
+   "name": "سنجرج",
+   "name:en": "San George"
+  },
+  "1040800192": {
+   "name": "سلامون",
+   "name:en": "Sallamun"
+  },
+  "10568031086": {
+   "name": "بني سلامة",
+   "name:en": "Beni Salama"
+  },
+  "10567211879": {
+   "name": "الطرانة",
+   "name:en": "Turana"
+  },
+  "10604346548": {
+   "name": "ميت يزيد",
+   "name:en": "Mit Yazid"
+  },
+  "10584058370": {
+   "name": "El-Ghaba",
+   "name:en": "El-Ghaba"
+  },
+  "10570217538": {
+   "name": "برقاش",
+   "name:en": "Birqash"
+  },
+  "10576905400": {
+   "name": "محلة سبك",
+   "name:en": "Muhallet Sabak"
+  },
+  "10673525402": {
+   "name": "صفط الحنة",
+   "name:en": "Saft el-Hina"
+  },
+  "2683354072": {
+   "name": "สะพานถ้ำกระแซ",
+   "name:th": "สะพานถ้ำกระแซ",
+   "name:en": "Tham Krasae Bridge"
+  },
+  "14308387252": {
+   "name": "เจ็ดเสมียน",
+   "name:en": "Chet Samian"
+  },
+  "4064729698": {
+   "name:en": "Siding No. 1"
+  },
+  "3802524483": {
+   "name:en": "Siding No. 4"
+  },
+  "4297279715": {
+   "name:en": "Siding No. 42"
+  },
+  "3802527777": {
+   "name:en": "Siding No. 3"
   }
  },
  "keep": [
