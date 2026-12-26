@@ -71,6 +71,9 @@ for lid, l in gone_lines.items():
         city = ix['cities'][l[5]]; city[5] -= 1
         if city[5] == 0: c[5] -= 1; st['cities'] -= 1
 st['stations'] -= len(gone_stations)
+if (t := ix.get('tourist')):         # (the site's Tourist lines switch)
+    n = len(t['stations']); t['lines'] = [x for x in t['lines'] if x[0] not in gone_lines]; t['stations'] = [x for x in t['stations'] if x not in gone_stations]
+    t['n'] -= n - len(t['stations'])
 json.dump(ix, open(os.path.join(D, 'index.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 sp = os.path.join(D, 'search.json')
 if os.path.exists(sp):

@@ -16,9 +16,10 @@ tools/world/extract_world.py merged.pbf build/world/raw.pickle
 tools/world/build_world.py   build/world/raw.pickle build/world         -> build/world/network.json, build/world/geometry.pickle,
              [--cache DIR: reuse each route's processing]                   build/world/sources.json (OSM relations per line),
                                                                             build/world/lines.pickle (way lists, for --lean)
+tools/world/build_world.py   build/world/raw.pickle build/tourist --tourist   -> the same files with the tourist lines alone
 tools/world/wikidata.py wikilogos build/world/network.json              -> Wikipedia infobox logos of the logo keys (cache)
 China:  tools/build_network.py + tools/curate.py                         -> build/china/network.json, build/china/geometry.pickle
-tools/world/assemble.py --world build/world/network.json build/world/geometry.pickle
+tools/world/assemble.py --world build/world/network.json build/world/geometry.pickle --tourist build/tourist/network.json build/tourist/geometry.pickle
                                                                          -> data/index.json, data/net/*.json, data/search.json,
                                                                             build/full.json, build/geometry.pickle
 tools/make_tiles.py build/full.json build/geometry.pickle                -> data/tiles/*.bin, data/manifest.json
@@ -82,6 +83,13 @@ commit and push. About 3 h on 4 cores / 15 GB RAM / 30 GB disk, most of it the t
   `foreign.py` (stops of another railway on a line: a subway station on a commuter line beside it), `openings.py` (recent
   openings listed on urbanrail.net against the map). `not_stops.tsv` lists the stops of the timetables that were looked into and
   are no gap (a cable car, a ferry port, a tourist line, on the map under another name): `score.py` leaves them out.
+- **Tourist lines** (`tools/world/ref/tourist.json`): lines that are no passenger transit by the rule below but that the site shows
+  with its "Tourist lines" switch on (the default) and hides with it off. `lines` has the keys of `drops.json`: the world build
+  leaves these out exactly as if they were drops, so the regular network never depends on them; `build_world.py --tourist`
+  then builds everything with them (and with the file's own `add`, `force` and, in assemble.py, `overrides`; `nodes`: stations
+  `nodes.json` drops that only they call at) and writes them alone, and assemble.py lays them over the network, on its stations
+  where they call at them. A tourist line found later goes there (its relations or a way of its track, and `n<node>` for each
+  station only it calls at), not into `drops.json`; museum and park railways that never were on the map stay in `drops.json`.
 - **What counts as passenger transit**: a public timetable, tickets anyone can buy, public stations. No tourist railways: out are
   heritage and museum lines, trains run as an attraction (old railcars, summit railways for sightseers that shut in winter,
   panorama trains over lines that have ordinary ones), lines with trains only on weekends and holidays of the season, park and
@@ -184,7 +192,9 @@ country (data/index.json only): `0 ISO code, 1 English name, 2 native name, 3 in
 
 ## Files the site loads
 
-- `data/index.json` (at start): `{v: 2, date, stats: {urban, intercity, stations, cities, countries}, countries: [...], cities: [...], shards: [[file, lineStart, lineCount, stationStart, stationCount], ...], nLines, nStations}`.
+- `data/index.json` (at start): `{v: 2, date, stats: {urban, intercity, stations, cities, countries}, countries: [...], cities: [...], shards: [[file, lineStart, lineCount, stationStart, stationCount], ...], nLines, nStations,
+  tourist: {lines: [[lineId, kind, cityId, countryId]], stations: [ids only tourist lines call at], n: how many of those stats.stations counts}}`.
+  Stats and counts include the tourist lines; the site takes them off while the switch is off.
   Line and station ids are global and contiguous per shard: id -> shard by the ranges.
 - `data/net/<file>.json` (on demand): `{l0, s0, lines: [...], stations: [...]}` — ids `l0 + i`, `s0 + i`.
   One country per shard (large countries split into several). A line lives in the shard of the country
@@ -207,6 +217,7 @@ Layers and properties are unchanged from the China version:
   `nm` / `nz` line name for labels (intercity, z5–11; nz = native)
 - `stn`: `i` id · `n` English name · `z` native name · `k` kind · `x` lines at the complex · `c` ring colour · `rk` rank 0–13 ·
   `ls` line ids · `ks` kinds at this node · `kc` kinds at the complex · `cx` complex main id · `rep` 1 on the complex's main station
+- `v` 1 on both: only tourist lines use the track / call at the station (absent otherwise)
 
 Archive: each file is a sequence of chunks, each `"TPK1" + uint32 n + n × (uint32 key, uint32 off, uint32 len) + gzipped MVTs`,
 key `(z << 26) | (x << 13) | y`. `manifest.json`: `{rail: {minzoom: 3, maxzoom: 12, lowmax: 7, lz: 3, rz: 6, chunks: {key: [file, offset, length]}}}`.

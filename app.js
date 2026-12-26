@@ -122,6 +122,14 @@ const MODES = [
 ];
 const vis = { h: true, r: true, s: true, m: true, l: true, t: true };
 let labelMode = 'both';   // en · both · local (native names)
+// lines run for tourists (museum, summit and seasonal excursion lines; index.json "tourist"): shown unless switched off
+let tourist = true;
+const TL = new Map(), TS = new Set();   // tourist line -> [kind, city, country]; stations only such lines call at
+const lineOn = i => tourist || !TL.has(i);
+// a place's number of lines without the tourist ones, while those are off (f picks the place's own)
+const fewer = (n, f) => { if (!tourist) for (const t of TL.values()) if (f(t)) n--; return n; };
+const cityLines = ci => fewer(D.cities[ci][5], t => t[1] === ci && !'hr'.includes(t[0]));
+const countryLines = (k, urban) => fewer(D.countries[k][urban ? 4 : 3], t => t[2] === k && 'hr'.includes(t[0]) !== urban);
 let sel = null;          // selected line id
 let selStation = null;
 const view = { stack: [] };
@@ -392,6 +400,10 @@ function buildStyle() {
     layout: { 'text-field': nameField(), 'text-font': ['NotoSansMedium'], 'text-size': ['interpolate', ['linear'], ['zoom'], 6, 13, 16, 15], 'text-anchor': 'top', 'text-offset': [0, 1.3],
       'text-max-width': 12, 'text-line-height': 1.15, 'text-allow-overlap': true },
     paint: { 'text-color': P.label, 'text-halo-color': P.halo, 'text-halo-width': 2 } });
+  if (!tourist) {
+    const keep = ['any', ['!=', ['get', 'v'], 1], ['==', ['get', 'i'], selStation ?? -1], ['in', selKey, ['coalesce', ['get', 'ls'], '']]];
+    for (const l of L) if (l.source === 'rail') l.filter = ['all', keep, l.filter];
+  }
   return {
     version: 8,
     glyphs: 'tpg://{fontstack}/{range}',
@@ -611,11 +623,11 @@ function needCountry(k) { const ks = countryShards(k); for (const x of ks) shard
 // a city's lines: those of its country, and any filed under a neighbouring country (the search index knows them)
 async function needCity(ci) {
   await needCountry(D.cities[ci][6]);
-  if (loadedLines(l => l[5] === ci).length >= D.cities[ci][5]) return;
+  if (loadedLines(l => l[5] === ci).length >= cityLines(ci)) return;
   await loadSearch();
   await need(IDX.l.filter(e => e[4] === ci).map(e => e[0]));
 }
-function loadedLines(f) { const ids = []; D.lines.forEach((l, i) => { if (f(l)) ids.push(i); }); return ids; }
+function loadedLines(f) { const ids = []; D.lines.forEach((l, i) => { if (f(l) && lineOn(i)) ids.push(i); }); return ids; }
 // stations in China, where rail stations show China Railway's logo (ids are contiguous per shard)
 function inChina() { return ['any', false, ...IX.shards.filter(s => /^cn\d*\.json$/.test(s[0]) && s[4]).map(s => ['all', ['>=', ['get', 'i'], s[3]], ['<', ['get', 'i'], s[3] + s[4]]])]; }
 
@@ -682,7 +694,7 @@ function allLinesAt(si) {
   // lines serving the whole complex plus lines at linked transfer stations
   const set = new Set(), S = i => D.stations[i];
   for (const m of complexOf(si).members) { if (!S(m)) continue; for (const l of S(m)[5]) set.add(l); for (const t of S(m)[6]) if (S(t)) for (const l of S(t)[5]) set.add(l); }
-  return [...set].filter(i => D.lines[i]);
+  return [...set].filter(i => D.lines[i] && (lineOn(i) || TS.has(si)));     // (a tourist line's own station, opened by a link)
 }
 // by kind; intercity lines longest first (their refs are internal codes: China Railway's "0007"), urban lines by
 // their line number ("S2" before "S10")
@@ -821,12 +833,15 @@ const plural = (n, w) => `${n.toLocaleString()} ${w}${n === 1 ? '' : 's'}`;
 function renderHome() {
   nav++; view.stack = [];
   if (map) setURL();
+  const cs = D.countries.map((c, i) => [i, countryLines(i, false) + countryLines(i, true)]).filter(c => c[1] > 0).sort((a, b) => b[1] - a[1] || countryName(a[0]).localeCompare(countryName(b[0])));
   const st = IX.stats;
-  const cs = D.countries.map((c, i) => [i, c[3] + c[4]]).filter(c => c[1] > 0).sort((a, b) => b[1] - a[1] || countryName(a[0]).localeCompare(countryName(b[0])));
-  let h = `<div class="stats">` + [[st.urban, 'urban lines'], [st.intercity, 'intercity lines'], [st.stations, 'stations'], [st.countries, 'countries']]
+  let h = `<div class="stats">` + [[fewer(st.urban, t => !'hr'.includes(t[0])), 'urban lines'], [fewer(st.intercity, t => 'hr'.includes(t[0])), 'intercity lines'],
+    [st.stations - (tourist ? 0 : (IX.tourist || {}).n || 0), 'stations'], [cs.length, 'countries']]
     .map(([n, w]) => `<div><b>${(n || 0).toLocaleString()}</b><span>${w}</span></div>`).join('') + `</div>`;
   h += `<div class="opts"><span>Labels</span><div class="seg" role="group" aria-label="Label language">` +
     [['en', 'English'], ['both', 'Both'], ['local', 'Local']].map(([m, t]) => `<button data-lab="${m}" aria-pressed="${labelMode === m}">${t}</button>`).join('') + `</div></div>`;
+  if (TL.size) h += `<div class="opts"><span>Tourist lines</span><div class="seg" role="group" aria-label="Tourist lines" title="Heritage, sightseeing and seasonal excursion railways">` +
+    [['on', 'On'], ['off', 'Off']].map(([m, t]) => `<button data-tour="${m}" aria-pressed="${tourist === (m === 'on')}">${t}</button>`).join('') + `</div></div>`;
   h += `<div class="sec">Key</div><div class="legend">
     <i style="background:var(--hsr);height:5px"></i><span>High-speed railway</span>
     <i style="background:var(--rail)"></i><span>Conventional railway</span>
@@ -839,14 +854,14 @@ function renderHome() {
   setBody(h);
 }
 function countryRow(k) {
-  const c = D.countries[k];
-  const sub = [alt(c[2], c[1]), c[3] ? c[3].toLocaleString() + ' intercity' : '', c[4] ? c[4].toLocaleString() + ' urban' : ''].filter(Boolean).join(' · ');
-  return `<button class="row" data-country="${k}"><span class="ico flag" aria-hidden="true">${flag(c[0])}</span><span class="t"><b>${esc(c[1])}</b><span>${esc(sub)}</span></span><span class="n">${plural(c[3] + c[4], 'line')}</span></button>`;
+  const c = D.countries[k], ic = countryLines(k, false), ur = countryLines(k, true);
+  const sub = [alt(c[2], c[1]), ic ? ic.toLocaleString() + ' intercity' : '', ur ? ur.toLocaleString() + ' urban' : ''].filter(Boolean).join(' · ');
+  return `<button class="row" data-country="${k}"><span class="ico flag" aria-hidden="true">${flag(c[0])}</span><span class="t"><b>${esc(c[1])}</b><span>${esc(sub)}</span></span><span class="n">${plural(ic + ur, 'line')}</span></button>`;
 }
 function cityRow(i, showCountry = false) {
   const c = D.cities[i];
   const sub = [alt(c[0], c[1]), showCountry ? countryName(c[6]) : ''].filter(Boolean).join(' · ') || countryName(c[6]);
-  return `<button class="row" data-city="${i}">${cityIcon(i)}<span class="t"><b>${esc(c[1] || c[0])}</b><span>${esc(sub)}</span></span><span class="n">${plural(c[5], 'line')}</span></button>`;
+  return `<button class="row" data-city="${i}">${cityIcon(i)}<span class="t"><b>${esc(c[1] || c[0])}</b><span>${esc(sub)}</span></span><span class="n">${plural(cityLines(i), 'line')}</span></button>`;
 }
 async function renderCountry(k, push = true, fit = false) {
   const t = ++nav, fitted = fit && fitCountry(k);
@@ -854,8 +869,9 @@ async function renderCountry(k, push = true, fit = false) {
   if (fit && !fitted) fitCountry(k);
   const c = D.countries[k];
   const ids = sortLines(loadedLines(l => l[12] === k && 'hr'.includes(l[0])));
-  const cities = D.cities.map((x, i) => [i, x]).filter(([, x]) => x[6] === k && x[5] > 0).sort((a, b) => b[1][5] - a[1][5] || b[1][4] - a[1][4]);
-  const meta = [c[3] ? plural(c[3], 'intercity line') : '', c[4] ? plural(c[4], 'urban line') : ''].filter(Boolean).join(' · ');
+  const cities = D.cities.map((x, i) => [i, x]).filter(([i, x]) => x[6] === k && cityLines(i) > 0).sort((a, b) => cityLines(b[0]) - cityLines(a[0]) || b[1][4] - a[1][4]);
+  const ic = countryLines(k, false), ur = countryLines(k, true);
+  const meta = [ic ? plural(ic, 'intercity line') : '', ur ? plural(ur, 'urban line') : ''].filter(Boolean).join(' · ');
   let h = BACK + `<div class="dhead"><span class="ico flag big" aria-hidden="true">${flag(c[0])}</span><div><h2>${esc(c[1])}</h2>${alt(c[2], c[1]) ? `<div class="nat">${esc(c[2])}</div>` : ''}<div class="meta">${esc(meta)}</div></div>${CLOSE}</div>`;
   if (cities.length) { h += `<div class="sec">Cities with urban rail · ${cities.length}</div>`; for (const [i] of cities) h += cityRow(i); }
   for (const [kk, name] of [['h', 'High-speed rail'], ['r', 'Rail']]) {
@@ -885,7 +901,7 @@ async function renderCity(ci, push = true, fly = false) {
 function lineRow(i, showPlace = true, l = D.lines[i], ends = false, stops = true) {
   const urban = !'hr'.includes(l[0]);
   const place = !showPlace ? '' : urban ? cityName(l[5]) : countryName(l[12]);
-  const sub = [ends && D.lines[i] ? termini(i) : '', alt(l[1], lineTitle(l)), !urban && l[9] ? l[9].toLocaleString() + ' km' : '', place].filter(Boolean).join(' · ');
+  const sub = [ends && D.lines[i] ? termini(i) : '', alt(l[1], lineTitle(l)), !urban && l[9] ? l[9].toLocaleString() + ' km' : '', place, TL.has(i) ? 'tourist line' : ''].filter(Boolean).join(' · ');
   return `<button class="row" data-line="${i}">${badgeHTML(i, '', l)}<span class="t"><b>${esc(lineTitle(l))}</b><span>${esc(sub)}</span></span><span class="n">${stops && l[6].length ? l[6].length + ' stops' : ''}</span></button>`;
 }
 const sameTitle = ls => { const n = new Map(); for (const l of ls) n.set(lineTitle(l), (n.get(lineTitle(l)) || 0) + 1); return l => n.get(lineTitle(l)) > 1; };
@@ -893,7 +909,7 @@ function lineRows(ids, showPlace = false) { const dup = sameTitle(ids.map(i => D
 function renderLine(id, push = true) {
   const l = D.lines[id]; const col = lineColor(id);
   const urban = !'hr'.includes(l[0]);
-  const meta = [KNAME[l[0]], urban ? cityName(l[5]) : countryName(l[12]), l[6].length ? `${l[6].length} stations` : '', l[9] ? `${l[9].toLocaleString()} km` : ''].filter(Boolean).join(' · ');
+  const meta = [KNAME[l[0]], TL.has(id) ? 'Tourist line' : '', urban ? cityName(l[5]) : countryName(l[12]), l[6].length ? `${l[6].length} stations` : '', l[9] ? `${l[9].toLocaleString()} km` : ''].filter(Boolean).join(' · ');
   let h = (view.stack.length ? BACK : '') + `<div class="dhead">${badgeHTML(id)}<div><h2>${esc(lineTitle(l))}</h2>${alt(l[1], lineTitle(l)) ? `<div class="nat">${esc(l[1])}</div>` : ''}<div class="meta">${esc(meta)}</div>${termini(id) ? `<div class="meta">${esc(termini(id))}</div>` : ''}<div class="ops">${operatorsHTML([id])}</div></div>${CLOSE}</div>`;
   if (!l[6].length) h += `<div class="note">OpenStreetMap has no station data for this line.</div>`;
   h += stopList(l[6], col, id, !!l[8]);
@@ -928,7 +944,7 @@ const andList = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' & ' + a[a.leng
 function renderStation(si, push = true) {
   const { rep, members } = complexOf(si);
   const s = D.stations[rep], S = members.filter(m => D.stations[m]);
-  const lines = sortLines([...new Set(S.flatMap(m => D.stations[m][5]))].filter(i => D.lines[i]));
+  const lines = sortLines([...new Set(S.flatMap(m => D.stations[m][5]))].filter(i => D.lines[i] && (lineOn(i) || TS.has(rep))));
   const kinds = [...new Set(lines.map(i => D.lines[i][0]))].sort((a, b) => 'hrsmlft'.indexOf(a) - 'hrsmlft'.indexOf(b));
   const kindText = kinds.map(k => STN_KIND[k]).filter(Boolean).join(' · ') + ('hrs'.includes(s[4]) ? ' station' : '');
   const meta = [kindText, countryName(s[8])].filter(Boolean).join(' · ');
@@ -947,11 +963,11 @@ function renderStation(si, push = true) {
     if (other.length) h += `<div class="sec">${esc(c ? c + ' ' + what : what.replace(/^./, x => x.toUpperCase()))}</div>` + lineRows(other);
   }
   const inComplex = new Set(members);
-  const near = [...new Set(S.flatMap(m => D.stations[m][6]))].filter(t => D.stations[t] && !inComplex.has(t) && complexOf(t).rep !== rep);
+  const near = [...new Set(S.flatMap(m => D.stations[m][6]))].filter(t => D.stations[t] && !inComplex.has(t) && complexOf(t).rep !== rep && (tourist || !TS.has(t)));
   if (near.length) {
     h += `<div class="sec">Connections nearby</div>`;
     for (const t of near) {
-      const o = D.stations[t]; const n = o[5].filter(i => D.lines[i]).length;
+      const o = D.stations[t]; const n = o[5].filter(i => D.lines[i] && lineOn(i)).length;
       h += `<button class="row" data-stn="${t}"><span class="ico stn" style="background:${stnBg(o[4])}">${TRAIN}</span><span class="t"><b>${esc(stnName(o))}</b><span>${esc(STN_KIND[o[4]] || '')}${n ? ' · ' + plural(n, 'line') : ''}</span></span></button>`;
     }
   }
@@ -1107,7 +1123,7 @@ function search(q) {
   for (let j = 0; j < X.t.length; j++) {
     let m = match(j, qs[0]);
     if (qs[1] && m < 1) m = Math.max(m, match(j, qs[1]));
-    if (!m) continue;
+    if (!m || !tourist && (X.t[j] === 'l' ? TL.has(X.i[j]) : X.t[j] === 's' ? TS.has(X.i[j]) : X.t[j] === 'c' ? !cityLines(X.i[j]) : !(countryLines(X.i[j], false) + countryLines(X.i[j], true)))) continue;
     // a line named after its termini ("London Victoria – Epsom Downs") after the station; a line whose number is not
     // the one asked for ("U5" is not "U6")
     const r = X.r[j];
@@ -1189,7 +1205,7 @@ function showLogoPopup(si) {
   const t = ++popTok;
   if (logoPopup) { logoPopup.remove(); logoPopup = null; }
   if (si == null || innerWidth <= 640) return;
-  const lines = complexOf(si).members.flatMap(m => D.stations[m] ? D.stations[m][5] : []).filter(i => D.lines[i]);
+  const lines = complexOf(si).members.flatMap(m => D.stations[m] ? D.stations[m][5] : []).filter(i => D.lines[i] && (lineOn(i) || TS.has(si)));
   const keys = [...new Set(operators(lines).map(o => o[1]).filter(Boolean))];
   // the callout shows (CSS: not while empty) as the first logo arrives; at most three
   const el = document.createElement('div'); el.className = 'logopop';
@@ -1262,11 +1278,17 @@ async function drawBullets() {
 
 // panel clicks
 $('#panel').addEventListener('click', e => {
-  const b = e.target.closest('[data-line],[data-stn],[data-city],[data-country],[data-act],[data-lab],[data-mode]');
+  const b = e.target.closest('[data-line],[data-stn],[data-city],[data-country],[data-act],[data-lab],[data-tour],[data-mode]');
   if (!b) return;
   if (b.dataset.act === 'back') return goBack();
   if (b.dataset.act === 'close') { clearSelection(); view.stack = []; $('#q').value = ''; $('#qclear').classList.remove('show'); return renderHome(); }
   if (b.dataset.lab) { labelMode = b.dataset.lab; try { localStorage.setItem('ra-lab', labelMode); } catch (_) {} applyStyle(); renderHome(); return; }
+  if (b.dataset.tour) {
+    tourist = b.dataset.tour === 'on'; try { localStorage.setItem('ra-tour', tourist ? 'on' : 'off'); } catch (_) {}
+    CITY_DOTS = cityDots();
+    for (const id of map.listImages()) if (id.startsWith('bs|')) map.removeImage(id);       // the bullets under the stations' names
+    applyStyle(); renderHome(); return;
+  }
   if (b.dataset.line != null) return selectLine(+b.dataset.line);
   if (b.dataset.stn != null) return showStation(+b.dataset.stn);
   if (b.dataset.city != null) { clearSelection(); return renderCity(+b.dataset.city, true, true); }
@@ -1323,15 +1345,19 @@ $('#compass').addEventListener('click', () => map.easeTo({ bearing: 0, pitch: 0 
 $('#home').addEventListener('click', () => { clearSelection(); home(); });
 
 // ---------------------------------------------------------------- boot
+const cityDots = () => ({ type: 'FeatureCollection', features: D.cities.flatMap((c, i) => { const n = cityLines(i);
+  return n > 0 ? [{ type: 'Feature', geometry: { type: 'Point', coordinates: [c[2], c[3]] }, properties: { ci: i, n } }] : []; }) });
 async function boot() {
-  try { const lm = localStorage.getItem('ra-lab'); if (['en', 'both', 'local'].includes(lm)) labelMode = lm; } catch (_) {}
+  try { const lm = localStorage.getItem('ra-lab'); if (['en', 'both', 'local'].includes(lm)) labelMode = lm; tourist = localStorage.getItem('ra-tour') !== 'off'; } catch (_) {}
   const [m, ix, lg] = await Promise.all([fetchJSON('data/manifest.json'), fetchJSON('data/index.json'), fetchJSON('data/logos.json').catch(() => ({}))]);
   manifest = m; IX = ix; LOGOS = lg;
   D.cities = IX.cities; D.countries = IX.countries;
   for (const c of D.countries) c[2] ||= nativeCountry(c[0]);
   IX.shards.forEach(([, l0, nl, s0, ns], k) => { if (nl) LR.push([l0, l0 + nl, k]); if (ns) SR.push([s0, s0 + ns, k]); });
   LR.sort((a, b) => a[0] - b[0]); SR.sort((a, b) => a[0] - b[0]);
-  CITY_DOTS = { type: 'FeatureCollection', features: D.cities.flatMap((c, i) => c[5] > 0 ? [{ type: 'Feature', geometry: { type: 'Point', coordinates: [c[2], c[3]] }, properties: { ci: i, n: c[5] } }] : []) };
+  for (const [i, ...t] of (IX.tourist || {}).lines || []) TL.set(i, t);
+  for (const i of (IX.tourist || {}).stations || []) TS.add(i);
+  CITY_DOTS = cityDots();
   if (IX.date) $('#date').textContent = ' · rail data ' + fmtDate(IX.date);
   renderChips(); renderHome();
   if (innerWidth <= 640) $('#panel').classList.add('min');
@@ -1420,7 +1446,7 @@ async function boot() {
       for (const x of ls) ids.add(x);
       if (!ls.length && f.properties.l >= 0) ids.add(f.properties.l);
     }
-    let arr = [...ids].filter(i => i >= 0 && i < IX.nLines);
+    let arr = [...ids].filter(i => i >= 0 && i < IX.nLines && (lineOn(i) || i === sel));
     if (sel != null && arr.includes(sel) && arr.length > 1) arr = arr.filter(i => i !== sel).concat([sel]);
     if (!arr.length) { if (sel != null || selStation != null) { clearSelection(); view.stack = []; $('#q').value = ''; $('#qclear').classList.remove('show'); renderHome(); } return; }
     view.stack = [];

@@ -96,9 +96,15 @@ if [ ! -s "$W/world.done" ]; then
   python3 tools/world/build_world.py "$W/raw_world.pickle" build/world --cache "$W/build_world_cache" && echo "$D" > "$W/world.done"
   python3 tools/world/wikidata.py wikilogos build/world/network.json || true
 fi
+if [ ! -s "$W/tourist.done" ]; then
+  log "tourist lines (tools/world/ref/tourist.json: the site's Tourist lines switch)"
+  python3 tools/world/build_world.py "$W/raw_world.pickle" build/tourist --tourist && echo "$D" > "$W/tourist.done"
+  python3 tools/world/wikidata.py wikilogos build/tourist/network.json || true
+fi
 if [ ! -s "$W/out/data/manifest.json" ]; then
   rm -rf "$W/out"; log "assemble"
-  python3 tools/world/assemble.py --world build/world/network.json build/world/geometry.pickle --prev "$W/prev" \
+  python3 tools/world/assemble.py --world build/world/network.json build/world/geometry.pickle \
+    --tourist build/tourist/network.json build/tourist/geometry.pickle --prev "$W/prev" \
     --out-data "$W/out/data" --out-build "$W/out/build"
   log "tiles"
   python3 tools/make_tiles.py "$W/out/build/full.json" "$W/out/build/geometry.pickle" "$W/out/data"

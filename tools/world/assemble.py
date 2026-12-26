@@ -3,6 +3,10 @@
     python3 tools/world/assemble.py [--world build/world/network.json build/world/geometry.pickle]
                                     [--china build/china] [--out-data data] [--out-build build]
                                     [--overrides tools/world/ref/overrides.json] [--prev <previous build dir>] [--lean DIR [--ways]]
+                                    [--tourist build/tourist/network.json build/tourist/geometry.pickle]
+
+  --tourist  the lines run for tourists (build_world.py --tourist): added after everything else, on the stations the map has
+           where they call at them, listed in index.json / full.json "tourist" so that the site can hide them
 
   --prev   keep the line and station ids of that build (its ids.json, below); without it (the first build, or to
            start over) ids are positional as they always were: by country, then build order
@@ -171,11 +175,11 @@ def main_cluster(pts, gap_km=500, share=0.05):
 # hand-checked corrections (tools/world/ref/overrides.json, schema above): world lines by OSM relation id, China lines by
 # "native|kind"; merge lines into another (its extra stops continue the main list where they meet it), set fields, drop
 OVERRIDES = json.load(open(arg('--overrides', os.path.join(os.path.dirname(__file__), 'ref', 'overrides.json'))))
-def overrides(L, S, G, key, find):
+def overrides(L, S, G, key, find, entries=None):
     """Apply the overrides matched by `key` ('match' or 'match_cn') to the lines L (stations S) of that pipeline in
     place; find: the line indices of each match value. An entry whose stops are not all on the line (or the lines it
     merges) is left out for that line."""
-    for o in OVERRIDES['lines']:
+    for o in OVERRIDES['lines'] if entries is None else entries:
         if key not in o: continue
         if not find.get(o[key]): print('override:', o[key], 'not in the build'); continue
         for a in find[o[key]]:
@@ -360,37 +364,51 @@ def main():
     for i, l in enumerate(parts[0][1][0]):
         if l is not None: find[f'{l[1]}|{l[0]}'].append(i)
     overrides(parts[0][1][0], parts[0][1][1], parts[0][2], 'match_cn', find)
-    rels = {}                            # world line -> its OSM route relations (build_world.py sources.json)
-    if '--world' in sys.argv:
-        i = sys.argv.index('--world')
-        parts.append(('world', world(sys.argv[i + 1]), geometry_of('world', sys.argv[i + 2], sys.argv[i + 1])))
+    rels = {}                            # part -> line -> its OSM route relations (build_world.py sources.json)
+    for name in ('world', 'tourist'):
+        if '--' + name not in sys.argv: continue
+        i = sys.argv.index('--' + name)
+        parts.append((name, world(sys.argv[i + 1]), geometry_of(name, sys.argv[i + 2], sys.argv[i + 1])))
         sources = os.path.join(os.path.dirname(sys.argv[i + 1]), 'sources.json')
         if os.path.exists(sources):
-            rels = dict(enumerate(json.load(open(sources))))
-            overrides(parts[-1][1][0], parts[-1][1][1], parts[-1][2], 'match', {r: [i] for i, rs in rels.items() for r in rs})
+            rels[name] = dict(enumerate(json.load(open(sources))))
+            overrides(parts[-1][1][0], parts[-1][1][1], parts[-1][2], 'match', {r: [i] for i, rs in rels[name].items() for r in rs},
+                      json.load(open(os.path.join(os.path.dirname(__file__), 'ref', 'tourist.json')))['overrides'] if name == 'tourist' else None)
             # a line OSM gives no colour: its Wikidata item's (P465, ref/wd_colours.json by relation id), e.g. RE4 Wupper-Express
             wdc = os.path.join(os.path.dirname(__file__), 'ref', 'wd_colours.json')
             wdc = json.load(open(wdc)) if os.path.exists(wdc) else {}
-            for i, rs in rels.items():
+            for i, rs in rels[name].items():
                 l = parts[-1][1][0][i]
                 if not l[4]: l[4] = next((wdc[str(r)] for r in rs if str(r) in wdc), '')
+        if name == 'tourist':            # a line the regular network has by one of its relations is no tourist line
+            have = {r for rs in rels.get('world', {}).values() for r in rs}
+            for i, rs in rels.get(name, {}).items():
+                if have & set(rs): print('tourist line in the regular network:', parts[-1][1][0][i][2]); parts[-1][1][0][i][10] = 1
     # ---- concatenate with provisional ids
     lines, stations, cities, geometry, ways, lrels = [], [], [], [], {}, []
+    tour_l = tour_s = None               # the first tourist line and station
     for name, (L, S, C), G in parts:
         lo, so, co = len(lines), len(stations), len(cities)
+        cmap = {i: co + i for i in range(len(C))}
+        if name == 'tourist':            # its cities are the world's
+            tour_l, tour_s = lo, so
+            at = {(c[0], c[1], round(c[2], 1), round(c[3], 1)): j for j, c in enumerate(cities)}
+            new = [i for i, c in enumerate(C) if (c[0], c[1], round(c[2], 1), round(c[3], 1)) not in at]
+            cmap = {i: at.get((c[0], c[1], round(c[2], 1), round(c[3], 1))) for i, c in enumerate(C)} | {i: co + j for j, i in enumerate(new)}
+            C = [C[i] for i in new]
         keep = [i for i, l in enumerate(L) if l is not None and not l[10]]
         lmap = {i: lo + j for j, i in enumerate(keep)}
         for i in keep:
             l = list(L[i])
             if pale(l[4]): l[4] = ''
-            l[5] = co + l[5] if l[5] is not None and l[5] >= 0 else -1
+            l[5] = cmap[l[5]] if l[5] is not None and l[5] >= 0 else -1
             l[6] = [so + s for s in l[6]]; l[7] = [[so + s for s in b] for b in l[7]]
-            lines.append(l); geometry.append(list(G['geometry'][i])); lrels.append(rels.get(i, []) if name == 'world' else [])
+            lines.append(l); geometry.append(list(G['geometry'][i])); lrels.append(rels.get(name, {}).get(i, []))
         for s in S:
             s = list(s)
             s[5] = [lmap[x] for x in s[5] if x in lmap]
             s[6] = [so + t for t in s[6]]
-            s[7] = so + s[7] if s[7] is not None and s[7] >= 0 else -1
+            s[7] = so + s[7] if s[7] is not None and s[7] >= 0 and name != 'tourist' else -1
             stations.append(s)
         for c in C: cities.append(list(c))
         if G['ways'] is not None: ways.update(G['ways'])
@@ -406,6 +424,23 @@ def main():
         near = [(metres(s, stations[c]), c) for dx in (-1, 0, 1) for dy in (-1, 0, 1) for c in grid.get((gx + dx, gy + dy), ())]
         near = [(d, c) for d, c in near if d < 30 or d < 150 and zh(s[0]) and zh(s[0]) == zh(stations[c][0])]
         if near: same[w] = min(near)[1]
+    # a tourist line's station that the map has is that station: the same name within 350 m, or the same place, of its own
+    # mode first (the railway station, not the tram stop of that name); the others get the stations beside them as connections
+    if tour_s is not None:
+        grid, rail = defaultdict(list), lambda s: s[4] in 'hrs'
+        for i in range(tour_s):
+            if i not in same: grid[(math.floor(stations[i][2] * 50), math.floor(stations[i][3] * 50))].append(i)
+        nt = 0
+        for t in range(tour_s, len(stations)):
+            s = stations[t]; gx, gy = math.floor(s[2] * 50), math.floor(s[3] * 50)
+            near = [(metres(s, stations[c]), c) for dx in (-1, 0, 1) for dy in (-1, 0, 1) for c in grid.get((gx + dx, gy + dy), ())]
+            hit = [(rail(s) != rail(stations[c]), d, c) for d, c in near if d < 350 and (s[0] == stations[c][0] or s[1] and s[1] == stations[c][1])
+                   or d < 30 and rail(s) == rail(stations[c])]
+            if hit: same[t] = min(hit)[2]; continue
+            nt += 1
+            for d, c in near:
+                if d < 300: s[6] = s[6] + [c]; stations[c][6] = stations[c][6] + [t]
+        print('tourist lines', len(lines) - tour_l, '· stations of their own', nt)
     for l in lines:
         l[6] = [same.get(s, s) for s in l[6]]; l[7] = [[same.get(s, s) for s in b] for b in l[7]]
     for s in stations:
@@ -532,6 +567,9 @@ def main():
         if l[14] in miss: l[14] = ''
     for c in C2:
         if c[7] in miss: c[7] = ''
+    # ---- the tourist layer: its lines [id, kind, city, country], the stations only they call at, how many of those the totals count
+    tour = {lnew[o] for o in l_order if tour_l is not None and o >= tour_l}
+    tstn = [i for i, s in enumerate(S2) if s[5] and set(s[5]) <= tour]; tset = set(tstn)
     os.makedirs(DATA, exist_ok=True)
     json.dump(logos, open(os.path.join(DATA, 'logos.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print('logos', len(logos), 'wikidata', sum(k.startswith('wd:') for k in logos), '(wiki only', sum(1 for v in logos.values() if 'wiki' in v),
@@ -567,13 +605,14 @@ def main():
     # ---- search index: visible lines, one station per complex / name cluster, and the complex members
     # with names of their own (Luohu and Lo Wu, Wan Chai); cities
     sl = [[i, l[2], l[1], l[3], l[5], l[0], l[12]] for i, l in enumerate(L2) if not l[10]]
-    seen, ss, nmain = set(), [], 0
+    seen, seen_main, ss, nmain = set(), set(), [], 0
     for i, s in enumerate(S2):
         if not s[5]: continue
         main = s[7] < 0 or s[7] == i
-        key = (s[0], s[4], round(s[2] * 20), round(s[3] * 20)) if main else (s[0], s[7])
+        key = (s[0], s[4], round(s[2] * 20), round(s[3] * 20), i in tset) if main else (s[0], s[7])
         if key in seen or not main and s[0] == S2[s[7]][0]: continue
         seen.add(key); nmain += main
+        if main: seen_main.add(i)
         ss.append([i, s[1] if s[1] != s[0] else '', s[0], s[4], len(s[5]), s[8]])
     json.dump({'l': sl, 's': ss}, open(os.path.join(DATA, 'search.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 
@@ -582,10 +621,11 @@ def main():
     date = os.path.join(ROOT, 'build', 'DATE')
     date = open(date).read().strip() if os.path.exists(date) else ''
     json.dump({'v': 2, 'date': date, 'stats': stats, 'countries': countries, 'cities': C2, 'shards': shards,
-               'nLines': len(L2), 'nStations': len(S2)},
+               'nLines': len(L2), 'nStations': len(S2), 'tourist': {'lines': [[i, L2[i][0], L2[i][5], L2[i][12]] for i in sorted(tour)], 'stations': tstn,
+               'n': sum(i in seen_main for i in tstn)}},
               open(os.path.join(DATA, 'index.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     os.makedirs(B, exist_ok=True)
-    json.dump({'lines': L2, 'stations': S2, 'cities': C2, 'countries': countries},
+    json.dump({'lines': L2, 'stations': S2, 'cities': C2, 'countries': countries, 'tourist': sorted(tour)},
               open(os.path.join(B, 'full.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     ids['shards'] = shards
     json.dump(ids, open(os.path.join(B, 'ids.json'), 'w'), ensure_ascii=False, separators=(',', ':'))

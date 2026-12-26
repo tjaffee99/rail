@@ -17,14 +17,15 @@ def load(D):
 CC = [c[0] for c in ni['countries']]; OCC = [c[0] for c in oi['countries']]
 live = lambda l: l is not None and l[12] >= 0
 nm = lambda l: l[2] or l[1]
+tag = lambda ix, i: ' (tourist line)' if any(x[0] == i for x in ix.get('tourist', {}).get('lines', [])) else ''
 def ends(l, S): return (S[l[6][0]][1] or S[l[6][0]][0], S[l[6][-1]][1] or S[l[6][-1]][0]) if l[6] else ('', '')
 def km(l): return l[9] or 0
 new, gone, changed, stops = [], [], [], []
 sn = lambda S, x: S[x][1] or S[x][0]
 for i in range(max(len(OL), len(NL))):
     o = OL[i] if i < len(OL) else None; n = NL[i] if i < len(NL) else None
-    if live(n) and not live(o): new.append((CC[n[12]], n[0], nm(n), ends(n, NS), len(n[6]), i))
-    elif live(o) and not live(n): gone.append((OCC[o[12]], o[0], nm(o), ends(o, OS), len(o[6]), i))
+    if live(n) and not live(o): new.append((CC[n[12]], n[0], nm(n) + tag(ni, i), ends(n, NS), len(n[6]), i))
+    elif live(o) and not live(n): gone.append((OCC[o[12]], o[0], nm(o) + tag(oi, i), ends(o, OS), len(o[6]), i))
     elif live(o) and live(n):
         d = []
         if o[0] != n[0]: d.append(f'kind {o[0]}->{n[0]}')

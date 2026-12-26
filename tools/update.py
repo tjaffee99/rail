@@ -61,10 +61,13 @@ wg = os.path.join(WORLD, 'geometry.pickle')
 (cs, cok), (ws, wok) = src_of('china', os.path.join(CHINA, 'geometry.pickle')), src_of('world', wg)
 try: store = json.load(open(os.path.join(LEAN, 'store', 'meta.json')))['src']
 except OSError: store = None
-lean = cok and wok and store == f'{cs} {ws}'      # else the ways changed: load the pickles, make the store again
+TOUR = os.path.join(ROOT, 'build', 'tourist')       # the tourist lines (build_world.py --tourist)
+tour = ['--tourist', os.path.join(TOUR, 'network.json'), os.path.join(TOUR, 'geometry.pickle')] if os.path.exists(os.path.join(TOUR, 'network.json')) else []
+ts = ' ' + pickle.load(open(os.path.join(TOUR, 'lines.pickle'), 'rb'))['src'] if tour else ''
+lean = cok and wok and store == f'{cs} {ws}{ts}'      # else the ways changed: load the pickles, make the store again
 if not lean: print('== the ways changed since', LEAN, 'was made: full assemble and tiles this time', flush=True)
 ov = ['--overrides', os.path.abspath(arg('--overrides', ''))] if '--overrides' in sys.argv else []
-run('assemble', py + ['tools/world/assemble.py', '--world', os.path.join(WORLD, 'network.json'), wg, '--lean', LEAN] + ([] if lean else ['--ways']) +
+run('assemble', py + ['tools/world/assemble.py', '--world', os.path.join(WORLD, 'network.json'), wg, *tour, '--lean', LEAN] + ([] if lean else ['--ways']) +
     ['--prev', os.path.join(PREV, 'build'), '--out-data', os.path.join(OUT, 'data'), '--out-build', os.path.join(OUT, 'build')] + ov,
     heavy=not lean)
 B = os.path.join(OUT, 'build')

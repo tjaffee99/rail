@@ -22,9 +22,12 @@ Every line in full.json is drawn along its OSM ways, cut to the stretch between 
         pair 1: one of the two features (one per kind, same geometry) of track that high-speed and other intercity
         lines share; the site draws them side by side. Every intercity line is drawn in its own kind along all its track.
         Track shared by intercity and urban lines is two features, the urban one drawn over the intercity one.
+        v 1: only lines run for tourists use it (full.json "tourist"), so the site can hide it. Where another line runs,
+        its feature is the one drawn, the tourist line only in its ls.
   stn   i station id · n / z names · b second name in "Both" mode · k kind · x lines at the station complex
         c ring colour · rk rank · ls line ids · ks kinds at this node · kc kinds at the complex
-        cx complex main station · rep 1 if this node is the complex's main station
+        cx complex main station · rep 1 if this node is the complex's main station · v 1: only tourist lines call here
+        (x, c and rk leave the tourist lines of any other station out)
 z0-2 hold an overview: the intercity network merged and simplified, and the biggest cities' main stations.
 Archive: chunks of tiles ("TPK1" + index + gzipped MVT), each the tiles of one zoom group under one ancestor tile
 (manifest rail.groups); see app.js getTile(). Routing and tiling use all cores.
@@ -49,6 +52,10 @@ T0 = time.time()
 def log(*a): print(f'[{time.time() - T0:5.0f}s]', *a, flush=True)
 D = json.load(open(POS[0]))
 L, S, C, CT = D['lines'], D['stations'], D['cities'], D['countries']
+TOUR = frozenset(D.get('tourist', ()))         # lines run for tourists
+def regular(ls):                               # a place's lines without the tourist ones, unless it has no others
+    r = {x for x in ls if x not in TOUR}
+    return r if 0 < len(r) < len(ls) else ls   # (the very set where nothing is left out: ties go by its order)
 G = pickle.load(open(POS[1], 'rb'))
 GEOM, WAYS = G['geometry'], G.get('ways')
 STORE = OPT.get('--store', [None])[0]
@@ -478,11 +485,12 @@ SPECIAL = re.compile(r'(?i)special|event|game|stadium|concert|festival|fair\b|ex
                      r'weekend|saturday|sunday|night|nacht|nuit|nocturn|ночн|臨時|深夜')
 groups = defaultdict(list)
 def add(ls, w, i0, i1):
-    ic = frozenset(i for i in ls if L[i][0] in 'hr')
+    on = regular(ls); tour = frozenset(ls) - frozenset(on)     # (a tourist line along other lines is in their ls, not drawn)
+    ic = frozenset(i for i in on if L[i][0] in 'hr')
     if ic:
         k = {L[i][0] for i in ic}
-        groups[(ic, k.pop() if len(k) == 1 else 'hr', len(ic) < len(ls))].append((w, i0, i1))
-    if len(ic) < len(ls): groups[(frozenset(ls) - ic, None, False)].append((w, i0, i1))
+        groups[(ic | tour if tour else ic, k.pop() if len(k) == 1 else 'hr', len(ic) < len(on))].append((w, i0, i1))
+    if len(ic) < len(on): groups[((frozenset(on) - ic) | tour if tour and not ic else frozenset(on) - ic, None, False)].append((w, i0, i1))
 for w, ls in way_lines.items():
     if w not in part: add(ls, w, 0, None)
 for w, ps in part.items():
@@ -524,18 +532,19 @@ lines = shapely.linestrings(np.column_stack(merc(pts[:, 0], pts[:, 1])), indices
 merged = shapely.line_merge(shapely.multilinestrings(lines, indices=np.repeat(np.arange(len(has)), [len(gws[j]) for j in has])))
 F, fg = shapely.get_parts(merged, return_index=True)
 def props(ls, wk):
-    prim, k = primary(ls, wk)
+    on = regular(ls); prim, k = primary(on, wk)
     p = {'l': prim, 'ls': '|' + '|'.join(str(i) for i in sorted(ls)) + '|', 'k': k}
+    if prim in TOUR: p['v'] = 1
     if k not in 'hr':
         p['c'] = L[prim][4] or URBAN_COLOUR[k]
         if badge(prim): p['r'] = badge(prim)
     else:          # intercity in its line's own colour where one is known (else the site's kind colour): the drawn line's,
-        cols = Counter(L[i][4].upper() for i in ls if L[i][0] == k and L[i][4])        # else the commonest on the stretch
+        cols = Counter(L[i][4].upper() for i in on if L[i][0] == k and L[i][4])        # else the commonest on the stretch
         if L[prim][4] or cols: p['c'] = L[prim][4] or cols.most_common(1)[0][0]
     return p
 keys = list(groups)
 GP = [[props(keys[j][0], keys[j][1])] if keys[j][1] != 'hr' else
-      [dict(props({i for i in keys[j][0] if L[i][0] == k}, k), pair=1) for k in 'hr'] for j in has]
+      [dict(props({i for i in keys[j][0] if (L[i][0] if i not in TOUR else 'r') == k}, k), pair=1) for k in 'hr'] for j in has]
 # The site draws a pair's high-speed half on the right of the feature's direction, so pairs side by side (the tracks
 # of a double line) or one after another must run the same way. Starting from the longest, each takes the direction of
 # its neighbours (pieces within about 25 m that run in much the same direction); one with none runs along its high-speed
@@ -576,7 +585,7 @@ del WAYS, G, IX, XY, REF, groups, gws, wl, pts, lines, merged, P, sl, nb
 log('rail features', len(F), '·', sum(p['k'] in 'hr' for p in FP), 'intercity ·', int(2 * (n == 2).sum()), 'in pairs,', int(back.sum()), 'pairs turned')
 
 # the overview (z0-2): the intercity network of each kind merged into one, so it simplifies without gaps at junctions
-IC = np.array([p['k'] for p in FP])
+IC = np.array([p['k'] if 'v' not in p else '' for p in FP])       # (without the tourist lines: too short to see there)
 F0, FP0 = [], []
 for k in 'rh':
     g = shapely.get_parts(shapely.line_merge(shapely.multilinestrings(F[IC == k]))) if (IC == k).any() else []
@@ -612,7 +621,9 @@ NB = defaultdict(set)             # neighbouring stops on rail lines
 for li, l in enumerate(L):
     if visible(li) and l[0] in RAILK:
         for q in stop_lists(li):
-            for a, b in zip(q, q[1:]): NB[a].add(b); NB[b].add(a)
+            for a, b in zip(q, q[1:]):
+                if li in regular(S[a][5]): NB[a].add(b)
+                if li in regular(S[b][5]): NB[b].add(a)
 def weight(r):
     lon, lat = S[r][2:4]; c = cosl(lat); b = set()
     for m in MEM[r]:
@@ -620,7 +631,7 @@ def weight(r):
             dx, dy = (S[j][2] - lon) * c, S[j][3] - lat
             if rep_of(j) != r and dx * dx + dy * dy > 1e-5: b.add(round(math.degrees(math.atan2(dy, dx))) % 360)
     b = sorted(b); dirs = max(1, int((np.diff(b + [b[0] + 360]) > 40).sum())) if b else 0
-    allv = {x for m in MEM[r] for x in S[m][5] if visible(x)}
+    allv = regular({x for m in MEM[r] for x in S[m][5] if visible(x)})
     rail = {(L[x][0], L[x][1]) for x in allv if L[x][0] in RAILK}
     urban = {(L[x][0], L[x][3] or L[x][1]) for x in allv if L[x][0] not in RAILK}
     if S[r][8] in CUR:            # the curated rule, as before
@@ -705,7 +716,7 @@ for i in order:
     if i in owner or PL[i][2] >= 1e6 or i in CAP: continue
     d = np.hypot((mega[:, 0] - PL[i][0]) * 111.32 * cosl(PL[i][1]), (mega[:, 1] - PL[i][1]) * 110.54)
     if ((d < mega[:, 3]) & (mega[:, 2] > agg[i])).any(): SAT.add(i); CR[i] = min(CR[i], 10)
-RAIL = [r for r in MEM if S[r][8] not in CUR and not junk(S[r]) and not AIRPORT.search(S[r][0] + ' ' + (S[r][1] or ''))
+RAIL = [r for r in MEM if not {x for m in MEM[r] for x in S[m][5]} <= TOUR and S[r][8] not in CUR and not junk(S[r]) and not AIRPORT.search(S[r][0] + ' ' + (S[r][1] or ''))
         and any(L[x][0] in RAILK for m in MEM[r] for x in S[m][5] if visible(x))]
 RG = defaultdict(list)
 for r in RAIL: RG[(math.floor(S[r][2] / 0.2), math.floor(S[r][3] / 0.2))].append(r)
@@ -733,18 +744,19 @@ stn_feats = []
 for i, s in enumerate(S):
     vis = [x for x in s[5] if visible(x)]
     if not vis: continue
-    rep = rep_of(i)
-    allv = {x for m in MEM[rep] for x in S[m][5] if visible(x)}
+    rep = rep_of(i); own = regular(vis)
+    allk = {x for m in MEM[rep] for x in S[m][5] if visible(x)}; allv = regular(allk)
     inter, urb = {L[x][1] for x in allv if L[x][0] in 'hr'}, {L[x][1] for x in allv if L[x][0] not in 'hr'}
     ks = {L[x][0] for x in vis}   # the main kind at the node (suburban-only nodes are 's', also in older data)
-    k = s[4] if s[8] in CUR or s[4] in ks else min(ks, key='hrsmlft'.index)
+    k = s[4] if s[8] in CUR or s[4] in {L[x][0] for x in own} else min({L[x][0] for x in own}, key='hrsmlft'.index)
     rk = RK[rep] if rep == i else min(4, W[rep][1])
-    own_urban = [x for x in vis if L[x][0] not in 'hr']
+    own_urban = [x for x in vis if x in own and L[x][0] not in 'hr']
     col = (L[own_urban[0]][4] or URBAN_COLOUR[L[own_urban[0]][0]]) if len(own_urban) == 1 else '#FFFFFF'
     n = s[1] or s[0]
     props = {'i': i, 'k': k, 'n': n, 'z': s[0], 'b': s[0] if s[0] != n and not latin(s[0]) else '', 'x': len(inter | urb), 'c': col, 'rk': rk,
              'ls': '|' + '|'.join(str(x) for x in sorted(vis)) + '|', 'ks': ''.join(sorted(ks)),
-             'kc': ''.join(sorted({L[x][0] for x in allv})), 'cx': rep, 'rep': int(rep == i)}
+             'kc': ''.join(sorted({L[x][0] for x in allk})), 'cx': rep, 'rep': int(rep == i)}
+    if set(own) <= TOUR: props['v'] = 1
     mz = ((10 if props['x'] <= 1 else 9) if k not in RAILK else 9 if rep != i else 0 if i in MAIN and rk >= 13 else
           2 if i in MAIN and rk >= 12 else 3 if rk >= 11 else 5 if rk >= 10 else 6 if rk >= 8 else 7 if rk >= 5 else 9)
     stn_feats.append((s[2], s[3], props, mz))

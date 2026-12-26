@@ -2,6 +2,7 @@
 come from tools/build_network.py + curate.py) from the raw pickle of tools/world/extract_world.py.
 
     python3 tools/world/build_world.py build/world/raw.pickle build/world [-v] [--cache DIR]
+    python3 tools/world/build_world.py build/world/raw.pickle build/tourist --tourist      (the lines run for tourists alone)
                                             (-v: list what is dropped and why; DBG=<relation ids> traces relations;
                                              --cache: reuse each route's processing from the last run, see R = {} below)
 
@@ -101,6 +102,13 @@ EXCLUDE = {'CN', 'HK', 'MO'}          # the China pipeline covers these
 # ("w<way id>": a synthetic relation made from unmapped track that has this way; "n<node id>": no line is made from a
 # timetable that calls at this station: museum railways)
 _drops = json.load(open(os.path.join(os.path.dirname(__file__), 'ref', 'drops.json')))
+# lines run for tourists (ref/tourist.json, FORMAT.md): left out here like the drops; a second run with --tourist builds them
+# with everything else and writes them alone, for assemble.py --tourist
+_tour = json.load(open(os.path.join(os.path.dirname(__file__), 'ref', 'tourist.json')))
+TOURIST = '--tourist' in sys.argv
+if not TOURIST: _drops.update(_tour['lines'])
+TOUR = {int(k[1:]) * -1 if k[0] == 'w' else int(k) for k in [*_tour['lines'], *_tour['add']] if k[0] != 'n'} if TOURIST else set()
+TOUR_NODES = {int(k[1:]) for k in _tour['lines'] if k[0] == 'n'} if TOURIST else set()
 # ("... (until 2027-01-01)": a line that opens that day, dropped before it)
 _now = max(DATE, time.strftime('%Y-%m-%d'))
 _drops = {k: v for k, v in _drops.items() if not (_u := re.search(r'\(until (\d{4}-\d\d-\d\d)\)', v)) or _u[1] > _now}
@@ -111,10 +119,11 @@ DROP_WAYS = {-k: v for k, v in DROP.items() if k < 0}
 # freight-name and served-stretch tests) and {"w<way id>": why} (the unmapped track round this way becomes a synthetic
 # railway relation in any country, taken the same way)
 _force = os.path.join(os.path.dirname(__file__), 'ref', 'force.json')
-FORCE_FB = {int(k[1:]) * -1 if k.startswith('w') else int(k): v for k, v in (json.load(open(_force)).items() if os.path.exists(_force) else ())}
+_force = (json.load(open(_force)) if os.path.exists(_force) else {}) | (_tour['force'] if TOURIST else {})
+FORCE_FB = {int(k[1:]) * -1 if k.startswith('w') else int(k): v for k, v in _force.items()}
 FORCE_WAYS = {-k for k in FORCE_FB if k < 0}
 _add = os.path.join(os.path.dirname(__file__), 'ref', 'add.json')
-_ADD = json.load(open(_add)) if os.path.exists(_add) else {}
+_ADD = (json.load(open(_add)) if os.path.exists(_add) else {}) | (_tour['add'] if TOURIST else {})
 # railway=preserved track is extracted for the lines named here only: licensed scenic railways (the audit's choice), never by itself
 _pres = {w for a in _ADD.values() for w in a['ways']} | {x for rid in FORCE_FB if rid in RELS for typ, x, role in RELS[rid]['members'] if typ == 'w'} | FORCE_WAYS
 for w in [w for w, v in WAYS.items() if v[0].get('railway') == 'preserved']:
@@ -620,7 +629,7 @@ for n, tags in _nj.get('set', {}).items():
     if (n := int(n)) in NODES: NODES[n] = (NODES[n][0], NODES[n][1], {k: v for k, v in (NODES[n][2] | tags).items() if v})
 GONE, _back = {}, []
 for n, why in _nj.get('drop', {}).items():
-    if (n := int(n)) not in NODES: continue
+    if TOURIST and n in _tour['nodes'] or (n := int(n)) not in NODES: continue
     if not why.startswith('!') and any(n in v for v in CONF.values()): _back.append((n, why)); continue      # '!': the node is wrong, whoever stops nearby
     GONE[n] = NODES.pop(n)
     for v in CONF.values(): v.discard(n)
@@ -1632,6 +1641,7 @@ for ws in _comp.values():         # id: minus its lowest way id (stable across b
     name = name.most_common(1)
     why = next((DROP_WAYS[w] for w in ws if w in DROP_WAYS), None)
     if why: DROP[-min(ws)] = why
+    if any(-w in TOUR for w in ws): TOUR.add(-min(ws))
     nsyn += 1; RELS[-min(ws)] = {'tags': {'type': 'route', 'route': 'railway', 'name': name[0][0] if name else '', '_synthetic': '1'},
                                  'members': [('w', w, '') for w in ws]}
 log('synthetic railway relations from unmapped track', nsyn, '(', len(SPARSE), 'sparse countries;', nnet, 'networks left out;', njoin, 'bridge / tunnel / unnamed runs joined )')
@@ -2789,6 +2799,7 @@ if TIMETABLE and CONF:
                 rid = -(8 * 10 ** 9 + zlib.crc32(' '.join(map(str, sorted((rs[q[0]], rs[q[-1]], len(q))))).encode()) % 10 ** 9)
                 c = {'kind': kind, 'ref': ref, 'ts': [t], 'mt': None, 'main_t': t, 'mode': mode, 'stops': q, 'branches': [], 'masters': [], 'rids': {rid}, 'exp': False, 'loop': 0,
                      'ways': tw, 'op': op, 'logo': logo, 'master': False, 'anchor': False, 'fallback': fam == 'rail', 'night': False, 'fam': families([t]), 'colour': '', 'net': ag, 'all': set(q)}
+                if any(rs[s] in TOUR_NODES for s in q): TOUR.add(rid)
                 c['cc'] = line_cc(c); cand.append(c); done = 'line'; ci = len(cand) - 1
                 for s in q: at[s].add(ci); served_now(s, fam)
                 print('  timetable: new line', c['cc'], kind, [stations[s][1] or stations[s][0] for s in q][:30], '| route', sh, lg, ag, trips)
@@ -3208,6 +3219,7 @@ for (cc, city, name), ids in same.items():
             c['name'] = f"{name}: {c['desc']}"; c['en'] = f"{c['en']}: {c['desc_en']}" if c['desc_en'] not in c['en'] else c['en']
 
 # ---------------------------------------------------------------- line records, station kinds, transfers, complexes
+if TOURIST: cand = [c for c in cand if TOUR & {x[1] if isinstance(x, tuple) else x for x in c['rids']}]
 lines, geometry = [], []
 for c in cand:
     km = round(km_of(c['stops']) * 1.06) if c['kind'] in 'hr' else 0
@@ -3335,7 +3347,7 @@ os.makedirs(OUT, exist_ok=True)
 json.dump({'lines': lines, 'stations': S, 'cities': cities}, open(os.path.join(OUT, 'network.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump([sorted({x[1] if isinstance(x, tuple) else x for x in c['rids']}) for c in cand],       # the OSM relations of each line (audits)
           open(os.path.join(OUT, 'sources.json'), 'w'), separators=(',', ':'))
-ways = {w: (v[1], v[0], v[2]) for w, v in WAYS.items() if v[0].get('railway') in ('rail', 'narrow_gauge')}
+ways = {w: (v[1], v[0], v[2]) for w, v in WAYS.items() if v[0].get('railway') in ('rail', 'narrow_gauge')} if not TOURIST else {}
 for g in geometry:
     for w in g: ways[w] = (WAYS[w][1], WAYS[w][0], WAYS[w][2])
 with open(os.path.join(OUT, 'geometry.pickle'), 'wb') as f:
