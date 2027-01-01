@@ -1,0 +1,25 @@
+{
+ "seq": 5224,
+ "date": "2027-01-01",
+ "relations": {},
+ "seen": {},
+ "news": {
+  "Beijing Subway Line 22 (26 Dec 2026)": "on the map since the rebuild of 1 January 2027",
+  "Jinan–Binzhou high-speed railway (26 Dec 2026)": "on the map since the rebuild of 1 January 2027",
+  "Nanning–Zhuhai high-speed railway to Cenxi East (26 Dec 2026)": "on the map since the rebuild of 1 January 2027",
+  "Singapore DTL and TEL to Sungei Bedok (26 Dec 2026)": "on the map since the rebuild of 1 January 2027",
+  "Shijiazhuang Metro Line 1 extensions (26 Dec 2026)": "on the map since the rebuild of 1 January 2027",
+  "Jinan Metro Line 6 west and Line 3 to the airport (27 Dec 2026)": "on the map since the rebuild of 1 January 2027",
+  "Ningbo Line 10 (28 Dec 2026)": "on the map since the rebuild of 1 January 2027",
+  "Yinchuan–Bayanhot railway (28 Dec 2026)": "on the map since the rebuild of 1 January 2027",
+  "Hengshui–Huanghuagang high-speed railway (28 Dec 2026)": "on the map since the rebuild of 1 January 2027",
+  "Guangzhou Metro Line 12 middle and Line 13 west (30 Dec 2026)": "on the map since the rebuild of 1 January 2027",
+  "Hangzhou Line 10 to Deqing (30 Dec 2026)": "on the map since the rebuild of 1 January 2027",
+  "Yangsan Line and Busan Line 2 to Yangsan Jungang (31 Dec 2026)": "on the map since the rebuild of 1 January 2027",
+  "Przemyśl–Malhowice (1 Jan 2027)": "on the map since the rebuild of 1 January 2027",
+  "Nanchang East–Lushan, Beijing–Hong Kong high-speed railway": "waiting: test trains since 18 Dec 2026, mapped as open in OpenStreetMap; left out by NOT_YET in tools/build_network.py. When it opens, remove that entry and rebuild",
+  "Chengdu Metro Line S11": "waiting: not open yet on 1 Jan 2027",
+  "Kielce–Połaniec (Poland)": "trains from 2 Jan 2027: its entry in tools/world/ref has a from-date, so the check lists it as 'dated'; it needs a rebuild"
+ },
+ "open": {}
+}
