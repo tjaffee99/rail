@@ -566,7 +566,7 @@ function loadShard(k) {
   shardUse[k] = nav;
   if (!shardP[k]) evict();
   return shardP[k] ||= fetchJSON('data/net/' + IX.shards[k][0]).then(d => {
-    d.lines.forEach((l, i) => { if (!l[14] && l[13] && l[12] >= 0) { const k = 'n:' + l[13] + '|' + D.countries[l[12]][0]; if (LOGOS[k]) l[14] = k; } D.lines[d.l0 + i] = l; });
+    d.lines.forEach((l, i) => { if (!l[14] && l[12] >= 0) { const k = (l[13] ? 'n:' + l[13] : l[0] === 'r' ? 'r:' : '') + '|' + D.countries[l[12]][0]; if (LOGOS[k]) l[14] = k; } D.lines[d.l0 + i] = l; });
     d.stations.forEach((s, i) => { D.stations[d.s0 + i] = s; if (s[7] >= 0) { if (!COMPLEX.has(s[7])) COMPLEX.set(s[7], []); COMPLEX.get(s[7]).push(d.s0 + i); } });
     loaded.add(k);
   }).catch(e => { shardP[k] = null; throw e; });
@@ -1307,8 +1307,7 @@ function clearSelection() { showPin(null); if (sel != null || selStation != null
 // A pin over the selected station with a panel for each operator, in the operator's colour. A logo of one colour is drawn white
 // on that colour; one with a background of its own fills the panel; any other stands on white.
 let pin = null, pinTok = 0;
-const SMALL = new Set(['wd:Q7733']);      // logos that are mostly small print
-const CAPTION = { 'wd:Q682894': '東京メトロ', 'wd:Q499071': 'JR東日本', 'wd:Q502125': 'JR西日本', 'wd:Q513679': 'JR東海', 'wd:Q498366': 'JR九州', 'wd:Q498930': 'JR北海道', 'wd:Q496531': 'JR四国' };
+const CAPTION = { 'wd:Q7733': 'Subway', 'wd:Q682894': '東京メトロ', 'wd:Q499071': 'JR東日本', 'wd:Q502125': 'JR西日本', 'wd:Q513679': 'JR東海', 'wd:Q498366': 'JR九州', 'wd:Q498930': 'JR北海道', 'wd:Q496531': 'JR四国' };
 // whose panel a line goes under: {key, name, sign, colour}
 function panelOf(l, i) {
   const [k] = l, cc = (D.countries[l[12]] || [''])[0], name = l[13] || logoName(l[14]), nm = logoName(l[14]) + ' ' + name;
@@ -1417,12 +1416,12 @@ function showPin(si) {
   const el = document.createElement('div'); el.className = 'pin';
   const pic = (e, b) => {      // a panel with its logo; a line of small print says less than the name
     const r = Math.max(.5, b.ratio), hgt = Math.min(CAPTION[e.key] ? 34 : 46, r < 1.35 ? 46 / Math.max(1, 1 / r) : Math.min(40, 112 / r));
-    return (r > 12 || SMALL.has(e.key)) && e.name.length > 7 ? [b.bg, `<b${b.white ? '' : ' style="color:#1C1C1E"'}>${esc(panelText(e))}</b>`]
+    return r > 12 && e.name.length > 7 ? [b.bg, `<b${b.white ? '' : ' style="color:#1C1C1E"'}>${esc(panelText(e))}</b>`]
       : [b.bg, `<img src="${esc(b.src)}" alt="${esc(e.name)}" style="width:${Math.round(hgt * r)}px;height:${Math.round(hgt)}px" referrerpolicy="no-referrer">${CAPTION[e.key] ? `<i>${CAPTION[e.key]}</i>` : ''}`];
   };
   const text = e => [lineless(e.c), `<b>${esc(panelText(e))}</b>`];
   // rows of up to four; the more there are, the more in a row
-  const per = all.length <= 4 ? 0 : all.length <= 6 ? 3 : 4;
+  const per = all.length <= 3 ? 0 : all.length === 4 ? innerWidth > 640 ? 0 : 2.7 : all.length <= 6 ? 3 : 4;
   el.innerHTML = `<div class="pins${per ? ' many' : ''}"${per ? ` style="--per:${per}"` : ''}>${all.map((e, i) => `<button class="pn${e.mark ? ' mk mk' + e.mark : e.sign ? '' : ' wait'}" data-pn="${i}" title="${esc(e.name)}" aria-label="${esc(e.name)}: show its network" style="--c:${esc(lineless(e.c))}">${e.sign ? `<img class="full" src="${esc(RailSigns.url(e.sign))}" alt="Shinkansen">` : e.mark ? `<b>${esc(e.mark)}</b>` : ''}</button>`).join('')}</div>`;
   el.addEventListener('click', ev => { ev.stopPropagation(); const b = ev.target.closest('[data-pn]'); if (b) { const e = all[+b.dataset.pn]; showNetwork(e.ids, e.k, e.city); } });
   const pns = el.querySelectorAll('.pn'), set = (i, [bg, h]) => { pns[i].classList.remove('wait'); pns[i].style.background = bg; pns[i].innerHTML = h; };

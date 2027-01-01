@@ -9,7 +9,7 @@ upload.wikimedia.org, whose folders come from the MD5 of the file's name: [the 1
 
 tools/world/ref/logos.json names the logos Wikidata has no answer for: {"<operator>|<country>": entry, "b:<train brand>": entry}, an
 entry being the name of a file on Commons, the address of a picture in a Wikipedia article, or "=<key>", another operator's logo.
-"wd:<item>" replaces the picture that Wikidata has for it.
+"r:|<country>" is the state railway's, for railway lines with no operator in a country where nobody else runs trains. "wd:<item>" replaces the picture that Wikidata has for it.
 The others go into logos.json as "n:<operator>|<country>", which the site looks up for a line without a logo key, and "b:<brand>".
 """
 import hashlib, json, os, re, sys, urllib.parse
@@ -19,12 +19,12 @@ def thumb(f):
     """120 px address of a Commons file; a bitmap may be smaller than that, so by way of Special:FilePath."""
     f = f.replace(' ', '_'); h = hashlib.md5(f.encode()).hexdigest(); q = urllib.parse.quote(f)
     return f'https://upload.wikimedia.org/wikipedia/commons/thumb/{h[0]}/{h[:2]}/{q}/120px-{q}.png' if f.lower().endswith('.svg') else f'https://commons.wikimedia.org/wiki/Special:FilePath/{q}?width=120'
-g = {k: v for k, v in g.items() if k[:2] not in ('n:', 'b:')}
+g = {k: v for k, v in g.items() if k[:2] not in ('n:', 'b:', 'r:')}
 for k, e in json.load(open(os.path.join(ROOT, 'tools/world/ref/logos.json'))).items():
     if k.startswith('_'): continue
     at = g.get(e[1:]) if e[0] == '=' else {'url': e if e.startswith('https:') else thumb(e)}
     if at and k[:3] == 'wd:': g[k] = {'name': g[k]['name'] if k in g else k, 'url': at['url']}; continue      # another picture than Wikidata's
-    if at: g[k if k[:2] == 'b:' else 'n:' + k] = {'name': k[2:] if k[:2] == 'b:' else k.rsplit('|', 1)[0], 'url': at['url']}
+    if at: g[k if k[:2] in ('b:', 'r:') else 'n:' + k] = {'name': k[2:] if k[:2] == 'b:' else e[1:] in g and g[e[1:]]['name'] or k.rsplit('|', 1)[0] if k[:2] == 'r:' else k.rsplit('|', 1)[0], 'url': at['url']}
     else: print('no logo', k, e)
 for v in g.values():
     m = re.search(r'/Special:FilePath/([^?]+)', v.get('url') or '')
