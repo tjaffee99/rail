@@ -22,7 +22,6 @@ Every line in full.json is drawn along its OSM ways, cut to the stretch between 
         pair 1: one of the two features (one per kind, same geometry) of track that high-speed and other intercity
         lines share; the site draws them side by side. Every intercity line is drawn in its own kind along all its track.
         Track shared by intercity and urban lines is two features, the urban one drawn over the intercity one.
-        lo a station's logo, a key of data/logos.json
         g the set of networks on it (manifest.json netsets) · c2 r2 colour and badge with the drawn line's network hidden
         v 1: only lines run for tourists use it (full.json "tourist"), so the site can hide it. Where another line runs,
         its feature is the one drawn, the tourist line only in its ls.
@@ -892,17 +891,6 @@ for i in sorted(CR, key=lambda i: (-CR[i], -agg[i])):
 for rs in big.values():
     for r in sorted(rs, key=lambda r: -W[r][0])[:3]: RK[r] = max(RK[r], 11)
 
-# the logo a station shows on the map: the operator most of its lines of its kind have (data/logos.json, written by
-# assemble.py before), for national railways run by many companies the brand on the station's signs
-try: LOGOS = json.load(open(os.path.join(OUT, 'logos.json')))
-except OSError: LOGOS = {}
-BRAND = {'GB': 'gb', 'IN': 'wd:Q819425'}
-def logo_of(k, ls, cc):
-    c = Counter(L[x][14] for x in ls if L[x][0] in ('hr' if k in 'hr' else k) and len(L[x]) > 14 and L[x][14] and LOGOS.get(L[x][14], {}).get('url'))
-    key = min(c, key=lambda x: (-c[x], x)) if c else ''
-    name = LOGOS.get(key, {}).get('name', '')
-    if cc in BRAND and BRAND[cc] in LOGOS and (k in 'hr' or cc == 'GB' and k == 's' and name != 'Transport for London'): return BRAND[cc]
-    return 'wd:Q9322' if name.startswith('DB ') and 'wd:Q9322' in LOGOS else key
 def latin(s): return all(ch < 'ʰ' or 'Ḁ' <= ch <= 'ỿ' for ch in s if ch.isalpha())
 stn_feats = []
 for i, s in enumerate(S):
@@ -921,8 +909,6 @@ for i, s in enumerate(S):
              'ls': '|' + '|'.join(str(x) for x in sorted(vis)) + '|', 'ks': ''.join(sorted(ks)),
              'kc': ''.join(sorted({L[x][0] for x in allk})), 'cx': rep, 'rep': int(rep == i)}
     props['g'] = netset(vis)
-    lo = logo_of(k, own, CT[L[min(own)][12]][0])
-    if lo: props['lo'] = lo
     if set(own) <= TOUR: props['v'] = 1
     mz = ((10 if props['x'] <= 1 else 9) if k not in RAILK else 9 if rep != i else 0 if i in MAIN and rk >= 13 else
           2 if i in MAIN and rk >= 12 else 3 if rk >= 11 else 5 if rk >= 10 else 6 if rk >= 8 else 7 if rk >= 5 else 9)

@@ -106,14 +106,28 @@ const PAL = {
   dark:  { land:'#1F2124', urban:'#26282C', water:'#1A3957', waterLine:'#22476B', park:'#1F3829', reserve:'#1D2B22', airport:'#282830', uni:'#2A2724',
            road:'#3A3D43', roadCase:'#2B2D31', motor:'#43464D', motorCase:'#2F3136', roadLow:'#35383D', bnd:'#6E7177', bnd4:'#46494E', bndGlow:'#2C2F33',
            hsr:'#6D98FF', rail:'#AE8BF5', tour:'#B5702F', track:'#55585F', hsrText:'#9DBBFF', railText:'#C7AEFA', casing:'#1E2023', label:'#E9E9EE', label2:'#A1A1A8', halo:'rgba(24,25,28,0.92)',
-           city:'#F2F2F7', town:'#C4C4CA', building:'#2B2D31', buildingEdge:'#35383D', wood:'#1E2E23', sand:'#2A2823', ice:'#2C3036', road2:'#36393F', path:'#44474D', poi:'#8E8E95', waterLabel:'#7FA8D0', stnFill:'#1E2023', stnStroke:'#E9E9EE', sel:'#3D9BFF', dimOp:0.2 }
+           city:'#F2F2F7', town:'#C4C4CA', building:'#2B2D31', buildingEdge:'#35383D', wood:'#1E2E23', sand:'#2A2823', ice:'#2C3036', road2:'#36393F', path:'#44474D', poi:'#8E8E95', waterLabel:'#7FA8D0', stnFill:'#FFFFFF', stnStroke:'#101216', sel:'#3D9BFF', dimOp:0.2 }
 };
+// dark mode: a line colour too dark to see on the dark map (navy, black, maroon) is mixed with white up to this brightness;
+// as a function for what is drawn here, and as a style expression for the lines
+const BRIGHT = 92;
+function lift(hex) {
+  if (!isDark() || !/^#[0-9a-f]{6}$/i.test(hex || '')) return hex;
+  const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), y = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2], f = Math.max(0, (BRIGHT - y) / (255 - y));
+  return '#' + c.map(v => Math.round(v + (255 - v) * f).toString(16).padStart(2, '0')).join('');
+}
+function lifted(e) {
+  if (!isDark()) return e;
+  const v = i => ['at', i, ['var', 'k']], up = i => ['+', v(i), ['*', ['-', 255, v(i)], ['var', 'f']]];
+  return ['let', 'k', ['to-rgba', ['to-color', e]], ['let', 'y', ['+', ['*', 0.2126, v(0)], ['*', 0.7152, v(1)], ['*', 0.0722, v(2)]],
+    ['let', 'f', ['max', 0, ['/', ['-', BRIGHT, ['var', 'y']], ['-', 255.01, ['var', 'y']]]], ['rgb', up(0), up(1), up(2)]]]];
+}
 let classic = null;       // Classic mode (classic.js) while it is on
 const palette = () => (classic || { PAL }).PAL[isDark() ? 'dark' : 'light'];
 let P = palette();
 
 // ---------------------------------------------------------------- state
-// the menu's list of rail kinds (key and switches in one): the line kinds each one shows, and its swatch
+// the menu's list of rail kinds (key and switches in one: a tap on a row turns it on or off, its colour grey when off): the line kinds each one shows, and its swatch
 const MODES = [
   { k: 'h', name: 'High-speed rail', kinds: 'h', sw: 'var(--hsr)' },
   { k: 'r', name: 'Conventional rail', kinds: 'r', sw: 'var(--rail)' },
@@ -272,14 +286,14 @@ function buildStyle() {
   L.push({ id: 'rail-h-case', type: 'line', source: 'rail', 'source-layer': 'rail', minzoom: 6, filter: alone('h'), layout: { visibility: on('h'), 'line-join': 'round' },
     paint: { 'line-color': P.casing, 'line-opacity': dim, 'line-width': W([[6, 3], [9, 4.6], [12, 6.2], [15, 8.4], [18, 11.5]]) } });
   L.push({ id: 'rail-r', type: 'line', source: 'rail', 'source-layer': 'rail', filter: ['==', ['get', 'k'], 'r'], layout: { visibility: on('r'), 'line-join': 'round', 'line-cap': 'round' },
-    paint: { 'line-color': under(['coalesce', ['get', 'c'], P.rail], 'c', P.rail), 'line-opacity': dim, 'line-width': W(RW), 'line-offset': half(RW, -1) } });
+    paint: { 'line-color': lifted(under(['coalesce', ['get', 'c'], P.rail], 'c', P.rail)), 'line-opacity': dim, 'line-width': W(RW), 'line-offset': half(RW, -1) } });
   L.push({ id: 'rail-h', type: 'line', source: 'rail', 'source-layer': 'rail', filter: ['==', ['get', 'k'], 'h'], layout: { visibility: on('h'), 'line-join': 'round', 'line-cap': 'round' },
-    paint: { 'line-color': under(['coalesce', ['get', 'c'], P.hsr], 'c', P.hsr), 'line-opacity': dim, 'line-width': W(HW), 'line-offset': half(HW, 1) } });
+    paint: { 'line-color': lifted(under(['coalesce', ['get', 'c'], P.hsr], 'c', P.hsr)), 'line-opacity': dim, 'line-width': W(HW), 'line-offset': half(HW, 1) } });
   // urban rail
   const ucase = { type: 'line', source: 'rail', 'source-layer': 'rail', minzoom: 10, layout: { 'line-join': 'round', 'line-cap': 'round' } };
   // (only for the kinds shown: a hidden suburban line's casing would hide the intercity line on its track)
   L.push(Object.assign({ id: 'u-case', filter: ['in', ['get', 'k'], ['literal', ['m', 'l', 's', 't']]], paint: { 'line-color': P.casing, 'line-opacity': sel == null ? 0.95 : 0.3, 'line-width': ['interpolate', ['exponential', 1.5], ['zoom'], 10, ['match', ['get', 'k'], 't', 2.8, 'l', 3.6, 4.4], 14, ['match', ['get', 'k'], 't', 5.5, 'l', 7.5, 9], 17, ['match', ['get', 'k'], 't', 9, 'l', 12, 14]] } }, ucase));
-  const uline = (id, k, w, extra = {}) => ({ id, type: 'line', source: 'rail', 'source-layer': 'rail', filter: ['==', ['get', 'k'], k], layout: Object.assign({ visibility: on(id === 'u-f' ? 't' : k), 'line-join': 'round', 'line-cap': 'round' }, extra.layout || {}), paint: Object.assign({ 'line-color': under(['coalesce', ['get', 'c'], P.rail], 'c', P.rail), 'line-opacity': dim, 'line-width': W(w) }, extra.paint || {}) });
+  const uline = (id, k, w, extra = {}) => ({ id, type: 'line', source: 'rail', 'source-layer': 'rail', filter: ['==', ['get', 'k'], k], layout: Object.assign({ visibility: on(id === 'u-f' ? 't' : k), 'line-join': 'round', 'line-cap': 'round' }, extra.layout || {}), paint: Object.assign({ 'line-color': lifted(under(['coalesce', ['get', 'c'], P.rail], 'c', P.rail)), 'line-opacity': dim, 'line-width': W(w) }, extra.paint || {}) });
   L.push(uline('u-t', 't', [[9, 0.8], [12, 1.8], [14, 3], [17, 6]]));
   L.push(uline('u-f', 'f', [[11, 1], [14, 2], [17, 4]], { paint: { 'line-dasharray': [1, 1] } }));
   L.push(uline('u-l', 'l', [[8, 0.8], [11, 1.8], [14, 4.4], [17, 8.5]]));
@@ -288,7 +302,7 @@ function buildStyle() {
   // selected line
   const selF = ['in', selKey, ['get', 'ls']];
   L.push({ id: 'sel-case', type: 'line', source: 'rail', 'source-layer': 'rail', filter: selF, layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': P.casing, 'line-width': W([[3, 3.4], [8, 5.6], [12, 8.4], [14, 11], [17, 16]]) } });
-  L.push({ id: 'sel-line', type: 'line', source: 'rail', 'source-layer': 'rail', filter: selF, layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': sel != null ? lineColor(sel) : P.sel, 'line-width': W([[3, 1.8], [8, 3.2], [12, 5], [14, 7], [17, 11]]) } });
+  L.push({ id: 'sel-line', type: 'line', source: 'rail', 'source-layer': 'rail', filter: selF, layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': sel != null ? lift(lineColor(sel)) : P.sel, 'line-width': W([[3, 1.8], [8, 3.2], [12, 5], [14, 7], [17, 11]]) } });
   // world overview, below the zoom where the rail tiles show every city's lines: a small dot for every city with a metro or
   // tram network to speak of (the lines are what the overview shows)
   const z0 = Math.max(3, manifest.rail.minzoom), fade = ['interpolate', ['linear'], ['zoom'], z0 - 0.4, 1, z0 + 0.4, 0];
@@ -357,32 +371,31 @@ function buildStyle() {
   // route badges: public line codes only ("U4", "S51", "C-3"), not mapper codes ("SN3.12")
   const ref = under(['coalesce', ['get', 'r'], ''], 'r', '');
   L.push({ id: 'badges', type: 'symbol', source: 'rail', 'source-layer': 'rail', minzoom: 12, filter: ['all', modeFilter(['m', 'l', 's']), ['!=', ref, ''], ['<=', ['length', ref], 5], ['!', ['in', '.', ref]]],
-    layout: { 'symbol-placement': 'line', 'symbol-spacing': 420, 'icon-image': ['concat', 'b|', under(['get', 'c'], 'c'), '|', ref], 'icon-rotation-alignment': 'viewport', 'icon-size': 1, 'icon-padding': 4, visibility: sel == null ? 'visible' : 'none' } });
+    layout: { 'symbol-placement': 'line', 'symbol-spacing': 420, 'icon-image': ['concat', 'b|', ['get', 'k'], '|', ['to-string', ['coalesce', ['get', 'g'], -1]], '|', under(['get', 'c'], 'c'), '|', ref], 'icon-rotation-alignment': 'viewport', 'icon-size': 1, 'icon-padding': 4, visibility: sel == null ? 'visible' : 'none' } });
   // Stations, in placement order (top first): the selected station, the selected line's stations, rail stations
   // (by rank), town and city names below z12, metro dots (always drawn; later labels avoid them), metro labels. One
-  // label per station complex, on its main station (rep). Rail stations: white dots ringed in the line colour, hubs
-  // ringed dark, from z11 the operator's logo (a train glyph where there is none); suburban stations ringed in their line's colour.
-  // The selected station keeps its own marker, a size up (a rail station its train glyph at every zoom), and its name
-  // goes under it in bold.
-  const one = ['==', ['get', 'i'], selStation ?? -1], grow = v => ['*', v, ['case', one, 1.3, 1]];
+  // label per station complex, on its main station (rep). Every station is a white dot, ringed in its line's colour if it is an
+  // urban line's alone, else dark; hubs and transfers are larger. The selected station's dot is a size up, with its operators'
+  // logos on a pin above it (showPin) and its name under it in bold.
+  const one = ['==', ['get', 'i'], selStation ?? -1], grow = v => ['*', v, ['case', one, 1.45, 1]];
   const sk = tourist ? [...'hrsmltf'] : shownKinds(), rk = ['get', 'rk'], rep1 = ['==', ['get', 'rep'], 1], only = ['all', rep1, ['!', one]];
   const railOn = vis.h || vis.r || vis.s;   // (tourist stations label themselves: they are in no hub)
   const hub = ['any', ['>=', rk, 10], ['>', ['get', 'x'], 2]];
-  const glyph = ['match', ['get', 'k'], 'h', 'st-h', 's', 'st-s', 'st-r'];
+  const own = ['case', ['all', ['==', ['get', 'k'], 's'], ['!=', ['coalesce', ['get', 'c'], '#FFFFFF'], '#FFFFFF']], ['get', 'c'], '-'];
   const ud = ['all', ['!', ['in', ['get', 'k'], ['literal', ['h', 'r', 's']]]], servedBy('ks', sk)], uk = ['all', ud, ['!', one]];
   // if rail is switched off, metro stations inside rail hubs label themselves
   const labelled = railOn ? rep1 : ['any', rep1, ...['h', 'r', 's'].map(k => ['in', k, ['coalesce', ['get', 'kc'], '']])];
   const uLabel = (id, minzoom, extra) => ({ id, type: 'symbol', source: 'rail', 'source-layer': 'stn', minzoom, filter: ['all', uk, labelled, extra],
-    layout: { visibility: sel == null ? 'visible' : 'none', 'text-field': ['step', ['zoom'], nameField(), 14.5, nameWithBullets()], 'text-font': ['NotoSansMedium'],
+    layout: { visibility: sel == null ? 'visible' : 'none', 'text-field': ['step', ['zoom'], nameField(), 14, nameWithBullets()], 'text-font': ['NotoSansMedium'],
       'text-size': ['interpolate', ['linear'], ['zoom'], 12, 11, 16, 13.5], 'text-variable-anchor': ['left', 'right', 'top', 'bottom'], 'text-radial-offset': 0.85, 'text-justify': 'auto',
       'text-max-width': 10, 'text-line-height': 1.2, 'symbol-sort-key': ['-', 0, ['get', 'x']] },
     paint: { 'text-color': P.label, 'text-halo-color': P.halo, 'text-halo-width': 1.6, 'text-opacity': sel == null ? 1 : 0.3 } });
   L.push(uLabel('stn-u1-label', 12.5, ['<=', ['get', 'x'], 1]));
   L.push(uLabel('stn-u-label', 11, ['>', ['get', 'x'], 1]));
-  // metro station dots as icons (not circles) so that route badges and metro labels avoid them; from z14 the network's logo
+  // metro station dots as icons (not circles) so that route badges and metro labels avoid them
   const dotIcon = transfer => transfer ? 'hubm|' + th : ['concat', 'sd|' + th + '|', ['coalesce', ['get', 'c'], '#888888']];
   const uDot = (id, minzoom, extra, transfer) => ({ id, type: 'symbol', source: 'rail', 'source-layer': 'stn', minzoom, filter: ['all', ud, extra],
-    layout: { 'icon-image': ['step', ['zoom'], dotIcon(transfer), 14, ['case', ['all', ['has', 'lo'], ['!', ['in', ['get', 'k'], ['literal', ['t', 'f']]]]], ['concat', 'lg|m|', th, '|', transfer ? 'x' : ['coalesce', ['get', 'c'], '#888888'], '|', ['get', 'lo']], dotIcon(transfer)]],
+    layout: { 'icon-image': dotIcon(transfer),
       'icon-size': ['interpolate', ['linear'], ['zoom'], 11, grow(transfer ? 0.42 : 0.38), 14, grow(transfer ? 0.85 : 0.78), 17, grow(transfer ? 1.3 : 1.15)],
       'icon-allow-overlap': true, 'icon-padding': 0, 'symbol-sort-key': ['-', 0, ['get', 'x']] },
     paint: { 'icon-opacity': sel == null ? 1 : 0.3 } });
@@ -393,22 +406,21 @@ function buildStyle() {
   // rail station names by rank: none below z5 (the cities' names are there), 11+ to z6, 10+ to z7, 8+ to z8, 5+ to z10, then all
   const railLabel = (min, f) => ['case', min == null ? only : ['all', only, ['>=', rk, min]], f, ''];
   L.push({ id: 'stn-rail', type: 'symbol', source: 'rail', 'source-layer': 'stn', filter: ['all', ['in', ['get', 'k'], ['literal', ['h', 'r', 's']]], servedBy('ks', sk)],
-    layout: { 'icon-image': ['step', ['zoom'], ['case', one, glyph, hub, 'hub', ['match', ['get', 'k'], 'h', 'dot-h', 'r', 'dot-r', ['concat', 'ds|', th, '|', ['coalesce', ['get', 'c'], '']]]],
-        11, ['case', ['has', 'lo'], ['concat', 'lg|', ['get', 'k'], '|', th, '||', ['get', 'lo']], glyph]],
-      'icon-size': ['interpolate', ['linear'], ['zoom'], 4, grow(0.6), 8, grow(0.85), 11, grow(0.8), 14, grow(1)], 'icon-allow-overlap': true, 'icon-ignore-placement': true,
+    layout: { 'icon-image': ['step', ['zoom'], ['case', hub, 'hub', ['concat', 'ds|', th, '|', own]], 11, ['case', hub, 'hubm|' + th, ['concat', 'sd|', th, '|', own]]],
+      'icon-size': ['interpolate', ['linear'], ['zoom'], 4, grow(0.6), 8, grow(0.85), 10.99, grow(['case', hub, 0.95, 1]), 11, grow(['case', hub, 0.58, 0.54]), 14, grow(['case', hub, 1, 0.84]), 17, grow(['case', hub, 1.4, 1.2])], 'icon-allow-overlap': true, 'icon-ignore-placement': true,
       'symbol-sort-key': ['-', 0, rk],
       'text-field': sel != null ? '' : ['step', ['zoom'], '', 5, railLabel(11, nameField()), 6, railLabel(10, nameField()), 7, railLabel(8, nameField()), 8, railLabel(5, nameField()),
-        10, railLabel(null, nameField()), 14.5, railLabel(null, nameWithBullets())],
+        10, railLabel(null, nameField()), 14, railLabel(null, nameWithBullets())],
       'text-font': ['case', hub, ['literal', ['NotoSansMedium']], ['literal', ['NotoSansRegular']]],
       'text-size': ['interpolate', ['linear'], ['zoom'], 5, ['case', hub, 12, 10.5], 10, ['case', hub, 14, 12], 16, ['case', hub, 16, 13.5]],
       'text-justify': 'auto', 'text-optional': true, 'text-max-width': 12, 'text-line-height': 1.15,
-      'text-variable-anchor': ['left', 'right', 'top', 'bottom'], 'text-radial-offset': ['step', ['zoom'], 0.7, 11, 1.05] },
+      'text-variable-anchor': ['left', 'right', 'top', 'bottom'], 'text-radial-offset': ['step', ['zoom'], 0.7, 13, 0.9] },
     paint: { 'text-color': ['case', hub, P.label, P.label2], 'text-halo-color': P.halo, 'text-halo-width': 1.8,
       // one dot per complex below z9; below z7 only for the higher ranks, below z5 none: the network itself is the picture
       'icon-opacity': sel != null ? ['step', ['zoom'], 0, 7, 0.35] : ['step', ['zoom'], ['case', one, 1, 0], 5, ['case', ['any', one, ['all', rep1, ['>=', rk, 10]]], 1, 0], 6, ['case', ['any', one, ['all', rep1, ['>=', rk, 8]]], 1, 0],
         7, ['case', ['any', one, rep1], 1, 0], 9, 1] } });
   // selected line stations (always labelled): white dots, ringed in an urban line's own colour, else dark
-  const sl = sel != null && D.lines[sel], ringCol = sl && !'hr'.includes(sl[0]) && sl[4] ? sl[4] : P.stnStroke;
+  const sl = sel != null && D.lines[sel], ringCol = sl && !'hr'.includes(sl[0]) && sl[4] ? lift(sl[4]) : P.stnStroke;
   L.push({ id: 'sel-stn', type: 'circle', source: 'rail', 'source-layer': 'stn', filter: selF,
     paint: { 'circle-color': P.stnFill, 'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 2.5, 10, 4, 14, 6.5, 17, 8], 'circle-stroke-color': ['case', ['>', ['get', 'x'], 1], P.stnStroke, ringCol], 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 5, 1.4, 12, 2.2, 17, 3] } });
   L.push({ id: 'sel-stn-label', type: 'symbol', source: 'rail', 'source-layer': 'stn', filter: selF,
@@ -416,7 +428,7 @@ function buildStyle() {
     paint: { 'text-color': P.label, 'text-halo-color': P.halo, 'text-halo-width': 1.8 } });
   // the selected station: its name under it (the operators' logos go above it)
   L.push({ id: 'sel-one-label', type: 'symbol', source: 'rail', 'source-layer': 'stn', filter: one,
-    layout: { 'text-field': nameField(), 'text-font': ['NotoSansMedium'], 'text-size': ['interpolate', ['linear'], ['zoom'], 6, 13, 16, 15], 'text-anchor': 'top', 'text-offset': [0, 1.3],
+    layout: { 'text-field': nameWithBullets(), 'text-font': ['NotoSansMedium'], 'text-size': ['interpolate', ['linear'], ['zoom'], 6, 13, 16, 15], 'text-anchor': 'top', 'text-offset': [0, 1.3],
       'text-max-width': 12, 'text-line-height': 1.15, 'text-allow-overlap': true },
     paint: { 'text-color': P.label, 'text-halo-color': P.halo, 'text-halo-width': 2 } });
   L.push({ id: 'me-acc', type: 'fill', source: 'me', filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-color': P.sel, 'fill-opacity': 0.14 } });
@@ -448,34 +460,14 @@ function lum(hex) {
   return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
 }
 function textOn(hex) { return lum(hex || '#888888') > 0.52 ? '#1C1C1E' : '#FFFFFF'; }
-function makeBadge(color, text) {
-  const fs = 11 * DPR, h = 17 * DPR, pad = 4.5 * DPR;
-  const c = document.createElement('canvas'); const ctx = c.getContext('2d');
-  ctx.font = `700 ${fs}px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif`;
-  const w = Math.max(h, Math.ceil(ctx.measureText(text).width + pad * 2));
-  c.width = w + 2 * DPR; c.height = h + 2 * DPR;
-  ctx.font = `700 ${fs}px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif`;
-  const r = classic ? h / 2 : 4.5 * DPR;
-  ctx.fillStyle = '#FFFFFF';
-  rr(ctx, 0, 0, w + 2 * DPR, h + 2 * DPR, r + DPR); ctx.fill();
-  ctx.fillStyle = color; rr(ctx, DPR, DPR, w, h, r); ctx.fill();
-  ctx.fillStyle = textOn(color); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(text, DPR + w / 2, DPR + h / 2 + 0.5 * DPR);
-  return { width: c.width, height: c.height, data: ctx.getImageData(0, 0, c.width, c.height).data };
+// a line's sign with a white edge, for the map; nothing for a line without one
+function makeBadge(g) {
+  if (!g) return img(canvas(1, 1)[0]);
+  const h = 17 * DPR, e = 1.2 * DPR, [c, ctx] = canvas(RailSigns.width(g, h) + 2 * e, h + 2 * e);
+  ctx.fillStyle = '#FFFFFF'; RailSigns.outline(ctx, g, e, e, h, e); ctx.fill(); RailSigns.draw(ctx, g, e, e, h);
+  return img(c);
 }
 function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
-function makeTrainIcon(bg) {
-  const s = 20 * DPR; const c = document.createElement('canvas'); c.width = s; c.height = s; const ctx = c.getContext('2d');
-  ctx.fillStyle = '#FFFFFF'; rr(ctx, 0, 0, s, s, 5.5 * DPR); ctx.fill();
-  ctx.fillStyle = bg; rr(ctx, 1.5 * DPR, 1.5 * DPR, s - 3 * DPR, s - 3 * DPR, 4.5 * DPR); ctx.fill();
-  const u = DPR; ctx.fillStyle = '#FFFFFF';
-  rr(ctx, 6 * u, 4.2 * u, 8 * u, 9.2 * u, 2.4 * u); ctx.fill();
-  ctx.fillStyle = bg; rr(ctx, 7.3 * u, 5.6 * u, 5.4 * u, 3.4 * u, 0.8 * u); ctx.fill();
-  ctx.beginPath(); ctx.arc(8.2 * u, 11 * u, 0.85 * u, 0, 7); ctx.arc(11.8 * u, 11 * u, 0.85 * u, 0, 7); ctx.fill();
-  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.3 * u; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(7.6 * u, 14.2 * u); ctx.lineTo(6.2 * u, 16 * u); ctx.moveTo(12.4 * u, 14.2 * u); ctx.lineTo(13.8 * u, 16 * u); ctx.stroke();
-  return { width: s, height: s, data: ctx.getImageData(0, 0, s, s).data };
-}
 function canvas(w, h) { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); return [c, c.getContext('2d')]; }
 function img(c) { return { width: c.width, height: c.height, data: c.getContext('2d').getImageData(0, 0, c.width, c.height).data }; }
 // station dot: white disc with a coloured ring (Apple-style)
@@ -485,29 +477,26 @@ function makeDot(ring, r, w, fill) {
   ctx.lineWidth = w * DPR; ctx.strokeStyle = ring; ctx.stroke();
   return img(c);
 }
-// row of route bullets for a station label
+const dotRing = (col, pal) => /^#[0-9A-Fa-f]{6}$/.test(col) && col.toUpperCase() !== '#FFFFFF' ? lift(col) : pal.stnStroke;
+// the lines of a station, of the rest of its complex, and of those joined to it within 200 m (not the next avenue's station of
+// the same name)
+function linesNear(si) {
+  const S = D.stations, a = S[si], near = (i, max = 200) => S[i] && Math.hypot((S[i][2] - a[2]) * Math.cos(a[3] * Math.PI / 180), S[i][3] - a[3]) * 111320 < max;
+  const all = new Set([si, ...complexOf(si).members.filter(m => near(m, S[m] && S[m][1] !== a[1] ? 450 : 200))].flatMap(m => S[m] ? [m, ...S[m][6].filter(t => near(t))] : []).flatMap(m => S[m][5]));
+  return [...all].filter(i => D.lines[i] && lineOn(i));
+}
+// the signs of a station's lines, under its name: up to two rows of eight
 function makeBulletRow(si) {
-  const all = D.stations[si] ? allLinesAt(si) : [];
-  const ids = sortLines(all.filter(x => 'mlstf'.includes(D.lines[x][0]))).slice(0, 8);
-  const extra = [];
-  if (all.some(x => D.lines[x][0] === 'h')) extra.push({ t: 'HSR', col: HSR_BADGE });
-  if (all.some(x => D.lines[x][0] === 'r')) extra.push({ t: 'RL', col: RAIL_BADGE });
-  if (!ids.length && !extra.length) { const [c] = canvas(1, 1); return img(c); }
-  const fs = 10.5 * DPR, h = 15 * DPR, pad = 3.5 * DPR, gap = 2.5 * DPR;
-  const [m, mctx] = canvas(1, 1); mctx.font = `700 ${fs}px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif`;
-  const items = ids.map(i => ({ t: badgeText(D.lines[i]), col: D.lines[i][4] || (D.lines[i][0] === 't' ? '#3FA34D' : '#888888') })).concat(extra)
-    .map(it => ({ ...it, w: it.t ? Math.max(h, mctx.measureText(it.t).width + pad * 2) : h * 0.7 }));
-  const W = items.reduce((a, b) => a + b.w, 0) + gap * (items.length - 1) + 2 * DPR;
-  const [c, ctx] = canvas(W, h + 2 * DPR);
-  ctx.font = mctx.font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  let x = DPR;
-  for (const it of items) {
-    ctx.fillStyle = '#FFFFFF'; rr(ctx, x - DPR, 0, it.w + 2 * DPR, h + 2 * DPR, classic ? h / 2 + DPR : 5 * DPR); ctx.fill();
-    ctx.fillStyle = it.col;
-    if (it.t) { rr(ctx, x, DPR, it.w, h, classic ? h / 2 : 4 * DPR); ctx.fill(); ctx.fillStyle = textOn(it.col); ctx.fillText(it.t, x + it.w / 2, DPR + h / 2 + 0.5 * DPR); }
-    else { ctx.beginPath(); ctx.arc(x + it.w / 2, DPR + h / 2, it.w / 2, 0, 7); ctx.fill(); }
-    x += it.w + gap;
+  const h = 16 * DPR, gap = 2.5 * DPR, e = DPR, seen = new Set(), items = [];
+  for (const i of sortLines(D.stations[si] ? linesNear(si) : [])) {
+    const l = D.lines[i], g = signOf(i) || ('hr'.includes(l[0]) ? null : { s: 'o', c: l[4] || '#888888', t: '', small: 1 }), k = JSON.stringify(g);
+    if (g && !seen.has(k)) { seen.add(k); items.push({ g, h: g.small ? h * 0.7 : h, w: g.small ? h * 0.7 : RailSigns.width(g, h) }); }
   }
+  if (!items.length) return img(canvas(1, 1)[0]);
+  const rows = items.length > 8 ? [items.slice(0, Math.ceil(Math.min(16, items.length) / 2)), items.slice(Math.ceil(Math.min(16, items.length) / 2), 16)] : [items];
+  const ws = rows.map(r => r.reduce((a, b) => a + b.w, 0) + gap * (r.length - 1)), W = Math.max(...ws) + 2 * e, [c, ctx] = canvas(W, rows.length * (h + 2 * e + gap) - gap);
+  rows.forEach((r, j) => { let x = (W - ws[j]) / 2; const y = e + j * (h + 2 * e + gap);
+    for (const it of r) { const top = y + (h - it.h) / 2; ctx.fillStyle = '#FFFFFF'; RailSigns.outline(ctx, it.g, x, top, it.h, e); ctx.fill(); RailSigns.draw(ctx, it.g, x, top, it.h); x += it.w + gap; } });
   return img(c);
 }
 // road shields: small grey boxes; China's expressways green (red band = national G, yellow band = provincial S),
@@ -541,47 +530,12 @@ function makeAirport() {
   ctx.lineTo(-1 * u, -1.2 * u); ctx.lineTo(-1 * u, -4.5 * u); ctx.quadraticCurveTo(-1 * u, -6 * u, 0, -6 * u); ctx.fill(); ctx.restore();
   return img(c);
 }
-const HSR_BADGE = '#2E63D6', RAIL_BADGE = '#8657D8', SUB_BADGE = '#2F8A5F';
 function addIcons(map, force = false) {
   // add once; on a theme change update in place (same size), which keeps laid-out tiles valid
   const set = (id, im) => { if (!map.hasImage(id)) map.addImage(id, im, { pixelRatio: DPR }); else if (force) map.updateImage(id, im); };
-  set('st-h', makeTrainIcon(HSR_BADGE)); set('st-r', makeTrainIcon(RAIL_BADGE)); set('st-s', makeTrainIcon(SUB_BADGE));
-  set('dot-h', makeDot(P.hsr, 3.2, 1.7, P.stnFill)); set('dot-r', makeDot(P.rail, 2.8, 1.5, P.stnFill));
   set('hub', makeDot(P.stnStroke, 4.2, 2, P.stnFill)); set('ap', makeAirport());
 }
-// A station's logo on the map (tiles: lo, a key of data/logos.json), an icon 'lg|kind|theme|colour|key': the plain station
-// icon until the logo has loaded, and for good if it can't be used (offline, a wordmark too wide to read at this size)
-const plates = {}, LG = 27;
-function plateIcon(id) {
-  const [, k, t, col, ...key] = id.split('|'), url = logoUrl(key.join('|')), urls = (LOGOS[key.join('|')] || {}).map || [url], s = LG * DPR, [c, ctx] = canvas(s, s), pal = t === 'D' ? PAL.dark : PAL.light;
-  const put = d => ctx.putImageData(new ImageData(d.data, d.width, d.height), Math.round((s - d.width) / 2), Math.round((s - d.height) / 2));
-  if (plates[url]) return plates[url];
-  put('hrs'.includes(k) ? makeTrainIcon({ h: HSR_BADGE, r: RAIL_BADGE, s: SUB_BADGE }[k]) : col === 'x' ? makeDot(pal.stnStroke, 6.2, 2.3, pal.stnFill) : makeDot(col, 5, 2.1, pal.stnFill));
-  if (url && plates[url] !== 0) loadPlate(url, urls).then(d => { if (d && map.hasImage(id)) map.updateImage(id, d); });
-  return img(c);
-}
-const plateP = {};
-function loadPlate(url, urls) {
-  // (Wikimedia answers a burst of requests with "429, retry after 10 s": a logo that fails is asked for again, twice,
-  // the picture itself when its thumbnail does not exist)
-  const get = n => lookup(() => new Promise((res, rej) => {
-    const im = new Image(); im.crossOrigin = 'anonymous'; im.referrerPolicy = 'no-referrer'; im.onload = () => res(im); im.onerror = rej; im.src = urls[Math.min(2 - n, urls.length - 1)];
-  })).catch(e => { if (!n) throw e; return new Promise(r => setTimeout(r, 11000 + Math.random() * 6000)).then(() => get(n - 1)); });
-  return plateP[url] ||= get(2).then(im => {
-    const s = LG * DPR, e = 1.5 * DPR, pad = 2 * DPR, [c, ctx] = canvas(s, s), w0 = im.naturalWidth || 1, h0 = im.naturalHeight || 1;
-    if (w0 / h0 > 2.4 || h0 / w0 > 2.4) return plates[url] = 0;
-    const k = (s - 2 * e - 2 * pad) / Math.max(w0, h0), w = w0 * k, h = h0 * k, [t, tx] = canvas(w, h);
-    tx.imageSmoothingQuality = ctx.imageSmoothingQuality = 'high'; tx.drawImage(im, 0, 0, t.width, t.height);
-    const d = tx.getImageData(0, 0, t.width, t.height).data; let n = 0, pale = 0;       // a white logo goes on a dark plate
-    for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 128) { n++; if (d[i] > 225 && d[i + 1] > 225 && d[i + 2] > 225) pale++; }
-    if (!n) return plates[url] = 0;
-    ctx.fillStyle = pale > 0.95 * n ? '#3A3A3C' : '#FFFFFF'; rr(ctx, e, e, s - 2 * e, s - 2 * e, 5.5 * DPR); ctx.fill();
-    ctx.strokeStyle = 'rgba(0,0,0,0.22)'; ctx.lineWidth = DPR; rr(ctx, e, e, s - 2 * e, s - 2 * e, 5.5 * DPR); ctx.stroke();
-    ctx.drawImage(im, (s - w) / 2, (s - h) / 2, w, h);
-    return plates[url] = img(c);
-  }).catch(() => plates[url] = 0);
-}
-const STATIC_ICONS = new Set(['st-h', 'st-r', 'st-s', 'dot-h', 'dot-r', 'hub', 'ap']);
+const STATIC_ICONS = new Set(['hub', 'ap']);
 
 // ---------------------------------------------------------------- network data
 // data/index.json (countries, cities, shard table) loads at start. Lines and stations come from the
@@ -700,8 +654,14 @@ function badgeText(l) {
   if (l[0] === 't') return 'T'; if (l[0] === 'f') return 'F';
   return '';
 }
+// a line's sign, in its network's own style (signs.js); null for lines without a number or letter the public sees
+function signOf(id, l = D.lines[id]) {
+  return RailSigns.of({ cc: (D.countries[l[12]] || [''])[0], net: logoName(l[14]) + ' ' + (l[13] || ''), k: l[0], ref: l[3] || '', en: l[2] || '', col: l[4] || '' }, !!classic);
+}
+const signHTML = (g, cls = '', title = '') => `<img class="sign ${cls}${g.s === 'o' && !g.t ? ' disc' : ''}" src="${esc(RailSigns.url(g))}" alt="${esc(title)}"${title ? ` title="${esc(title)}"` : ''}>`;
 // an intercity line's badge is its operator's logo when there is one (small badges: a high-speed / rail pill)
 function badgeHTML(id, cls = '', l = D.lines[id]) {
+  const g = signOf(id, l); if (g) return signHTML(g, cls);
   if ('hr'.includes(l[0])) {
     const key = cls ? '' : l[14], u = logoUrl(key);
     return `<span class="badge ${l[0] === 'h' ? 'hsr' : 'rl'} cnone ${cls}" aria-hidden="true">${u === '' ? '' : logoImg(key)}<i>${l[0] === 'h' ? 'HSR' : 'RL'}</i></span>`;
@@ -719,7 +679,7 @@ function netTag(l) {
 function transferBadges(ids, max = 6) {
   const out = [], nets = new Map();
   for (const i of ids) { const l = D.lines[i];
-    if (badgeText(l) && !(badgeText(l).length === 1 && !l[3])) { out.push(badgeHTML(i, 'sm')); continue; }
+    const g = signOf(i); if (g && (g.t || g.s === 'img')) { const b = signHTML(g, 'sm', lineTitle(l)); if (!out.includes(b)) out.push(b); continue; }
     // a metro line known by its name (Victoria, Northern) keeps it; the rest go by their network
     const own = 'ml'.includes(l[0]) ? lineTitle(l).replace(/ (Line|line|Train)$/, '') : '';
     const t = own && own.length <= 18 ? own : netTag(l); if (!nets.has(t)) { nets.set(t, []); out.push(t); } nets.get(t).push(l); }
@@ -779,7 +739,7 @@ const logoName = key => (LOGOS[key] && LOGOS[key].name) || '';
 // a logo's url, '' if there is none, undefined while it hasn't been looked up
 function logoUrl(key) {
   const lg = key && LOGOS[key];
-  if (lg && (lg.url || !lg.wiki)) return lg.url || '';
+  if (lg && (lg.file || lg.url || !lg.wiki)) return lg.file || lg.url || '';
   if (logoCache[key]) return logoCache[key][0];
   return key && (key.startsWith('wd:') || (lg && lg.wiki)) ? undefined : '';
 }
@@ -902,7 +862,7 @@ function renderHome() {
     [st.stations - (tourist ? 0 : (IX.tourist || {}).n || 0), 'stations'], [cs.length, 'countries']]
     .map(([n, w]) => `<div><b>${(n || 0).toLocaleString()}</b><span>${w}</span></div>`).join('') + `</div>`;
   h += `<div class="modes" id="modes" role="group" aria-label="Show on the map">` + MODES.map(m =>
-    `<button class="mode" role="switch" data-mode="${m.k}" aria-checked="${vis[m.k]}"><i class="ln" style="background:${m.sw}"></i><span>${m.name}</span><span class="sw2 sm" aria-hidden="true"><i></i></span></button>`).join('') + `</div>`;
+    `<button class="mode" role="switch" data-mode="${m.k}" aria-checked="${vis[m.k]}"><i class="ln" style="background:${m.sw}"></i><span>${m.name}</span></button>`).join('') + `</div>`;
   h += `<div class="opts"><span>Labels</span><div class="seg" role="group" aria-label="Label language">` +
     [['en', 'English'], ['both', 'Both'], ['local', 'Local']].map(([m, t]) => `<button data-lab="${m}" aria-pressed="${labelMode === m}">${t}</button>`).join('') + `</div></div>`;
   if (manifest.nets) h += `<button class="opts go" data-act="nets"><span>Networks</span><span class="val">${netOff.size ? (manifest.nets.length - netOff.size).toLocaleString() + ' of ' + manifest.nets.length.toLocaleString() + ' shown' : 'All shown'}${GO}</span></button>`;
@@ -1297,7 +1257,7 @@ function padding(card = false) {
 async function selectLine(id, { fit = true } = {}) {
   const t = ++nav;
   if (!await ready(needLine(id), t) || !D.lines[id]) return;
-  showLogoPopup(null);
+  showPin(null);
   sel = id; selStation = null;
   applyStyle();
   if (fit) {
@@ -1309,32 +1269,104 @@ async function selectLine(id, { fit = true } = {}) {
   }
   renderLine(id);
 }
-function clearSelection() { showLogoPopup(null); if (sel != null || selStation != null) { sel = null; selStation = null; applyStyle(); } }
-// operator logos above the selected station (its name is drawn under it), like a transit map's station callout;
-// not on phones, where the panel shows them and the callout would cover the map controls
-let logoPopup = null, popTok = 0;
-function showLogoPopup(si) {
-  const t = ++popTok;
-  if (logoPopup) { logoPopup.remove(); logoPopup = null; }
-  if (si == null || innerWidth <= 640) return;
-  const lines = complexOf(si).members.flatMap(m => D.stations[m] ? D.stations[m][5] : []).filter(i => D.lines[i] && (lineOn(i) || TS.has(si)));
-  const keys = [...new Set(operators(lines).map(o => o[1]).filter(Boolean))];
-  // the callout shows (CSS: not while empty) as the first logo arrives; at most three
-  const el = document.createElement('div'); el.className = 'logopop';
-  logoPopup = new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, -20] }).setLngLat([D.stations[si][2], D.stations[si][3]]).addTo(map);
-  for (const k of keys) resolveLogo(k).then(u => {
-    if (!u || t !== popTok) return;
-    const im = new Image(); im.className = 'logo pop'; im.alt = im.title = logoName(k); im.referrerPolicy = 'no-referrer';
-    im.onload = () => { if (t === popTok && el.children.length < 3) el.appendChild(im); };
-    im.src = u;
+function clearSelection() { showPin(null); if (sel != null || selStation != null) { sel = null; selStation = null; applyStyle(); } }
+// A pin over the selected station with a panel for each operator, in the operator's colour. A logo of one colour is drawn white
+// on that colour; one with a background of its own fills the panel; any other stands on white.
+let pin = null, pinTok = 0;
+const CAPTION = { 'wd:Q682894': '東京メトロ', 'wd:Q499071': 'JR東日本', 'wd:Q502125': 'JR西日本', 'wd:Q513679': 'JR東海', 'wd:Q498366': 'JR九州', 'wd:Q498930': 'JR北海道', 'wd:Q496531': 'JR四国' };
+// whose panels a station gets: [{key, name, sign, colour}], by their number of lines here, a metro's counting for more
+function pinPanels(lines) {
+  const m = new Map(), rank = k => 'mlstfrh'.indexOf(k);
+  for (const i of lines) {
+    const l = D.lines[i], [k] = l, cc = (D.countries[l[12]] || [''])[0], name = l[13] || logoName(l[14]), nm = logoName(l[14]) + ' ' + name;
+    let e = { key: l[14] || '', name };
+    if (k === 'h' && cc === 'JP') e = { key: 'shinkansen', name: 'Shinkansen', sign: signOf(i) };
+    else if (k === 's' && cc === 'DE' && /^S/.test(l[3])) e = { key: 'S', name: 'S-Bahn', mark: 'S', c: '#008D4F' };
+    else if (k === 'm' && (cc === 'DE' || cc === 'AT') && /^U/.test(l[3])) e = { key: 'U', name: 'U-Bahn', mark: 'U', c: '#0065AE' };
+    else if (cc === 'GB' && 'hrs'.includes(k) && LOGOS.gb && !/Transport for London|Eurostar|Overground|Elizabeth|MTR/.test(nm)) e = { key: 'gb', name: 'National Rail' };
+    else if (cc === 'IN' && 'hrs'.includes(k) && LOGOS['wd:Q819425'] && !/Metro/.test(nm)) e = { key: 'wd:Q819425', name: 'Indian Railways' };
+    else if (/^DB /.test(nm) && LOGOS['wd:Q9322']) e = { key: 'wd:Q9322', name: 'Deutsche Bahn' };
+    const id = e.key || e.name; if (!id) continue;
+    const at = m.get(id); if (at) { at.n++; at.r = Math.min(at.r, rank(k)); } else m.set(id, { ...e, n: 1, r: rank(k), c: e.c || l[4] || '' });
+  }
+  const w = e => e.n + (e.r <= 1 ? 5 : 0);
+  return [...m.values()].sort((a, b) => (a.key === 'shinkansen') - (b.key === 'shinkansen') || w(b) - w(a));
+}
+// what a panel says until its logo is there, or without one
+const SHORT = { 'East Japan Railway Company': 'JR East', 'West Japan Railway Company': 'JR West', 'Central Japan Railway Company': 'JR Central', 'Kyushu Railway Company': 'JR Kyushu', 'Hokkaido Railway Company': 'JR Hokkaido', 'Shikoku Railway Company': 'JR Shikoku' };
+const brands = {};
+// {bg, src, ratio, full}: a logo ready for its panel, null if it can't be had
+function brand(key) {
+  return brands[key] ||= resolveLogo(key).then(u => {
+    if (!u) return null;
+    const own = LOGOS[key] && LOGOS[key].file, urls = own ? [own] : ((LOGOS[key] || {}).map || [u]).flatMap(x => x.includes('/120px-') ? [x.replace('/120px-', '/250px-'), x] : [x]);
+    const get = (i, cors = true) => new Promise((res, rej) => {
+      const im = new Image(); if (cors) im.crossOrigin = 'anonymous'; im.referrerPolicy = 'no-referrer'; im.onload = () => res(im); im.onerror = rej; im.src = urls[i] || u;
+    });
+    return urls.reduce((p, _, i) => p.catch(() => get(i)), Promise.reject()).then(panelArt, () => get(-1, false).then(im => ({ bg: '#FFFFFF', src: im.src, ratio: im.naturalWidth / im.naturalHeight || 1 })));
+  }).catch(() => { delete brands[key]; return null; });
+}
+function panelArt(im) {
+  const w = im.naturalWidth || 120, h = im.naturalHeight || 120, [c, x] = canvas(w, h); x.drawImage(im, 0, 0, w, h);
+  const d = x.getImageData(0, 0, w, h), p = d.data, n = w * h, at = (X, Y) => { const i = (Y * w + X) * 4; return [p[i], p[i + 1], p[i + 2], p[i + 3]]; };
+  const near = (a, b, t) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) < t, hex = a => '#' + a.slice(0, 3).map(v => v.toString(16).padStart(2, '0')).join('');
+  const out = (bg, o = {}) => ({ bg, src: c.toDataURL(), ratio: w / h, ...o });
+  // opaque to the edge in one colour (rounded corners aside): that is the panel's
+  const edge = [], e = 1 + Math.round(Math.min(w, h) * .03); for (let i = 0; i < 24; i++) { const a = .2 + .6 * i / 23, X = Math.round(a * (w - 1)), Y = Math.round(a * (h - 1)); edge.push(at(X, e), at(X, h - 1 - e), at(e, Y), at(w - 1 - e, Y)); }
+  const solid = edge.filter(e => e[3] > 250);
+  if (solid.length > edge.length * .9) { const q = solid[solid.length >> 1]; if (solid.filter(e => near(e, q, 40)).length > solid.length * .9) return out(hex(q), { full: true }); return out('#FFFFFF'); }
+  // the colour most of it has
+  const bins = new Map(); let m = 0;
+  for (let i = 0; i < n; i++) { if (p[i * 4 + 3] < 200) continue; m++; const k = (p[i * 4] >> 4) << 8 | (p[i * 4 + 1] >> 4) << 4 | p[i * 4 + 2] >> 4, b = bins.get(k) || [0, 0, 0, 0]; b[0]++; b[1] += p[i * 4]; b[2] += p[i * 4 + 1]; b[3] += p[i * 4 + 2]; bins.set(k, b); }
+  if (!m) return null;
+  const top = [...bins.values()].sort((a, b) => b[0] - a[0])[0], main = [1, 2, 3].map(i => Math.round(top[i] / top[0]));
+  let same = 0, pale = 0; for (let i = 0; i < n; i++) if (p[i * 4 + 3] >= 200) { const q = [p[i * 4], p[i * 4 + 1], p[i * 4 + 2]]; if (near(q, main, 75)) same++; if (Math.min(...q) > 225) pale++; }
+  if (pale > .97 * m) return out('#3A3A3C');
+  if (same > .93 * m && lum(hex(main)) < .5) {
+    for (let i = 0; i < n; i++) p[i * 4] = p[i * 4 + 1] = p[i * 4 + 2] = 255;
+    x.putImageData(d, 0, 0); return out(hex(main), { white: true });
+  }
+  return out('#FFFFFF');
+}
+function showPin(si) {
+  const t = ++pinTok; if (pin) { pin.remove(); pin = null; }
+  if (si == null) return;
+  const all = pinPanels(complexOf(si).members.flatMap(m => D.stations[m] ? D.stations[m][5] : []).filter(i => D.lines[i] && (lineOn(i) || TS.has(si))));
+  if (!all.length) return;
+  const max = 4, shown = all.slice(0, all.length > max ? max - 1 : max).concat(all.length > max ? all.slice(max - 1).filter(e => e.key === 'shinkansen') : []);
+  const el = document.createElement('div'); el.className = 'pin';
+  el.innerHTML = `<div class="pins">${shown.map(e => `<div class="pn${e.mark ? ' mk mk' + e.mark : ''}" title="${esc(e.name)}" style="--c:${esc(lineless(e.c))}">${e.sign ? `<img class="full" src="${esc(RailSigns.url(e.sign))}" alt="Shinkansen">` : `<b>${esc(e.mark || SHORT[e.name] || e.name)}</b>`}</div>`).join('')}${all.length > shown.length ? `<div class="pn more">+${all.length - shown.length}</div>` : ''}</div>`;
+  pin = new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, -11] }).setLngLat([D.stations[si][2], D.stations[si][3]]).addTo(map);
+  // on the station's dot, which the tiles put on its line
+  const onDot = () => { if (t !== pinTok || !pin) return;
+    const f = map.querySourceFeatures('rail', { sourceLayer: 'stn', filter: ['==', ['get', 'i'], si] })[0]; if (f) pin.setLngLat(f.geometry.coordinates); };
+  onDot(); map.once('idle', onDot);
+  setTimeout(() => { if (t === pinTok) clearPin(el); }, 60);
+  shown.forEach((e, i) => { if (e.sign || e.mark || !e.key) return;
+    brand(e.key).then(b => {
+      if (!b || t !== pinTok) return;
+      const pn = el.querySelectorAll('.pn')[i], r = Math.max(.5, b.ratio), hgt = Math.min(CAPTION[e.key] ? 34 : 46, r < 1.35 ? 46 / Math.max(1, 1 / r) : Math.min(40, 104 / r));
+      pn.style.cssText = `background:${b.bg}`; pn.innerHTML = `<img src="${esc(b.src)}" alt="${esc(e.name)}" style="width:${Math.round(hgt * r)}px;height:${Math.round(hgt)}px" referrerpolicy="no-referrer">${CAPTION[e.key] ? `<i>${CAPTION[e.key]}</i>` : ''}`;
+      if (b.ratio > 6 && e.name.length > 7) { pn.innerHTML = `<b${b.white ? '' : ' style="color:#1C1C1E"'}>${esc(SHORT[e.name] || e.name)}</b>`; }      // a line of small print: the name says it better
+      clearTimeout(el.moved); el.moved = setTimeout(() => { if (t === pinTok) clearPin(el); }, 120);
+    });
   });
 }
+// a pin under the panel, the buttons or the map's edge: the map moves over
+function clearPin(el) {
+  if (map.isMoving()) return map.once('moveend', () => { if (pin && pin.getElement() === el) clearPin(el); });
+  const b = el.getBoundingClientRect(), q = $('#panel').getBoundingClientRect(), side = innerWidth > 640 && q.width && !$('#panel').classList.contains('hid') ? q.right + 12 : 12;
+  const dx = b.left < side ? b.left - side : b.right > innerWidth - 64 ? b.right - innerWidth + 64 : 0, low = innerWidth <= 640 && q.width ? q.top - 70 : innerHeight - 70;
+  const dy = b.top < 14 ? b.top - 14 : b.bottom > low ? b.bottom - low : 0;
+  if (dx || dy) map.panBy([dx, dy], { duration: 350 });
+}
+const lineless = c => /^#[0-9a-f]{6}$/i.test(c) && lum(c) < .42 ? c : '#5A5A5F';
 async function showStation(si, { fly = true } = {}) {
   const t = ++nav;
   if (!await ready(needStations([si]), t)) return;
   si = complexOf(si).rep;
   const s = D.stations[si]; if (!s) return;
-  sel = null; selStation = si; applyStyle(); showLogoPopup(si);
+  sel = null; selStation = si; applyStyle(); showPin(si);
   if (fly) {
     const z = Math.max(map.getZoom(), 'hrs'.includes(s[4]) ? 12.5 : 14);
     // centred in the part of the map the panel leaves free (flyTo's padding option would stay on the map)
@@ -1405,6 +1437,7 @@ function bulletRow(id) {
   bulletWait.add(si); clearTimeout(bulletT); bulletT = setTimeout(drawBullets, 40);
   return img(canvas(1, 1)[0]);
 }
+RailSigns.onPicture(() => { if (map) for (const id of map.listImages()) if (id.startsWith('bs|')) { map.removeImage(id); map.addImage(id, bulletRow(id), { pixelRatio: DPR }); } });
 async function drawBullets() {
   const ids = [...bulletWait]; bulletWait.clear();
   try { await needStations(ids); } catch (_) { return; }
@@ -1493,9 +1526,9 @@ const CLASSIC = /^\s*(classic( mode| map)?|(new york|nyc)? ?subway map|vignelli)
 const loadTag = (tag, attrs) => new Promise((res, rej) => document.head.append(Object.assign(document.createElement(tag), attrs, { onload: res, onerror: rej })));
 async function setClassic(on) {
   if (on && !window.RailClassic) {
-    try { await Promise.all([loadTag('link', { rel: 'stylesheet', href: 'classic.css?v=a2a4a72fcf' }), loadTag('script', { src: 'classic.js?v=83772702a1' })]); } catch (_) { return toast('Classic mode did not load'); }
+    try { await Promise.all([loadTag('link', { rel: 'stylesheet', href: 'classic.css?v=a2a4a72fcf' }), loadTag('script', { src: 'classic.js?v=b62762552a' })]); } catch (_) { return toast('Classic mode did not load'); }
   }
-  classic = on ? window.RailClassic({ map, D, need, makeDot, state: () => ({ sel, dark: isDark(), lineOn }) }) : null;
+  classic = on ? window.RailClassic({ map, D, need, makeDot, lift, state: () => ({ sel, dark: isDark(), lineOn }) }) : null;
   document.documentElement.classList.toggle('classic', on);
   try { on ? localStorage.setItem('ra-classic', '1') : localStorage.removeItem('ra-classic'); } catch (_) {}
   for (const id of map.listImages()) if (/^bs?\|/.test(id)) map.removeImage(id);      // (bullets: round in Classic mode)
@@ -1555,8 +1588,8 @@ async function boot() {
   map.on('styleimagemissing', e => {
     const id = e.id;
     if (id.startsWith('b|')) {
-      const [, color, text] = id.split('|');
-      if (!map.hasImage(id)) map.addImage(id, makeBadge(color || '#888888', text || ''), { pixelRatio: DPR });
+      const [, k, g, col, ref] = id.split('|'), net = manifest.nets && manifest.netsets[g] ? manifest.nets[manifest.netsets[g][0]] : ['', '', -1];
+      if (!map.hasImage(id)) map.addImage(id, makeBadge(RailSigns.of({ cc: (D.countries[net[2]] || [''])[0], net: net[0] + ' ' + logoName(net[1]), k, ref, col }, !!classic)), { pixelRatio: DPR });
     } else if (id.startsWith('bs|')) {
       if (!map.hasImage(id)) map.addImage(id, bulletRow(id), { pixelRatio: DPR });
     } else if (id.startsWith('sh|')) {
@@ -1564,14 +1597,12 @@ async function boot() {
       if (!map.hasImage(id)) map.addImage(id, makeShield(t === 'D', kind, ref || ''), { pixelRatio: DPR });
     } else if (id.startsWith('ds|')) {
       const [, t, col] = id.split('|'), pal = t === 'D' ? PAL.dark : PAL.light;
-      if (!map.hasImage(id)) map.addImage(id, makeDot(/^#[0-9A-Fa-f]{6}$/.test(col) && col.toUpperCase() !== '#FFFFFF' ? col : pal.stnStroke, 2.8, 1.5, pal.stnFill), { pixelRatio: DPR });
+      if (!map.hasImage(id)) map.addImage(id, makeDot(dotRing(col, pal), 2.8, 1.5, pal.stnFill), { pixelRatio: DPR });
     } else if (id.startsWith('sd|')) {
-      const [, t, col] = id.split('|');
-      if (!map.hasImage(id)) map.addImage(id, makeDot(col, 5, 2.1, t === 'D' ? PAL.dark.stnFill : PAL.light.stnFill), { pixelRatio: DPR });
+      const [, t, col] = id.split('|'), pal = t === 'D' ? PAL.dark : PAL.light;
+      if (!map.hasImage(id)) map.addImage(id, makeDot(dotRing(col, pal), 5, 2.1, pal.stnFill), { pixelRatio: DPR });
     } else if (id.startsWith('cl-')) {
       if (!map.hasImage(id) && classic) map.addImage(id, classic.icon(id), { pixelRatio: DPR });
-    } else if (id.startsWith('lg|')) {
-      if (!map.hasImage(id)) map.addImage(id, plateIcon(id), { pixelRatio: DPR });
     } else if (id.startsWith('hubm|')) {
       const t = id.slice(5), pal = t === 'D' ? PAL.dark : PAL.light;
       if (!map.hasImage(id)) map.addImage(id, makeDot(pal.stnStroke, 6.2, 2.3, pal.stnFill), { pixelRatio: DPR });
@@ -1607,7 +1638,7 @@ async function boot() {
       if (f.layer.id === 'sel-stn') return lerp([5, 2.5, 10, 4, 14, 6.5, 17, 8]) + lerp([5, 1.4, 12, 2.2, 17, 3]);
       if (f.layer.id === 'stn-rail') {
         const size = lerp([4, 0.6, 8, 0.85, 11, 0.8, 14, 1]) * me;
-        if (z >= 11 || p.i === selStation) return 10 * size;                                  // the train glyph
+        if (z >= 11 || p.i === selStation) return 8 * size;
         return size * ((p.rk >= 10 || p.x > 2) ? 6.2 : p.k === 'h' ? 4.9 : 4.3);              // hub / high-speed / other dot
       }
       const transfer = f.layer.id === 'stn-u';

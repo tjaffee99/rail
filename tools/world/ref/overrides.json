@@ -1,4 +1,7 @@
 {
+ "one_colour": {
+  "Amtrak": "#005DAA"
+ },
  "lines": [
   {
    "note": "Caltrain: one line San Francisco – Gilroy (the South County Connector runs Caltrain's Gilroy extension); OSM colours are its weekend/local service colours (white, light grey), use the brand red; the operator tag names the contractor",

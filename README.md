@@ -10,6 +10,7 @@ A fully static site: no build step, no API keys.
 index.html          page shell
 style.css           UI styles (light + dark)
 app.js              map style, search, country / city / line / station panels
+signs.js            line signs: each network's own rings, discs, squares, roundels (see Line signs)
 classic.js, .css    Classic mode: the map as a New York subway map (loaded when it is switched on)
 favicon.svg
 vendor/             MapLibre GL JS 5.24.0 and mapbox-gl-rtl-text 0.3.0 (self-hosted)
@@ -19,6 +20,8 @@ data/search.json    names for search (loaded when the search box is first used)
 data/logos.json     hand-checked operator logos (China)
 data/manifest.json  index into the rail tile chunks
 data/tiles/*.bin    rail vector tiles (z0–12), packed into chunk files
+data/logos/          the site's own copies of the main operators' logos, and where each is from (SOURCES.tsv)
+data/signs/          the Shinkansen's station signs, one per JR company (Wikimedia Commons, "Shinkansen jre.svg" …)
 data/glyphs/        label glyphs: Noto Sans, and Inter Display for Classic mode (Latin/Greek/punctuation ranges)
 CNAME               trains.theojaffee.net
 tools/              data pipeline (tools/world/FORMAT.md describes every file above)
@@ -115,21 +118,31 @@ python3 tools/make_tiles.py geometry.pickle
 Each line names its operator and a logo key (cities have one too). A key like `wd:Q…` is a
 Wikidata item: the page asks the Wikidata Query Service for the logo images (P154) of up to
 40 items at once and shows 120 px thumbnails from Wikimedia Commons. Intercity lines show
-their operator's logo in lists (a high-speed / rail badge when there is none), and the selected
-station gets a callout with up to three logos (not on phones). Other keys are entries of `data/logos.json`,
+their operator's logo in lists (a high-speed / rail badge when there is none). Other keys are entries of `data/logos.json`,
 hand-checked logos of China's operators: a Wikimedia image URL, or the English Wikipedia
-article whose infobox logo is used. Looked-up logos are cached in the browser for 30 days,
+article whose infobox logo is used. The main operators' logos that are free files on Commons have a copy in `data/logos`
+(named after the key, `:` as `_`; `tools/logo_urls.py` puts the path into `data/logos.json` as `file`). Looked-up logos are cached in the browser for 30 days,
 and any logo that fails to load is simply left out. China Railway's logo is the rail station
 icon in China; elsewhere the fallback icon is a drawn train.
 
-On the map a station carries the logo of its main operator (`lo` in the tiles, a key as above; set by
-`tools/make_tiles.py`): rail stations from zoom 11, metro, light rail and tram stations from zoom 14. Very wide
-logos do not fit the square plate; those stations keep the drawn icon.
+Every station on the map is a dot. The selected one gets a pin with a panel for each operator (`pinPanels`, `brand` and
+`panelArt` in `app.js`): a logo of one colour is drawn white on that colour, one with a background of its own fills its panel,
+any other stands on white. All high-speed lines in Japan share one panel, the Shinkansen's sign; in Germany S-Bahn and U-Bahn
+stand for their operators, in Britain National Rail. For the pixels the page needs pictures with CORS headers, so
+`tools/logo_urls.py` adds the direct addresses of bitmap logos to `data/logos.json` (`map`).
+
+## Line signs
+
+`signs.js` draws a line's letter or number the way its network does: a ring for Tokyo Metro, a bordered square for JR East, a
+disc in New York and Paris, a pill for a German S-Bahn, a roundel in London. `RULES` lists the networks by country; the others
+get a rounded box. The same pictures serve as badges in the panels, as icons along the lines and, from zoom 14, as the row of
+signs under a station's name. Lines known by a colour are a disc of it. In dark mode colours too dark for the map are
+lightened (`lift`, `lifted` in `app.js`).
 
 ## Classic mode
 
-Searching "classic" (or "subway map", "vignelli") offers Classic mode, an easter egg: white land, flat water, and from
-zoom 11 one thick band per service, side by side, with a black dot where it stops. `classic.js` changes the style that
+Searching "classic" (or "subway map", "vignelli") offers Classic mode, an easter egg: cream streets, flat water, and from
+zoom 11 one band per colour, side by side, with a black dot where a line of that colour stops. `classic.js` changes the style that
 `app.js` builds and draws the bands from the map's own tiles; `classic.css` restyles the panel. The choice is kept in the
 browser, and the menu has a row to go back.
 

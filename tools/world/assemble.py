@@ -27,7 +27,8 @@ Overrides (tools/world/ref/overrides.json): hand-checked corrections applied bef
               "loop":  1 or 0,
               "set":   {"<line field index>": value, ...}   (FORMAT.md line fields, e.g. "4": "#E31837" colour),
               "drop":  true   (hide the line: it leaves the site, its id becomes a tombstone)}],
-   "logos": {key: {name, url}}}      logos the "14" (logo key) of a "set" may name
+   "logos": {key: {name, url}},      logos the "14" (logo key) of a "set" may name
+   "one_colour": {operator: colour}} intercity operators (first letters of field 13) drawn in one colour, whatever OSM gives each route
 
 Stable ids (--prev): a line keeps its id when it has the most OSM route relations in common with a line of the
 previous build (world), else the same native name, kind and terminal names, else the only line of that name and
@@ -380,6 +381,10 @@ def main():
             for i, rs in rels[name].items():
                 l = parts[-1][1][0][i]
                 if not l[4]: l[4] = next((wdc[str(r)] for r in rs if str(r) in wdc), '')
+            # an operator whose trains have no colours of their own (OSM's are each mapper's choice): its one colour
+            one = json.load(open(os.path.join(os.path.dirname(__file__), 'ref', 'overrides.json'))).get('one_colour', {})
+            for l in parts[-1][1][0]:
+                if l is not None and l[0] in 'hr': l[4] = next((c for o, c in one.items() if (l[13] or '').startswith(o)), l[4])
         if name == 'tourist':            # a line the regular network has by one of its relations is no tourist line
             have = {r for rs in rels.get('world', {}).values() for r in rs}
             for i, rs in rels.get(name, {}).items():
