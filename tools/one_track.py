@@ -3,11 +3,11 @@
 make_tiles.py's "ends" stage leaves every line one track of its route. Two lines on the same corridor can still hold
 different tracks of it: the northbound one of one relation, the southbound one of the next, an express on the middle
 tracks and its local outside. Here a line moves onto the track of a more important line (RANK) beside it, within NEAR
-metres and parallel, if the two look the same (kind and colour) or its own OSM track includes that one. Lines of
-different colours on tracks of their own stay side by side. Where a line leaves the shared track, a slanted link joins
-the two.
+metres and parallel, if the two look the same (kind and colour) or its own OSM track includes that one. A second run
+(mix) then does the same for lines that look different but run together for a while: tools/ribbons.py draws those side by
+side. Where a line leaves the shared track, a slanted link joins the two.
 
-    one_track(seg, L, tour) -> [(frozenset of lines, coords array)]
+    one_track(seg, L, tour, log, mix) -> [(frozenset of lines, coords array)]
       seg   list of (way's coords, its node refs, lines on each segment: one frozenset or a list of them,
             frozenset of the lines whose OSM track the way is)
       L     the lines of full.json; tour: the tourist lines
@@ -19,9 +19,12 @@ import shapely
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
-NEAR, WIDE = 30, 60      # m: tracks this close are one corridor; short bits between shared stretches may bulge to WIDE
+# NEAR, WIDE m: tracks this close are one corridor; short bits between shared stretches may bulge to WIDE. SHORT, BRIEF m: a bit of
+# own track shorter than SHORT between shared stretches goes; sharing for less than BRIEF is undone. First for the lines
+# that look the same, then (mix) for a corridor's different lines
+ALIKE, MIXED = (30, 60, 400, 200), (38, 85, 800, 700)
+NEAR, WIDE, SHORT, BRIEF = ALIKE
 PIECE = 250              # m: long segments are cut to this, so that a line leaves the shared track about where it does
-SHORT, BRIEF = 400, 200  # m: a bit of own track shorter than SHORT between shared stretches goes; sharing for less than BRIEF is undone
 KINDS = 'hrsmlft'
 CELL = 2.0               # degrees: the unit of work of the neighbour search
 
@@ -100,8 +103,9 @@ def _decide(x, y, s_, ie, il, irank, ilook, na, nb, nl, I):
     moved[back] = False
     return moved, best
 
-def one_track(seg, L, tour=frozenset(), log=print):
-    global _P, _Q
+def one_track(seg, L, tour=frozenset(), log=print, mix=False):
+    global _P, _Q, NEAR, WIDE, SHORT, BRIEF
+    NEAR, WIDE, SHORT, BRIEF = MIXED if mix else ALIKE
     # the pieces: segments cut to PIECE, each with its way, place in it and set of lines
     sets, sid = [], {}
     def set_id(s):
@@ -158,8 +162,7 @@ def one_track(seg, L, tour=frozenset(), log=print):
     x1, y1, r1 = expand(a, b); x2, y2, _ = expand(e2, e2)
     x = np.r_[x1, x2]; y = np.r_[y1, y2]; s_ = np.r_[strict[r1], np.ones(len(x2), bool)]
     ok = irank[y] < irank[x]; x, y, s_ = x[ok], y[ok], s_[ok]
-    member = ilook[x] == ilook[y]
-    member |= ie[x] == ie[y]
+    member = s_ | (ie[x] == ie[y]) if mix else (ilook[x] == ilook[y]) | (ie[x] == ie[y])
     q = np.flatnonzero(~member); key = isub[x[q]].astype(np.int64) * len(seg) + way[ie[y[q]]]; uk, inv = np.unique(key, return_inverse=True)
     good = np.fromiter((subs[int(v) // len(seg)] <= seg[int(v) % len(seg)][3] for v in uk), bool, len(uk)); member[q] = good[inv]
     del a, b, dist, cos, x1, y1, r1, x2, y2, q, key, inv

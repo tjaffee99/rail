@@ -231,13 +231,24 @@ country (data/index.json only): `0 ISO code, 1 English name, 2 native name, 3 in
   tags (and its route master's), the operator its stations name, the curated names and national operators of
   `ref/operators.json`, then the logo most of its network's (or city's) lines show, or the trains at its stations show.
 
+## Names, operators and colours by hand
+
+- `ref/opnames.json`: operators as they are called today, by the name in OSM (former and parent companies, non-Latin names)
+- `ref/logos.json`: logos by operator or city and country; `ref/colours.json`: official line colours by OSM relation, with the source
+- `fixnames.py`: tidies line and station names as they come out of OSM (street types, route numbers, stray capitals)
+
 ## Tiles
 
-Layers and properties are unchanged from the China version:
+Layers and properties:
 - `rail`: `l` primary line id · `ls` "|id|id|" all lines on the track · `k` kind · `c` colour and `r` badge text (urban) ·
   `nm` / `nz` line name for labels (intercity, z5–11; nz = native)
 - `stn`: `i` id · `n` English name · `z` native name · `k` kind · `x` lines at the complex · `c` ring colour · `rk` rank 0–13 ·
   `ls` line ids · `ks` kinds at this node · `kc` kinds at the complex · `cx` complex main id · `rep` 1 on the complex's main station
+- `rail`, z10+: `o` `w` a strand's place right of the feature's direction and its width, both in strand widths (the site's `RB`
+  says how wide one is) · `n` how many looks of train a bundled feature stands for (drawn a little thicker)
+- `stn`, z10+, on a ribbon: `ca` the ribbon's direction in degrees from north, `cl` `ch` where the strands that call there begin and
+  end across it: the site draws a capsule across them
+- `link`, z12: straight links between the dots of one station, `a` `b` their kinds, `ga` `gb` their network sets, `cx` the complex
 - `v` 1 on both: only tourist lines use the track / call at the station (absent otherwise)
 - `g` on both: index into the manifest's `netsets`, the networks (operators) whose lines use the track / call at the station;
   `c2` / `r2` colour and badge of the next line on the track, for when the first one's network is hidden
@@ -247,7 +258,13 @@ What is drawn (make_tiles.py):
   its own tracks, reusing the track already walked, and keeps that path; the second track, sidings and station throats go. A
   stretch far from it (over 400 m apart for 1.5 km or so: a one-way loop, a branch) stays.
 - **One track for lines that look the same.** `one_track.py` puts lines of one kind and colour that run within 30 m of each other
-  on the track of the most important of them.
+  on the track of the most important of them. A second run (`mix`) does the same for lines of any look that run beside each other
+  for 800 m or more.
+- **Ribbons.** `ribbons.py` then cleans that network up (stubs, links that lead back, second ways through a station's points,
+  ends a few cm apart), leads each line's end to its last station's dot, and close up gives each colour on a track its own strand:
+  same order and width all along, easing over where a strand joins or leaves. At z10-11 the trains of a kind are one strand, from
+  z12 every line has its own (more than 16 kinds of train on one track are one).
+- **Turning loops** at the ends of tram and light rail lines are drawn where OSM has them (`TURN`).
 - **Station dots on the lines.** `centre()` moves each dot onto the nearest drawn track of its own lines (at most 250 m), to the
   crossing of two lines where there is one.
 

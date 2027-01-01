@@ -14,10 +14,10 @@ window.RailClassic = ({ map, D, need, makeDot, lift, state }) => {
              city:'#FFFFFF', town:'#8E8E8E', building:'#272727', buildingEdge:'#303030', wood:'#1A291D', sand:'#262420', ice:'#2A2C2E', road2:'#333333', path:'#3C3C3C', poi:'#8E8E95', waterLabel:'#5E7F90', stnFill:'#FFFFFF', stnStroke:'#000000', sel:'#2F7BFF', dimOp:0.22 },
   };
   const DROP = /^(badges|rail-name)/;
-  const WIDER = { 'rail-r': 1.15, 'rail-h': 1.3, 'rail-r-case': 1.15, 'rail-h-case': 1.25, 'rail-p-case': 1.25, 'u-t': 1.25, 'u-l': 1.3, 'u-s': 1.3, 'u-m': 1.4, 'u-case': 1.15, 'sel-line': 1.7, 'sel-case': 1.6 };
+  const WIDER = { 'rail-r': 1.15, 'rail-h': 1.3, 'rail-r-case': 1.15, 'rail-h-case': 1.25, 'rail-p-case': 1.25, 'rib-case': 1.2, 'u-t': 1.25, 'u-l': 1.3, 'u-s': 1.3, 'u-m': 1.4, 'u-case': 1.15, 'sel-line': 1.7, 'sel-case': 1.6 };
   // the numbers an expression over the zoom gives, times f
   const times = (e, f) => typeof e === 'number' ? e * f : !Array.isArray(e) ? e :
-    e[0] === 'interpolate' ? e.map((v, i) => i > 2 && i % 2 === 0 ? times(v, f) : v) : e[0] === 'case' || e[0] === 'match' ? ['*', f, e] : e;
+    e[0] === 'interpolate' ? e.map((v, i) => i > 2 && i % 2 === 0 ? times(v, f) : v) : ['case', 'match', '*', '+'].includes(e[0]) ? ['*', f, e] : e;
   const BANDED = ['m', 'l', 's'], FROM = 11, BW = [[11, 2.6], [12, 3.4], [14, 5.6], [17, 10]], GAP = 1.16, DOT = 0.62;
   const W = f => ['interpolate', ['exponential', 1.5], ['zoom'], ...BW.flatMap(([z, w]) => [z, f(w)])], q = ['get', 'q'];
   const EMPTY = { type: 'FeatureCollection', features: [] };
@@ -74,25 +74,25 @@ window.RailClassic = ({ map, D, need, makeDot, lift, state }) => {
     last = sig;
     const B = [], S = [];
     for (const f of fs) {
-      const by = new Map();        // colour -> its lines here, in the order of their numbers
-      for (const i of inOrder([...new Set(idsOf(f))].filter(i => D.lines[i] && lineOn(i) && D.lines[i][0] === f.properties.k))) { const c = (D.lines[i][4] || f.properties.c || '#888888').toUpperCase(); by.set(c, (by.get(c) || []).concat(i)); }
-      const bs = [...by], n = bs.length, sq = n > 5 ? 5 / n : 1;
+      // (a feature is one strand of its track's ribbon already: o strand widths to the right of the middle, w of them wide)
+      const by = new Map(), o = f.properties.o || 0, sq = f.properties.w || 1;
+      for (const i of inOrder([...new Set(idsOf(f))].filter(i => D.lines[i] && lineOn(i) && D.lines[i][0] === f.properties.k))) { const c = by.keys().next().value || (f.properties.c || D.lines[i][4] || '#888888').toUpperCase(); by.set(c, (by.get(c) || []).concat(i)); }
+      const bs = [...by], n = bs.length;
       for (let g of f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.coordinates) {
         if (!n || !g.some(p => at(p[0], p[1]))) continue;
-        const a = g[0], z = g[g.length - 1]; if ((z[0] - a[0]) * .35 + my(z[1]) - my(a[1]) < 0) g = [...g].reverse();      // one way round, so a line keeps its side
-        bs.forEach(([c], j) => B.push({ type: 'Feature', properties: { c: lift(c), o: (j - (n - 1) / 2) * sq, q: sq }, geometry: { type: 'LineString', coordinates: g } }));
-        for (let j = 1; j < g.length; j++) S.push([g[j - 1][0], my(g[j - 1][1]), g[j][0], my(g[j][1]), bs, sq]);
+        bs.forEach(([c]) => B.push({ type: 'Feature', properties: { c: lift(c), o, q: sq }, geometry: { type: 'LineString', coordinates: g } }));
+        for (let j = 1; j < g.length; j++) S.push([g[j - 1][0], my(g[j - 1][1]), g[j][0], my(g[j][1]), bs, sq, o]);
       }
     }
     const O = [], seen = new Set();
     for (const s of map.querySourceFeatures('rail', { sourceLayer: 'stn', filter: ['in', ['get', 'k'], ['literal', [...BANDED, 'h', 'r']]] })) {
       const [x, lat] = s.geometry.coordinates; if (seen.has(s.properties.i) || !at(x, lat)) continue; seen.add(s.properties.i);
       const y = my(lat), mine = new Set(idsOf(s)), best = new Map(), R = 0.0011;        // (within about 100 m of the track)
-      for (const [x0, y0, x1, y1, bs, sq] of S) {
+      for (const [x0, y0, x1, y1, bs, sq, o] of S) {
         if (x < Math.min(x0, x1) - R || x > Math.max(x0, x1) + R || y < Math.min(y0, y1) - R || y > Math.max(y0, y1) + R) continue;
         const vx = x1 - x0, vy = y1 - y0, L = vx * vx + vy * vy; if (!L) continue;
         const u = Math.max(0, Math.min(1, ((x - x0) * vx + (y - y0) * vy) / L)), px = x0 + u * vx, py = y0 + u * vy, d = Math.hypot(px - x, py - y); if (d > R) continue;
-        bs.forEach(([c, ids], j) => { if (!(best.get(c)?.[0] <= d) && ids.some(i => mine.has(i))) best.set(c, [d, px, py, -Math.atan2(vy, vx) * 180 / Math.PI, j - (bs.length - 1) / 2, sq]); });
+        bs.forEach(([c, ids]) => { if (!(best.get(c)?.[0] <= d) && ids.some(i => mine.has(i))) best.set(c, [d, px, py, -Math.atan2(vy, vx) * 180 / Math.PI, o, sq]); });
       }
       for (const [, px, py, r, e, sq] of best.values()) O.push({ type: 'Feature', properties: { r, e, q: sq }, geometry: { type: 'Point', coordinates: [px, Math.atan(Math.exp(py * Math.PI / 180)) * 360 / Math.PI - 90] } });
     }

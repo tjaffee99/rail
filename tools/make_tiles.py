@@ -25,7 +25,9 @@ Every line in full.json is drawn along its OSM ways, cut to the stretch between 
         g the set of networks on it (manifest.json netsets) · c2 r2 colour and badge with the drawn line's network hidden
         v 1: only lines run for tourists use it (full.json "tourist"), so the site can hide it. Where another line runs,
         its feature is the one drawn, the tourist line only in its ls.
-  stn   i station id · n / z names · b second name in "Both" mode · k kind · x lines at the station complex
+        o w a strand's place beside the track and its width, n looks of train in one line (z10+; see tools/ribbons.py)
+  link  a line between two dots of one station (z12): a b their kinds, ga gb their network sets, cx the complex
+  stn   ca cl ch the capsule across a ribbon's strands (z10+): its direction, from and to · i station id · n / z names · b second name in "Both" mode · k kind · x lines at the station complex
         c ring colour · rk rank · ls line ids · ks kinds at this node · kc kinds at the complex
         cx complex main station · rep 1 if this node is the complex's main station · v 1: only tourist lines call here
         (x, c and rk leave the tourist lines of any other station out)
@@ -401,6 +403,8 @@ TWIN = 40           # m: track this close to a line's path is the same line (its
 APART = 400         # m: so is track within this all along, bar trams and light rail (two bores; but a tram's two ways in
                     # streets a block apart are two)
 VALLEY = 1500       # m: and a second track that mostly does but swings out to here (built later, through its own tunnels)
+TURN = 700          # m: how far from a tram's last stop its turning loop may reach
+BESIDE, SIDE = 9, 18   # m: track beside the kept one; a loop swings out farther than SIDE
 def across(a, b, pos):
     """Pairs of nodes of tracks side by side: per node, the nearest within 40 m in a direction square to its own track."""
     from scipy.spatial import cKDTree
@@ -496,6 +500,47 @@ def ends(li):
         u, inv = np.unique(np.r_[x, y], return_inverse=True); at = lambda k: int(np.searchsorted(u, k))
         path = dijkstra(adjacency(inv[:len(x)], inv[len(x):], lens[e], np.arange(len(e)), len(u)), {at(o): 0.0}, {at(f)})
         return e[list(path)] if path else e[:0]
+    def turns():
+        """The loops trams turn on at the ends of the line (San Francisco's N at Ocean Beach): within TURN metres of a last stop,
+        track of the line's own that leaves the kept one and comes back to it, or to the track beside it, and is not a mere siding."""
+        inner = {x for q in stop_lists(li) for x in q[1:-1]}
+        for x in dict.fromkeys(x for q in stop_lists(li) for x in (q[0], q[-1])):
+            if x in inner or x not in AT: continue
+            at, j = shapely.get_coordinates(AT[x])[0], np.flatnonzero(ks)
+            tree = shapely.STRtree(shapely.linestrings(np.stack([pos[a[j]], pos[b[j]]], 1)))
+            r = np.hypot(*(pos - at).T); e = np.flatnonzero(~ks & (r[a] < TURN) & (r[b] < TURN))
+            if not len(e): continue
+            v = np.unique(np.r_[a[e], b[e]]); D = np.full(len(ids), 0.0)
+            D[v] = shapely.distance(shapely.points(pos[v]), tree.geometries[tree.nearest(shapely.points(pos[v]))])
+            e = e[(D[a[e]] > BESIDE) | (D[b[e]] > BESIDE)]
+            if not len(e): continue
+            # a node beside the kept track ends a piece there: each edge's own copy of it
+            ma, mb = D[a[e]] <= BESIDE, D[b[e]] <= BESIDE; n0 = len(ids); a2, b2 = a[e].copy(), b[e].copy()
+            a2[ma] = n0 + np.arange(ma.sum()); b2[mb] = n0 + ma.sum() + np.arange(mb.sum()); orig = np.r_[np.arange(n0), a[e][ma], b[e][mb]]
+            lab = components(a2, b2, len(orig))[a2]
+            for l in np.unique(lab).tolist():
+                k = np.flatnonzero(lab == l); u, inv = np.unique(np.r_[a2[k], b2[k]], return_inverse=True); ia, ib = inv[:len(k)], inv[len(k):]
+                if D[orig[u]].max() < SIDE or r[orig[u]].min() > 250: continue
+                t = np.flatnonzero(u >= n0).tolist(); w = lens[e[k]]; g = lambda w: adjacency(ia, ib, w, np.arange(len(k)), len(u))
+                if not t: continue
+                P = pos[orig[u]]
+                if len(t) > 1:                              # out at one place, back at another: those farthest apart along the kept track
+                    o, f = max(((p, q) for m, p in enumerate(t) for q in t[m + 1:]), key=lambda z: np.hypot(*(P[z[0]] - P[z[1]])))
+                    way = list(dijkstra(g(w), {o: 0.0}, {f}) or ())
+                elif len(k) >= len(u):                      # a balloon: out to its far side, and back the other way round
+                    f = int(np.hypot(*(P - P[t[0]]).T).argmax()); way = list(dijkstra(g(w), {t[0]: 0.0}, {f}) or ())
+                    w2 = w.copy(); w2[way] *= 50; way = sorted({*way, *(dijkstra(g(w2), {f: 0.0}, {t[0]}) or ())})
+                else: continue
+                if not way or not 60 < w[way].sum() < 2500: continue
+                ks[e[k[way]]] = True; gk = tree.geometries; on = np.unique(np.r_[a[j], b[j]])
+                for m in t:                                 # joined to the kept track, slanting on in the direction of travel
+                    z = [q for q in way if m in (ia[q], ib[q])]
+                    if not z: continue
+                    h = P[m] - P[ib[z[0]] if ia[z[0]] == m else ia[z[0]]]; h = h / max(np.hypot(*h), 1e-6); y = pos[on] - P[m]; dy = np.hypot(*y.T)
+                    c_ = np.flatnonzero((dy > 2 * D[orig[u[m]]]) & (dy < 45) & ((y * h).sum(1) > .75 * dy))
+                    if D[orig[u[m]]] < .5: continue
+                    q = pos[on[c_[dy[c_].argmin()]]] if len(c_) else shapely.get_coordinates(shapely.shortest_line(gk[tree.nearest(shapely.points(P[m]))], shapely.points(P[m])))[0]
+                    links.append(np.stack([np.round(q / (111320 * c, 110540), 7), ll[orig[u[m]]]]))
     # track of its own that no path reached (a stop is missing there): one path along it first
     whole |= set(np.unique(comp).tolist()) - set(comp[used].tolist()) - whole
     whole = {cp for cp in whole if not same(comp == cp)}     # not a twin of the path
@@ -536,6 +581,7 @@ def ends(li):
                 q = shapely.get_coordinates(shapely.shortest_line(g, shapely.points(pos[k])))
                 links.append(np.stack([np.round(q[0] / (111320 * c, 110540), 7), ll[k]]))
         if not new: break
+    if L[li][0] in 'tl' and not loop: turns()
     tree = shapely.STRtree(shapely.linestrings(np.stack([pos[a[ks]], pos[b[ks]]], 1)))
     for x, (d, de) in dist.items():             # a stop half-way along an edge the path ends before: on to the stop
         got = float(shapely.distance(tree.geometries[tree.nearest(AT[x])], AT[x]))
@@ -571,6 +617,7 @@ log(f'lines cut to one track between their end stops: {cut}, {cutkm:.0f} km of t
 # ... and lines that look the same share one of a corridor's tracks (tools/one_track.py)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from one_track import one_track
+import ribbons
 orig = defaultdict(set)                                             # way -> the lines whose OSM track it is
 for li, ws in line_ways.items():
     for w in ws: orig[w].add(li)
@@ -590,6 +637,73 @@ settle()
 TRACK = one_track(seg, L, TOUR, log)
 del seg
 trim()
+TRACK = one_track(ribbons.again(TRACK), L, TOUR, log, mix=True)
+F, LS = ribbons.parts(TRACK, merc)
+del TRACK
+
+# ---------------------------------------------------------------- station dots and line ends
+# A dot sits on the drawn lines that call there: at the nearest point of its line, or, with several lines on different
+# tracks, at the one of their nearest points and crossings that lies closest to all of them (SNAP m from the mapped
+# stop at most; a stop farther from its line's track stays where it is).
+SNAP = 250
+STN = [i for i, s in enumerate(S) if any(visible(x) for x in s[5])]                     # the stations drawn
+SX, SY = merc(np.array([S[i][2] for i in STN], np.float64), np.array([S[i][3] for i in STN], np.float64))
+def centre():
+    xy, j = shapely.get_coordinates(F, return_index=True); at = np.arange(len(xy)) - np.searchsorted(j, j)
+    size = np.bincount(j, minlength=len(F)); cut = np.flatnonzero((at % 48 == 0) & (at < size[j] - 1))      # bits of 48 segments
+    end = np.minimum(cut + 49, np.searchsorted(j, j[cut], 'right')); n = end - cut
+    v = np.repeat(cut - (np.cumsum(n) - n), n) + np.arange(n.sum())
+    bit, of = shapely.linestrings(xy[v], indices=np.repeat(np.arange(len(cut)), n)), j[cut]
+    fl = LS
+    m = 1 / (40075016.7 * np.cos(np.radians([S[i][3] for i in STN])))                                     # one metre
+    P = shapely.points(SX, SY)
+    a, b = shapely.STRtree(bit).query(P, predicate='dwithin', distance=SNAP * m)
+    sl = [frozenset(x for x in S[i][5] if visible(x)) for i in STN]; f = of[b]
+    ok = np.fromiter((not sl[x].isdisjoint(fl[y]) for x, y in zip(a.tolist(), f.tolist())), bool, len(a)); a, b, f = a[ok], b[ok], f[ok]
+    d = shapely.distance(P[a], bit[b]) / m[a]; o = np.lexsort((d, f, a)); a, b, f, d = a[o], b[o], f[o], d[o]
+    k = np.r_[True, (a[1:] != a[:-1]) | (f[1:] != f[:-1])]; a, b, f, d = a[k], b[k], f[k], d[k]             # each feature's nearest bit
+    q = shapely.get_coordinates(shapely.line_interpolate_point(bit[b], shapely.line_locate_point(bit[b], P[a])))
+    moved, cross = [], 0
+    st = np.flatnonzero(np.r_[True, a[1:] != a[:-1]]) if len(a) else np.zeros(0, int)
+    for i0, i1 in zip(st.tolist(), np.r_[st[1:], len(a)].tolist()):
+        i = int(a[i0]); best = i0 + int(d[i0:i1].argmin()); to, dist = q[best], d[best]
+        if i1 - i0 > 1:
+            g = defaultdict(list)                                   # the lines by the features they are on here
+            for li in sl[i]:
+                t = tuple(x for x in range(i0, i1) if li in fl[f[x]])
+                if t: g[t].append(li)
+            g = [t for t in g if min(d[x] for x in t) < 150 + dist]
+            if len(g) > 1:
+                near = sorted({x for t in g for x in t}, key=lambda x: d[x])[:8]; c = [q[x] for x in near]
+                for n1, x in enumerate(near):
+                    for y in near[n1 + 1:]:
+                        if any(x in t and y in t for t in g): continue      # one line's track, going on
+                        z = shapely.intersection(bit[b[x]], bit[b[y]])
+                        if not z.is_empty: c += list(shapely.get_coordinates(z)[:4])
+                c = np.array(c); D = {x: shapely.distance(shapely.points(c), bit[b[x]]) / m[i] for x in near}
+                cost = 0.5 * np.hypot(*(c - (SX[i], SY[i])).T) / m[i]
+                for t in g: cost = cost + np.minimum(np.min([D[x] for x in t if x in D] or [np.zeros(len(c))], axis=0), 200)
+                z = int(cost.argmin()); w = float(np.hypot(*(c[z] - (SX[i], SY[i]))) / m[i])
+                if w <= SNAP: to, dist, cross = c[z], w, cross + 1
+        SX[i], SY[i] = to; moved.append(dist)
+    log('station dots put on their lines:', len(moved), 'of', len(STN), '· moved by', ' '.join(f'{x:.0f}' for x in np.percentile(moved or [0], [50, 90, 99, 100])),
+        'm (half, 90%, 99%, most) ·', cross, 'where lines on different tracks meet')
+centre()
+# a line that ends at a station runs up to its dot, and not beyond
+at = {i: j for j, i in enumerate(STN)}; ENDS = defaultdict(set)
+for li in range(len(L)):
+    if visible(li):
+        for q in stop_lists(li):
+            if q[0] != q[-1]: ENDS[li].update((SX[at[x]], SY[at[x]]) for x in (q[0], q[-1]) if x in at)
+ENDS = {li: sorted(v) for li, v in ENDS.items() if v}
+F, LS = ribbons.smooth(*ribbons.tidy(F, LS, ENDS, log), log)       # (ends that should meet do, from here on)
+F, LS = ribbons.smooth(*ribbons.reach(F, LS, ENDS, log), log)
+CALLS = defaultdict(list)                                          # line -> its stations' dots
+for j, i in enumerate(STN):
+    for li in S[i][5]: CALLS[li].append((SX[j], SY[j]))
+F, LS = ribbons.one_way(F, LS, [(l[0], (l[4] or '').upper()) if l[0] in 'hrs' else None for l in L], CALLS, log)
+F, LS = ribbons.smooth(F, LS, log)
+trim()
 
 # ---------------------------------------------------------------- rail features
 # Each stretch of track (up to where the set of lines on it changes) is drawn
@@ -601,15 +715,14 @@ URBAN_COLOUR = {'s': '#1E8C73', 'm': '#D0453A', 'l': '#D98E04', 't': '#B83280', 
 SPECIAL = re.compile(r'(?i)special|event|game|stadium|concert|festival|fair\b|expo\b|holiday|christmas|charter|seasonal|excursion|'
                      r'weekend|saturday|sunday|night|nacht|nuit|nocturn|ночн|臨時|深夜')
 groups = defaultdict(list)
-def add(ls, xy):
+def add(ls, q):
     on = regular(ls); tour = frozenset(ls) - frozenset(on)     # (a tourist line along other lines is in their ls, not drawn)
     ic = frozenset(i for i in on if L[i][0] in 'hr')
     if ic:
         k = {L[i][0] for i in ic}
-        groups[(ic | tour if tour else ic, k.pop() if len(k) == 1 else 'hr', len(ic) < len(on))].append(xy)
-    if len(ic) < len(on): groups[((frozenset(on) - ic) | tour if tour and not ic else frozenset(on) - ic, None, False)].append(xy)
-for ls, xy in TRACK: add(ls, xy)
-del TRACK
+        groups[(ic | tour if tour else ic, k.pop() if len(k) == 1 else 'hr', len(ic) < len(on))].append(q)
+    if len(ic) < len(on): groups[((frozenset(on) - ic) | tour if tour and not ic else frozenset(on) - ic, None, False)].append(q)
+for q, ls in enumerate(LS): add(ls, q)
 
 def primary(ls, wk=None):
     """The line a stretch is drawn as, and its kind: intercity the longest line of its kind (wk); urban
@@ -635,10 +748,8 @@ def badge(li):
 # each group's ways, merged into as few lines as possible, in Web Mercator (0-1)
 gws = list(groups.values())
 has = [j for j, ws in enumerate(gws) if ws]
-wl = [xy for j in has for xy in gws[j]]
-pts = np.concatenate(wl or [np.zeros((0, 2))])
-lines = shapely.linestrings(np.column_stack(merc(pts[:, 0], pts[:, 1])), indices=np.repeat(np.arange(len(wl)), [len(p) for p in wl]))
-merged = shapely.line_merge(shapely.multilinestrings(lines, indices=np.repeat(np.arange(len(has)), [len(gws[j]) for j in has])))
+PARTS = F                                                      # (the ribbons below are made of the same stretches)
+merged = shapely.line_merge(shapely.multilinestrings(F[np.array([q for j in has for q in gws[j]], np.int64)], indices=np.repeat(np.arange(len(has)), [len(gws[j]) for j in has])))
 F, fg = shapely.get_parts(merged, return_index=True)
 # networks: the lines of one operator or system (its logo key, else its name; without either the city's or country's
 # other lines of a kind), which the site can hide. manifest.json "nets": [name, logo key, country, lines], "netsets":
@@ -733,8 +844,63 @@ back = way < 0
 F[ix[back]] = shapely.reverse(F[ix[back]])
 F, FP = np.repeat(F, n), [p for g in fg.tolist() for p in GP[g]]
 SHARED = np.repeat(np.array([keys[has[g]][2] for g in fg.tolist()], bool), n)
-del WAYS, G, IX, XY, REF, groups, gws, wl, pts, lines, merged, P, sl, nb
+LOOKS = {}                                    # a stretch's lines of a kind -> how many different colours they have
+def looks(p):
+    t = (p['ls'], p['k'])
+    if t not in LOOKS: LOOKS[t] = len({HUE[i] for i in map(int, p['ls'].split('|')[1:-1]) if L[i][0] == p['k']})
+    return LOOKS[t]
+# one colour for those no eye tells apart: each, commonest first, is taken for a known one of nearly the same shade
+HUE, _seen = {}, {}
+for c, _ in Counter((L[i][4] or '').upper() for i in range(len(L)) if visible(i)).most_common():
+    v = tuple(int(c[k:k + 2], 16) for k in (1, 3, 5)) if re.fullmatch('#[0-9A-F]{6}', c) else None
+    _seen[c] = next((d for d, u in _seen.items() if v and re.fullmatch('#[0-9A-F]{6}', d) and sum(abs(a - int(d[k:k + 2], 16)) for a, k in zip(v, (1, 3, 5))) < 30), c)
+HUE = {i: _seen[(L[i][4] or '').upper()] for i in range(len(L)) if visible(i)}
+for p in FP:
+    if p['k'] in 'hr' and looks(p) > 2: p['n'] = looks(p)          # several lines in one: the site draws it a little thicker
+del WAYS, G, IX, XY, REF, groups, gws, merged, P, sl, nb
 log('rail features', len(F), '·', sum(p['k'] in 'hr' for p in FP), 'intercity ·', int(2 * (n == 2).sum()), 'in pairs,', int(back.sum()), 'pairs turned')
+
+# Close up (z10+) the lines of different colours on a track run side by side as a ribbon (tools/ribbons.py): each strand
+# is a feature of its own on the ribbon's track, moved o strand widths to the right of the feature's direction and w
+# strand widths wide. At z10-11 the trains of a kind are still one strand, at z12 every line has its own, and a strand
+# that leaves a ribbon eases from its place in it to the middle of its own track.
+ORDER = 'hrsmltf'
+def strands(one):
+    def f(ls):
+        on = regular(ls); d = defaultdict(set)
+        for i in on: d[(ORDER.index(L[i][0]), '' if L[i][0] in one else HUE[i])].add(i)
+        few = [k for k in d if k[0] < 2]                                    # more than 16 kinds of train are one strand after all
+        for o in (0, 1):
+            ks = [k for k in few if k[0] == o]
+            if len(ks) > 16: d[(o, '')] = set().union(*(d.pop(k) for k in ks))
+        rest = frozenset(ls) - frozenset(on)
+        if rest: d[min(d)] |= rest
+        return {k: frozenset(v) for k, v in d.items()}
+    return f
+def ribbon_tier(one, taper):
+    out, g, places, eased = ribbons.ribbons(PARTS, LS, strands(one), taper, log)
+    memo, by, geo = {}, defaultdict(list), [x[0] for x in out]
+    for j, (_, k, ls, o, w, n, q) in enumerate(out):
+        urban = any(L[i][0] not in 'hr' for i in regular(LS[q]))
+        by[(k, ls, o, w, bool(n > 1 or o or w != 1), urban, k == min(places[q]))].append(j)
+    ks = list(by); geo_ = np.empty(len(geo), object); geo_[:] = geo
+    f, kk = ribbons.merged(geo_[np.array([j for k in ks for j in by[k]], np.int64)], np.repeat(np.arange(len(ks)), [len(by[k]) for k in ks]), ks, directed=True)
+    fp, shared = [], []
+    for k, ls, o, w, rib, urban, first in kk:
+        t = (k, ls, o, w, rib)
+        if t not in memo:
+            p = props(ls, ORDER[k[0]] if k[0] < 2 else None)
+            if p['k'] in 'hr' and looks(p) > 2 and not k[1]: p['n'] = looks(p)
+            if rib: p['o'] = o; p['w'] = w
+            memo[t] = p
+        fp.append(memo[t]); shared.append(urban or not first)
+    lng = shapely.length(f) / ribbons.metre(shapely.get_y(shapely.get_point(f, 0)))
+    for j in np.flatnonzero(lng < 400).tolist():                 # (no badge on a short bit of a strand)
+        if 'r' in fp[j] and 'o' in fp[j]: fp[j] = {k: v for k, v in fp[j].items() if k not in ('r', 'r2')}
+    return f, fp, np.array(shared, bool), g, places, eased
+TIER = {2: ribbon_tier('hrtf', False)[:3]}
+F3, FP3, SHARED3, PARTS, PLACES, EASED = ribbon_tier('', True)
+log('strands at z10-11', len(TIER[2][0]), '· at z12', len(F3))
 
 # the overview (z0-2): the intercity network of each kind merged into one, so it simplifies without gaps at junctions
 IC = np.array([p['k'] if 'v' not in p else '' for p in FP])       # (without the tourist lines: too short to see there)
@@ -743,6 +909,8 @@ for k in 'rh':
     g = shapely.get_parts(shapely.line_merge(shapely.multilinestrings(F[IC == k]))) if (IC == k).any() else []
     F0 += list(g); FP0 += [{'l': -1, 'ls': '', 'k': k}] * len(g)
 F0 = np.array(F0, object)
+TIER[0] = F0, FP0, np.ones(len(F0), bool); TIER[1] = F, FP, SHARED
+def tier(z): return TIER[0 if z < OVERZ else 1 if z < 10 else 2 if z < 12 else 3]
 
 # ---------------------------------------------------------------- stations
 # Ranks 1-13 (the site labels 11+ at low zoom, 8+ from z7, 5+ from z9) go to a complex's main station; the other
@@ -914,53 +1082,44 @@ for i, s in enumerate(S):
           2 if i in MAIN and rk >= 12 else 3 if rk >= 11 else 5 if rk >= 10 else 6 if rk >= 8 else 7 if rk >= 5 else 9)
     stn_feats.append((s[2], s[3], props, mz))
 SP = [p for _, _, p, _ in stn_feats]
-SX, SY = merc(np.array([f[0] for f in stn_feats], np.float64), np.array([f[1] for f in stn_feats], np.float64))
 SZ = np.array([f[3] for f in stn_feats], np.int64)
-# A dot sits on the drawn lines that call there: at the nearest point of its line, or, with several lines on different
-# tracks, at the one of their nearest points and crossings that lies closest to all of them (SNAP m from the mapped
-# stop at most; a stop farther from its line's track stays where it is).
-SNAP = 250
-def centre():
-    xy, j = shapely.get_coordinates(F, return_index=True); at = np.arange(len(xy)) - np.searchsorted(j, j)
-    size = np.bincount(j, minlength=len(F)); cut = np.flatnonzero((at % 48 == 0) & (at < size[j] - 1))      # bits of 48 segments
-    end = np.minimum(cut + 49, np.searchsorted(j, j[cut], 'right')); n = end - cut
-    v = np.repeat(cut - (np.cumsum(n) - n), n) + np.arange(n.sum())
-    bit, of = shapely.linestrings(xy[v], indices=np.repeat(np.arange(len(cut)), n)), j[cut]
-    fl = [frozenset(map(int, p['ls'].split('|')[1:-1])) for p in FP]
-    m = 1 / (40075016.7 * np.cos(np.radians([f[1] for f in stn_feats])))                                     # one metre
-    P = shapely.points(SX, SY)
-    a, b = shapely.STRtree(bit).query(P, predicate='dwithin', distance=SNAP * m)
-    sl = [frozenset(map(int, p['ls'].split('|')[1:-1])) for p in SP]; f = of[b]
-    ok = np.fromiter((not sl[x].isdisjoint(fl[y]) for x, y in zip(a.tolist(), f.tolist())), bool, len(a)); a, b, f = a[ok], b[ok], f[ok]
-    d = shapely.distance(P[a], bit[b]) / m[a]; o = np.lexsort((d, f, a)); a, b, f, d = a[o], b[o], f[o], d[o]
-    k = np.r_[True, (a[1:] != a[:-1]) | (f[1:] != f[:-1])]; a, b, f, d = a[k], b[k], f[k], d[k]             # each feature's nearest bit
-    q = shapely.get_coordinates(shapely.line_interpolate_point(bit[b], shapely.line_locate_point(bit[b], P[a])))
-    moved, cross = [], 0
-    st = np.flatnonzero(np.r_[True, a[1:] != a[:-1]]) if len(a) else np.zeros(0, int)
-    for i0, i1 in zip(st.tolist(), np.r_[st[1:], len(a)].tolist()):
-        i = int(a[i0]); best = i0 + int(d[i0:i1].argmin()); to, dist = q[best], d[best]
-        if i1 - i0 > 1:
-            g = defaultdict(list)                                   # the lines by the features they are on here
-            for li in sl[i]:
-                t = tuple(x for x in range(i0, i1) if li in fl[f[x]])
-                if t: g[t].append(li)
-            g = [t for t in g if min(d[x] for x in t) < 150 + dist]
-            if len(g) > 1:
-                near = sorted({x for t in g for x in t}, key=lambda x: d[x])[:8]; c = [q[x] for x in near]
-                for n1, x in enumerate(near):
-                    for y in near[n1 + 1:]:
-                        if any(x in t and y in t for t in g): continue      # one line's track, going on
-                        z = shapely.intersection(bit[b[x]], bit[b[y]])
-                        if not z.is_empty: c += list(shapely.get_coordinates(z)[:4])
-                c = np.array(c); D = {x: shapely.distance(shapely.points(c), bit[b[x]]) / m[i] for x in near}
-                cost = 0.5 * np.hypot(*(c - (SX[i], SY[i])).T) / m[i]
-                for t in g: cost = cost + np.minimum(np.min([D[x] for x in t if x in D] or [np.zeros(len(c))], axis=0), 200)
-                z = int(cost.argmin()); w = float(np.hypot(*(c[z] - (SX[i], SY[i]))) / m[i])
-                if w <= SNAP: to, dist, cross = c[z], w, cross + 1
-        SX[i], SY[i] = to; moved.append(dist)
-    log('station dots put on their lines:', len(moved), 'of', len(SP), '· moved by', ' '.join(f'{x:.0f}' for x in np.percentile(moved or [0], [50, 90, 99, 100])),
-        'm (half, 90%, 99%, most) ·', cross, 'where lines on different tracks meet')
-centre()
+# A station on a ribbon has its dot across the strands that call there: ca the way the ribbon runs (degrees from north),
+# cl and ch where its strands begin and end across it, in strand widths from the middle.
+def across():
+    P, m = shapely.points(SX, SY), ribbons.metre(SY); tree = shapely.STRtree(PARTS)
+    a, b = tree.query(P, predicate='dwithin', distance=12 * m); best = {}
+    for j, q in zip(a.tolist(), b.tolist()):
+        pl = PLACES[q]
+        mine = {i for i in S[STN[j]][5] if visible(i)}
+        ks = [k for k, v in STRANDS[q].items() if not mine.isdisjoint(v)]
+        if ks: best.setdefault(j, []).append((len(ks), len(pl), -float(shapely.distance(P[j], PARTS[q])), q, ks))
+    wide = 0
+    for j, v in best.items():
+        _, n, _, q, ks = max(v, key=lambda t: t[:4])
+        if n < 2: continue
+        s_ = float(shapely.line_locate_point(PARTS[q], P[j])) / float(m[j])      # (where a strand is changing its place: its place here)
+        here = [next(((o, w) for a_, z_, o, w in EASED.get((q, k), ()) if a_ <= s_ <= z_), PLACES[q][k]) for k in ks]
+        lo = min(o - w / 2 for o, w in here); hi = max(o + w / 2 for o, w in here)
+        t = tangent(PARTS[q:q + 1], P[j:j + 1], 20 * float(m[j]))[0]
+        SP[j].update(ca=round(math.degrees(math.atan2(t[0], -t[1]))) % 360, cl=round(lo * 4) / 4, ch=round(hi * 4) / 4); wide += hi - lo > 1.1
+    log('stations on a ribbon', sum('ca' in p for p in SP), '· across several strands', wide)
+STRANDS = [strands('')(s) for s in LS]
+across()
+# the dots of one station, joined by the shortest links between them
+def joined():
+    by, out = defaultdict(list), []
+    for j, p in enumerate(SP): by[p['cx']].append(j)
+    for cx, v in by.items():
+        if len(v) < 2: continue
+        x, y = SX[v], SY[v]; m = float(ribbons.metre(y[0])); d = np.hypot(x[:, None] - x, y[:, None] - y) / m; i, todo = [0], set(range(1, len(v)))
+        while todo:
+            f, t = min(((f, t) for f in i for t in todo), key=lambda e: d[e]); i.append(t); todo.discard(t)
+            if 15 < d[f, t] < (150 if {SP[v[f]]['k'], SP[v[t]]['k']} & {'t', 'f'} else 600): out.append((np.array([[x[f], y[f]], [x[t], y[t]]]), {'l': -1, 'ls': '', 'k': 'w', 'a': SP[v[f]]['ks'], 'b': SP[v[t]]['ks'], 'ga': SP[v[f]]['g'], 'gb': SP[v[t]]['g'], 'cx': cx}))
+    return out
+LINK = joined()
+f = np.empty(len(F3) + len(LINK), object); f[:len(F3)] = F3; f[len(F3):] = [shapely.linestrings(c) for c, _ in LINK]
+TIER[3] = f, FP3 + [p for _, p in LINK], np.r_[SHARED3, np.ones(len(LINK), bool)]
+log('links between the dots of a station', len(LINK))
 log('stations', len(SP), '· from z0', int((SZ == 0).sum()), '· z2', int((SZ <= 2).sum()), '· z3', int((SZ <= 3).sum()),
     '· z6', int((SZ <= 6).sum()), '· z7', int((SZ <= 7).sum()))
 
@@ -973,7 +1132,7 @@ def chunk_code(z, tx, ty):
     az = GROUPS[GZ[z]][2]
     return (GZ[z] << 26) | ((tx >> (z - az)) << 13) | (ty >> (z - az))
 def chunk_key(code): return f'g{code >> 26}_{(code >> 13) & 0x1fff}_{code & 0x1fff}'
-CH, GEO, PROPS = defaultdict(list), {}, {}
+CH, GEO, PROPS, SHR = defaultdict(list), {}, {}, {}
 def assign(z, kind, idx, tx, ty):
     code = chunk_code(z, tx, ty); o = np.argsort(code, kind='stable')
     code, idx, tx, ty = code[o], idx[o], tx[o], ty[o]
@@ -982,11 +1141,11 @@ def assign(z, kind, idx, tx, ty):
         CH[k].append((z, kind, a, x, y))
 for z in range(MINZ, MAXZ + 1):
     n = 2 ** z; px = 1 / (n * 256)
-    FZ, PROPS[z] = (F0, FP0) if z < OVERZ else (F, FP)
+    FZ, PROPS[z], SHR[z] = tier(z)
     FLEN, URB = shapely.length(FZ), np.array([p['k'] not in 'hr' for p in PROPS[z]], bool)
     sel = np.flatnonzero(~(URB & (FLEN < 4 * px))) if z < 7 else np.arange(len(FZ))
     g = shapely.simplify(FZ[sel], px * 0.5, preserve_topology=False) if z < MAXZ else FZ[sel]
-    ok = ~shapely.is_empty(g) & (shapely.length(g) >= px * 0.5); sel, g = sel[ok], g[ok]
+    ok = ~shapely.is_empty(g) & (shapely.length(g) >= px * (0.5 if z < MAXZ else 0.02)); sel, g = sel[ok], g[ok]
     GEO[z] = np.empty(len(FZ), object); GEO[z][sel] = g
     cg = shapely.simplify(g, 1 / (8 * n), preserve_topology=False); e = shapely.length(cg) <= 0; cg[e] = g[e]
     xy, j = shapely.get_coordinates(shapely.segmentize(cg, 1 / (4 * n)), return_index=True)
@@ -1003,7 +1162,7 @@ for z in range(MINZ, MAXZ + 1):
 del xy, j, t, cg
 
 def encode(layers):
-    ls = [{'name': name, 'features': f} for name, f in (('rail', layers['rail']), ('stn', layers['stn'])) if f]
+    ls = [{'name': name, 'features': f} for name, f in layers.items() if f]
     return gzip.compress(mapbox_vector_tile.encode(ls, default_options={'extents': EXT, 'y_coord_down': True, 'quantize_bounds': None,
                                                                           'on_invalid_geometry': None}), compresslevel=9, mtime=0)
 def write_chunk(entries):
@@ -1012,7 +1171,7 @@ def write_chunk(entries):
         idx.append(struct.pack('<III', k, off, len(t))); data.append(t); off += len(t)
     return b'TPK1' + struct.pack('<I', len(entries)) + b''.join(idx) + b''.join(data)
 def make_chunk(code):
-    tiles = defaultdict(lambda: {'rail': [], 'stn': []})
+    tiles = defaultdict(lambda: {'rail': [], 'link': [], 'stn': []})
     for z, kind, idx, tx, ty in CH[code]:
         n = 2 ** z
         if kind == 's':
@@ -1026,9 +1185,9 @@ def make_chunk(code):
         g = shapely.set_coordinates(g, xy * (n * EXT) - np.column_stack([tx, ty])[j] * EXT)
         for c, i, x, y in zip(g, idx.tolist(), tx.tolist(), ty.tolist()):
             pr = dict(PROPS[z][i])
-            if pr['k'] in 'hr' and 5 <= z <= 11 and not SHARED[i]:
+            if pr['k'] in 'hr' and 5 <= z <= 11 and not SHR[z][i]:
                 lab = L[pr['l']]; pr['nm'] = lab[11] or lab[2] or lab[1]; pr['nz'] = lab[1]
-            tiles[(z, x, y)]['rail'].append({'geometry': c, 'properties': pr})
+            tiles[(z, x, y)]['rail' if pr['k'] != 'w' else 'link'].append({'geometry': c, 'properties': pr})
     entries, sizes = [], np.zeros((MAXZ + 1, 2), np.int64)
     for (z, x, y), layers in tiles.items():
         t = encode(layers); entries.append(((z << 26) | (x << 13) | y, t)); sizes[z] += (1, len(t))
@@ -1038,13 +1197,13 @@ def make_chunk(code):
 # simplified geometry, properties and label, per station its properties and position, and the tiles each goes to
 def hsh(b): return hashlib.blake2b(b, digest_size=16).digest()
 def rail_digests(z):
-    pj, lab = PJ[z < OVERZ], LB if 5 <= z <= 11 else None
+    pj, lab = PJ[id(PROPS[z])], LB[id(PROPS[z])] if 5 <= z <= 11 else None
     return z, b''.join(hsh(w + pj[i] + (lab[i] if lab else b'')) if w is not None else bytes(16) for i, w in enumerate(shapely.to_wkb(GEO[z]).tolist()))
 DIG, PD = {}, OPT['--prev'][1] if '--prev' in OPT else None
 if DIGEST:
-    PJ = {True: [json.dumps(p).encode() for p in FP0], False: [json.dumps(p).encode() for p in FP]}
-    LB = [json.dumps([L[p['l']][11] or L[p['l']][2] or L[p['l']][1], L[p['l']][1]]).encode() if p['k'] in 'hr' and not SHARED[i] else b''
-          for i, p in enumerate(FP)]
+    PJ = {id(fp): [json.dumps(p).encode() for p in fp] for _, fp, _ in TIER.values()}
+    LB = {id(fp): [json.dumps([L[p['l']][11] or L[p['l']][2] or L[p['l']][1], L[p['l']][1]]).encode() if p['k'] in 'hr' and not sh[i] else b''
+                   for i, p in enumerate(fp)] for _, fp, sh in TIER.values()}
     settle()
     with FORK.Pool(NPROC) as pool: RD = {z: np.frombuffer(b, np.uint8).reshape(-1, 16) for z, b in pool.imap_unordered(rail_digests, range(MINZ, MAXZ + 1))}
     SD = np.frombuffer(b''.join(hsh(json.dumps(p).encode() + struct.pack('<dd', SX[i], SY[i])) for i, p in enumerate(SP)), np.uint8).reshape(-1, 16)

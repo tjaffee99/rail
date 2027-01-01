@@ -604,6 +604,34 @@ def main():
         x, y = zip(*main_cluster(p))
         countries[k][6] = [round(v, 3) for v in (min(x), min(y), max(x), max(y))]
 
+    # ---- who runs a line where the map data has nobody, a defunct company, a parent or a spelling of its own (ref/opnames.json)
+    opn = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ref', 'opnames.json'))); nop = 0
+    for l in L2:
+        if l[12] < 0: continue
+        cc = '|' + countries[l[12]][0]
+        k = next((k for k in ('l:' + l[1] + cc, l[13] + cc if l[13] else 'y:' + C2[l[5]][1] + cc if l[0] in 'mlt' and l[5] >= 0 else '') if k in opn), None)
+        if k is None: continue
+        nop += 1; n, key = opn[k]
+        l[13] = n or l[13]
+        if key.startswith('n:'): l[14] = ''                       # the site looks "n:<operator>|<country>" up itself
+        elif key: l[14] = key
+        if key.startswith('n:') and key != 'n:' + l[13] + cc: l[14] = key
+    print('operators put right:', nop)
+    # ---- last touches to the English names (fixnames.py), after the ids were matched by the old ones
+    import fixnames
+    nfix = {}
+    for i, s in enumerate(S2):
+        if s[8] < 0: continue
+        old = s[1] or s[0]; n = fixnames.station(old, s[0], countries[s[8]][0], s[4])
+        if n != old: nfix[i] = (old, n); s[0], s[1] = n if s[0] == old else s[0], n if s[1] else s[1]
+    for l in L2:
+        if l[12] < 0 or l[10]: continue
+        mp = {nfix[x][0]: nfix[x][1] for q in [l[6]] + l[7] for x in q if x in nfix}; old = l[2] or l[1]
+        n = ''.join(mp.get(t, t) for t in re.split(r'( – |: )', old)) if mp else old
+        n = fixnames.line(n, l[1], l[3], l[0], countries[l[12]][0])
+        if n != old: l[1], l[2] = n if l[1] == old else l[1], n if l[2] else l[2]
+    print('names put right: stations', len(nfix))
+
     # ---- logos: the hand-checked ones and the Wikidata logos the lines and cities use, resolved from the caches
     logos = {k: v for k, v in (json.load(open(LOGOS)) if os.path.exists(LOGOS) else {}).items() if not k.startswith('wd:')}
     logos.update(OVERRIDES.get('logos', {}))

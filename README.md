@@ -121,7 +121,7 @@ Wikidata item: the page asks the Wikidata Query Service for the logo images (P15
 their operator's logo in lists (a high-speed / rail badge when there is none). Other keys are entries of `data/logos.json`,
 hand-checked logos of China's operators: a Wikimedia image URL, or the English Wikipedia
 article whose infobox logo is used. The main operators' logos that are free files on Commons have a copy in `data/logos`
-(named after the key, `:` as `_`, or `c_` / `w_` and the MD5 of the file's name on Commons / on the Wikipedia that shows it under fair use, as this noncommercial site does; `tools/logo_urls.py` puts the path into `data/logos.json` as `file`). Looked-up logos are cached in the browser for 30 days,
+(named after the key, `:` as `_`, or `c_` / `w_` and the MD5 of the file's name on Commons / on the Wikipedia that shows it under fair use, as this noncommercial site does, or `x_` and the MD5 of the address for one from the operator's own site; `SOURCES.tsv` says where each is from; `tools/logo_urls.py` puts the path into `data/logos.json` as `file`). Looked-up logos are cached in the browser for 30 days,
 and any logo that fails to load is simply left out. China Railway's logo is the rail station
 icon in China; elsewhere the fallback icon is a drawn train.
 
@@ -136,6 +136,15 @@ An intercity line's badge in the panels is its train's brand where it has one (`
 operator's logo, or a train brand's (`TRAINS`, `b:ICE` in `logos.json`); the short name (`netTag`) is for those without one.
 `tools/world/ref/logos.json` is the hand-checked list of logos that Wikidata has no answer for, by operator and country.
 
+The map's sources and credits are on the About page in the menu (`renderAbout`).
+
+## Busy stations
+
+Lines on one track run side by side as a ribbon, each strand the same width and in the same order all along (`tools/ribbons.py`).
+A station's marker is one capsule across the lines that stop there, and the markers of one station are joined by a short link.
+Zoomed out the trains of a kind are one line. Under a busy station's name are its networks' logos, and from zoom 16 its lines.
+Selecting a station fades every line that doesn't stop there.
+
 ## Line signs
 
 `signs.js` draws a line's letter or number the way its network does: a ring for Tokyo Metro, a bordered square for JR East, a
@@ -147,7 +156,7 @@ lightened (`lift`, `lifted` in `app.js`).
 ## Classic mode
 
 Searching "classic" (or "subway map", "vignelli") offers Classic mode, an easter egg: cream streets, flat water, and from
-zoom 11 one band per colour, side by side, with a black dot where a line of that colour stops. `classic.js` changes the style that
+zoom 11 bold bands side by side, with a black dot where a line stops. `classic.js` changes the style that
 `app.js` builds and draws the bands from the map's own tiles; `classic.css` restyles the panel. The choice is kept in the
 browser, and the menu has a row to go back.
 
