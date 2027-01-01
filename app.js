@@ -896,7 +896,7 @@ const netHTML = () => {
   ids = ids.sort((a, b) => netLines(b) - netLines(a) || netName(a).localeCompare(netName(b)));
   const total = ids.length; ids = ids.slice(0, 80);
   let h = `<div class="sec nets"><span>${q ? 'Networks found' : here ? 'On the map now' : 'Largest networks'} · ${total.toLocaleString()}</span>` +
-    `<span class="acts"><button data-act="netall">Show all</button><button data-act="netnone">Hide ${q || here ? 'these' : 'all'}</button></span></div>`;
+    `<span class="acts"><button data-act="netall">Show all</button><button data-act="netnone">Hide ${q ? 'these' : 'all'}</button></span></div>`;
   for (const i of ids) { const [name, key, k, n] = manifest.nets[i], u = logoUrl(key);
     h += `<div class="row net${netOff.has(i) ? ' off' : ''}"><span class="ico cnone">${key && u !== '' ? logoImg(key) : ''}</span><span class="t"><b>${esc(name)}</b><span>${esc([countryName(k), plural(n, 'line')].join(' · '))}</span></span>` +
       `<button class="only" data-only="${i}" aria-label="Show only ${esc(name)}">Only</button><button class="sw2" role="switch" data-net="${i}" aria-checked="${!netOff.has(i)}" aria-label="${esc(name)}"><i></i></button></div>`; }
@@ -1456,7 +1456,7 @@ $('#panel').addEventListener('click', e => {
   if (b.dataset.act === 'classic') { $('#q').value = ''; $('#qclear').classList.remove('show'); return setClassic(!classic).then(renderHome); }
   if (b.dataset.act === 'nets') return renderNets();
   if (b.dataset.act === 'netall') { netOff.clear(); return netsChanged(); }
-  if (b.dataset.act === 'netnone') { for (const i of netIds) netOff.add(i); return netsChanged(); }
+  if (b.dataset.act === 'netnone') { for (const i of norm(netQ) ? netIds : manifest.nets.keys()) netOff.add(i); return netsChanged(); }      // (not only those in view: zooming out shows no others)
   if (b.dataset.net != null) { const i = +b.dataset.net; if (!netOff.delete(i)) netOff.add(i); return netsChanged(); }
   if (b.dataset.only != null) { manifest.nets.forEach((_, i) => netOff.add(i)); netOff.delete(+b.dataset.only); return netsChanged(); }
   if (b.dataset.line != null) return selectLine(+b.dataset.line);
