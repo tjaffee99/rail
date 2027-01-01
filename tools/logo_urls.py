@@ -8,7 +8,7 @@ upload.wikimedia.org, whose folders come from the MD5 of the file's name: [the 1
 `file` is the site's own copy, for the logos in data/logos (free files of Wikimedia Commons; data/logos/SOURCES.tsv says from where).
 
 tools/world/ref/logos.json names the logos Wikidata has no answer for: {"<operator>|<country>": entry, "b:<train brand>": entry}, an
-entry being the name of a file on Commons, the address of a picture in a Wikipedia article, or "=<key>", another operator's logo.
+entry being the name of a file on Commons, the address of a picture in a Wikipedia article, or "=<key>", another operator's logo, or "-", none.
 "r:|<country>" is the state railway's, for railway lines with no operator in a country where nobody else runs trains. "wd:<item>" replaces the picture that Wikidata has for it.
 The others go into logos.json as "n:<operator>|<country>", which the site looks up for a line without a logo key, and "b:<brand>".
 """
@@ -22,6 +22,9 @@ def thumb(f):
 g = {k: v for k, v in g.items() if k[:2] not in ('n:', 'b:', 'r:')}
 for k, e in json.load(open(os.path.join(ROOT, 'tools/world/ref/logos.json'))).items():
     if k.startswith('_'): continue
+    if e == '-':
+        if k in g: g[k] = {'name': g[k]['name'], 'url': ''}
+        continue
     at = g.get(e[1:]) if e[0] == '=' else {'url': e if e.startswith('https:') else thumb(e)}
     if at and k[:3] == 'wd:': g[k] = {'name': g[k]['name'] if k in g else k, 'url': at['url']}; continue      # another picture than Wikidata's
     if at: g[k if k[:2] in ('b:', 'r:') else 'n:' + k] = {'name': k[2:] if k[:2] == 'b:' else e[1:] in g and g[e[1:]]['name'] or k.rsplit('|', 1)[0] if k[:2] == 'r:' else k.rsplit('|', 1)[0], 'url': at['url']}
@@ -36,9 +39,12 @@ own = 0
 def commons(u):
     m = re.search(r'/Special:FilePath/([^?]+)', u) or re.search(r'/commons/thumb/\w/\w\w/([^/]+)/', u) or re.search(r'/commons/\w/\w\w/([^/?]+)', u)
     f = urllib.parse.unquote(m[1]).replace(' ', '_') if m else ''; return f[:1].upper() + f[1:]
-for k, v in g.items():      # by the key, or c_<MD5 of the file's name on Commons>
+have = lambda n_: n_ and not re.search(r'[|/]', n_) and os.path.exists(os.path.join(ROOT, f'data/logos/{n_}.png'))
+name = lambda k: k.replace(':', '_')
+by = {commons(v.get('url') or ''): name(k) for k, v in g.items() if have(name(k))}
+for k, v in g.items():      # by the key, the same file's under another key, or c_<MD5 of the file's name on Commons>
     c = commons(v.get('url') or '')
-    for n_ in (k.replace(':', '_'), 'c_' + hashlib.md5(c.encode()).hexdigest()[:10] if c else ''):
-        if n_ and not re.search(r'[|/]', n_) and os.path.exists(os.path.join(ROOT, f'data/logos/{n_}.png')): v['file'] = f'data/logos/{n_}.png'; own += 1; break
+    for n_ in (name(k), c and by.get(c), c and 'c_' + hashlib.md5(c.encode()).hexdigest()[:10]):
+        if have(n_): v['file'] = f'data/logos/{n_}.png'; own += 1; break
 print('logos with a copy on the site:', own)
 json.dump(g, open(p, 'w'), ensure_ascii=False, separators=(',', ':')); print('bitmap logos with a direct address:', n)

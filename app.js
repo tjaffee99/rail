@@ -1441,6 +1441,8 @@ function showPin(si) {
     set(i, b ? pic(e, b) : text(e));
     if (pin) { clearTimeout(el.moved); el.moved = setTimeout(() => { if (t === pinTok) clearPin(el); }, 120); }
   }));
+  // a drawn sign (the Shinkansen's) goes on in its own colour where its panel is wider
+  el.querySelectorAll('img.full').forEach(im => { im.onload = () => { const [, x] = canvas(20, 20); x.drawImage(im, 0, 0, 20, 20); const p = x.getImageData(2, 9, 1, 1).data; im.parentNode.style.background = `rgb(${p[0]},${p[1]},${p[2]})`; }; if (im.complete && im.naturalWidth) im.onload(); });
   const wait = got.filter(Boolean); if (!wait.length) return show();
   Promise.all(wait).then(show); setTimeout(show, 700);
 }

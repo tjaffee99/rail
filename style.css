@@ -231,7 +231,7 @@ button.opts:hover{background:var(--hover)}
 .pn{flex:1 0 auto;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:62px;height:62px;padding:0 9px;box-sizing:border-box;background:var(--c,#5A5A5F);color:#fff;overflow:hidden}
 .pn b{font-size:12px;line-height:1.15;font-weight:700;text-align:center;max-width:96px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pn img{display:block;object-fit:contain}
-.pn img.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pn img.full{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .pn i{font:700 9.5px/1 var(--font, system-ui);font-style:normal;margin-top:5px;letter-spacing:.02em}
 .pn:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 @media (hover:hover){.pin button:hover{filter:brightness(1.12)}}
