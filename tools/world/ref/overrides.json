@@ -2,6 +2,53 @@
  "one_colour": {
   "Amtrak": "#005DAA"
  },
+ "apart": [
+  {
+   "note": "New York: subway stations are named after the street, so the same name on another avenue is another station; 14th Street is joined to the F and M by a free passage (also at 23rd Street and elsewhere the PATH is one place with the F and M)",
+   "box": [
+    -74.06,
+    40.55,
+    -73.7,
+    40.92
+   ],
+   "except": [
+    [
+     "14th Street",
+     -74.00016,
+     40.7379,
+     -73.99707,
+     40.73705
+    ]
+   ]
+  },
+  {
+   "note": "Cleveland: one Blue/Green and one Red Line East 79th, 580 m apart; the Green and the Blue Line's Southington",
+   "box": [
+    -81.66,
+    41.46,
+    -81.55,
+    41.5
+   ]
+  },
+  {
+   "note": "Chicago 'L': Chicago on the Brown and Purple Line, on the Red Line",
+   "box": [
+    -87.66,
+    41.89,
+    -87.62,
+    41.9
+   ]
+  },
+  {
+   "note": "London: the two Edgware Road stations have no way through (TfL)",
+   "box": [
+    -0.172,
+    51.518,
+    -0.165,
+    51.522
+   ]
+  }
+ ],
  "lines": [
   {
    "note": "Caltrain: one line San Francisco – Gilroy (the South County Connector runs Caltrain's Gilroy extension); OSM colours are its weekend/local service colours (white, light grey), use the brand red; the operator tag names the contractor",
@@ -1563,6 +1610,158 @@
    "note": "Kharkiv – Lozova: the track, drawn over the suburban line of the same ends",
    "match": 12497121,
    "drop": true
+  },
+  {
+   "note": "MAX Green Line: one line; the relation is mapped in four parts, downtown southbound on 5th, northbound on 6th Avenue",
+   "match": 4566250,
+   "merge": [
+    21019405,
+    21019400,
+    21019406
+   ],
+   "stops": [
+    "Clackamas Town Center Transit Center",
+    "Southeast Fuller Road",
+    "Southeast Flavel Street",
+    "Lents Town Center/Southeast Foster Road",
+    "Southeast Holgate Boulevard",
+    "Southeast Powell Boulevard",
+    "Southeast Division Street",
+    "Southeast Main Street",
+    "Gateway/Northeast 99th Avenue Transit Center",
+    "Northeast 82nd Avenue",
+    "Northeast 60th Avenue",
+    "Hollywood/Northeast 42nd Avenue",
+    "Lloyd Center/Northeast 11th Avenue",
+    "Northeast 7th Avenue",
+    "Northeast Grand & Holladay",
+    "Convention Center",
+    "Rose Quarter Transit Center",
+    "Union Station/Northwest 5th & Glisan",
+    "Northwest 5th & Couch",
+    "Southwest 5th & Oak",
+    "Pioneer Place/Southwest 5th Avenue",
+    "City Hall/Southwest 5th & Jefferson",
+    "Southwest Market & 5th",
+    "Southwest 5th & Montgomery",
+    "PSU South/Southwest 5th & Jackson"
+   ],
+   "branches": [
+    [
+     "Rose Quarter Transit Center",
+     "Union Station/Northwest 6th & Hoyt",
+     "Northwest 6th & Davis",
+     "Southwest 6th & Pine",
+     "Pioneer Square North",
+     "Pioneer Courthouse/Southwest 6th Avenue",
+     "Pioneer Square South",
+     "Southwest 6th & Madison",
+     "PSU Urban Center",
+     "PSU Urban Center/Southwest 6th & Montgomery",
+     "PSU South/Southwest 6th & College"
+    ]
+   ],
+   "set": {
+    "1": "MAX Green Line",
+    "2": "MAX Green Line"
+   }
+  },
+  {
+   "note": "El Paso Streetcar: one line, out and back on different streets",
+   "match": 12353653,
+   "merge": [
+    12353654
+   ],
+   "stops": [
+    "Glory Road Transit Center",
+    "Boston",
+    "University",
+    "Hague",
+    "Schuster",
+    "Cliff",
+    "Rio Grande",
+    "Yandell",
+    "Arts District",
+    "San Jacinto",
+    "City Hall",
+    "Courthouse",
+    "1st Avenue",
+    "Stanton",
+    "El Paso",
+    "Downtown Transit Center"
+   ],
+   "branches": [
+    [
+     "Glory Road Transit Center",
+     "Baltimore",
+     "Cincinnati",
+     "Kern",
+     "Rim",
+     "Cathedral",
+     "Arizona",
+     "Montana",
+     "Missouri",
+     "San Jacinto",
+     "Cleveland Square",
+     "Convention Center",
+     "Overland",
+     "Downtown Transit Center"
+    ]
+   ],
+   "set": {
+    "1": "El Paso Streetcar",
+    "2": "El Paso Streetcar"
+   }
+  },
+  {
+   "note": "Kharkiv: a diversion route for disruptions, not a line",
+   "match": 8852211,
+   "drop": true
+  },
+  {
+   "note": "Petropavl – Petukhovo: the name is the kind of train",
+   "match": 2342272,
+   "set": {
+    "1": "Петропавл – Петухово",
+    "2": "Petropavl – Petukhovo"
+   }
+  },
+  {
+   "note": "Keikyu – Toei Asakusa Line – Keisei through trains by the Narita Sky Access Line; Keisei shows them in orange",
+   "match": 3340253,
+   "set": {
+    "1": "アクセス特急",
+    "2": "Access Express: Haneda Airport – Narita Airport",
+    "4": "#EE7A00"
+   }
+  },
+  {
+   "note": "Guangzhou Metro Line 22: its published colour",
+   "match_cn": "广州地铁22号线|m",
+   "set": {
+    "4": "#CD5228"
+   }
+  },
+  {
+   "note": "Guangzhou Metro Huangpu Tram Line 2: its published colour",
+   "match_cn": "黄埔有轨电车2号线|l",
+   "set": {
+    "4": "#E4007F"
+   }
+  },
+  {
+   "note": "Hangzhou Metro Line 3: its published colour",
+   "match_cn": "杭州地铁3号线|m",
+   "set": {
+    "4": "#FFCD00"
+   }
+  },
+  {
+   "note": "Hangzhou Metro Line 10: its published colour",
+   "match_cn": "杭州地铁10号线|m",
+   "set": {
+    "4": "#DAAA00"
+   }
   }
  ],
  "logos": {

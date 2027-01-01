@@ -121,14 +121,22 @@ else (schema at the top of assemble.py):
 {"lines": [{"note": "why", "match": <OSM relation id of a route of a world line> | "match_cn": "<native name>|<kind>",
             "merge": [relation ids | "<native>|<kind>"], "stops": ["<station name>", ...], "loop": 0|1,
             "set": {"<line field index>": value}, "drop": true}],
- "logos": {key: {name, url}}}
+ "logos": {key: {name, url}},
+ "apart": [{"note": "why", "box": [west, south, east, north], "except": [[name, lon, lat, lon, lat]]}]}
 ```
 
 `match` finds a world line by any of its route relations (build/world/sources.json); `match_cn` every China line of
 that native name and kind. `merge` folds lines into it (stops continue its list where they meet it, else a branch; track
 and km added), `stops` sets its main stop list by English or native station names among its (and the merged lines')
 stations and clears its branches (the entry is skipped when a name is not there), `loop` sets field 8, `set` sets
-fields, `drop` hides the line.
+fields, `drop` hides the line. `apart` names the cities where urban stations of one name over 150 m apart are different
+stations (New York's three 28th Streets), not an interchange; `except` lists the pairs that are one.
+
+`tools/world/ref/colours.json` holds official line colours where OpenStreetMap has another or none: `{relation id: [colour,
+line, source]}`, from the operators' timetable feeds (GTFS `route_color`) or English Wikipedia's tables of a system's lines.
+
+`tools/world/names.py` tidies the English names of lines: working titles ("Linia kolejowa nr 7: A – B" is "Line 7: A – B"), letters left
+hanging, numbers given twice, the railways' own train numbers. Run as a script it lists what it would change.
 
 **Stable ids.** `assemble.py --prev <previous build dir>` keeps the ids of that build (its `build/ids.json`: per id the
 key it was matched by, the shard table): a world line keeps its id by its OSM route relations (most in common), then by

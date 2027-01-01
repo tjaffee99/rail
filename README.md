@@ -129,7 +129,11 @@ Every station on the map is a dot. The selected one gets a pin with a panel for 
 `panelArt` in `app.js`): a logo of one colour is drawn white on that colour, one with a background of its own fills its panel,
 any other stands on white. All high-speed lines in Japan share one panel, the Shinkansen's sign; in Germany S-Bahn and U-Bahn
 stand for their operators, in Britain National Rail. For the pixels the page needs pictures with CORS headers, so
-`tools/logo_urls.py` adds the direct addresses of bitmap logos to `data/logos.json` (`map`).
+`tools/logo_urls.py` adds the direct addresses of bitmap logos to `data/logos.json` (`map`). Each panel is a button: it shows its
+operator's whole network in full colour, the rest of the map faint, and lists its lines (`showNetwork`, `focus`); "+N" unfolds the operators that had no room.
+
+An intercity line's badge in the panels is its train's brand where it has one (`TRAINS`: ICE, TGV, Eurostar), else its
+operator's logo, with the operator's short name (`netTag`) until the logo is there.
 
 ## Line signs
 

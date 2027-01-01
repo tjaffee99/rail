@@ -26,13 +26,12 @@
 .classic .seg button{border-radius:0;font-weight:700;color:var(--ink);box-shadow:none}
 .classic .seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel-solid)}
 .classic .badge:not(.clogo){border-radius:99px}
-.classic .row .badge:not(.sm):not(.rl):not(.hsr){min-width:30px;height:30px;font-size:16px}
-.classic .badge.hsr{background:#0039A6}.classic .badge.rl{background:#FF6319;color:#000}
+.classic .row .badge:not(.sm):not(.ic){min-width:30px;height:30px;font-size:16px}
 .classic .back{width:100%;box-sizing:border-box;background:#000;color:#fff;padding:10px 14px 0;font-weight:700}
 .classic .dhead{align-items:center;padding:22px 14px 14px;margin-bottom:6px}
 .classic .dhead .nat,.classic .dhead .meta,.classic .dhead .op{color:#fff}
 .classic .dhead h2{font-size:24px;line-height:1.05;letter-spacing:-.035em}
-.classic .dhead .badge:not(.clogo):not(.rl):not(.hsr){min-width:52px;height:52px;font-size:30px;padding:0 8px}
+.classic .dhead .badge:not(.clogo):not(.ic){min-width:52px;height:52px;font-size:30px;padding:0 8px}
 .classic .dhead .op img{background:#fff;padding:1px 4px;box-sizing:content-box;border-radius:0}
 .classic .ibtn{background:none;color:#fff;align-self:flex-start;border-radius:0}
 .classic #news .nh{padding:20px 6px 10px 14px;font-size:22px;letter-spacing:-.03em}

@@ -48,12 +48,13 @@ window.RailSigns = (() => {
   const SHINKANSEN = [[/Central Japan/, 'c'], [/West Japan/, 'w'], [/Kyushu/, 'k'], [/Hokkaido Railway/, 'h'], ['', 'e']];
   // refs the public sees on intercity lines (RE1, IR 75); the others are the railway's own codes
   const PUBLIC = /^(RE|RB|IRE|MEX|FEX|REX|CJX|IR|R|S|RS|RER|HEX|BRB)\s?\d{1,3}[A-Z]?$/;
+  const REGIONAL = { FR: /^[CPK]\d{1,2}\+?$/, BE: /^(IC|L|S)[ -]?\d{1,2}[A-Z]?$/, NL: /^IC\d{1,2}$/, DK: /^IC ?\d{1,2}$/, IT: /^FR\d$/ };
   const COLOURS = /^(red|blue|green|orange|yellow|purple|pink|brown|silver|gold|grey|aqua|magenta|violet|teal|copper)( line)?$/i;
   const fits = (p, s) => p === '' || p.test(s);
 
   function of({ cc, net = '', k, ref = '', en = '', col = '' }, round = false) {
     if (k === 'h') return cc === 'JP' ? { s: 'img', img: 'shinkansen-' + SHINKANSEN.find(r => fits(r[0], net))[1], t: '' } : null;
-    if (k === 'r' && !(cc === 'JP' ? /^[A-Z]{1,2}$/.test(ref) : PUBLIC.test(ref))) return null;
+    if (k === 'r' && !(cc === 'JP' ? /^[A-Z]{1,2}$/.test(ref) : PUBLIC.test(ref) || (REGIONAL[cc] && REGIONAL[cc].test(ref)))) return null;
     const c = /^#[0-9a-f]{6}$/i.test(col) ? col : k === 't' ? '#3FA34D' : '#7C7C80';
     const rule = (RULES[cc] || []).find(r => fits(r[0], net) && r[1].includes(k)), o = (rule && rule[3]) || {};
     let t = (o.map && (o.map[ref] || o.map[ref.replace(/ Line$/, '')])) || ref.replace(o.strip || /^(?=x)x/, '').replace(/^(S|U|RE|RB|SFM)\s+(?=\d)/, '$1');

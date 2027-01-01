@@ -28,6 +28,9 @@ Overrides (tools/world/ref/overrides.json): hand-checked corrections applied bef
               "set":   {"<line field index>": value, ...}   (FORMAT.md line fields, e.g. "4": "#E31837" colour),
               "drop":  true   (hide the line: it leaves the site, its id becomes a tombstone)}],
    "logos": {key: {name, url}},      logos the "14" (logo key) of a "set" may name
+   "apart": [{"note", "box": [west, south, east, north], "except": [[name, lon, lat, lon, lat]]}],
+                                     where urban stations of one name over 150 m apart are different stations, no
+                                     interchange (New York's 28th Streets); except: the pairs that are one
    "one_colour": {operator: colour}} intercity operators (first letters of field 13) drawn in one colour, whatever OSM gives each route
 
 Stable ids (--prev): a line keeps its id when it has the most OSM route relations in common with a line of the
@@ -77,6 +80,7 @@ SHARD_BYTES = 1_200_000     # target size of one shard file (raw JSON)
 
 sys.path.insert(0, os.path.dirname(__file__))
 from countries import country_code, COUNTRIES as _COUNTRIES
+from names import tidy, station as plain_jr
 
 # ---------------------------------------------------------------- inputs
 SYSTEM = [(r'地铁', 'Metro'), (r'(?:城市)?轨道交通', 'Rail Transit'), (r'市域(?:轨道交通|铁路)|市郊铁路', 'Suburban Railway'),
@@ -329,6 +333,7 @@ def plain_names(stations, lines):
         if s[8] == 'CA' and s[4] == 'm': n = re.sub(r'^Station (?=\w)', '', n)      # Montréal: Station Lionel-Groulx
         if s[0].endswith(' спирка') and s[4] in 'rs' and 'alt' not in n and 'pirka' not in n: n += ' Halt'     # Bulgaria: Враца and Враца спирка, 1.6 km apart
         if s[8] == 'MY': n = re.sub(r'^[A-Z]{2}\d{2} (?=\w\w)', '', n)                                        # KJ37 Putra Heights
+        if s[8] == 'JP': n = plain_jr(n)                                                                      # JR East Nippori
         n = ODD_NAME.get((s[8], n), n)
         if n != s[1]: new[i] = (s[0], s[1], n); s[0], s[1] = n if s[0] == s[1] else s[0], n
     for l in lines:
@@ -337,6 +342,44 @@ def plain_names(stations, lines):
             if mp: l[k] = ''.join(mp.get(t, t) for t in re.split(r'( – |: )', l[k]))
     print('station names without the word for station:', len(new))
     return new
+
+def apart(S, L):
+    """Stations that share only their name (overrides.json "apart"): in such a box the metro, light rail and tram stations of
+    one name that are over 150 m apart stop being connections, and the complexes they held together are made again."""
+    touched, cut = set(), 0
+    near = lambda s, x, y: metres(s, [0, 0, x, y]) < 60
+    for a in OVERRIDES.get('apart', []):
+        x0, y0, x1, y1 = a['box']
+        for i, s in enumerate(S):
+            if not (x0 <= s[2] <= x1 and y0 <= s[3] <= y1) or s[4] not in 'mlt': continue
+            for t in list(s[6]):
+                o = S[t]
+                if o[1] != s[1] or o[4] not in 'mlt' or metres(s, o) <= 150: continue
+                if any(n == s[1] and (near(s, ax, ay) and near(o, bx, by) or near(o, ax, ay) and near(s, bx, by))
+                       for n, ax, ay, bx, by in a.get('except', [])): continue
+                s[6].remove(t); cut += 1
+                if i in S[t][6]: S[t][6].remove(i)
+                touched |= {x for x in (s[7], o[7]) if x >= 0}
+    group = defaultdict(list)
+    for i, s in enumerate(S):
+        if s[7] in touched: group[s[7]].append(i)
+    rail = lambda s: s[4] in 'hrs'
+    stem = lambda n: re.split(r'[\s–/-]', n or ' ')[0].casefold()
+    for g in group.values():
+        up = {i: i for i in g}
+        def root(i):
+            while up[i] != i: i = up[i]
+            return i
+        for i in g:
+            for t in S[i][6]:
+                if t not in up: continue
+                d = metres(S[i], S[t])
+                if d <= 150 or S[i][1] == S[t][1] or (rail(S[i]) or rail(S[t])) and (d <= 250 or d <= 500 and stem(S[i][1]) == stem(S[t][1])): up[root(i)] = root(t)
+        for r in {root(i) for i in g}:
+            m = [i for i in g if root(i) == r]
+            rep = max(m, key=lambda i: (rail(S[i]), len(S[i][5]), -i)) if len(m) > 1 else -1
+            for i in m: S[i][7] = rep
+    print('stations of one name kept apart:', cut, 'pairs,', len(group), 'complexes made again')
 
 LEAN = arg('--lean', None)
 def geometry_of(name, path, network=None):
@@ -381,6 +424,11 @@ def main():
             for i, rs in rels[name].items():
                 l = parts[-1][1][0][i]
                 if not l[4]: l[4] = next((wdc[str(r)] for r in rs if str(r) in wdc), '')
+            # an operator's published colour where OSM has a mapper's stand-in (pure red) or none: ref/colours.json by relation id
+            off = json.load(open(os.path.join(os.path.dirname(__file__), 'ref', 'colours.json')))['lines']
+            for i, rs in rels[name].items():
+                l = parts[-1][1][0][i]; c = next((off[str(r)][0] for r in rs if str(r) in off), None)
+                if c and l is not None: l[4] = c
             # an operator whose trains have no colours of their own (OSM's are each mapper's choice): its one colour
             one = json.load(open(os.path.join(os.path.dirname(__file__), 'ref', 'overrides.json'))).get('one_colour', {})
             for l in parts[-1][1][0]:
@@ -523,6 +571,9 @@ def main():
         s[8] = cid.get(s[8], -1)
         S2[snew[o]] = s
     L2 = [list(l) for l in L2]; S2 = [list(s) for s in S2]
+    apart(S2, L2)
+    for l in L2:                         # the names as people would read them (names.py)
+        if l[6] and l[12] >= 0: l[2] = tidy(l[2], l[3], l[0], ccs[l[12]], [S2[l[6][0]][1], S2[l[6][-1]][1]])
     members = defaultdict(list)          # station 9 on a complex's main station: all its members, itself included
     for i, s in enumerate(S2):
         if s[7] >= 0: members[s[7]].append(i)

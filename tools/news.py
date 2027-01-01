@@ -19,7 +19,7 @@ for x in a:
     m = [(i, l) for i, l in lines if name.lower() in (l[1].lower(), l[2].lower()) and (not place or place.lower() in [str(p).lower() for p in at(l)] or place.lower() in l[13].lower())]
     if len(m) != 1: bad.append(f'{x}: {len(m)} lines {[(i, l[2], at(l)[1:2]) for i, l in m][:6]}'); continue
     i, l = m[0]; ref = l[3] or next(iter(re.findall(r'Line (\w{1,3})$', l[2])), '')
-    items.append([i, l[2] or l[1], place, what, l[4] or {'h': '#2E63D6'}.get(l[0], '#8657D8'), ref if 0 < len(ref) <= 4 and ref.isascii() and l[0] not in 'hr' else {'h': 'HSR', 'r': 'RL', 't': 'T'}.get(l[0], 'M')])
+    items.append([i, l[2] or l[1], place, what, l[4] or {'h': '#2E63D6'}.get(l[0], '#8657D8'), ref if 0 < len(ref) <= 4 and ref.isascii() and l[0] not in 'hr' else {'h': '', 'r': '', 't': 'T'}.get(l[0], 'M')] + ([[l[13], l[14] if len(l) > 14 else '']] if l[0] in 'hr' else []))
 if bad: sys.exit('\n'.join(bad))
 now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0); z = lambda t: t.isoformat().replace('+00:00', 'Z')
 json.dump({'from': z(now), 'until': z(now + datetime.timedelta(hours=hours)), 'items': items}, open(D('news.json'), 'w'), ensure_ascii=False, separators=(',', ':'))

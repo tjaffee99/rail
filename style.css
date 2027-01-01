@@ -70,17 +70,18 @@ body{margin:0;background:var(--land);color:var(--ink);font:14px/1.35 -apple-syst
 .badge{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:6px;font-size:12.5px;font-weight:700;letter-spacing:-.01em;flex:none;color:#fff}
 .badge.round{border-radius:11px}
 .badge.sm{min-width:18px;height:18px;font-size:10.5px;border-radius:5px;padding:0 4px}
-.badge.rl{background:#8657D8;color:#fff}
-.badge.hsr{background:#2E63D6;color:#fff}
 .badge i{font-style:normal}
 /* an intercity line's operator logo in place of the HSR / RL pill, which keeps its size (the logo loads unseen) */
 .badge.cnone img{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
-.badge.hsr:not(.sm),.badge.rl:not(.sm){width:38px}
+.badge.ic{background:#5A5A5F}
+.badge.ic i{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge.ic i.long{font-size:9px;letter-spacing:-.03em}
+.badge.ic:not(.sm){width:44px;padding:0 3px;font-size:10.5px;letter-spacing:-.02em}
 .badge.clogo{background:#fff!important;box-shadow:0 0 0 1px var(--panel-edge);padding:0 2px}
 .badge.clogo i{display:none}
-.badge.clogo img{display:block;height:15px;width:auto;max-width:34px;object-fit:contain}
-.dhead .badge.hsr,.dhead .badge.rl{width:52px}
-.dhead .badge.clogo img{height:24px;max-width:46px}
+.badge.clogo img{display:block;height:15px;width:auto;max-width:40px;object-fit:contain}
+.dhead .badge.ic{width:60px;font-size:13px}
+.dhead .badge.clogo img{height:24px;max-width:54px}
 details.fold>summary{list-style:none}
 details.fold>summary::-webkit-details-marker{display:none}
 details.fold>summary .n::after{content:" ›";display:inline-block;transition:transform .15s}
@@ -221,6 +222,7 @@ button.opts:hover{background:var(--hover)}
 .logos{display:flex;flex-wrap:wrap;gap:8px;padding:2px 16px 8px}
 .logo{height:34px;max-width:96px;object-fit:contain;background:#fff;border-radius:8px;padding:5px 7px;box-shadow:0 0 0 1px var(--panel-edge)}
 .pin{pointer-events:none;filter:drop-shadow(0 3px 10px rgba(0,0,0,.35))}
+.pin button{pointer-events:auto;cursor:pointer;border:0;font-family:inherit;margin:0}
 .pin::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-9px;border:9px solid transparent;border-top-color:#4A4A4E;border-bottom:0}
 .pins{display:flex;border:2.5px solid #4A4A4E;border-radius:15px;overflow:hidden;background:#4A4A4E}
 .pn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:62px;height:62px;padding:0 9px;box-sizing:border-box;background:var(--c,#5A5A5F);color:#fff;overflow:hidden}
@@ -228,6 +230,10 @@ button.opts:hover{background:var(--hover)}
 .pn img{display:block;object-fit:contain}
 .pn img.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pn i{font:700 9.5px/1 var(--font, system-ui);font-style:normal;margin-top:5px;letter-spacing:.02em}
+.pn:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+@media (hover:hover){.pin button:hover{filter:brightness(1.12)}}
+.pins.open{flex-wrap:wrap;width:min(310px,80vw)}
+.pins.open .pn{flex:1 0 auto}
 .pn.more{min-width:36px;padding:0 6px;background:#5A5A5F;font-weight:700;font-size:14px}
 .pn.mk{background:#fff}
 .pn.mk b{width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:var(--c);color:#fff;font-size:36px;line-height:1;font-weight:800}
