@@ -5,7 +5,8 @@
 wikidata.py gives a bitmap as commons.wikimedia.org/wiki/Special:FilePath/NAME?width=120 (the picture itself when it is smaller).
 That is a redirect without CORS, which a canvas, and so the map's station icons, can't use. `map` holds the addresses on
 upload.wikimedia.org, whose folders come from the MD5 of the file's name: [the 120 px thumbnail, the picture itself].
-`file` is the site's own copy, for the logos in data/logos (free files of Wikimedia Commons; data/logos/SOURCES.tsv says from where).
+`file` is the site's own copy, for the logos in data/logos (data/logos/SOURCES.tsv says from where: c_ and wd_ are free files of Wikimedia Commons, w_ logos
+that a Wikipedia shows under fair use, as does this noncommercial site).
 
 tools/world/ref/logos.json names the logos Wikidata has no answer for: {"<operator>|<country>": entry, "b:<train brand>": entry}, an
 entry being the name of a file on Commons, the address of a picture in a Wikipedia article, or "=<key>", another operator's logo, or "-", none.
@@ -26,7 +27,7 @@ for k, e in json.load(open(os.path.join(ROOT, 'tools/world/ref/logos.json'))).it
         if k in g: g[k] = {'name': g[k]['name'], 'url': ''}
         continue
     at = g.get(e[1:]) if e[0] == '=' else {'url': e if e.startswith('https:') else thumb(e)}
-    if at and k[:3] == 'wd:': g[k] = {'name': g[k]['name'] if k in g else k, 'url': at['url']}; continue      # another picture than Wikidata's
+    if at and k[:2] != 'b:' and '|' not in k: g[k] = {'name': g[k]['name'] if k in g else k, 'url': at['url']}; continue      # another picture than Wikidata's
     if at: g[k if k[:2] in ('b:', 'r:') else 'n:' + k] = {'name': k[2:] if k[:2] == 'b:' else e[1:] in g and g[e[1:]]['name'] or k.rsplit('|', 1)[0] if k[:2] == 'r:' else k.rsplit('|', 1)[0], 'url': at['url']}
     else: print('no logo', k, e)
 for v in g.values():
@@ -37,14 +38,18 @@ for v in g.values():
     v['map'] = [f'{at}thumb/{own}/120px-{q}' + ('.png' if f.lower().endswith('.svg') else ''), at + own]; n += 1
 own = 0
 def commons(u):
+    """The file's name on Commons, or "en:<name>" for one that only a language's Wikipedia has."""
+    m = re.search(r'/wikipedia/(?!commons)(\w+)/(?:thumb/)?\w/\w\w/([^/?]+)', u)
+    if m: return m[1] + ':' + urllib.parse.unquote(m[2])
     m = re.search(r'/Special:FilePath/([^?]+)', u) or re.search(r'/commons/thumb/\w/\w\w/([^/]+)/', u) or re.search(r'/commons/\w/\w\w/([^/?]+)', u)
     f = urllib.parse.unquote(m[1]).replace(' ', '_') if m else ''; return f[:1].upper() + f[1:]
+copy = lambda c: c and ('w_' if re.match(r'[a-z]{2,3}:', c) else 'c_') + hashlib.md5(c.encode()).hexdigest()[:10]
 have = lambda n_: n_ and not re.search(r'[|/]', n_) and os.path.exists(os.path.join(ROOT, f'data/logos/{n_}.png'))
 name = lambda k: k.replace(':', '_')
 by = {commons(v.get('url') or ''): name(k) for k, v in g.items() if have(name(k))}
-for k, v in g.items():      # by the key, the same file's under another key, or c_<MD5 of the file's name on Commons>
+for k, v in g.items():      # by the key, the same file's under another key, or c_ / w_<MD5 of commons()>
     c = commons(v.get('url') or '')
-    for n_ in (name(k), c and by.get(c), c and 'c_' + hashlib.md5(c.encode()).hexdigest()[:10]):
+    for n_ in (name(k), c and by.get(c), copy(c)):
         if have(n_): v['file'] = f'data/logos/{n_}.png'; own += 1; break
 print('logos with a copy on the site:', own)
 json.dump(g, open(p, 'w'), ensure_ascii=False, separators=(',', ':')); print('bitmap logos with a direct address:', n)

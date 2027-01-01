@@ -121,7 +121,7 @@ Wikidata item: the page asks the Wikidata Query Service for the logo images (P15
 their operator's logo in lists (a high-speed / rail badge when there is none). Other keys are entries of `data/logos.json`,
 hand-checked logos of China's operators: a Wikimedia image URL, or the English Wikipedia
 article whose infobox logo is used. The main operators' logos that are free files on Commons have a copy in `data/logos`
-(named after the key, `:` as `_`, or `c_` and the MD5 of the file's name on Commons; `tools/logo_urls.py` puts the path into `data/logos.json` as `file`). Looked-up logos are cached in the browser for 30 days,
+(named after the key, `:` as `_`, or `c_` / `w_` and the MD5 of the file's name on Commons / on the Wikipedia that shows it under fair use, as this noncommercial site does; `tools/logo_urls.py` puts the path into `data/logos.json` as `file`). Looked-up logos are cached in the browser for 30 days,
 and any logo that fails to load is simply left out. China Railway's logo is the rail station
 icon in China; elsewhere the fallback icon is a drawn train.
 
