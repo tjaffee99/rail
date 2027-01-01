@@ -566,7 +566,7 @@ function loadShard(k) {
   shardUse[k] = nav;
   if (!shardP[k]) evict();
   return shardP[k] ||= fetchJSON('data/net/' + IX.shards[k][0]).then(d => {
-    d.lines.forEach((l, i) => { D.lines[d.l0 + i] = l; });
+    d.lines.forEach((l, i) => { if (!l[14] && l[13] && l[12] >= 0) { const k = 'n:' + l[13] + '|' + D.countries[l[12]][0]; if (LOGOS[k]) l[14] = k; } D.lines[d.l0 + i] = l; });
     d.stations.forEach((s, i) => { D.stations[d.s0 + i] = s; if (s[7] >= 0) { if (!COMPLEX.has(s[7])) COMPLEX.set(s[7], []); COMPLEX.get(s[7]).push(d.s0 + i); } });
     loaded.add(k);
   }).catch(e => { shardP[k] = null; throw e; });
@@ -681,7 +681,10 @@ function badgeHTML(id, cls = '', l = D.lines[id]) {
   const g = signOf(id, l); if (g) return signHTML(g, cls);
   if ('hr'.includes(l[0])) {
     const b = trainBrand(l), c = l[4] || (b && b.c) || '#5A5A5F';
-    return b ? `<span class="badge ic ${cls}" style="background:${c};color:${textOn(c)}" aria-hidden="true"><i>${esc(b.t)}</i></span>` : opBadge(l, cls, c);
+    if (!b) return opBadge(l, cls, c);
+    // the brand's logo (logos.json "b:ICE"), unless the badge has a number that the line's name hasn't
+    const key = 'b:' + b.t.replace(/[ -]?\d.*$/, ''), lg = LOGOS[key] && (!/\d/.test(b.t) || (l[2] || '').includes(b.t) || new RegExp(`^${b.t}\\b`).test(l[3] || '') && (l[2] || '').includes(l[3]));
+    return `<span class="badge ic${lg ? ' cnone' : ''} ${cls}" style="background:${c};color:${textOn(c)}" aria-hidden="true">${lg ? logoImg(key) : ''}<i${b.t.length > 6 ? ' class="long"' : ''}>${esc(b.t)}</i></span>`;
   }
   const c = l[4] || '#888888'; const t = badgeText(l);
   return `<span class="badge ${t ? '' : 'round'} ${cls}" style="background:${c};color:${textOn(c)}" aria-hidden="true">${esc(t)}</span>`;
@@ -822,8 +825,10 @@ function logoImg(key, attrs = 'alt=""', lazy = true) {
   const u = logoUrl(key);
   if (u === '') return '';
   if (u === undefined) resolveLogo(key);
-  return `<img ${attrs} data-lg="${esc(key)}"${u ? ` src="${esc(u)}"` : ''}${lazy ? ' loading="lazy"' : ''} referrerpolicy="no-referrer" onload="this.parentNode.classList.replace('cnone','clogo')" onerror="this.remove()">`;
+  return `<img ${attrs} data-lg="${esc(key)}"${u ? ` src="${esc(u)}"` : ''}${lazy ? ' loading="lazy"' : ''} referrerpolicy="no-referrer" onload="this.parentNode.classList.replace('cnone','clogo')" onerror="logoFailed(this)">`;
 }
+// Wikimedia turns requests away when there are many at once: once more, a little later
+window.logoFailed = im => { if (im.dataset.again || !/wikimedia/.test(im.src)) return im.remove(); im.dataset.again = 1; const u = im.src; setTimeout(() => { im.loading = 'eager'; im.src = u + (u.includes('?') ? '&' : '?') + 'again'; }, 1500 + Math.random() * 2000); };
 function fillLogos(key, url) {
   for (const im of document.querySelectorAll('img[data-lg]:not([src])')) {
     if (im.dataset.lg !== key) continue;
@@ -925,7 +930,7 @@ const netHTML = () => {
   const total = ids.length; ids = ids.slice(0, 80);
   let h = `<div class="sec nets"><span>${q ? 'Networks found' : here ? 'On the map now' : 'Largest networks'} · ${total.toLocaleString()}</span>` +
     `<span class="acts"><button data-act="netall">Show all</button><button data-act="netnone">Hide ${q ? 'these' : 'all'}</button></span></div>`;
-  for (const i of ids) { const [name, key, k, n] = manifest.nets[i], u = logoUrl(key);
+  for (const i of ids) { const [name, nk, k, n] = manifest.nets[i], key = nk || (LOGOS[manifest.netkeys[i]] ? manifest.netkeys[i] : ''), u = logoUrl(key);
     h += `<div class="row net${netOff.has(i) ? ' off' : ''}"><span class="ico cnone">${key && u !== '' ? logoImg(key) : ''}</span><span class="t"><b>${esc(name)}</b><span>${esc([countryName(k), plural(n, 'line')].join(' · '))}</span></span>` +
       `<button class="only" data-only="${i}" aria-label="Show only ${esc(name)}">Only</button><button class="sw2" role="switch" data-net="${i}" aria-checked="${!netOff.has(i)}" aria-label="${esc(name)}"><i></i></button></div>`; }
   if (!ids.length) h += `<div class="note">${q ? 'No network has that name.' : 'No rail lines in this part of the map.'}</div>`;
@@ -1028,8 +1033,8 @@ function stopList(st, col, lineId, loop) {
     let tx = transferBadges(urb);
     if (inter.length) {
       // the operator's logo if data/logos.json has one, else a train
-      const lg = inter.map(x => LOGOS[D.lines[x][14]]).find(g => g && g.url);
-      tx += `<span class="badge sm ic${lg ? ' lgw' : ''}" title="Rail connection">${lg ? `<img src="${esc(lg.url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('lgw');this.remove()">` : ''}${TRAIN_SVG}</span>`;
+      const lg = inter.map(x => logoUrl(D.lines[x][14])).find(u => u);
+      tx += `<span class="badge sm ic${lg ? ' lgw' : ''}" title="Rail connection">${lg ? `<img src="${esc(lg)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('lgw');this.remove()">` : ''}${TRAIN_SVG}</span>`;
     }
     h += `<li class="stop${other.length ? ' x' : ''}" data-stn="${si}" tabindex="0"><span class="rail"></span><span class="st"><b>${esc(stnName(s))}</b>${alt(s[0], stnName(s)) ? `<span>${esc(s[0])}</span>` : ''}</span><span class="tx">${tx}</span></li>`;
   }
@@ -1302,6 +1307,7 @@ function clearSelection() { showPin(null); if (sel != null || selStation != null
 // A pin over the selected station with a panel for each operator, in the operator's colour. A logo of one colour is drawn white
 // on that colour; one with a background of its own fills the panel; any other stands on white.
 let pin = null, pinTok = 0;
+const SMALL = new Set(['wd:Q7733']);      // logos that are mostly small print
 const CAPTION = { 'wd:Q682894': '東京メトロ', 'wd:Q499071': 'JR東日本', 'wd:Q502125': 'JR西日本', 'wd:Q513679': 'JR東海', 'wd:Q498366': 'JR九州', 'wd:Q498930': 'JR北海道', 'wd:Q496531': 'JR四国' };
 // whose panel a line goes under: {key, name, sign, colour}
 function panelOf(l, i) {
@@ -1311,6 +1317,8 @@ function panelOf(l, i) {
   if (k === 'm' && (cc === 'DE' || cc === 'AT') && /^U/.test(l[3])) return { key: 'U', name: 'U-Bahn', mark: 'U', c: '#0065AE' };
   if (cc === 'GB' && 'hrs'.includes(k) && LOGOS.gb && !/Transport for London|Eurostar|Overground|Elizabeth|MTR/.test(nm)) return { key: 'gb', name: 'National Rail' };
   if (cc === 'IN' && 'hrs'.includes(k) && LOGOS['wd:Q819425'] && !/Metro/.test(nm)) return { key: 'wd:Q819425', name: 'Indian Railways' };
+  if (cc === 'FR' && k === 's' && /^[A-E]$/.test(l[3]) && /SNCF|RATP/.test(nm) && LOGOS['b:RER']) return { key: 'b:RER', name: 'RER' };
+  if (cc === 'ES' && k === 's' && /Renfe/i.test(nm) && /^C/.test(l[3]) && LOGOS['b:Cercanías']) return { key: 'b:Cercanías', name: 'Cercanías' };
   if ('hrs'.includes(k) && /^\s*(DB |Deutsche Bahn)/.test(nm) && LOGOS['wd:Q9322']) return { key: 'wd:Q9322', name: 'Deutsche Bahn' };
   return { key: l[14] || '', name };
 }
@@ -1320,8 +1328,8 @@ function pinPanels(lines) {
   for (const i of lines) {
     const l = D.lines[i], [k] = l, e = panelOf(l, i);
     const id = e.key || e.name; if (!id) continue;
-    const at = m.get(id) || named.get(e.name); if (at) { at.n++; at.r = Math.min(at.r, rank(k)); if (!at.ids.includes(id)) at.ids.push(id); at.key ||= e.key; continue; }
-    const p = { ...e, ids: [id], k: l[12], city: e.mark ? l[5] : -1, n: 1, r: rank(k), c: e.c || l[4] || '' }; m.set(id, p); named.set(e.name, p);
+    const pic = e.mark || e.sign ? '' : logoUrl(e.key) || '', at = m.get(id) || named.get(e.name) || (pic && named.get(pic)); if (at) { at.n++; at.r = Math.min(at.r, rank(k)); if (!at.ids.includes(id)) at.ids.push(id); at.key ||= e.key; continue; }
+    const p = { ...e, ids: [id], k: l[12], city: e.mark ? l[5] : -1, n: 1, r: rank(k), c: e.c || l[4] || '' }; m.set(id, p); named.set(e.name, p); if (pic) named.set(pic, p);
   }
   const w = e => e.n + (e.r <= 1 ? 5 : 0);
   return [...m.values()].sort((a, b) => (a.key === 'shinkansen') - (b.key === 'shinkansen') || w(b) - w(a));
@@ -1401,30 +1409,41 @@ function panelArt(im) {
   }
   return out('#FFFFFF');
 }
-function showPin(si, open = false) {
+function showPin(si) {
   const t = ++pinTok; if (pin) { pin.remove(); pin = null; }
   if (si == null) return;
   const all = pinPanels(complexOf(si).members.flatMap(m => D.stations[m] ? D.stations[m][5] : []).filter(i => D.lines[i] && (lineOn(i) || TS.has(si))));
   if (!all.length) return;
-  const max = 4, shown = open ? all : all.slice(0, all.length > max ? max - 1 : max).concat(all.length > max ? all.slice(max - 1).filter(e => e.key === 'shinkansen') : []);
   const el = document.createElement('div'); el.className = 'pin';
-  el.innerHTML = `<div class="pins${open ? ' open' : ''}">${shown.map((e, i) => `<button class="pn${e.mark ? ' mk mk' + e.mark : ''}" data-pn="${i}" title="${esc(e.name)}" aria-label="${esc(e.name)}: show its network" style="--c:${esc(lineless(e.c))}">${e.sign ? `<img class="full" src="${esc(RailSigns.url(e.sign))}" alt="Shinkansen">` : `<b>${esc(e.mark || panelText(e))}</b>`}</button>`).join('')}${all.length > shown.length ? `<button class="pn more" data-more aria-label="${all.length - shown.length} more operators">+${all.length - shown.length}</button>` : ''}</div>`;
-  el.addEventListener('click', ev => { ev.stopPropagation(); if (ev.target.closest('[data-more]')) return showPin(si, true); const b = ev.target.closest('[data-pn]'); if (b) { const e = shown[+b.dataset.pn]; showNetwork(e.ids, e.k, e.city); } });
-  pin = new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, -11] }).setLngLat([D.stations[si][2], D.stations[si][3]]).addTo(map);
-  // on the station's dot, which the tiles put on its line
-  const onDot = () => { if (t !== pinTok || !pin) return;
-    const f = map.querySourceFeatures('rail', { sourceLayer: 'stn', filter: ['==', ['get', 'i'], si] })[0]; if (f) pin.setLngLat(f.geometry.coordinates); };
-  onDot(); map.once('idle', onDot);
-  setTimeout(() => { if (t === pinTok) clearPin(el); }, 60);
-  shown.forEach((e, i) => { if (e.sign || e.mark || !e.key) return;
-    brand(e.key).then(b => {
-      if (!b || t !== pinTok) return;
-      const pn = el.querySelectorAll('.pn')[i], r = Math.max(.5, b.ratio), hgt = Math.min(CAPTION[e.key] ? 34 : 46, r < 1.35 ? 46 / Math.max(1, 1 / r) : Math.min(40, 104 / r));
-      pn.style.cssText = `background:${b.bg}`; pn.innerHTML = `<img src="${esc(b.src)}" alt="${esc(e.name)}" style="width:${Math.round(hgt * r)}px;height:${Math.round(hgt)}px" referrerpolicy="no-referrer">${CAPTION[e.key] ? `<i>${CAPTION[e.key]}</i>` : ''}`;
-      if (b.ratio > 6 && e.name.length > 7) { pn.innerHTML = `<b${b.white ? '' : ' style="color:#1C1C1E"'}>${esc(panelText(e))}</b>`; }      // a line of small print: the name says it better
-      clearTimeout(el.moved); el.moved = setTimeout(() => { if (t === pinTok) clearPin(el); }, 120);
-    });
-  });
+  const pic = (e, b) => {      // a panel with its logo; a line of small print says less than the name
+    const r = Math.max(.5, b.ratio), hgt = Math.min(CAPTION[e.key] ? 34 : 46, r < 1.35 ? 46 / Math.max(1, 1 / r) : Math.min(40, 112 / r));
+    return (r > 12 || SMALL.has(e.key)) && e.name.length > 7 ? [b.bg, `<b${b.white ? '' : ' style="color:#1C1C1E"'}>${esc(panelText(e))}</b>`]
+      : [b.bg, `<img src="${esc(b.src)}" alt="${esc(e.name)}" style="width:${Math.round(hgt * r)}px;height:${Math.round(hgt)}px" referrerpolicy="no-referrer">${CAPTION[e.key] ? `<i>${CAPTION[e.key]}</i>` : ''}`];
+  };
+  const text = e => [lineless(e.c), `<b>${esc(panelText(e))}</b>`];
+  // rows of up to four; the more there are, the more in a row
+  const per = all.length <= 4 ? 0 : all.length <= 6 ? 3 : 4;
+  el.innerHTML = `<div class="pins${per ? ' many' : ''}"${per ? ` style="--per:${per}"` : ''}>${all.map((e, i) => `<button class="pn${e.mark ? ' mk mk' + e.mark : e.sign ? '' : ' wait'}" data-pn="${i}" title="${esc(e.name)}" aria-label="${esc(e.name)}: show its network" style="--c:${esc(lineless(e.c))}">${e.sign ? `<img class="full" src="${esc(RailSigns.url(e.sign))}" alt="Shinkansen">` : e.mark ? `<b>${esc(e.mark)}</b>` : ''}</button>`).join('')}</div>`;
+  el.addEventListener('click', ev => { ev.stopPropagation(); const b = ev.target.closest('[data-pn]'); if (b) { const e = all[+b.dataset.pn]; showNetwork(e.ids, e.k, e.city); } });
+  const pns = el.querySelectorAll('.pn'), set = (i, [bg, h]) => { pns[i].classList.remove('wait'); pns[i].style.background = bg; pns[i].innerHTML = h; };
+  const show = () => {
+    if (t !== pinTok || pin) return;
+    pin = new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, -11] }).setLngLat([D.stations[si][2], D.stations[si][3]]).addTo(map);
+    // on the station's dot, which the tiles put on its line
+    const onDot = () => { if (t !== pinTok || !pin) return;
+      const f = map.querySourceFeatures('rail', { sourceLayer: 'stn', filter: ['==', ['get', 'i'], si] })[0]; if (f) pin.setLngLat(f.geometry.coordinates); };
+    onDot(); map.once('idle', onDot);
+    setTimeout(() => { if (t === pinTok) clearPin(el); }, 60);
+  };
+  // the pin waits a moment for its logos, so that it comes up whole; one still loading then is an empty panel, and only an
+  // operator without a logo, or whose logo can't be had, goes by its name
+  const got = all.map((e, i) => e.sign || e.mark ? null : !e.key || logoUrl(e.key) === '' ? set(i, text(e)) : brand(e.key).then(b => {
+    if (t !== pinTok) return;
+    set(i, b ? pic(e, b) : text(e));
+    if (pin) { clearTimeout(el.moved); el.moved = setTimeout(() => { if (t === pinTok) clearPin(el); }, 120); }
+  }));
+  const wait = got.filter(Boolean); if (!wait.length) return show();
+  Promise.all(wait).then(show); setTimeout(show, 700);
 }
 // a pin under the panel, the buttons or the map's edge: the map moves over
 function clearPin(el) {

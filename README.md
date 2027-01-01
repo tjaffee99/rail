@@ -121,7 +121,7 @@ Wikidata item: the page asks the Wikidata Query Service for the logo images (P15
 their operator's logo in lists (a high-speed / rail badge when there is none). Other keys are entries of `data/logos.json`,
 hand-checked logos of China's operators: a Wikimedia image URL, or the English Wikipedia
 article whose infobox logo is used. The main operators' logos that are free files on Commons have a copy in `data/logos`
-(named after the key, `:` as `_`; `tools/logo_urls.py` puts the path into `data/logos.json` as `file`). Looked-up logos are cached in the browser for 30 days,
+(named after the key, `:` as `_`, or `c_` and the MD5 of the file's name on Commons; `tools/logo_urls.py` puts the path into `data/logos.json` as `file`). Looked-up logos are cached in the browser for 30 days,
 and any logo that fails to load is simply left out. China Railway's logo is the rail station
 icon in China; elsewhere the fallback icon is a drawn train.
 
@@ -130,10 +130,11 @@ Every station on the map is a dot. The selected one gets a pin with a panel for 
 any other stands on white. All high-speed lines in Japan share one panel, the Shinkansen's sign; in Germany S-Bahn and U-Bahn
 stand for their operators, in Britain National Rail. For the pixels the page needs pictures with CORS headers, so
 `tools/logo_urls.py` adds the direct addresses of bitmap logos to `data/logos.json` (`map`). Each panel is a button: it shows its
-operator's whole network in full colour, the rest of the map faint, and lists its lines (`showNetwork`, `focus`); "+N" unfolds the operators that had no room.
+operator's whole network in full colour, the rest of the map faint, and lists its lines (`showNetwork`, `focus`). All of a station's operators are on the pin at once, in rows of up to four; it waits up to 0.7 s for their logos so that it comes up whole, and an operator goes by its name only if it has no logo or the logo can't be had.
 
 An intercity line's badge in the panels is its train's brand where it has one (`TRAINS`: ICE, TGV, Eurostar), else its
-operator's logo, with the operator's short name (`netTag`) until the logo is there.
+operator's logo, or a train brand's (`TRAINS`, `b:ICE` in `logos.json`); the short name (`netTag`) is for those without one.
+`tools/world/ref/logos.json` is the hand-checked list of logos that Wikidata has no answer for, by operator and country.
 
 ## Line signs
 

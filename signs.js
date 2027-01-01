@@ -17,7 +17,7 @@ window.RailSigns = (() => {
     TW: [['', 'mlt', 'sq']],
     SG: [['', 'ml', 'pill', { map: { EWL: 'EW', NSL: 'NS', NEL: 'NE', CCL: 'CC', DTL: 'DT', TEL: 'TE', BPLRT: 'BP', SKLRT: 'SK', PGLRT: 'PG' } }]],
     HK: [['', 'mls', 'pill']],
-    CN: [[/Beijing|Shanghai|Tianjin|Guangzhou|Nanjing|Suzhou|Foshan/, 'mls', 'sq', { r: .2 }], [/China Railway/, 's', 'rect'], ['', 'mls', 'o'], ['', 't', 'sq']],
+    CN: [[/China Railway/, 's', 'rect'], ['', 'mls', 'sq', { r: .14 }], ['', 't', 'sq']],
     IN: [['', 'm', 'o']],
     MY: [['', 'mls', 'o']],
     US: [[/NYC Subway|New York City|Staten Island/, 'ms', 'o'], [/Washington Metro|WMATA/, 'm', 'o', { map: { R: 'RD', O: 'OR', Y: 'YL', G: 'GR', B: 'BL', S: 'SV', Red: 'RD', Orange: 'OR', Yellow: 'YL', Green: 'GR', Blue: 'BL', Silver: 'SV' } }],
@@ -26,7 +26,7 @@ window.RailSigns = (() => {
     CA: [[/TTC|O-Train|OC Transpo/, 'mlt', 'o'], ['', 'ml', 'sq']],
     MX: [['', 'mls', 'sq', { r: .22 }]], AR: [['', 'm', 'o']], CL: [['', 'm', 'o']], BR: [['', 'm', 'sq0'], ['', 's', 'sq0']], VE: [['', 'm', 'o']], CO: [['', 'mtl', 'o']], PE: [['', 'm', 'o']],
     GB: [[/London Underground|Transport for London|Overground|Elizabeth|Docklands|DLR|TfL|MTR Elizabeth/, 'mlst', 'roundel'], ['', 'mlt', 'o']],
-    FR: [[/Tramway d'Île de France/, 't', 'bars'], [/Paris|RATP|Île-de-France|IDFM/, 'm', 'o'], [/RATP|SNCF|Transilien|Keolis|Île-de-France|IDFM/, 's', 'o'], ['', 'm', 'sq'], ['', 't', 'sq']],
+    FR: [[/Tramway d'Île de France/, 't', 'bars'], [/Paris|RATP|Île-de-France|IDFM/, 'm', 'o'], [/RATP|SNCF|Transilien|Keolis|Île-de-France|IDFM/, 's', 'sq', { r: .24 }], ['', 'm', 'sq'], [/TBM|Bordeaux/, 't', 'o'], ['', 't', 'sq']],
     DE: [['', 'ml', 'rect'], ['', 's', 'pill'], ['', 't', 'rect'], ['', 'r', 'rect']],
     AT: [['', 'm', 'rect'], ['', 's', 'pill'], ['', 't', 'rect'], ['', 'r', 'rect']],
     CH: [['', 'm', 'sq'], ['', 'slt', 'rect'], ['', 'r', 'rect']],
@@ -36,8 +36,8 @@ window.RailSigns = (() => {
     IT: [['', 'm', 'sq', { r: .12 }], ['', 's', 'sq', { r: .2 }], ['', 't', 'rect']],
     ES: [[/Barcelona|TMB|Generalitat/, 'mls', 'sq', { r: .2 }], ['', 'ms', 'sq', { r: .2 }], ['', 'lt', 'sq']],
     PT: [[/Porto/, 'mls', 'o']],
-    HU: [['', 'm', 'o'], ['', 's', 'sq'], ['', 't', 'sq']], PL: [['', 'm', 'o'], ['', 's', 'pill'], ['', 't', 'sq']], BG: [['', 'm', 'o']], RO: [['', 'm', 'sq']], GR: [['', 'mlt', 'sq']],
-    TR: [['', 'msl', 'o'], ['', 't', 'sq']], IR: [['', 'm', 'o']], IL: [['', 'lts', 'o']], AU: [['', 'msl', 'sq', { r: .17 }], ['', 't', 'rect']],
+    HU: [['', 'm', 'o'], ['', 's', 'sq'], ['', 't', 'sq']], PL: [['', 'm', 'o'], ['', 's', 'pill'], [/Pozna/, 't', 'o'], ['', 't', 'sq']], BG: [['', 'm', 'o']], RO: [['', 'm', 'sq']], GR: [['', 'mlt', 'sq']],
+    TR: [['', 'msl', 'o'], [/[Iİ]stanbul|T.nektrosu/, 't', 'o'], ['', 't', 'sq']], IR: [['', 'm', 'o']], IL: [['', 'lts', 'o']], AU: [['', 'msl', 'sq', { r: .17 }], ['', 't', 'rect']],
     RU: [[/Diameter|Central Suburban|Moscow/, 's', 'pill'], ['', 'm', 'o'], ['', 't', 'sq']], UA: SU, BY: SU, KZ: SU, UZ: SU, GE: SU, AM: SU, AZ: SU,
   };
   // Japan's railways: the letters on their station signs, by operator and line, where the line's own tag has none

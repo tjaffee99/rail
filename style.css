@@ -76,10 +76,13 @@ body{margin:0;background:var(--land);color:var(--ink);font:14px/1.35 -apple-syst
 .badge.ic{background:#5A5A5F}
 .badge.ic i{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .badge.ic i.long{font-size:9px;letter-spacing:-.03em}
-.badge.ic:not(.sm){width:44px;padding:0 3px;font-size:10.5px;letter-spacing:-.02em}
-.badge.clogo{background:#fff!important;box-shadow:0 0 0 1px var(--panel-edge);padding:0 2px}
+.badge.ic:not(.sm){width:48px;padding:0 3px;font-size:10.5px;letter-spacing:-.02em}
+.badge.cnone:has(img){background:var(--chip)!important;color:var(--ink2)!important}
+.badge.cnone:has(img) i{animation:late 0s 3s both}
+@keyframes late{from{visibility:hidden}to{visibility:visible}}
+.badge.clogo{background:#fff!important;box-shadow:0 0 0 1px var(--panel-edge);padding:0 1px}
 .badge.clogo i{display:none}
-.badge.clogo img{display:block;height:15px;width:auto;max-width:40px;object-fit:contain}
+.badge.clogo img{display:block;height:16px;width:auto;max-width:46px;object-fit:contain}
 .dhead .badge.ic{width:60px;font-size:13px}
 .dhead .badge.clogo img{height:24px;max-width:54px}
 details.fold>summary{list-style:none}
@@ -232,9 +235,10 @@ button.opts:hover{background:var(--hover)}
 .pn i{font:700 9.5px/1 var(--font, system-ui);font-style:normal;margin-top:5px;letter-spacing:.02em}
 .pn:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 @media (hover:hover){.pin button:hover{filter:brightness(1.12)}}
-.pins.open{flex-wrap:wrap;width:min(310px,80vw)}
-.pins.open .pn{flex:1 0 auto}
-.pn.more{min-width:36px;padding:0 6px;background:#5A5A5F;font-weight:700;font-size:14px}
+.pins.many{flex-wrap:wrap;width:min(calc(var(--per)*94px),78vw)}
+.pins.many .pn{flex:1 0 auto;min-width:min(calc(78vw/var(--per) - 2px),62px)}
+.pn.wait{background:#8E8E93;min-width:76px;animation:wait 1.1s ease-in-out infinite alternate}
+@keyframes wait{to{background:#77777C}}
 .pn.mk{background:#fff}
 .pn.mk b{width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:var(--c);color:#fff;font-size:36px;line-height:1;font-weight:800}
 .pn.mkS b{border-radius:50%}

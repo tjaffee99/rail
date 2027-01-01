@@ -6,9 +6,26 @@ wikidata.py gives a bitmap as commons.wikimedia.org/wiki/Special:FilePath/NAME?w
 That is a redirect without CORS, which a canvas, and so the map's station icons, can't use. `map` holds the addresses on
 upload.wikimedia.org, whose folders come from the MD5 of the file's name: [the 120 px thumbnail, the picture itself].
 `file` is the site's own copy, for the logos in data/logos (free files of Wikimedia Commons; data/logos/SOURCES.tsv says from where).
+
+tools/world/ref/logos.json names the logos Wikidata has no answer for: {"<operator>|<country>": entry, "b:<train brand>": entry}, an
+entry being the name of a file on Commons, the address of a picture in a Wikipedia article, or "=<key>", another operator's logo.
+"wd:<item>" replaces the picture that Wikidata has for it.
+The others go into logos.json as "n:<operator>|<country>", which the site looks up for a line without a logo key, and "b:<brand>".
 """
 import hashlib, json, os, re, sys, urllib.parse
 p = sys.argv[1]; g = json.load(open(p)); n = 0
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+def thumb(f):
+    """120 px address of a Commons file; a bitmap may be smaller than that, so by way of Special:FilePath."""
+    f = f.replace(' ', '_'); h = hashlib.md5(f.encode()).hexdigest(); q = urllib.parse.quote(f)
+    return f'https://upload.wikimedia.org/wikipedia/commons/thumb/{h[0]}/{h[:2]}/{q}/120px-{q}.png' if f.lower().endswith('.svg') else f'https://commons.wikimedia.org/wiki/Special:FilePath/{q}?width=120'
+g = {k: v for k, v in g.items() if k[:2] not in ('n:', 'b:')}
+for k, e in json.load(open(os.path.join(ROOT, 'tools/world/ref/logos.json'))).items():
+    if k.startswith('_'): continue
+    at = g.get(e[1:]) if e[0] == '=' else {'url': e if e.startswith('https:') else thumb(e)}
+    if at and k[:3] == 'wd:': g[k] = {'name': g[k]['name'] if k in g else k, 'url': at['url']}; continue      # another picture than Wikidata's
+    if at: g[k if k[:2] == 'b:' else 'n:' + k] = {'name': k[2:] if k[:2] == 'b:' else k.rsplit('|', 1)[0], 'url': at['url']}
+    else: print('no logo', k, e)
 for v in g.values():
     m = re.search(r'/Special:FilePath/([^?]+)', v.get('url') or '')
     if not m: continue
@@ -16,8 +33,12 @@ for v in g.values():
     at, own = 'https://upload.wikimedia.org/wikipedia/commons/', f'{h[0]}/{h[:2]}/{q}'
     v['map'] = [f'{at}thumb/{own}/120px-{q}' + ('.png' if f.lower().endswith('.svg') else ''), at + own]; n += 1
 own = 0
-for k, v in g.items():
-    f = 'data/logos/' + k.replace(':', '_') + '.png'
-    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', f)): v['file'] = f; own += 1
+def commons(u):
+    m = re.search(r'/Special:FilePath/([^?]+)', u) or re.search(r'/commons/thumb/\w/\w\w/([^/]+)/', u) or re.search(r'/commons/\w/\w\w/([^/?]+)', u)
+    f = urllib.parse.unquote(m[1]).replace(' ', '_') if m else ''; return f[:1].upper() + f[1:]
+for k, v in g.items():      # by the key, or c_<MD5 of the file's name on Commons>
+    c = commons(v.get('url') or '')
+    for n_ in (k.replace(':', '_'), 'c_' + hashlib.md5(c.encode()).hexdigest()[:10] if c else ''):
+        if n_ and not re.search(r'[|/]', n_) and os.path.exists(os.path.join(ROOT, f'data/logos/{n_}.png')): v['file'] = f'data/logos/{n_}.png'; own += 1; break
 print('logos with a copy on the site:', own)
 json.dump(g, open(p, 'w'), ensure_ascii=False, separators=(',', ':')); print('bitmap logos with a direct address:', n)
