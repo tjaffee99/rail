@@ -25,6 +25,18 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'world'))
 from countries import country_code
 raw = pickle.load(open(sys.argv[1], 'rb'))
 RELS, WAYS, NODES, PLACES = raw['relations'], raw['ways'], raw['stations'], raw['places']
+# a stop the mapped route leaves out: {relation id: (the station node, the two stops it lies between)}
+LEFT_OUT = {r: (9177475426, {11078147507, 4068299829}) for r in (23184011, 23184012)}      # 何山路, Suzhou New District tram line 1
+for r, (n, beside) in LEFT_OUT.items():
+    m = RELS[r]['members'] if r in RELS and n in NODES else []
+    if n not in [x[1] for x in m if x[0] == 'n']:
+        at = [i for i, x in enumerate(m) if x[0] == 'n' and x[1] in beside]
+        if len(at) == 2: RELS[r]['members'] = [*m[:at[1]], ('n', n, 'station'), *m[at[1]:]]
+# track mapped as open on which trains only run tests so far: {way names: (south, north edge of the stretch, its opening: remove then)}
+NOT_YET = {('京港高速线', '昌九高铁'): (28.76, 29.53, 'Lushan - Nanchang East, in test running since 18 December 2026')}
+for names, (lo, hi, _) in NOT_YET.items():
+    for r in [r for r, x in RELS.items() if x['tags'].get('name') == names[1]]: del RELS[r]
+    for w in [w for w, v in WAYS.items() if v[0].get('name') in names and 115.5 < v[1][0][0] < 116.6 and any(lo < y < hi for _, y in v[1])]: del WAYS[w]
 URBAN_ROUTE = {'subway': 'm', 'light_rail': 'l', 'monorail': 'l', 'tram': 't', 'funicular': 'f'}
 
 def cjk(s): return bool(s and re.search(r'[一-鿿]', s))

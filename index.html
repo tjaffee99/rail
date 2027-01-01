@@ -14,7 +14,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=be0f7eabe2">
+<link rel="stylesheet" href="style.css?v=d9e6a9e544">
 </head>
 <body>
 <div id="app">
@@ -28,11 +28,10 @@
         <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search lines, stations, places" aria-label="Search lines, stations, cities and countries">
         <button id="qclear" aria-label="Clear search">✕</button>
       </div>
-      <div class="chips" id="chips" role="group" aria-label="Show on map"></div>
     </div>
     <div id="body"></div>
   </aside>
-  <button class="pshow" id="pshow" aria-label="Show panel"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 4.5h10M3 8h10M3 11.5h10"/></svg></button>
+  <button class="pshow" id="pshow" aria-label="Show menu and search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 4.5h10M3 8h10M3 11.5h10"/></svg></button>
   <div class="ctl">
     <div class="grp">
       <button id="zin" aria-label="Zoom in"><svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button>
@@ -40,14 +39,16 @@
     </div>
     <div class="grp">
       <button id="compass" aria-label="Reset bearing to north"><svg viewBox="0 0 16 16"><path d="M8 1.5l3 6.5H5z" fill="#E5483B"/><path d="M8 14.5l-3-6.5h6z" fill="currentColor" opacity=".45"/></svg></button>
-      <button id="home" aria-label="Show the whole world"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 5.5l4-2 4 2 4-2v9l-4 2-4-2-4 2z"/><path d="M6 3.5v9M10 5.5v9"/></svg></button>
+      <button id="locate" aria-label="Go to my location" title="Go to my location"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="4.6"/><circle cx="8" cy="8" r="1.7" fill="currentColor" stroke="none"/><path d="M8 1v2.4M8 12.6V15M1 8h2.4M12.6 8H15"/></svg></button>
     </div>
   </div>
   <div class="attr"><a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> · © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors<span class="wide" id="date"></span></div>
+  <section id="news" aria-label="Just opened" hidden></section>
+  <div id="toast" role="status" aria-live="polite"></div>
   <div id="loading"><div><span>Loading Rail Atlas…</span><span class="bar"><i></i></span></div></div>
 </div>
 
 <script src="vendor/maplibre-gl.js"></script>
-<script src="app.js?v=e1cfebe468"></script>
+<script src="app.js?v=9693b17301"></script>
 </body>
 </html>

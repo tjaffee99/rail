@@ -1,0 +1,47 @@
+/* Classic mode (classic.js): station signs. Black enamel, a white stripe along the top, heavy Helvetica, round line bullets */
+:root.classic{--land:#fff;--ink:#000;--ink2:#555;--ink3:#767676;--sep:#D9D9D9;--panel:rgba(255,255,255,.99);--panel-solid:#fff;--panel-edge:#000;--chip:#EDEDED;--hover:#F1F1F1;--accent:#0039A6;--shadow:none;--hsr:#0039A6;--rail:#FF6319;--tour:#996633;--field:#fff;--sign:#000}
+:root.classic[data-theme="dark"]{--land:#161616;--ink:#fff;--ink2:#B5B5B5;--ink3:#8C8C8C;--sep:#3A3A3A;--panel:rgba(0,0,0,.99);--panel-solid:#000;--panel-edge:#fff;--chip:#2A2A2A;--hover:#1E1E1E;--accent:#8DB7FF;--hsr:#2F7BFF;--rail:#FF7A33;--tour:#B98A55}
+@media (prefers-color-scheme:dark){:root.classic:not([data-theme="light"]){--land:#161616;--ink:#fff;--ink2:#B5B5B5;--ink3:#8C8C8C;--sep:#3A3A3A;--panel:rgba(0,0,0,.99);--panel-solid:#000;--panel-edge:#fff;--chip:#2A2A2A;--hover:#1E1E1E;--accent:#8DB7FF;--hsr:#2F7BFF;--rail:#FF7A33;--tour:#B98A55}}
+.classic body{font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei","Hiragino Sans","Noto Sans JP","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.classic #panel,.classic #news{border:3px solid var(--panel-edge);border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.classic .phead,.classic .dhead,.classic #news .nh{position:relative;background:#000;color:#fff}
+.classic .phead::before,.classic .dhead::before,.classic #news .nh::before{content:"";position:absolute;left:0;right:0;top:7px;height:3px;background:#fff}
+.classic .phead{padding:22px 14px 14px;gap:12px;border:0}
+.classic .phead::after{content:"Rail Atlas";order:-1;font-size:28px;line-height:1;font-weight:700;letter-spacing:-.035em}
+.classic .phide{top:16px;color:#fff}
+.classic .phide:hover{background:#333}
+.classic #panel:not(.hid) .search{margin-right:0}
+.classic #q,.classic #nq{border-radius:0;background:#fff;color:#000;font-weight:500}
+.classic .search svg{color:#000}
+.classic #qclear{background:#000;color:#fff}
+.classic .stats{padding-top:12px}
+.classic .stats b,.classic .row .t b,.classic .stop .st b,.classic .dhead h2,.classic .mode,.classic button.opts span:first-child{font-weight:700;letter-spacing:-.015em}
+.classic .mode .ln{position:relative;width:38px;height:9px;border-radius:0}
+.classic .mode .ln::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#000}
+.classic .sw2,.classic .mode[aria-checked] .sw2{box-sizing:border-box;width:22px;height:22px;border-radius:0;border:2px solid var(--ink);background:none;padding:0;display:grid;place-items:center}
+.classic .sw2 i,.classic .sw2.sm i,.classic .mode[aria-checked="true"] .sw2 i,.classic .sw2[aria-checked="true"] i{width:6px;height:11px;border-radius:0;background:none;box-shadow:none;border:solid var(--panel-solid);border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg);visibility:hidden}
+.classic .mode[aria-checked="true"] .sw2,.classic .sw2[aria-checked="true"]{background:var(--ink)}
+.classic .mode[aria-checked="true"] .sw2 i,.classic .sw2[aria-checked="true"] i{visibility:visible}
+.classic .seg{background:none;border-radius:0;padding:0;gap:0;border:2px solid var(--ink)}
+.classic .seg button{border-radius:0;font-weight:700;color:var(--ink);box-shadow:none}
+.classic .seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel-solid)}
+.classic .badge:not(.clogo){border-radius:99px}
+.classic .row .badge:not(.sm):not(.rl):not(.hsr){min-width:30px;height:30px;font-size:16px}
+.classic .badge.hsr{background:#0039A6}.classic .badge.rl{background:#FF6319;color:#000}
+.classic .back{width:100%;box-sizing:border-box;background:#000;color:#fff;padding:10px 14px 0;font-weight:700}
+.classic .dhead{align-items:center;padding:22px 14px 14px;margin-bottom:6px}
+.classic .dhead .nat,.classic .dhead .meta,.classic .dhead .op{color:#fff}
+.classic .dhead h2{font-size:24px;line-height:1.05;letter-spacing:-.035em}
+.classic .dhead .badge:not(.clogo):not(.rl):not(.hsr){min-width:52px;height:52px;font-size:30px;padding:0 8px}
+.classic .dhead .op img{background:#fff;padding:1px 4px;box-sizing:content-box;border-radius:0}
+.classic .ibtn{background:none;color:#fff;align-self:flex-start;border-radius:0}
+.classic #news .nh{padding:20px 6px 10px 14px;font-size:22px;letter-spacing:-.03em}
+.classic .stop .rail{width:22px}
+.classic .stop .rail::before{left:3px;width:16px}
+.classic .stop .rail::after,.classic .stop.x .rail::after{left:7px;width:8px;height:8px;margin-top:-4px;border:0;border-radius:50%;background:#000}
+.classic .stop.x .rail::after{left:4px;width:14px;height:14px;margin-top:-7px;background:#fff;border:3px solid #000}
+.classic .ctl .grp,.classic .pshow{background:#000;color:#fff;border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.classic .ctl button{color:#fff}.classic .ctl button+button{border-top:2px solid #fff}
+.classic .ctl button:hover{background:#333}
+.classic .attr,.classic #toast{border-radius:0}
+@media (max-width:640px){.classic #panel{border-width:3px 0 0}.classic .grip{display:none}.classic #panel.card .grip{display:none}.classic .phide{top:14px;height:30px}}

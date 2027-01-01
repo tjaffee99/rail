@@ -1529,6 +1529,37 @@
     "1": "Marwar Junction – Khamli Ghat",
     "2": "Marwar Junction – Khamli Ghat"
    }
+  },
+  {
+   "note": "Đà Nẵng – Huế (HĐ trains): they stop at Lăng Cô only",
+   "match": 23149925,
+   "stops": [
+    "Đà Nẵng",
+    "Lăng Cô",
+    "Huế"
+   ]
+  },
+  {
+   "note": "Tsugaru Line: no trains beyond Kanita since the floods of August 2022 (replacement buses; JR East)",
+   "match": 1828078,
+   "stops": [
+    "Aomori",
+    "Aburakawa",
+    "Tsugaru-Miyata",
+    "Okunai",
+    "Hidariseki",
+    "Ushirogata",
+    "Nakasawa",
+    "Yomogita",
+    "Gosawa",
+    "Seheji",
+    "Kanita"
+   ]
+  },
+  {
+   "note": "Kharkiv – Lozova: the track, drawn over the suburban line of the same ends",
+   "match": 12497121,
+   "drop": true
   }
  ],
  "logos": {

@@ -22,6 +22,8 @@ Every line in full.json is drawn along its OSM ways, cut to the stretch between 
         pair 1: one of the two features (one per kind, same geometry) of track that high-speed and other intercity
         lines share; the site draws them side by side. Every intercity line is drawn in its own kind along all its track.
         Track shared by intercity and urban lines is two features, the urban one drawn over the intercity one.
+        lo a station's logo, a key of data/logos.json
+        g the set of networks on it (manifest.json netsets) · c2 r2 colour and badge with the drawn line's network hidden
         v 1: only lines run for tourists use it (full.json "tourist"), so the site can hide it. Where another line runs,
         its feature is the one drawn, the tourist line only in its ls.
   stn   i station id · n / z names · b second name in "Both" mode · k kind · x lines at the station complex
@@ -387,7 +389,7 @@ del GRID, _routes
 # and branches; round a loop line, back to the first stop too), so it is drawn once: of the rest, track beside that
 # path (the other track of a double line, station tracks: most of it within 40 m) goes, as do dead ends (track that
 # meets the kept part in one place only: past a terminal, a depot spur); other track between two places of the line
-# 1 km+ apart stays (a diversion, a one-way loop). A way is cut at the node where it leaves. Pieces where the mapping
+# 1 km+ apart stays (a diversion, a one-way loop), unless it keeps near the path (APART). A way is cut at the node where it leaves. Pieces where the mapping
 # breaks (a stop off the track, consecutive stops on disconnected pieces) are left whole.
 def components(a, b, n):  # node labels of the graph with edges a-b: hook roots to the smaller one, then flatten
     comp = np.arange(n)
@@ -397,62 +399,154 @@ def components(a, b, n):  # node labels of the graph with edges a-b: hook roots 
         np.minimum.at(comp, hi, lo)
         while (comp[comp] != comp).any(): comp = comp[comp]
 TWIN = 40           # m: track this close to a line's path is the same line (its other track, station tracks)
+APART = 400         # m: so is track within this all along, bar trams and light rail (two bores; but a tram's two ways in
+                    # streets a block apart are two)
+VALLEY = 1500       # m: and a second track that mostly does but swings out to here (built later, through its own tunnels)
+def across(a, b, pos):
+    """Pairs of nodes of tracks side by side: per node, the nearest within 40 m in a direction square to its own track."""
+    from scipy.spatial import cKDTree
+    t = np.zeros_like(pos); u = pos[b] - pos[a]; u = u / np.maximum(np.hypot(*u.T), 1e-6)[:, None]
+    u = np.where((u[:, :1] < 0) | (u[:, :1] == 0) & (u[:, 1:] < 0), -u, u)
+    np.add.at(t, a, u); np.add.at(t, b, u); t /= np.maximum(np.hypot(*t.T), 1e-6)[:, None]
+    p = cKDTree(pos).query_pairs(40, output_type='ndarray')
+    if not len(p): return p.reshape(-1, 2).T
+    p = np.r_[p, p[:, ::-1]]; v = pos[p[:, 1]] - pos[p[:, 0]]; d = np.hypot(*v.T)
+    k = (d > 1) & (np.abs((v * t[p[:, 0]]).sum(1)) < 0.35 * d); p, d = p[k], d[k]
+    o = np.lexsort((d, p[:, 0])); p = p[o]; p = p[np.r_[True, p[1:, 0] != p[:-1, 0]]] if len(p) else p
+    return np.unique(np.sort(p, 1), axis=0).T
 def ends(li):
     ws = [w for w in line_ways[li] if known(w)]
     if not ws: return {}
     loop = bool(L[li][8])
+    links = []
     R = [refs(w) for w in ws]; n = np.array([len(r) for r in R]); start = np.cumsum(n) - n
     P = np.concatenate([coords(w) for w in ws]); c = cosl(float(P[:, 1].mean()))
     ids, inv = np.unique(np.concatenate(R), return_inverse=True)
     pos = np.empty((len(ids), 2)); pos[inv] = mxy(P, c)
+    ll = np.empty((len(ids), 2)); ll[inv] = P
     m = np.ones(len(inv), bool); m[start + n - 1] = False; s = np.flatnonzero(m)
     a, b = inv[s], inv[s + 1]
-    comp = components(a, b, len(ids))
-    adj = adjacency(a, b, np.hypot(*(pos[a] - pos[b]).T), np.arange(len(s)), len(ids))
-    # each stop on the nearest piece of track most of the line's stops are on, within 100 m of the nearest node (the two
-    # tracks of a double line mapped as two chains with no crossover, Beijing's Line 6: the stops on one of them)
-    dist = {}
+    # where the line can change to the track beside (by 40 m, straight across) at the price of a 200 m detour: a relation
+    # that lacks a stretch of one track, or its crossovers, else sends the path to the end of the line and back
+    x, y = across(a, b, pos)
+    nr = len(s); va, vb = np.r_[a, x], np.r_[b, y]
+    comp = components(va, vb, len(ids))
+    adj = adjacency(va, vb, np.r_[np.hypot(*(pos[a] - pos[b]).T), np.full(len(x), 200.0)], np.arange(len(va)), len(ids))
+    # each stop may be called at from any track by it (within 100 m of the nearest node). The stop lists are walked one
+    # after another, the main route first, each leg from where the path already calls at the stop, and track the path
+    # has is a little cheaper: an express, a short working or the way back keeps to the track that is drawn already, not
+    # the other one of a double line (Beijing's Line 8, two tubes with no crossover: every stop on one of them)
+    dist, by, AT, edge = {}, {}, {}, shapely.linestrings(np.stack([pos[a], pos[b]], 1))
+    def nearest(d, de, lim):                 # one node per track within lim of the stop: no neighbour of it is nearer
+        lo = np.ones(len(ids), bool); lo[a[d[a] > d[b]]] = False; lo[b[d[b] > d[a]]] = False
+        e = np.flatnonzero(de <= lim); on = np.zeros(len(ids), bool); on[a[e]] = on[b[e]] = True
+        # (a track whose nearest node is one end of a long edge, past a bend: that edge's nearer end)
+        v = np.flatnonzero(on & lo)
+        return v if len(v) else np.unique(np.where(d[a[e]] < d[b[e]], a[e], b[e]))
     for x in {x for q in stop_lists(li) for x in q}:
-        d = np.hypot(*(pos - mxy(np.array([S[x][2:4]], np.float64), c)[0]).T)
-        if d.min() < 1500: dist[x] = d
-    votes = Counter(cp for d in dist.values() for cp in set(comp[d < d.min() + 100].tolist()))
-    snap = {}
-    for x, d in dist.items():
-        ok = np.flatnonzero(d < d.min() + 100)
-        snap[x] = int(ok[np.lexsort((d[ok], comp[ok], -np.array([votes[int(cp)] for cp in comp[ok]])))[0]])   # (a tie: one piece for all)
-    pairs = {(p, q) for q_ in stop_lists(li) for p, q in zip(q_, q_[1:])} | ({(L[li][6][-1], L[li][6][0])} if loop and L[li][6] else set())
-    pairs = {tuple(sorted(pq)) for pq in pairs}     # one path per pair of stops, whichever way a list runs (the
-    # path back could take the other track of a double line)
-    core, whole = np.zeros(len(s), bool), set(np.unique(comp).tolist()) - {int(comp[k]) for k in snap.values()}
-    for p, q in pairs:
-        if p in snap and q in snap and comp[snap[p]] == comp[snap[q]]:
-            if snap[p] != snap[q]: core[list(dijkstra(adj, {snap[p]: 0.0}, {snap[q]}))] = True
-        else: whole |= {int(comp[snap[x]]) for x in (p, q) if x in snap}
+        at = mxy(np.array([S[x][2:4]], np.float64), c)[0]
+        d, de = np.hypot(*(pos - at).T), shapely.distance(edge, shapely.points(at))
+        if de.min() < 1500: dist[x] = (d, de); AT[x] = shapely.points(at); by[x] = nearest(d, de, de.min() + 100)
+    votes = Counter(cp for v in by.values() for cp in set(comp[v].tolist()))
+    def nodes(x, cps=None, core=False):     # where a leg may start or end at stop x: node -> cost
+        (d, de), v = dist[x], by[x]
+        if cps is not None and not np.isin(comp[v], cps).any(): v = nearest(d, np.where(np.isin(comp[a], cps), de, 1e9), de.min() + 400)
+        if cps is not None: v = v[np.isin(comp[v], cps)]
+        if core and used[v].any(): v = v[used[v]]
+        return {int(k): float(d[k] - d[v].min()) for k in v}
+    ptr, nbr, wt, lab_ = adj
+    at = np.argsort(np.array(lab_), kind='stable').reshape(-1, 2).tolist()      # edge -> its two places in adj
+    used, core = np.zeros(len(ids), bool), np.zeros(len(va), bool)
+    whole, done, loose = set(), set(), False      # (loose: a stop is off the track, so a dead end may lead to it)
+    lists = stop_lists(li) + ([[L[li][6][-1], L[li][6][0]]] if loop and L[li][6] else [])
+    for q_ in lists:
+        here = None                                 # the component the path runs on
+        for p, q in zip(q_, q_[1:]):
+            if p not in dist or q not in dist or p == q: here = None; loose = loose or p != q; continue
+            A, B = set(comp[by[p]].tolist()), set(comp[by[q]].tolist())
+            pq = tuple(sorted((p, q)))
+            if pq in done: continue
+            done.add(pq)
+            both = A & B or {x for x in A if nodes(q, [x])} | {x for x in B if nodes(p, [x])}
+            if not both: whole |= {max(A, key=lambda x: (votes[x], -x)), max(B, key=lambda x: (votes[x], -x))}; here = None; continue
+            on = [x for x in both if used[by[p]][comp[by[p]] == x].any() or used[by[q]][comp[by[q]] == x].any()]
+            cp = here if here in both else max(on or both, key=lambda x: (votes[x], -x)); here = cp
+            src, dst = nodes(p, [cp], True), nodes(q, [cp], True)
+            if src.keys() & dst.keys(): here = cp; used[min(src.keys() & dst.keys())] = True; continue
+            path = dijkstra(adj, src, set(dst))
+            if path is None: continue
+            for e in path:
+                if core[e]: continue
+                core[e] = True; used[va[e]] = used[vb[e]] = True
+                for j in at[e]: wt[j] *= 0.85
+            if not path: used[list(src)[0]] = True
+    links += [ll[[va[e], vb[e]]] for e in np.flatnonzero(core[nr:]) + nr]
+    core = core[:nr]
     if not core.any(): return {}
-    near = np.zeros(len(ids), bool)
-    near[shapely.STRtree(shapely.linestrings(np.stack([pos[a[core]], pos[b[core]]], 1))).query(
-        shapely.points(pos), predicate='dwithin', distance=TWIN)[0]] = True
-    lone = {int(comp[k]) for k in snap.values()}
-    whole = {cp for cp in whole if cp in lone or near[comp == cp].mean() < 0.8}     # not a stop-less twin of the path
-    whole_n = np.isin(comp, list(whole))
-    ks = core | whole_n[a]
-    gone = np.flatnonzero(~ks)
-    if len(gone):
-        on = whole_n.copy(); on[a[core]] = True; on[b[core]] = True
-        ga, gb = a[gone], b[gone]; ma, mb = on[ga], on[gb]
-        # pieces of the left-out track, split where they touch the kept part (each touch a node of its own)
+    near, far, off = np.zeros(len(ids), bool), np.zeros(len(ids), bool), np.ones(len(ids), bool)
+    def beside(e):                          # the nodes beside the newly kept edges e
+        t = shapely.STRtree(shapely.linestrings(np.stack([pos[a[e]], pos[b[e]]], 1)))
+        near[t.query(shapely.points(pos), predicate='dwithin', distance=TWIN)[0]] = True
+        far[t.query(shapely.points(pos), predicate='dwithin', distance=TWIN if L[li][0] in 'tl' else APART)[0]] = True
+        if L[li][0] not in 'tl': off[t.query(shapely.points(pos), predicate='dwithin', distance=VALLEY)[0]] = False
+    def same(v): return near[v].mean() >= 0.8 or far[v].mean() >= 0.95 or far[v].mean() >= 0.5 and off[v].mean() <= 0.02     # the other track
+    beside(core)
+    lens = np.hypot(*(pos[a] - pos[b]).T); ks = core.copy()
+    def between(e, x, y, src, dst):         # one path through edges e (x -> y), from one place to the farthest of the others
+        o = src[np.hypot(*(npos[src] - npos[src].mean(0)).T).argmax()]; f = dst[np.hypot(*(npos[dst] - npos[o]).T).argmax()]
+        u, inv = np.unique(np.r_[x, y], return_inverse=True); at = lambda k: int(np.searchsorted(u, k))
+        path = dijkstra(adjacency(inv[:len(x)], inv[len(x):], lens[e], np.arange(len(e)), len(u)), {at(o): 0.0}, {at(f)})
+        return e[list(path)] if path else e[:0]
+    # track of its own that no path reached (a stop is missing there): one path along it first
+    whole |= set(np.unique(comp).tolist()) - set(comp[used].tolist()) - whole
+    whole = {cp for cp in whole if not same(comp == cp)}     # not a twin of the path
+    npos = pos; loose_n = np.zeros(len(ids), bool)
+    for cp in sorted(whole):
+        e = np.flatnonzero(comp[a] == cp); v = np.unique(np.r_[a[e], b[e]]); loose_n[v] = True
+        if len(e): e = between(e, a[e], b[e], v, v); ks[e] = True; used[a[e]] = used[b[e]] = True
+        if len(e): beside(e)
+    for turn in range(12):
+        gone = np.flatnonzero(~ks)
+        if not len(gone): break
+        on = np.zeros(len(ids), bool); on[a[ks]] = True; on[b[ks]] = True; own = on.copy(); new = False
+        ga, gb = a[gone], b[gone]
+        # the other track close by goes at once; the rest in pieces, split where they touch that or the kept part
+        # (each touch a node of its own)
+        twin = near[ga] & near[gb]; on[ga[twin]] = on[gb[twin]] = True
+        gone, ga, gb = gone[~twin], ga[~twin], gb[~twin]; ma, mb = on[ga], on[gb]
         ga2, gb2 = ga.copy(), gb.copy(); n0 = len(ids)
         ga2[ma] = n0 + np.arange(ma.sum()); gb2[mb] = n0 + ma.sum() + np.arange(mb.sum())
-        lab = components(ga2, gb2, n0 + int(ma.sum() + mb.sum())); el = lab[ga2]
-        for l in np.unique(el):
-            e = el == l
-            at = np.r_[pos[ga[e & ma]], pos[gb[e & mb]]]
-            if len(at) < 2 or np.hypot(*np.ptp(at, 0)) <= 1000:
-                if not loop: continue                   # a dead end, a siding: past a terminal, a depot spur
-            nodes = np.r_[ga[e & ~ma], gb[e & ~mb]]
-            if not len(nodes) or near[nodes].mean() >= 0.8: continue       # beside the path: the other track
-            ks[gone[e]] = True                          # a diversion, a one-way loop between two places of the line
-    out = {}
+        orig = np.r_[np.arange(n0), ga[ma], gb[mb]]; npos = pos[orig]
+        el = components(ga2, gb2, len(orig))[ga2]; size = np.bincount(el, lens[gone], minlength=1)
+        for l in sorted(np.unique(el).tolist(), key=lambda l: (-size[l], l)):
+            e = np.flatnonzero(el == l); x, y = ga2[e], gb2[e]; t = np.unique(np.r_[x, y]); free, t = t[t < n0], t[t >= n0]
+            if not len(free) or same(free): continue
+            if len(t) >= 2 and np.hypot(*np.ptp(npos[t], 0)) > 1000:
+                e = between(gone[e], x, y, t, t)        # a diversion, a one-way loop between two places of the line
+            elif len(t) and (loose or loose_n[free].any()) and size[l] > 1000 and not loop:
+                e = between(gone[e], x, y, t, free)     # a dead end that may lead to a stop
+                if lens[e].sum() <= 1000: continue
+            elif loop or not len(t) and size[l] > 1000: e = gone[e]
+            else: continue                              # a dead end, a siding: past a terminal, a depot spur
+            if not len(e): continue
+            ks[e] = True; new = True; beside(e)
+            for k in set(np.r_[a[e], b[e]].tolist()) & set(orig[t].tolist()):       # drawn from the path itself
+                if own[k]: continue
+                j = np.flatnonzero(own[a] & own[b] & ks)
+                g = shapely.linestrings(np.stack([pos[a[j]], pos[b[j]]], 1)); g = g[shapely.STRtree(g).nearest(shapely.points(pos[k]))]
+                q = shapely.get_coordinates(shapely.shortest_line(g, shapely.points(pos[k])))
+                links.append(np.stack([np.round(q[0] / (111320 * c, 110540), 7), ll[k]]))
+        if not new: break
+    tree = shapely.STRtree(shapely.linestrings(np.stack([pos[a[ks]], pos[b[ks]]], 1)))
+    for x, (d, de) in dist.items():             # a stop half-way along an edge the path ends before: on to the stop
+        got = float(shapely.distance(tree.geometries[tree.nearest(AT[x])], AT[x]))
+        if got < de.min() + 30: continue
+        e = np.flatnonzero((used[a] | used[b]) & (de < got - 20))
+        if len(e):
+            e = e[de[e].argmin()]; k = a[e] if used[a[e]] and (not used[b[e]] or d[a[e]] < d[b[e]]) else b[e]
+            q = shapely.get_coordinates(shapely.shortest_line(edge[e], AT[x]))[0]
+            links.append(np.stack([ll[k], np.round(q / (111320 * c, 110540), 7)]))
+    out = {None: links} if links else {}
     for k, w in enumerate(ws):
         seg = ks[start[k] - k:start[k] - k + n[k] - 1]
         if not seg.all(): out[w] = seg.tobytes() if seg.any() else None
@@ -466,16 +560,40 @@ def ends_sig(li):   # bridges (negative ids) are numbered in line order: their n
 for li, got in zip(todo, par('ends', ends, todo, ends_sig, 8)):
     if got: cut += 1
     for w, seg in got.items():
+        if w is None:                 # straight links from a diversion to the path
+            for q in seg: w = -1 - bridged; bridged += 1; WAYS[w] = (q, {'railway': 'rail'}, np.array([2 * w, 2 * w - 1], np.int64)); way_lines[w].add(li)
+            continue
         way_lines[w].discard(li)
         if not way_lines[w]: del way_lines[w]
         if seg is not None: part[w].append((li, np.frombuffer(seg, bool)))
         c = coords(w); km = np.hypot(np.diff(c[:, 0]) * cosl(c[0, 1]), np.diff(c[:, 1])) * 111.2
         cutkm += km.sum() - (km[np.frombuffer(seg, bool)].sum() if seg is not None else 0)
-log(f'lines cut to their end stops: {cut}, {cutkm:.0f} km of track left out')
-del line_ways
+log(f'lines cut to one track between their end stops: {cut}, {cutkm:.0f} km of track left out')
+# ... and lines that look the same share one of a corridor's tracks (tools/one_track.py)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from one_track import one_track
+orig = defaultdict(set)                                             # way -> the lines whose OSM track it is
+for li, ws in line_ways.items():
+    for w in ws: orig[w].add(li)
+seg = []
+for w in {**way_lines, **part}:
+    if not known(w): continue
+    ls, c, rf = way_lines.get(w, set()), coords(w), refs(w)
+    if w in part:
+        ls = [set(ls) for _ in range(len(rf) - 1)]
+        for li, k in part[w]:
+            for j in np.flatnonzero(k).tolist(): ls[j].add(li)
+        ls = [frozenset(x) for x in ls]
+    else: ls = frozenset(ls)
+    seg.append((c, rf, ls, frozenset(orig[w]) if w in orig else ls))
+del line_ways, way_lines, part, orig
+settle()
+TRACK = one_track(seg, L, TOUR, log)
+del seg
+trim()
 
 # ---------------------------------------------------------------- rail features
-# Each stretch of track (a way, or the part of one between the nodes where the set of lines on it changes) is drawn
+# Each stretch of track (up to where the set of lines on it changes) is drawn
 # once for its intercity lines and once for its urban lines. The urban feature, drawn above, keeps its line's colour
 # on track it shares with intercity trains; the intercity line's name is not written there. Every intercity line is drawn
 # in its own kind all along its track: where high-speed and other intercity trains share track (a TGV among TER trains
@@ -484,23 +602,15 @@ URBAN_COLOUR = {'s': '#1E8C73', 'm': '#D0453A', 'l': '#D98E04', 't': '#B83280', 
 SPECIAL = re.compile(r'(?i)special|event|game|stadium|concert|festival|fair\b|expo\b|holiday|christmas|charter|seasonal|excursion|'
                      r'weekend|saturday|sunday|night|nacht|nuit|nocturn|ночн|臨時|深夜')
 groups = defaultdict(list)
-def add(ls, w, i0, i1):
+def add(ls, xy):
     on = regular(ls); tour = frozenset(ls) - frozenset(on)     # (a tourist line along other lines is in their ls, not drawn)
     ic = frozenset(i for i in on if L[i][0] in 'hr')
     if ic:
         k = {L[i][0] for i in ic}
-        groups[(ic | tour if tour else ic, k.pop() if len(k) == 1 else 'hr', len(ic) < len(on))].append((w, i0, i1))
-    if len(ic) < len(on): groups[((frozenset(on) - ic) | tour if tour and not ic else frozenset(on) - ic, None, False)].append((w, i0, i1))
-for w, ls in way_lines.items():
-    if w not in part: add(ls, w, 0, None)
-for w, ps in part.items():
-    sets = [frozenset(way_lines.get(w, set()) | {li for li, seg in ps if seg[j]}) for j in range(len(ps[0][1]))]
-    j0 = 0
-    for j in range(1, len(sets) + 1):
-        if j == len(sets) or sets[j] != sets[j0]:
-            if sets[j0]: add(sets[j0], w, j0, j + 1)
-            j0 = j
-del way_lines, part
+        groups[(ic | tour if tour else ic, k.pop() if len(k) == 1 else 'hr', len(ic) < len(on))].append(xy)
+    if len(ic) < len(on): groups[((frozenset(on) - ic) | tour if tour and not ic else frozenset(on) - ic, None, False)].append(xy)
+for ls, xy in TRACK: add(ls, xy)
+del TRACK
 
 def primary(ls, wk=None):
     """The line a stretch is drawn as, and its kind: intercity the longest line of its kind (wk); urban
@@ -524,23 +634,66 @@ def badge(li):
     return r if ok and len(r) <= 5 and not (CT[L[li][12]][0] == 'GB' and L[li][0] == 's') else ''
 
 # each group's ways, merged into as few lines as possible, in Web Mercator (0-1)
-gws = [[(w, i0, i1) for w, i0, i1 in ws if known(w)] for ws in groups.values()]
+gws = list(groups.values())
 has = [j for j, ws in enumerate(gws) if ws]
-wl = [coords(w)[i0:i1] for j in has for w, i0, i1 in gws[j]]
+wl = [xy for j in has for xy in gws[j]]
 pts = np.concatenate(wl or [np.zeros((0, 2))])
 lines = shapely.linestrings(np.column_stack(merc(pts[:, 0], pts[:, 1])), indices=np.repeat(np.arange(len(wl)), [len(p) for p in wl]))
 merged = shapely.line_merge(shapely.multilinestrings(lines, indices=np.repeat(np.arange(len(has)), [len(gws[j]) for j in has])))
 F, fg = shapely.get_parts(merged, return_index=True)
+# networks: the lines of one operator or system (its logo key, else its name; without either the city's or country's
+# other lines of a kind), which the site can hide. manifest.json "nets": [name, logo key, country, lines], "netsets":
+# the distinct sets of them on a piece of track (its drawn line's network first) or at a station; features name one as g
+def net_keys():
+    vis, name_key = [i for i in range(len(L)) if visible(i)], defaultdict(Counter)
+    for i in vis:
+        if L[i][13] and L[i][14]: name_key[L[i][13]][L[i][14]] += 1
+    def key(i):
+        l = L[i]
+        if l[14]: return l[14]
+        if l[13]: return next(iter(name_key[l[13]])) if len(name_key.get(l[13], ())) == 1 else 'n:' + l[13] + '|' + CT[l[12]][0]
+        return f"o:{l[5] if l[0] not in 'hr' else -1}|{'r' if l[0] in 'hrs' else l[0]}|{CT[l[12]][0]}"
+    return {i: key(i) for i in vis}
+NK = net_keys()
+nlines = defaultdict(list)
+for i, k in NK.items(): nlines[k].append(i)
+def net_name(k, ls):
+    if k.startswith('o:'):
+        ci, kd, _ = k[2:].split('|'); what = {'r': 'Other trains', 'm': 'Metro', 'l': 'Light rail', 't': 'Trams', 'f': 'Funiculars'}[kd]
+        return f'{what}, {C[int(ci)][1] or C[int(ci)][0]}' if int(ci) >= 0 else f'{what}, {CT[L[ls[0]][12]][1]}'
+    names = Counter(L[i][13] for i in ls if L[i][13])
+    if not names: return LOGO.get(k, {}).get('name') or k
+    top = names.most_common(1)[0][0]; longer = [n for n, _ in names.most_common() if len(n) > 8]
+    return f'{longer[0]} ({top})' if longer and len(top) <= 6 and top == top.upper() and top.isalpha() else top
+_lg = os.path.join(OUT, 'logos.json')
+LOGO = json.load(open(_lg)) if os.path.exists(_lg) else {}
+_old = json.load(open(os.path.join(OPT['--prev'][1], 'manifest.json'))) if '--prev' in OPT else {}
+NKEYS = [k for k in _old.get('netkeys', []) if k in nlines]; NKEYS = NKEYS if len(NKEYS) == len(_old.get('netkeys', [])) else []
+NKEYS += sorted(set(nlines) - set(NKEYS), key=lambda k: (-len(nlines[k]), k))
+NID = {k: i for i, k in enumerate(NKEYS)}
+NETS = [[net_name(k, nlines[k]), k if k in LOGO else '', Counter(L[i][12] for i in nlines[k]).most_common(1)[0][0], len(nlines[k])] for k in NKEYS]
+NSETS = {tuple(t): i for i, t in enumerate(_old.get('netsets', []))} if NKEYS[:len(_old.get('netkeys', []))] == _old.get('netkeys') else {}
+def netset(ls, first=None):
+    f = NID[NK[first]] if first is not None else None; t = sorted({NID[NK[i]] for i in ls} - {f})
+    return NSETS.setdefault(tuple(t if f is None else [f] + t), len(NSETS))
+TOURC = '#B5702F'                  # a tourist line without a colour of its own (the site's --tour)
+def colour(i, other): return L[i][4] or (TOURC if i in TOUR else other)
 def props(ls, wk):
     on = regular(ls); prim, k = primary(on, wk)
     p = {'l': prim, 'ls': '|' + '|'.join(str(i) for i in sorted(ls)) + '|', 'k': k}
     if prim in TOUR: p['v'] = 1
+    p['g'] = netset(ls, prim)
+    rest = {i for i in on if NK[i] != NK[prim]}        # what shows once the drawn line's network is hidden
+    if rest:
+        q, _ = primary(rest, k if k in 'hr' else None); c2 = colour(q, URBAN_COLOUR.get(L[q][0], ''))
+        if c2: p['c2'] = c2
+        if k not in 'hr' and badge(q): p['r2'] = badge(q)
     if k not in 'hr':
-        p['c'] = L[prim][4] or URBAN_COLOUR[k]
+        p['c'] = colour(prim, URBAN_COLOUR[k])
         if badge(prim): p['r'] = badge(prim)
     else:          # intercity in its line's own colour where one is known (else the site's kind colour): the drawn line's,
         cols = Counter(L[i][4].upper() for i in on if L[i][0] == k and L[i][4])        # else the commonest on the stretch
-        if L[prim][4] or cols: p['c'] = L[prim][4] or cols.most_common(1)[0][0]
+        if colour(prim, '') or cols: p['c'] = colour(prim, '') or cols.most_common(1)[0][0]
     return p
 keys = list(groups)
 GP = [[props(keys[j][0], keys[j][1])] if keys[j][1] != 'hr' else
@@ -739,6 +892,17 @@ for i in sorted(CR, key=lambda i: (-CR[i], -agg[i])):
 for rs in big.values():
     for r in sorted(rs, key=lambda r: -W[r][0])[:3]: RK[r] = max(RK[r], 11)
 
+# the logo a station shows on the map: the operator most of its lines of its kind have (data/logos.json, written by
+# assemble.py before), for national railways run by many companies the brand on the station's signs
+try: LOGOS = json.load(open(os.path.join(OUT, 'logos.json')))
+except OSError: LOGOS = {}
+BRAND = {'GB': 'gb', 'IN': 'wd:Q819425'}
+def logo_of(k, ls, cc):
+    c = Counter(L[x][14] for x in ls if L[x][0] in ('hr' if k in 'hr' else k) and len(L[x]) > 14 and L[x][14] and LOGOS.get(L[x][14], {}).get('url'))
+    key = min(c, key=lambda x: (-c[x], x)) if c else ''
+    name = LOGOS.get(key, {}).get('name', '')
+    if cc in BRAND and BRAND[cc] in LOGOS and (k in 'hr' or cc == 'GB' and k == 's' and name != 'Transport for London'): return BRAND[cc]
+    return 'wd:Q9322' if name.startswith('DB ') and 'wd:Q9322' in LOGOS else key
 def latin(s): return all(ch < 'ʰ' or 'Ḁ' <= ch <= 'ỿ' for ch in s if ch.isalpha())
 stn_feats = []
 for i, s in enumerate(S):
@@ -756,6 +920,9 @@ for i, s in enumerate(S):
     props = {'i': i, 'k': k, 'n': n, 'z': s[0], 'b': s[0] if s[0] != n and not latin(s[0]) else '', 'x': len(inter | urb), 'c': col, 'rk': rk,
              'ls': '|' + '|'.join(str(x) for x in sorted(vis)) + '|', 'ks': ''.join(sorted(ks)),
              'kc': ''.join(sorted({L[x][0] for x in allk})), 'cx': rep, 'rep': int(rep == i)}
+    props['g'] = netset(vis)
+    lo = logo_of(k, own, CT[L[min(own)][12]][0])
+    if lo: props['lo'] = lo
     if set(own) <= TOUR: props['v'] = 1
     mz = ((10 if props['x'] <= 1 else 9) if k not in RAILK else 9 if rep != i else 0 if i in MAIN and rk >= 13 else
           2 if i in MAIN and rk >= 12 else 3 if rk >= 11 else 5 if rk >= 10 else 6 if rk >= 8 else 7 if rk >= 5 else 9)
@@ -763,6 +930,51 @@ for i, s in enumerate(S):
 SP = [p for _, _, p, _ in stn_feats]
 SX, SY = merc(np.array([f[0] for f in stn_feats], np.float64), np.array([f[1] for f in stn_feats], np.float64))
 SZ = np.array([f[3] for f in stn_feats], np.int64)
+# A dot sits on the drawn lines that call there: at the nearest point of its line, or, with several lines on different
+# tracks, at the one of their nearest points and crossings that lies closest to all of them (SNAP m from the mapped
+# stop at most; a stop farther from its line's track stays where it is).
+SNAP = 250
+def centre():
+    xy, j = shapely.get_coordinates(F, return_index=True); at = np.arange(len(xy)) - np.searchsorted(j, j)
+    size = np.bincount(j, minlength=len(F)); cut = np.flatnonzero((at % 48 == 0) & (at < size[j] - 1))      # bits of 48 segments
+    end = np.minimum(cut + 49, np.searchsorted(j, j[cut], 'right')); n = end - cut
+    v = np.repeat(cut - (np.cumsum(n) - n), n) + np.arange(n.sum())
+    bit, of = shapely.linestrings(xy[v], indices=np.repeat(np.arange(len(cut)), n)), j[cut]
+    fl = [frozenset(map(int, p['ls'].split('|')[1:-1])) for p in FP]
+    m = 1 / (40075016.7 * np.cos(np.radians([f[1] for f in stn_feats])))                                     # one metre
+    P = shapely.points(SX, SY)
+    a, b = shapely.STRtree(bit).query(P, predicate='dwithin', distance=SNAP * m)
+    sl = [frozenset(map(int, p['ls'].split('|')[1:-1])) for p in SP]; f = of[b]
+    ok = np.fromiter((not sl[x].isdisjoint(fl[y]) for x, y in zip(a.tolist(), f.tolist())), bool, len(a)); a, b, f = a[ok], b[ok], f[ok]
+    d = shapely.distance(P[a], bit[b]) / m[a]; o = np.lexsort((d, f, a)); a, b, f, d = a[o], b[o], f[o], d[o]
+    k = np.r_[True, (a[1:] != a[:-1]) | (f[1:] != f[:-1])]; a, b, f, d = a[k], b[k], f[k], d[k]             # each feature's nearest bit
+    q = shapely.get_coordinates(shapely.line_interpolate_point(bit[b], shapely.line_locate_point(bit[b], P[a])))
+    moved, cross = [], 0
+    st = np.flatnonzero(np.r_[True, a[1:] != a[:-1]]) if len(a) else np.zeros(0, int)
+    for i0, i1 in zip(st.tolist(), np.r_[st[1:], len(a)].tolist()):
+        i = int(a[i0]); best = i0 + int(d[i0:i1].argmin()); to, dist = q[best], d[best]
+        if i1 - i0 > 1:
+            g = defaultdict(list)                                   # the lines by the features they are on here
+            for li in sl[i]:
+                t = tuple(x for x in range(i0, i1) if li in fl[f[x]])
+                if t: g[t].append(li)
+            g = [t for t in g if min(d[x] for x in t) < 150 + dist]
+            if len(g) > 1:
+                near = sorted({x for t in g for x in t}, key=lambda x: d[x])[:8]; c = [q[x] for x in near]
+                for n1, x in enumerate(near):
+                    for y in near[n1 + 1:]:
+                        if any(x in t and y in t for t in g): continue      # one line's track, going on
+                        z = shapely.intersection(bit[b[x]], bit[b[y]])
+                        if not z.is_empty: c += list(shapely.get_coordinates(z)[:4])
+                c = np.array(c); D = {x: shapely.distance(shapely.points(c), bit[b[x]]) / m[i] for x in near}
+                cost = 0.5 * np.hypot(*(c - (SX[i], SY[i])).T) / m[i]
+                for t in g: cost = cost + np.minimum(np.min([D[x] for x in t if x in D] or [np.zeros(len(c))], axis=0), 200)
+                z = int(cost.argmin()); w = float(np.hypot(*(c[z] - (SX[i], SY[i]))) / m[i])
+                if w <= SNAP: to, dist, cross = c[z], w, cross + 1
+        SX[i], SY[i] = to; moved.append(dist)
+    log('station dots put on their lines:', len(moved), 'of', len(SP), '· moved by', ' '.join(f'{x:.0f}' for x in np.percentile(moved or [0], [50, 90, 99, 100])),
+        'm (half, 90%, 99%, most) ·', cross, 'where lines on different tracks meet')
+centre()
 log('stations', len(SP), '· from z0', int((SZ == 0).sum()), '· z2', int((SZ <= 2).sum()), '· z3', int((SZ <= 3).sum()),
     '· z6', int((SZ <= 6).sum()), '· z7', int((SZ <= 7).sum()))
 
@@ -915,8 +1127,9 @@ else:
         if pos and pos + len(blob) > 1_500_000: flush()
         man[chunk_key(code)] = [f'rail_{fi}.bin', pos, len(blob)]; buf.append(blob); pos += len(blob)
     flush()
-json.dump({'rail': {'minzoom': MINZ, 'maxzoom': MAXZ, 'groups': GROUPS, 'chunks': man}},
-          open(os.path.join(OUT, 'manifest.json'), 'w'), separators=(',', ':'))
+json.dump({'rail': {'minzoom': MINZ, 'maxzoom': MAXZ, 'groups': GROUPS, 'chunks': man}, 'nets': NETS, 'netkeys': NKEYS, 'netsets': list(NSETS)},
+          open(os.path.join(OUT, 'manifest.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
+log('networks', len(NETS), '· sets of them', len(NSETS))
 if '--cache' in OPT:
     pickle.dump(NEWC, open(OPT['--cache'][0] + '.tmp', 'wb'), protocol=5); os.replace(OPT['--cache'][0] + '.tmp', OPT['--cache'][0])
 for z in range(MINZ, MAXZ + 1): log(f'z{z}: {sizes[z][0]} tiles{" encoded" if PD else ""}, {sizes[z][1] / 1e6:.1f} MB')

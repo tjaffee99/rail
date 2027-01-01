@@ -1,5 +1,6 @@
 #!/bin/bash
-# Monthly full rebuild from the latest OpenStreetMap planet, into a work directory; then review and deploy.
+# Full rebuild from the latest OpenStreetMap planet and the day diffs since, into a work directory; then review and
+# deploy. Run when tools/daily_check.py found something that changes the map (tools/world/FORMAT.md "Daily check").
 #
 #   tools/monthly.sh WORK [planet-YYMMDD.osm.pbf]      build into WORK (about 4 h; ~25 GB disk, ~12 GB RAM)
 #   python3 tools/diff_site.py data WORK/out/data WORK/report.md     (run by the script: what the rebuild changes)
@@ -25,20 +26,23 @@ if [ "${2:-}" = "--deploy" ]; then
   rm -rf data/net data/tiles; cp -r "$W/out/data/net" "$W/out/data/tiles" data/
   cp "$W/out/data/"{index.json,search.json,manifest.json,logos.json} data/
   mkdir -p state; gzip -9c "$W/out/build/ids.json" > state/ids.json.gz
+  python3 tools/daily_check.py index "$W"          # what tools/daily_check.py compares the next days with
+  python3 tools/news.py                            # empty: the card of an earlier update has line ids of that build
   git add -A data state tools; log "staged: review git status, then commit and push"; exit 0
 fi
 
-PLANET=${2:-$(curl -sSf "$MIRROR/" | grep -o 'planet-[0-9]\{6\}\.osm\.pbf"' | sort -u | tail -1 | tr -d '"')}
+if [ -s "$W/merged.pbf" ] && [ -s "$W/DATE" ]; then PLANET=planet-$(tail -c +3 "$W/DATE" | tr -cd 0-9).osm.pbf; else
+PLANET=${2:-$(curl -sSf "$MIRROR/" | grep -o 'planet-[0-9]\{6\}\.osm\.pbf"' | sort -u | tail -1 | tr -d '"')}; fi
 D=${PLANET#planet-}; D=20${D:0:2}-${D:2:2}-${D:4:2}
 log "planet $PLANET ($D), work dir $W"
 stream() { python3 tools/world/stream_planet.py "$MIRROR/$PLANET" "$W/ranges" "$@"; }    # resumable ranges, a few in parallel
 
-if [ ! -s "$W/planet1.pbf" ]; then
+if [ ! -s "$W/merged.pbf" ] && [ ! -s "$W/planet1.pbf" ]; then
   log "pass 1: rail ways, relations, stations, places"
   stream | bash tools/world/planet_filter.sh "$W/planet1.tmp.pbf" && mv "$W/planet1.tmp.pbf" "$W/planet1.pbf"
 fi
 [ -s "$W/planet_ids.txt" ] || python3 tools/world/planet_ids.py "$W/planet1.pbf" "$W/planet_ids.txt"
-if [ ! -s "$W/planet2.pbf" ]; then
+if [ ! -s "$W/merged.pbf" ] && [ ! -s "$W/planet2.pbf" ]; then
   log "pass 2: the nodes of those ways"
   # (getid exits 1 when some ids are not found, e.g. a relation's member node deleted since: not an error here)
   END=$(python3 tools/world/planet_nodes_end.py "$MIRROR/$PLANET")     # the nodes come first: two thirds of the file
@@ -47,6 +51,10 @@ if [ ! -s "$W/planet2.pbf" ]; then
   mv "$W/planet2.tmp.pbf" "$W/planet2.pbf"
 fi
 [ -s "$W/merged.pbf" ] || osmium merge "$W/planet1.pbf" "$W/planet2.pbf" --overwrite -o "$W/merged.pbf"
+# the planet file is up to ten days old: the day diffs since bring it up to date (what opened this week)
+echo "$D" > "$W/DATE"
+[ -s "$W/APPLIED" ] || { log "day diffs since the planet"; python3 tools/world/apply_days.py "$W" | tee "$W/apply.log"; }
+D=$(sed -n 's/^up to date with //p' "$W/apply.log" | tail -1); D=${D:-$(cat "$W/DATE")}; log "OpenStreetMap as of $D"
 [ -s "$W/raw_world.pickle" ] || { log "extract"; python3 tools/world/extract_world.py "$W/merged.pbf" "$W/raw_world.pickle"; }
 [ -s "$W/relations.json" ] || python3 tools/world/relindex.py "$W/raw_world.pickle" "$W/relations.json"
 
@@ -89,7 +97,7 @@ curl -sS -m 60 -A "Mozilla/5.0" "https://kyfw.12306.cn/otn/resources/js/framewor
 [ -s "$W/slow_cn.txt" ] && [ "$(wc -l < "$W/slow_cn.txt")" -gt 1000 ] && cp "$W/slow_cn.txt" state/slow_trains_cn.txt
 if [ ! -s "$W/china.done" ]; then
   log "China network"
-  python3 tools/build_network.py "$W/raw_china.pickle" build/china/geometry.pickle && python3 tools/curate.py && echo "$D" > "$W/china.done"
+  python3 tools/build_network.py "$W/raw_china.pickle" build/china/geometry.pickle && python3 tools/curate.py && python3 tools/line_ends.py "$W/raw_china.pickle" && echo "$D" > "$W/china.done"
 fi
 if [ ! -s "$W/world.done" ]; then
   log "world network"
@@ -106,6 +114,7 @@ if [ ! -s "$W/out/data/manifest.json" ]; then
   python3 tools/world/assemble.py --world build/world/network.json build/world/geometry.pickle \
     --tourist build/tourist/network.json build/tourist/geometry.pickle --prev "$W/prev" \
     --out-data "$W/out/data" --out-build "$W/out/build"
+  python3 tools/logo_urls.py "$W/out/data/logos.json"
   log "tiles"
   python3 tools/make_tiles.py "$W/out/build/full.json" "$W/out/build/geometry.pickle" "$W/out/data"
   rm -f "$W/out/build/geometry.pickle"

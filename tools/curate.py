@@ -98,7 +98,7 @@ for zh, ids in by_name.items():
         grp = [j for j in ids if abs(S[j][2] - S[i][2]) < 0.03 and abs(S[j][3] - S[i][3]) < 0.03]
         names = [S[j][1] for j in grp if S[j][1]]
         if len(set(names)) > 1:
-            best = max(set(names), key=lambda n: (names.count(n), ' ' in n, -len(n)))
+            best = max(sorted(set(names)), key=lambda n: (names.count(n), ' ' in n, -len(n)))
             for j in grp: S[j][1] = best
 
 # ---------------------------------------------------------------- hide non-routes
@@ -109,6 +109,7 @@ NONROUTE = re.compile(r'特大桥|大桥|隧道|动车段|动车所|动车走行
 JUNK = re.compile(r'已停运|停运|智轨|华为|园区|观光|文旅|旅游|乐园|樂園|公园|公園|绿博园|花博|长隆|雪山|景区|小火车')
 PUBLIC_TOURIST = ('凤凰磁浮', '都江堰M-TR', '光谷空轨', '清远长隆磁浮', '清远磁浮', '丽江轨道交通', '丽江雪山')     # ticketed railways on a timetable, open to anyone
 KEEP_FEW = {'淮安有轨电车1号线'}
+WITH_TRAINS = {'银巴铁路', '头门港支线'}       # two stops or a freight line's name, but passenger trains
 HANGUL = re.compile(r'[가-힯]')
 def complete(l):
     """A two-stop 'A–B' line whose ends are A and B ('防东铁路': 防城港北 – 东兴市)."""
@@ -142,6 +143,7 @@ for i, l in enumerate(L):
     if l[0] in URBAN_K and JUNK.search(zh + l[13]) and not zh.startswith(PUBLIC_TOURIST):
         hide(i, 'closed, trackless, private or tourist line'); continue
     base = re.sub(r'^\(原\)', '', re.sub(r'(重载铁路|铁路|线)$', '', zh))
+    if zh in WITH_TRAINS: continue
     if l[0] == 'r' and (base in FREIGHT or re.search(r'港(?:线|铁路|支线|二线)$|煤|矿|钢', zh) or re.search(r'煤|矿|钢铁', l[13])):
         hide(i, 'freight only'); continue
     if l[0] in 'hr' and not re.search(r'[一-鿿]', zh):
@@ -178,11 +180,13 @@ for i in order:
         if l[0] in URBAN_K:
             # urban: only the same mode; lines that are a stale/merged subset of a longer line (for trams and
             # light rail only when their numbers agree: services such as 614 and 614P overlap legitimately),
+            # a metro line whose trains run on over another one, 苏州 3 and 11, keeps its own number and colour),
             # or any relation whose stops are identical to another's
             if m[0] != l[0]: continue
             same = si == sj
             num = lambda x: re.sub(r'^T|号?线$', '', x[3] or '')
-            subset = common >= 0.95 * len(si) and l[5] == m[5] and (l[0] == 'm' or not (num(l) and num(m) and num(l) != num(m)))
+            subset = common >= 0.95 * len(si) and l[5] == m[5] and (l[0] == 'm' and (not l[4] or l[4] == m[4] or not num(l).isdigit())
+                                                                   or not (num(l) and num(m) and num(l) != num(m)))
             sameref = l[3] and l[3] == m[3] and l[5] == m[5] and common >= 0.8 * len(si)
             if not (same or subset or sameref): continue
         elif common < 0.8 * len(si):
@@ -268,6 +272,8 @@ print('stop lists re-sequenced:', reordered)
 # that are not on it are passing loops, junctions and closed stations ("烟墩东" of the Lanzhou - Xinjiang high-speed line), and a
 # line with fewer than two on it carries no passengers (freight lines, a high-speed line still being built). Urban and
 # suburban lines sell their own tickets.
+# commuter trains with tickets of their own (Ningbo and Shaoxing city trains, Taizhou suburban railway): their stations on national track
+COMMUTER = {'萧甬线': ('牟山', '迪荡', '柯桥', '钱清'), '头门港支线': ('杜桥', '头门港')}
 TICKETED = os.path.join(ROOT, 'state', '12306.txt')
 SLOW = os.path.join(ROOT, 'state', 'slow_trains_cn.txt')
 OWN_TICKETS = ('芭石铁路',)
@@ -285,7 +291,7 @@ if os.path.exists(TICKETED):
     def named(x):         # sold on 12306, and not another station of that name (嘉兴 in Gansu, 万荣 in Shanxi)
         at = slow.get(tname(S[x][0]))
         return tname(S[x][0]) in sold and (not at or any(abs(a - S[x][2]) < .4 and abs(b - S[x][3]) < .4 for a, b in at))
-    def served(x): return S[x][8] not in ('CN', '') or here(x) or i not in back and named(x)
+    def served(x): return S[x][8] not in ('CN', '') or here(x) or i not in back and named(x) or S[x][0] in COMMUTER.get(L[i][1], ())
     # freight railways, stubs and spurs hidden above that do have a train: the timetable names stations found on no other line
     FREIGHT_ENDS = {'神朔铁路': ('神木北', '府谷'), '海青铁路': ('平度西', '芝兰庄')}
     back = set(); EVER = ('duplicate', 'outside', 'closed', 'airside', *NOT_PUBLIC.values())

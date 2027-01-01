@@ -886,8 +886,6 @@
 "13895266": "no passenger trains [MD] (world audit)",
 "13895462": "Chisinau - Basarabeasca trains suspended (trenopedia.com, 17 December 2026) [MD] (world audit)",
 "w38344269": "no trains between Mitrovica and Rudnica since 2020 (trenopedia.com) [XK] (world audit)",
-"23111531": "opens on 1 January 2027 (until 2027-01-01): Przemyśl – Malhowice (transinfo.pl) [PL]",
-"23111535": "opens on 1 January 2027 (until 2027-01-01): Malhowice – Przemyśl (transinfo.pl) [PL]",
 "w31064563": "no passenger trains found west of Fallujah (world audit) [IQ]",
 "w192159619": "no passenger trains found west of Fallujah (world audit) [IQ]",
 "w31242962": "no passenger trains found west of Fallujah (world audit) [IQ]",
@@ -1039,5 +1037,10 @@
 "n214133797": "closed: no regular passenger trains Usti nad Labem - Velke Brezno - Decin from 13 December 2026, tourist trains T3 only [CZ]",
 "n13519254103": "closed: no regular passenger trains Usti nad Labem - Velke Brezno - Decin from 13 December 2026, tourist trains T3 only [CZ]",
 "n13519254104": "closed: no regular passenger trains Usti nad Labem - Velke Brezno - Decin from 13 December 2026, tourist trains T3 only [CZ]",
-"9255286": "a slope car in a park, no railway: Asukayama Park Monorail [JP]"
+"9255286": "a slope car in a park, no railway: Asukayama Park Monorail [JP]",
+"444786": "no passenger trains: Cookhouse – Blaney, disused line mapped as a railway [ZA]",
+"952414": "no trains: George – Knysna, closed since 2006, restoration planned [ZA]",
+"2935536": "no passenger trains along the whole line: Santiago – Valparaíso, the track (Metrotren and EFE Valparaíso run on lines of their own) [CL]",
+"7121328": "trains end at Barvinkove since November 2025: Kramatorsk – Kharkiv [UA]",
+"19522050": "infrastructure: Nodo ferroviario di Genova [IT]"
 }

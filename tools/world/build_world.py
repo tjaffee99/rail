@@ -3347,6 +3347,68 @@ os.makedirs(OUT, exist_ok=True)
 json.dump({'lines': lines, 'stations': S, 'cities': cities}, open(os.path.join(OUT, 'network.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump([sorted({x[1] if isinstance(x, tuple) else x for x in c['rids']}) for c in cand],       # the OSM relations of each line (audits)
           open(os.path.join(OUT, 'sources.json'), 'w'), separators=(',', ':'))
+# metro, light rail and tram lines whose relation leaves out part of their track (London's Circle line has the ways of half
+# its stops, Delhi's Pink Line of a third): between two stops, one of them over 500 m from the line's own track, the
+# shortest way along the track of its kind (trains: make_tiles.py "gaps")
+ON = {'m': ('subway', 'light_rail', 'monorail'), 'l': ('light_rail', 'tram', 'subway', 'monorail'), 't': ('tram', 'light_rail')}
+def fill_urban():
+    cell = lambda x, y: (math.floor(x * 50), math.floor(y * 50))
+    far = []
+    for li, l in enumerate(lines):
+        if l[0] not in ON or not geometry[li]: continue
+        st = sorted({x for q in [l[6]] + l[7] for x in q})
+        if not st: continue
+        k = np.array([111320 * math.cos(math.radians(S[st[0]][3])), 110540]); P = np.array([S[x][2:4] for x in st], np.float64) * k
+        d = np.full(len(st), 1e9)
+        for w in geometry[li]:
+            c = np.asarray(WAYS[w][1], np.float64) * k; a, v = c[:-1], c[1:] - c[:-1]; n = np.maximum((v ** 2).sum(1), 1e-6)
+            for i, p in enumerate(P):
+                if d[i] > 50: t = np.clip(((p - a) * v).sum(1) / n, 0, 1); d[i] = min(d[i], np.hypot(*(a + v * t[:, None] - p).T).min())
+        off = {x for x, y in zip(st, d) if y > 500}
+        if off: far.append((li, off))
+    want = set()
+    for li, off in far:
+        for q in [lines[li][6]] + lines[li][7]:
+            for a, b in zip(q, q[1:]):
+                if a in off or b in off:
+                    (x0, y0), (x1, y1) = S[a][2:4], S[b][2:4]; i0, j0 = cell(min(x0, x1) - .03, min(y0, y1) - .02); i1, j1 = cell(max(x0, x1) + .03, max(y0, y1) + .02)
+                    if (i1 - i0) * (j1 - j0) < 2500: want |= {(i, j) for i in range(i0, i1 + 1) for j in range(j0, j1 + 1)}
+    grid = defaultdict(set)
+    for w, v in WAYS.items():
+        if v[0].get('railway') in ('subway', 'light_rail', 'tram', 'monorail') and len(v[2]) > 1 and v[0].get('service') not in ('yard', 'spur', 'siding'):
+            for x, y in v[1].tolist() if want else ():
+                if cell(x, y) in want: grid[cell(x, y)].add(w)
+    n = legs = 0
+    for li, off in far:
+        add = set()
+        for q in [lines[li][6]] + lines[li][7]:
+            for a, b in zip(q, q[1:] ):
+                if a not in off and b not in off: continue
+                (x0, y0), (x1, y1) = S[a][2:4], S[b][2:4]; c = math.cos(math.radians(y0)); m = lambda p, r: math.hypot((p[0] - r[0]) * 111320 * c, (p[1] - r[1]) * 110540)
+                i0, j0 = cell(min(x0, x1) - .03, min(y0, y1) - .02); i1, j1 = cell(max(x0, x1) + .03, max(y0, y1) + .02)
+                G, pos = defaultdict(list), {}
+                for w in {w for i in range(i0, i1 + 1) for j in range(j0, j1 + 1) for w in grid.get((i, j), ())}:
+                    t, xy, rf = WAYS[w]
+                    if t['railway'] not in ON[lines[li][0]]: continue
+                    xy, rf = xy.tolist(), rf.tolist(); pos.update(zip(rf, xy))
+                    for u, v, g, h in zip(rf, rf[1:], xy, xy[1:]): z = m(g, h); G[u].append((v, z, w)); G[v].append((u, z, w))
+                A = {u: m(p, (x0, y0)) for u, p in pos.items()}; B = {u: m(p, (x1, y1)) for u, p in pos.items()}
+                if not pos or min(A.values()) > 300 or min(B.values()) > 300: continue
+                dist = {u: 2 * z for u, z in A.items() if z < min(A.values()) + 60}; goal = {u for u, z in B.items() if z < min(B.values()) + 60}
+                h = [(z, u) for u, z in dist.items()]; heapq.heapify(h); prev = {}; lim = 2 * m((x0, y0), (x1, y1)) + 1500
+                while h:
+                    z, u = heapq.heappop(h)
+                    if z > dist[u]: continue
+                    if z > lim: break
+                    if u in goal:
+                        while u in prev: u, w = prev[u]; add.add(w)
+                        legs += 1; break
+                    for v, e, w in G[u]:
+                        if z + e < dist.get(v, 1e18): dist[v] = z + e; prev[v] = (u, w); heapq.heappush(h, (z + e, v))
+        add -= set(geometry[li])
+        if add: geometry[li] = list(geometry[li]) + sorted(add); n += 1; log('   track filled in:', lines[li][2], f'({len(off)} stops off its own)')
+    log(f'urban lines with track filled in between stops: {n} of {len(far)}, {legs} legs')
+fill_urban()
 ways = {w: (v[1], v[0], v[2]) for w, v in WAYS.items() if v[0].get('railway') in ('rail', 'narrow_gauge')} if not TOURIST else {}
 for g in geometry:
     for w in g: ways[w] = (WAYS[w][1], WAYS[w][0], WAYS[w][2])

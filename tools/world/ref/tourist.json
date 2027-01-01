@@ -116,7 +116,8 @@
 "w238873724": "tourist trains: Bor - Svojsin, 25 days in the national timetable 2027 [CZ]",
 "n392527633": "tourist trains: Bor - Svojsin, 25 days in the national timetable 2027 [CZ]",
 "n213615064": "tourist trains: Bor - Svojsin, 25 days in the national timetable 2027 [CZ]",
-"n11193279500": "tourist trains: Bor - Svojsin, 25 days in the national timetable 2027 [CZ]",
+"n14537520393": "tourist trains: Bor - Svojsin, 25 days in the national timetable 2027 [CZ]",
+"n213615789": "tourist trains: Bor - Svojsin, 25 days in the national timetable 2027 [CZ]",
 "11215007": "tourist trains: Bruntal - Mala Moravka, summer weekends [CZ]",
 "n301551779": "tourist trains: Bruntal - Mala Moravka, summer weekends [CZ]",
 "n301551648": "tourist trains: Bruntal - Mala Moravka, summer weekends [CZ]",
@@ -505,8 +506,8 @@
 "n14157299649": "tourist trains: Ilztalbahn, summer weekends [DE]",
 "n977866166": "tourist trains: Ilztalbahn, summer weekends [DE]",
 "n14157299648": "tourist trains: Ilztalbahn, summer weekends [DE]",
-"n2177173631": "leisure trains: Balingen - Schoemberg, summer Sundays [DE]",
-"n2328163391": "leisure trains: Balingen - Schoemberg, summer Sundays [DE]",
+"n2177173631": "leisure trains: Balingen - Schömberg, summer Sundays [DE]",
+"n2328163391": "leisure trains: Balingen - Schömberg, summer Sundays [DE]",
 "19216845": "leisure trains: Biberbahn Mengen - Stockach, summer Sundays [DE]",
 "19216846": "leisure trains: Biberbahn Mengen - Stockach, summer Sundays [DE]",
 "19216847": "leisure trains: Biberbahn Mengen - Stockach, summer Sundays [DE]",
@@ -647,7 +648,20 @@
 "w24458327": "tourist trains: Vlasim - Trhovy Stepanov, 1 day in the national timetable 2027 [CZ]",
 "w24548503": "tourist trains: Opava vychod - Svobodne Hermanice, summer weekends [CZ]",
 "w26490040": "tourist trains: T9 Breznice - Rozmital, summer weekends [CZ]",
-"2650603": "leisure trains: Boguszow-Gorce - Mieroszow - Mezimesti, summer weekends (Wroclaw - Adrspach) [PL]"
+"2650603": "leisure trains: Boguszow-Gorce - Mieroszow - Mezimesti, summer weekends (Wroclaw - Adrspach) [PL]",
+"23161978": "leisure trains: Eyach - Hechingen, summer Sundays [DE]",
+"23161979": "leisure trains: Eyach - Hechingen, summer Sundays [DE]",
+"11766976": "leisure trains: Balingen - Schömberg, summer Sundays [DE]",
+"23161942": "leisure trains: Balingen - Schömberg, summer Sundays [DE]",
+"w24567114": "leisure trains: Balingen - Schömberg, summer Sundays [DE]",
+"n267109754": "leisure trains: Balingen - Schömberg, summer Sundays [DE]",
+"n649019206": "leisure trains: Balingen - Schömberg, summer Sundays [DE]",
+"n649019253": "leisure trains: Balingen - Schömberg, summer Sundays [DE]",
+"n12842326701": "leisure trains: Balingen - Schömberg, summer Sundays [DE]",
+"n7764860493": "leisure trains: Balingen - Schömberg, summer Sundays [DE]",
+"n7764860504": "leisure trains: Balingen - Schömberg, summer Sundays [DE]",
+"n7764860505": "leisure trains: Balingen - Schömberg, summer Sundays [DE]",
+"n9165827974": "leisure trains: Balingen - Schömberg, summer Sundays [DE]"
 },
 "add": {
 "-9000000129": {
@@ -1104,6 +1118,7 @@
 }
 },
 "force": {
+"w238873724": "tourist trains: Bor - Svojsin, 25 days in the national timetable 2027 [CZ]",
 "2632233": "Kuranda Scenic Railway: daily Queensland Rail trains Cairns - Freshwater - Barron Falls - Kuranda",
 "6723194": "Pikes Peak Cog Railway: public mountain rack railway, daily timetable",
 "12247276": "Mount Washington Cog Railway: public mountain rack railway, timetable",

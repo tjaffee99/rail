@@ -335,6 +335,22 @@
   ],
   "16898469": [
    "Москва-Сити"
+  ],
+  "386165": [
+   "Corvetto"
+  ],
+  "2177189": [
+   "Corvetto"
+  ],
+  "13346871": [
+   "Nekremenko",
+   "Husarivka",
+   "Derezivka",
+   "Nadezhdivka",
+   "Некременко",
+   "Гусарівка",
+   "Дерезівка",
+   "Надеждівка"
   ]
  },
  "drop": {
@@ -2331,7 +2347,11 @@
   "8977739008": "!only the shuttle for sightseers to the Landwasser viaduct stops here: Alvaneu [CH]",
   "12570975664": "!only the shuttle for sightseers to the Landwasser viaduct stops here: Alvaneu [CH]",
   "12549142755": "!only the shuttle for sightseers to the Landwasser viaduct stops here: Schmitten GR Landwasserviadukt [CH]",
-  "12549142761": "!only the shuttle for sightseers to the Landwasser viaduct stops here: Schmitten GR Landwasserviadukt [CH]"
+  "12549142761": "!only the shuttle for sightseers to the Landwasser viaduct stops here: Schmitten GR Landwasserviadukt [CH]",
+  "14528746516": "not open yet: Genova Cornigliano (new site) [IT]",
+  "14528746517": "not open yet: Genova Erzelli - Aeroporto [IT]",
+  "14528746518": "not open yet: Genova Pegli Lido [IT]",
+  "14528746519": "not open yet: Genova Pra Palmaro [IT]"
  },
  "en": {
   "Kaduy station of Oktyabrskaya railway": "Kaduy",
@@ -4429,6 +4449,12 @@
   },
   "3802527777": {
    "name:en": "Siding No. 3"
+  },
+  "1114884165": {
+   "name": "Betul"
+  },
+  "1539417629": {
+   "name": "Brazzaville"
   }
  },
  "keep": [

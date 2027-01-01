@@ -10,6 +10,7 @@ A fully static site: no build step, no API keys.
 index.html          page shell
 style.css           UI styles (light + dark)
 app.js              map style, search, country / city / line / station panels
+classic.js, .css    Classic mode: the map as a New York subway map (loaded when it is switched on)
 favicon.svg
 vendor/             MapLibre GL JS 5.24.0 and mapbox-gl-rtl-text 0.3.0 (self-hosted)
 data/index.json     totals, countries, cities and the shard table (loaded at start)
@@ -18,13 +19,13 @@ data/search.json    names for search (loaded when the search box is first used)
 data/logos.json     hand-checked operator logos (China)
 data/manifest.json  index into the rail tile chunks
 data/tiles/*.bin    rail vector tiles (z0–12), packed into chunk files
-data/glyphs/        Noto Sans label glyphs (Latin/Greek/punctuation ranges)
+data/glyphs/        label glyphs: Noto Sans, and Inter Display for Classic mode (Latin/Greek/punctuation ranges)
 CNAME               trains.theojaffee.net
 tools/              data pipeline (tools/world/FORMAT.md describes every file above)
 ```
 
 The page starts with `data/manifest.json` and `data/index.json` only: the home panel (world
-totals, the countries by number of lines) comes from the index. A country, city, line or
+totals) comes from the index. A country, city, line or
 station view loads the network shards it needs (a line brings in its stations, the lines at
 those stations and their transfers), and so do map clicks and the route bullets under station
 labels; on phones, shards no view has used for a while are dropped again. Rail tiles are read
@@ -41,6 +42,15 @@ which is free and needs no key. Glyph ranges not bundled locally (Cyrillic, Thai
 etc.) also come from OpenFreeMap; Chinese, Japanese and Korean use the system font, and
 Arabic and Hebrew labels are shaped by the RTL text plugin, fetched only once such a label
 is on screen. Labels can be shown in English, in the local language, or both.
+
+The list in the menu is key and switches in one: each kind of rail (tourist lines are one of them) with its colour and
+an on/off switch; "Networks" below it shows and hides
+operators (NYC Subway, LIRR, Amtrak…), listing those on the map at the moment. Both are remembered in the browser. The
+location button goes to where you are. On phones the panel starts hidden, and a tapped station or line opens as a small
+card that a tap or a swipe up unfolds.
+
+An update that adds something just opened also shows a "Just opened" card (`data/news.json`, written by `tools/news.py`)
+for 24 hours.
 
 The map position and the open view are kept in the URL (`#view=zoom/lat/lng&line=<id>-<name>`,
 or `stn=`, `city=`, `cc=<ISO code>`), so links are shareable; each view is a browser history
@@ -68,6 +78,7 @@ This is a passenger rail atlas, built from OpenStreetMap by four scripts in `too
    miss stretches of their own line, so each line is extended along connected track that
    carries its name.
 3. `curate.py` cleans `data/network.json` in place (below).
+   `line_ends.py` then runs railways on to the city they are named after, over the track they share.
 4. `make_tiles.py` draws each listed line's track and packs the vector tiles. If a line has no
    track of its own between two stops, it is routed along the rail network (shortest path)
    and that track is drawn as part of the line (e.g. Beijing–Hong Kong between Lushan and
@@ -109,7 +120,18 @@ station gets a callout with up to three logos (not on phones). Other keys are en
 hand-checked logos of China's operators: a Wikimedia image URL, or the English Wikipedia
 article whose infobox logo is used. Looked-up logos are cached in the browser for 30 days,
 and any logo that fails to load is simply left out. China Railway's logo is the rail station
-icon in China; elsewhere (and as the fallback) the icon is a drawn train.
+icon in China; elsewhere the fallback icon is a drawn train.
+
+On the map a station carries the logo of its main operator (`lo` in the tiles, a key as above; set by
+`tools/make_tiles.py`): rail stations from zoom 11, metro, light rail and tram stations from zoom 14. Very wide
+logos do not fit the square plate; those stations keep the drawn icon.
+
+## Classic mode
+
+Searching "classic" (or "subway map", "vignelli") offers Classic mode, an easter egg: white land, flat water, and from
+zoom 11 one thick band per service, side by side, with a black dot where it stops. `classic.js` changes the style that
+`app.js` builds and draws the bands from the map's own tiles; `classic.css` restyles the panel. The choice is kept in the
+browser, and the menu has a row to go back.
 
 ## Run locally
 

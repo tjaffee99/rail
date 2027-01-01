@@ -78,6 +78,7 @@ for l in b['lines']:
             i = max(j, i + 1)
 def howto(s): return f"{('mid', 'end')[how[s][0]]} {how[s][1]}" if s in how else 'all'
 for s in no: out[ST[s][8]].append([ST[s][0], ST[s][1], round(ST[s][2], 5), round(ST[s][3], 5), s, wiki(s) or '', sorted({(l[2] or l[1]) for l in on[s]})[:3], s in ws and all(any(l is w for w in whole) for l in on[s]), howto(s)])
+os.makedirs(os.path.join(B, 'audit'), exist_ok=True)
 json.dump(out, open(os.path.join(B, 'audit', 'closed.json'), 'w'), ensure_ascii=False)
 for c in sorted(out):
     l = [r for r in out[c] if not r[7]]; print(f'\n## {c} {len(l)} on served lines (+{len(out[c]) - len(l)} on lines of the list below)'); print(' ; '.join(f"{r[1] or r[0]} [{r[8]}]{'{' + r[5] + '}' if r[5] else ''} <{(r[6] or [''])[0][:26]}>" for r in sorted(l, key=lambda r: ((r[6] or [''])[0], r[3]))))

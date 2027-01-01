@@ -18,7 +18,7 @@ tools/world/build_world.py   build/world/raw.pickle build/world         -> build
                                                                             build/world/lines.pickle (way lists, for --lean)
 tools/world/build_world.py   build/world/raw.pickle build/tourist --tourist   -> the same files with the tourist lines alone
 tools/world/wikidata.py wikilogos build/world/network.json              -> Wikipedia infobox logos of the logo keys (cache)
-China:  tools/build_network.py + tools/curate.py                         -> build/china/network.json, build/china/geometry.pickle
+China:  tools/build_network.py + tools/curate.py + tools/line_ends.py                         -> build/china/network.json, build/china/geometry.pickle
 tools/world/assemble.py --world build/world/network.json build/world/geometry.pickle --tourist build/tourist/network.json build/tourist/geometry.pickle
                                                                          -> data/index.json, data/net/*.json, data/search.json,
                                                                             build/full.json, build/geometry.pickle
@@ -27,15 +27,26 @@ tools/make_tiles.py build/full.json build/geometry.pickle                -> data
 
 `build/` is not committed. `build/DATE` holds the data date shown on the site (YYYY-MM-DD).
 
-## Monthly rebuild
+## Daily check
+
+`tools/daily_check.py check WORK [LAST.json]` reads OpenStreetMap's day diffs since the last check and lists in WORK/daily.md
+what could change the map: new routes, new stops on known ones, routes and stops gone, stations closed, track by its opening
+date, dated entries of `ref/`. It compares with `state/osm_index.json.gz` (`daily_check.py index WORK`, written on every
+deploy), takes a few minutes and needs no planet. Most candidates are edits that change nothing (renamed trains, detours):
+confirm each with a source, and look at the news too (urbanrail.net/news.htm), since OSM can be days late. Only a real
+opening, closure or new station is worth the rebuild below and a push to main. What was looked into and dismissed goes into
+"seen" of last.json with a reason; last.json is kept on the branch `daily-check`, so a day without news leaves main and the
+site alone.
+
+## Full rebuild
 
 `tools/monthly.sh WORK` runs the whole pipeline above from the latest planet on a mirror (`stream_planet.py` streams it in
-resumable 512 MB ranges, a few in parallel), with the China extract, the Wikidata caches (WD_DIR=WORK/wd) and the site's
+resumable 512 MB ranges, a few in parallel) brought up to date with the day diffs since (`apply_days.py`), with the China extract, the Wikidata caches (WD_DIR=WORK/wd) and the site's
 ids (`state/ids.json.gz` from the last build, else `site_state.py` rebuilds them from data/), and writes WORK/out/data and
 `WORK/report.md` (`diff_site.py`: lines added, removed and changed, stations added to and removed from kept lines; and
 the infill candidates of build/world/infill.tsv, below). Review the report (a removed line whose stations
 are no longer served is a loss to explain: a closure, or a relation to force), then `tools/monthly.sh WORK --deploy`,
-commit and push. About 3 h on 4 cores / 15 GB RAM / 30 GB disk, most of it the two planet passes and the Wikidata fetch.
+commit and push. About 4 h on 4 cores / 15 GB RAM / 30 GB disk, most of it the two planet passes and the Wikidata fetch.
 
 ## Audits: drops, forced lines, coverage
 
@@ -84,7 +95,7 @@ commit and push. About 3 h on 4 cores / 15 GB RAM / 30 GB disk, most of it the t
   openings listed on urbanrail.net against the map). `not_stops.tsv` lists the stops of the timetables that were looked into and
   are no gap (a cable car, a ferry port, a tourist line, on the map under another name): `score.py` leaves them out.
 - **Tourist lines** (`tools/world/ref/tourist.json`): lines that are no passenger transit by the rule below but that the site shows
-  with its "Tourist lines" switch on (the default) and hides with it off. `lines` has the keys of `drops.json`: the world build
+  as a kind of their own, "Tourist" (on by default), next to high-speed, metro and the others. `lines` has the keys of `drops.json`: the world build
   leaves these out exactly as if they were drops, so the regular network never depends on them; `build_world.py --tourist`
   then builds everything with them (and with the file's own `add`, `force` and, in assemble.py, `overrides`; `nodes`: stations
   `nodes.json` drops that only they call at) and writes them alone, and assemble.py lays them over the network, on its stations
@@ -194,8 +205,10 @@ country (data/index.json only): `0 ISO code, 1 English name, 2 native name, 3 in
 
 - `data/index.json` (at start): `{v: 2, date, stats: {urban, intercity, stations, cities, countries}, countries: [...], cities: [...], shards: [[file, lineStart, lineCount, stationStart, stationCount], ...], nLines, nStations,
   tourist: {lines: [[lineId, kind, cityId, countryId]], stations: [ids only tourist lines call at], n: how many of those stats.stations counts}}`.
-  Stats and counts include the tourist lines; the site takes them off while the switch is off.
+  Stats and counts include the tourist lines; the site takes them off while "Tourist and heritage" is switched off.
   Line and station ids are global and contiguous per shard: id -> shard by the ranges.
+- `data/news.json` (at start): `{from, until, items: [[lineId, title, place, what, colour, badge]]}`, the "Just opened" card, shown
+  between the two times. `tools/monthly.sh --deploy` empties it; `tools/news.py` fills it when lines or stations have just opened.
 - `data/net/<file>.json` (on demand): `{l0, s0, lines: [...], stations: [...]}` — ids `l0 + i`, `s0 + i`.
   One country per shard (large countries split into several). A line lives in the shard of the country
   most of its stations are in; its stations, and lines at its stations, may be in other shards.
@@ -218,6 +231,20 @@ Layers and properties are unchanged from the China version:
 - `stn`: `i` id · `n` English name · `z` native name · `k` kind · `x` lines at the complex · `c` ring colour · `rk` rank 0–13 ·
   `ls` line ids · `ks` kinds at this node · `kc` kinds at the complex · `cx` complex main id · `rep` 1 on the complex's main station
 - `v` 1 on both: only tourist lines use the track / call at the station (absent otherwise)
+- `g` on both: index into the manifest's `netsets`, the networks (operators) whose lines use the track / call at the station;
+  `c2` / `r2` colour and badge of the next line on the track, for when the first one's network is hidden
+
+What is drawn (make_tiles.py):
+- **One track per line.** OSM maps every track of a railway, a line is drawn once: `ends()` walks each line's stop lists along
+  its own tracks, reusing the track already walked, and keeps that path; the second track, sidings and station throats go. A
+  stretch far from it (over 400 m apart for 1.5 km or so: a one-way loop, a branch) stays.
+- **One track for lines that look the same.** `one_track.py` puts lines of one kind and colour that run within 30 m of each other
+  on the track of the most important of them.
+- **Station dots on the lines.** `centre()` moves each dot onto the nearest drawn track of its own lines (at most 250 m), to the
+  crossing of two lines where there is one.
+
+`manifest.json` also has `nets` `[[name, logo key, country id, lines]]`, `netkeys` (a stable key per network, what the site keeps in
+localStorage) and `netsets` (lists of indexes into `nets`).
 
 Archive: each file is a sequence of chunks, each `"TPK1" + uint32 n + n × (uint32 key, uint32 off, uint32 len) + gzipped MVTs`,
 key `(z << 26) | (x << 13) | y`. `manifest.json`: `{rail: {minzoom: 3, maxzoom: 12, lowmax: 7, lz: 3, rz: 6, chunks: {key: [file, offset, length]}}}`.
@@ -249,4 +276,3 @@ All optional and backward compatible; the site works without them.
   Without `groups` the lz/rz scheme above applies. `rail.minzoom` may drop below 3 (e.g. 1) for low-zoom overview tiles.
 - **Range requests**: the site fetches a chunk with `Range: bytes=off-(off+len-1)` and falls back to the whole file when
   the server answers 200 (GitHub Pages answers 206; python http.server answers 200).
-- **Kind 's' chip**: suburban/commuter lines get their own "Suburban" chip (currently they follow Metro).

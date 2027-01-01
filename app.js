@@ -73,7 +73,7 @@ async function gunzip(u8) {
 // Japanese and Korean are drawn with the system font (localIdeographFontFamily).
 const OFM = 'https://tiles.openfreemap.org';
 const GLYPH_RANGES = new Set(['0-255', '256-511', '512-767', '768-1023', '8192-8447', '8448-8703']);
-const REMOTE_FONT = { NotoSansMedium: 'Noto Sans Bold', NotoSansRegular: 'Noto Sans Regular' };
+const REMOTE_FONT = { NotoSansMedium: 'Noto Sans Bold', NotoSansRegular: 'Noto Sans Regular', ClassicBold: 'Noto Sans Bold' };
 maplibregl.addProtocol('tpg', async (params) => {
   const m = params.url.match(/^tpg:\/\/([^/]+)\/([\d-]+)/);
   if (!m) return { data: new ArrayBuffer(0) };
@@ -101,29 +101,43 @@ function isDark() {
 const PAL = {
   light: { land:'#F2F0EB', urban:'#EAE7E0', water:'#A7D2F2', waterLine:'#8FC3EA', park:'#CDE8C0', reserve:'#DDEEDA', airport:'#E6E4EC', uni:'#EEE6DC',
            road:'#FFFFFF', roadCase:'#D6D1C7', motor:'#FFFFFF', motorCase:'#D2CDC3', roadLow:'#D9D5CC', bnd:'#B0A99E', bnd4:'#C9C3B9', bndGlow:'#DDD7CC',
-           hsr:'#2E63D6', rail:'#8657D8', track:'#BDB7AE', hsrText:'#1F4BB0', railText:'#6A3FC0', casing:'#FFFFFF', label:'#3A3A3C', label2:'#6C6C72', halo:'rgba(255,255,255,0.92)',
+           hsr:'#2E63D6', rail:'#8657D8', tour:'#B5702F', track:'#BDB7AE', hsrText:'#1F4BB0', railText:'#6A3FC0', casing:'#FFFFFF', label:'#3A3A3C', label2:'#6C6C72', halo:'rgba(255,255,255,0.92)',
            city:'#2C2C2E', town:'#5A5A60', building:'#E3DFD7', buildingEdge:'#D6D1C7', wood:'#DCEAD2', sand:'#EEE8D8', ice:'#FBFBFD', road2:'#FDFBF6', path:'#CFC9BE', poi:'#7A7A80', waterLabel:'#4A7FAE', stnFill:'#FFFFFF', stnStroke:'#2C2C2E', sel:'#0A7AFF', dimOp:0.22 },
   dark:  { land:'#1F2124', urban:'#26282C', water:'#1A3957', waterLine:'#22476B', park:'#1F3829', reserve:'#1D2B22', airport:'#282830', uni:'#2A2724',
            road:'#3A3D43', roadCase:'#2B2D31', motor:'#43464D', motorCase:'#2F3136', roadLow:'#35383D', bnd:'#6E7177', bnd4:'#46494E', bndGlow:'#2C2F33',
-           hsr:'#6D98FF', rail:'#AE8BF5', track:'#55585F', hsrText:'#9DBBFF', railText:'#C7AEFA', casing:'#1E2023', label:'#E9E9EE', label2:'#A1A1A8', halo:'rgba(24,25,28,0.92)',
+           hsr:'#6D98FF', rail:'#AE8BF5', tour:'#B5702F', track:'#55585F', hsrText:'#9DBBFF', railText:'#C7AEFA', casing:'#1E2023', label:'#E9E9EE', label2:'#A1A1A8', halo:'rgba(24,25,28,0.92)',
            city:'#F2F2F7', town:'#C4C4CA', building:'#2B2D31', buildingEdge:'#35383D', wood:'#1E2E23', sand:'#2A2823', ice:'#2C3036', road2:'#36393F', path:'#44474D', poi:'#8E8E95', waterLabel:'#7FA8D0', stnFill:'#1E2023', stnStroke:'#E9E9EE', sel:'#3D9BFF', dimOp:0.2 }
 };
-let P = PAL[isDark() ? 'dark' : 'light'];
+let classic = null;       // Classic mode (classic.js) while it is on
+const palette = () => (classic || { PAL }).PAL[isDark() ? 'dark' : 'light'];
+let P = palette();
 
 // ---------------------------------------------------------------- state
-// map chips: the line kinds each one shows, and its swatch
+// the menu's list of rail kinds (key and switches in one): the line kinds each one shows, and its swatch
 const MODES = [
-  { k: 'h', name: 'High-speed', kinds: 'h', sw: 'var(--hsr)' },
-  { k: 'r', name: 'Rail', kinds: 'r', sw: 'var(--rail)' },
-  { k: 's', name: 'Suburban', kinds: 's', sw: 'linear-gradient(90deg,#00985F 0 50%,#E2231A 50%)' },
+  { k: 'h', name: 'High-speed rail', kinds: 'h', sw: 'var(--hsr)' },
+  { k: 'r', name: 'Conventional rail', kinds: 'r', sw: 'var(--rail)' },
+  { k: 's', name: 'Suburban and commuter', kinds: 's', sw: 'linear-gradient(90deg,#00985F 0 50%,#E2231A 50%)' },
   { k: 'm', name: 'Metro', kinds: 'm', sw: 'linear-gradient(90deg,#E4002B 0 50%,#0057B8 50%)' },
   { k: 'l', name: 'Light rail', kinds: 'l', sw: 'linear-gradient(90deg,#00A3E0 0 50%,#7F3F98 50%)' },
   { k: 't', name: 'Tram', kinds: 'tf', sw: '#3FA34D' },
+  { k: 'v', name: 'Tourist and heritage', kinds: '', sw: 'var(--tour)' },   // (lines of any kind: see tourist)
 ];
-const vis = { h: true, r: true, s: true, m: true, l: true, t: true };
+const vis = { h: true, r: true, s: true, m: true, l: true, t: true, v: true };
 let labelMode = 'both';   // en · both · local (native names)
-// lines run for tourists (museum, summit and seasonal excursion lines; index.json "tourist"): shown unless switched off
+// lines run for tourists (museum, summit and seasonal excursion lines; index.json "tourist") are a category of their own:
+// their switch shows and hides them, whatever kind of rail they are
 let tourist = true;
+// networks (manifest.json "nets": [name, logo key, country, lines], "netkeys" their lasting names) switched off in the Networks view. A feature's g is a set
+// of networks (manifest.json "netsets", the drawn line's first): it goes once all of its networks are off
+const netOff = new Set();
+let netGone = [], netUnder = [];   // the sets that are hidden; those whose drawn line is, but not another one on that track
+function setNets() {
+  netGone = []; netUnder = [];
+  if (!manifest.nets) return;
+  try { netOff.size ? localStorage.setItem('ra-nets', JSON.stringify([...netOff].map(i => manifest.netkeys[i]))) : localStorage.removeItem('ra-nets'); } catch (_) {}
+  if (netOff.size) manifest.netsets.forEach((t, g) => { if (t.every(n => netOff.has(n))) netGone.push(g); else if (netOff.has(t[0])) netUnder.push(g); });
+}
 const TL = new Map(), TS = new Set();   // tourist line -> [kind, city, country]; stations only such lines call at
 const lineOn = i => tourist || !TL.has(i);
 // a place's number of lines without the tourist ones, while those are off (f picks the place's own)
@@ -194,6 +208,8 @@ const shownKinds = () => MODES.flatMap(m => vis[m.k] ? [...m.kinds] : []);
 const servedBy = (prop, ks) => ks.length ? ['any', ...ks.map(k => ['in', k, ['coalesce', ['get', prop], '']])] : false;
 function buildStyle() {
   const selKey = sel == null ? '|none|' : '|' + sel + '|';
+  // a line on shared track whose network is off gives way to the next one's colour and badge
+  const under = (v, k, none = v) => netUnder.length ? ['match', ['coalesce', ['get', 'g'], -1], netUnder, ['coalesce', ['get', k + '2'], none], v] : v;
   const dim = sel == null ? 1 : P.dimOp;
   const L = [];
   L.push({ id: 'bg', type: 'background', paint: { 'background-color': P.land } });
@@ -244,26 +260,26 @@ function buildStyle() {
   // intercity rail, casings first (a line beside another is not cut by its casing). Track that high-speed and other
   // trains share is a pair of features (pair 1, same geometry): with both kinds shown they run side by side under one
   // casing, high-speed on the right of the pair's direction
-  const on = k => vis[k] ? 'visible' : 'none', both = vis.h && vis.r, pair = ['==', ['get', 'pair'], 1];
-  const HW = [[3, 0.9], [5, 1.35], [7, 1.9], [9, 2.6], [12, 3.6], [15, 5.2], [18, 7.5]], RW = [[3, 0.55], [5, 0.85], [7, 1.25], [9, 1.8], [12, 2.8], [15, 4.4], [18, 6.2]];
+  const on = k => vis[k] || tourist ? 'visible' : 'none', both = vis.h && vis.r, pair = ['==', ['get', 'pair'], 1];
+  const HW = [[1, 1.3], [3, 1.7], [5, 2.1], [7, 2.4], [9, 2.8], [12, 3.6], [15, 5.2], [18, 7.5]], RW = [[1, 0.65], [3, 0.9], [5, 1.15], [7, 1.45], [9, 1.9], [12, 2.8], [15, 4.4], [18, 6.2]];
   const alone = k => both ? ['all', ['==', ['get', 'k'], k], ['!', pair]] : ['==', ['get', 'k'], k];
   const half = (ws, s) => both ? W(ws.map(([z, w]) => [z, ['case', pair, s * w / 2, 0]])) : 0;
   L.push({ id: 'rail-r-case', type: 'line', source: 'rail', 'source-layer': 'rail', minzoom: 8, filter: alone('r'), layout: { visibility: on('r'), 'line-join': 'round' },
     paint: { 'line-color': P.casing, 'line-opacity': dim, 'line-width': W([[8, 3], [12, 5], [15, 7.4], [18, 10]]) } });
   L.push({ id: 'rail-p-case', type: 'line', source: 'rail', 'source-layer': 'rail', minzoom: 6, filter: ['all', pair, ['==', ['get', 'k'], 'h']], layout: { visibility: both ? 'visible' : 'none', 'line-join': 'round' },
-    paint: { 'line-color': P.casing, 'line-opacity': dim, 'line-width': W(HW.map(([z, w], i) => [z, w + RW[i][1] + [1.2, 1.4, 1.6, 2, 2.6, 3.2, 4][i]])),
+    paint: { 'line-color': P.casing, 'line-opacity': dim, 'line-width': W(HW.map(([z, w], i) => [z, w + RW[i][1] + [1.2, 1.2, 1.4, 1.6, 2, 2.6, 3.2, 4][i]])),
       'line-offset': W(HW.map(([z, w], i) => [z, (w - RW[i][1]) / 2])) } });
   L.push({ id: 'rail-h-case', type: 'line', source: 'rail', 'source-layer': 'rail', minzoom: 6, filter: alone('h'), layout: { visibility: on('h'), 'line-join': 'round' },
     paint: { 'line-color': P.casing, 'line-opacity': dim, 'line-width': W([[6, 3], [9, 4.6], [12, 6.2], [15, 8.4], [18, 11.5]]) } });
   L.push({ id: 'rail-r', type: 'line', source: 'rail', 'source-layer': 'rail', filter: ['==', ['get', 'k'], 'r'], layout: { visibility: on('r'), 'line-join': 'round', 'line-cap': 'round' },
-    paint: { 'line-color': ['coalesce', ['get', 'c'], P.rail], 'line-opacity': dim, 'line-width': W(RW), 'line-offset': half(RW, -1) } });
+    paint: { 'line-color': under(['coalesce', ['get', 'c'], P.rail], 'c', P.rail), 'line-opacity': dim, 'line-width': W(RW), 'line-offset': half(RW, -1) } });
   L.push({ id: 'rail-h', type: 'line', source: 'rail', 'source-layer': 'rail', filter: ['==', ['get', 'k'], 'h'], layout: { visibility: on('h'), 'line-join': 'round', 'line-cap': 'round' },
-    paint: { 'line-color': ['coalesce', ['get', 'c'], P.hsr], 'line-opacity': dim, 'line-width': W(HW), 'line-offset': half(HW, 1) } });
+    paint: { 'line-color': under(['coalesce', ['get', 'c'], P.hsr], 'c', P.hsr), 'line-opacity': dim, 'line-width': W(HW), 'line-offset': half(HW, 1) } });
   // urban rail
   const ucase = { type: 'line', source: 'rail', 'source-layer': 'rail', minzoom: 10, layout: { 'line-join': 'round', 'line-cap': 'round' } };
   // (only for the kinds shown: a hidden suburban line's casing would hide the intercity line on its track)
-  L.push(Object.assign({ id: 'u-case', filter: ['in', ['get', 'k'], ['literal', ['m', 'l', 's', 't'].filter(k => shownKinds().includes(k))]], paint: { 'line-color': P.casing, 'line-opacity': sel == null ? 0.95 : 0.3, 'line-width': ['interpolate', ['exponential', 1.5], ['zoom'], 10, ['match', ['get', 'k'], 't', 2.8, 'l', 3.6, 4.4], 14, ['match', ['get', 'k'], 't', 5.5, 'l', 7.5, 9], 17, ['match', ['get', 'k'], 't', 9, 'l', 12, 14]] } }, ucase));
-  const uline = (id, k, w, extra = {}) => ({ id, type: 'line', source: 'rail', 'source-layer': 'rail', filter: ['==', ['get', 'k'], k], layout: Object.assign({ visibility: on(id === 'u-f' ? 't' : k), 'line-join': 'round', 'line-cap': 'round' }, extra.layout || {}), paint: Object.assign({ 'line-color': ['coalesce', ['get', 'c'], P.rail], 'line-opacity': dim, 'line-width': W(w) }, extra.paint || {}) });
+  L.push(Object.assign({ id: 'u-case', filter: ['in', ['get', 'k'], ['literal', ['m', 'l', 's', 't']]], paint: { 'line-color': P.casing, 'line-opacity': sel == null ? 0.95 : 0.3, 'line-width': ['interpolate', ['exponential', 1.5], ['zoom'], 10, ['match', ['get', 'k'], 't', 2.8, 'l', 3.6, 4.4], 14, ['match', ['get', 'k'], 't', 5.5, 'l', 7.5, 9], 17, ['match', ['get', 'k'], 't', 9, 'l', 12, 14]] } }, ucase));
+  const uline = (id, k, w, extra = {}) => ({ id, type: 'line', source: 'rail', 'source-layer': 'rail', filter: ['==', ['get', 'k'], k], layout: Object.assign({ visibility: on(id === 'u-f' ? 't' : k), 'line-join': 'round', 'line-cap': 'round' }, extra.layout || {}), paint: Object.assign({ 'line-color': under(['coalesce', ['get', 'c'], P.rail], 'c', P.rail), 'line-opacity': dim, 'line-width': W(w) }, extra.paint || {}) });
   L.push(uline('u-t', 't', [[9, 0.8], [12, 1.8], [14, 3], [17, 6]]));
   L.push(uline('u-f', 'f', [[11, 1], [14, 2], [17, 4]], { paint: { 'line-dasharray': [1, 1] } }));
   L.push(uline('u-l', 'l', [[8, 0.8], [11, 1.8], [14, 4.4], [17, 8.5]]));
@@ -273,11 +289,12 @@ function buildStyle() {
   const selF = ['in', selKey, ['get', 'ls']];
   L.push({ id: 'sel-case', type: 'line', source: 'rail', 'source-layer': 'rail', filter: selF, layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': P.casing, 'line-width': W([[3, 3.4], [8, 5.6], [12, 8.4], [14, 11], [17, 16]]) } });
   L.push({ id: 'sel-line', type: 'line', source: 'rail', 'source-layer': 'rail', filter: selF, layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': sel != null ? lineColor(sel) : P.sel, 'line-width': W([[3, 1.8], [8, 3.2], [12, 5], [14, 7], [17, 11]]) } });
-  // world overview, below the zoom where the rail tiles show every city's lines: a dot for every city with urban rail
+  // world overview, below the zoom where the rail tiles show every city's lines: a small dot for every city with a metro or
+  // tram network to speak of (the lines are what the overview shows)
   const z0 = Math.max(3, manifest.rail.minzoom), fade = ['interpolate', ['linear'], ['zoom'], z0 - 0.4, 1, z0 + 0.4, 0];
-  L.push({ id: 'city-dot', type: 'circle', source: 'cities', maxzoom: z0 + 0.4,
-    paint: { 'circle-color': P.city, 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, ['interpolate', ['linear'], ['get', 'n'], 1, 1.6, 30, 3.6], z0, ['interpolate', ['linear'], ['get', 'n'], 1, 2.4, 30, 5]],
-      'circle-stroke-color': P.casing, 'circle-stroke-width': 1, 'circle-opacity': fade, 'circle-stroke-opacity': fade } });
+  L.push({ id: 'city-dot', type: 'circle', source: 'cities', maxzoom: z0 + 0.4, filter: ['>=', ['get', 'n'], 15],
+    paint: { 'circle-color': P.casing, 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, ['interpolate', ['linear'], ['get', 'n'], 15, 1.1, 40, 2], z0, ['interpolate', ['linear'], ['get', 'n'], 15, 1.8, 40, 3]],
+      'circle-stroke-color': P.label2, 'circle-stroke-width': 1, 'circle-opacity': fade, 'circle-stroke-opacity': fade } });
 
   // ---- base map labels. MapLibre places symbols from the top layer down, so these go below every rail symbol
   // (rail station names win every collision) and, among themselves, cities are placed first and countries last.
@@ -328,27 +345,28 @@ function buildStyle() {
   L.push(towns('place-t', 12), cities('place-c', 12));
 
   // ---- rail labels, placed before all of the above: line names, route badges, then the stations (below)
-  const railKinds = ['h', 'r'].filter(k => vis[k]);
+  const railKinds = ['h', 'r'];
   // (a pair is named once: after its high-speed line while that is shown)
   L.push({ id: 'rail-name', type: 'symbol', source: 'rail', 'source-layer': 'rail', minzoom: 6, maxzoom: 12,
-    filter: ['all', ['has', 'nm'], ['in', ['get', 'k'], ['literal', railKinds]], ['!', ['all', pair, ['==', ['get', 'k'], 'r'], vis.h]]],
+    filter: ['all', ['has', 'nm'], ['in', ['get', 'k'], ['literal', railKinds]], ['!', ['all', pair, ['==', ['get', 'k'], 'r'], vis.h]],
+      ...(netUnder.length ? [['match', ['coalesce', ['get', 'g'], -1], netUnder, false, true]] : [])],
     layout: { visibility: sel == null ? 'visible' : 'none', 'symbol-placement': 'line', 'symbol-spacing': 520, 'text-field': labelMode === 'local' ? ['get', 'nz'] : ['get', 'nm'],
       'text-font': ['NotoSansMedium'], 'text-size': ['interpolate', ['linear'], ['zoom'], 6, 10.5, 11, 12.5], 'text-max-angle': 28, 'text-letter-spacing': 0.02, 'text-padding': 6,
       'symbol-sort-key': ['match', ['get', 'k'], 'h', 0, 1] },
     paint: { 'text-color': ['match', ['get', 'k'], 'h', P.hsrText, P.railText], 'text-halo-color': P.halo, 'text-halo-width': 2 } });
   // route badges: public line codes only ("U4", "S51", "C-3"), not mapper codes ("SN3.12")
-  const ref = ['coalesce', ['get', 'r'], ''];
+  const ref = under(['coalesce', ['get', 'r'], ''], 'r', '');
   L.push({ id: 'badges', type: 'symbol', source: 'rail', 'source-layer': 'rail', minzoom: 12, filter: ['all', modeFilter(['m', 'l', 's']), ['!=', ref, ''], ['<=', ['length', ref], 5], ['!', ['in', '.', ref]]],
-    layout: { 'symbol-placement': 'line', 'symbol-spacing': 420, 'icon-image': ['concat', 'b|', ['get', 'c'], '|', ['get', 'r']], 'icon-rotation-alignment': 'viewport', 'icon-size': 1, 'icon-padding': 4, visibility: sel == null ? 'visible' : 'none' } });
+    layout: { 'symbol-placement': 'line', 'symbol-spacing': 420, 'icon-image': ['concat', 'b|', under(['get', 'c'], 'c'), '|', ref], 'icon-rotation-alignment': 'viewport', 'icon-size': 1, 'icon-padding': 4, visibility: sel == null ? 'visible' : 'none' } });
   // Stations, in placement order (top first): the selected station, the selected line's stations, rail stations
   // (by rank), town and city names below z12, metro dots (always drawn; later labels avoid them), metro labels. One
   // label per station complex, on its main station (rep). Rail stations: white dots ringed in the line colour, hubs
-  // ringed dark, from z11 a train glyph (China Railway's logo in China); suburban stations ringed in their line's colour.
+  // ringed dark, from z11 the operator's logo (a train glyph where there is none); suburban stations ringed in their line's colour.
   // The selected station keeps its own marker, a size up (a rail station its train glyph at every zoom), and its name
   // goes under it in bold.
   const one = ['==', ['get', 'i'], selStation ?? -1], grow = v => ['*', v, ['case', one, 1.3, 1]];
-  const sk = shownKinds(), rk = ['get', 'rk'], rep1 = ['==', ['get', 'rep'], 1], only = ['all', rep1, ['!', one]];
-  const railOn = vis.h || vis.r || vis.s;
+  const sk = tourist ? [...'hrsmltf'] : shownKinds(), rk = ['get', 'rk'], rep1 = ['==', ['get', 'rep'], 1], only = ['all', rep1, ['!', one]];
+  const railOn = vis.h || vis.r || vis.s;   // (tourist stations label themselves: they are in no hub)
   const hub = ['any', ['>=', rk, 10], ['>', ['get', 'x'], 2]];
   const glyph = ['match', ['get', 'k'], 'h', 'st-h', 's', 'st-s', 'st-r'];
   const ud = ['all', ['!', ['in', ['get', 'k'], ['literal', ['h', 'r', 's']]]], servedBy('ks', sk)], uk = ['all', ud, ['!', one]];
@@ -361,9 +379,10 @@ function buildStyle() {
     paint: { 'text-color': P.label, 'text-halo-color': P.halo, 'text-halo-width': 1.6, 'text-opacity': sel == null ? 1 : 0.3 } });
   L.push(uLabel('stn-u1-label', 12.5, ['<=', ['get', 'x'], 1]));
   L.push(uLabel('stn-u-label', 11, ['>', ['get', 'x'], 1]));
-  // metro station dots as icons (not circles) so that route badges and metro labels avoid them
+  // metro station dots as icons (not circles) so that route badges and metro labels avoid them; from z14 the network's logo
+  const dotIcon = transfer => transfer ? 'hubm|' + th : ['concat', 'sd|' + th + '|', ['coalesce', ['get', 'c'], '#888888']];
   const uDot = (id, minzoom, extra, transfer) => ({ id, type: 'symbol', source: 'rail', 'source-layer': 'stn', minzoom, filter: ['all', ud, extra],
-    layout: { 'icon-image': transfer ? 'hubm|' + th : ['concat', 'sd|' + th + '|', ['coalesce', ['get', 'c'], '#888888']],
+    layout: { 'icon-image': ['step', ['zoom'], dotIcon(transfer), 14, ['case', ['all', ['has', 'lo'], ['!', ['in', ['get', 'k'], ['literal', ['t', 'f']]]]], ['concat', 'lg|m|', th, '|', transfer ? 'x' : ['coalesce', ['get', 'c'], '#888888'], '|', ['get', 'lo']], dotIcon(transfer)]],
       'icon-size': ['interpolate', ['linear'], ['zoom'], 11, grow(transfer ? 0.42 : 0.38), 14, grow(transfer ? 0.85 : 0.78), 17, grow(transfer ? 1.3 : 1.15)],
       'icon-allow-overlap': true, 'icon-padding': 0, 'symbol-sort-key': ['-', 0, ['get', 'x']] },
     paint: { 'icon-opacity': sel == null ? 1 : 0.3 } });
@@ -371,22 +390,22 @@ function buildStyle() {
   L.push(uDot('stn-u', 10, ['>', ['get', 'x'], 1], true));
   // town and city names up to z12 (before metro stations are named) go before the metro dots, which would hide them
   L.push(towns('place-t-lz', 9, 12), cities('place-c-lz', 3, 12));
-  // rail station names by rank: 11+ below z4, 10+ to z6, 8+ to z8, 5+ to z10, then all
+  // rail station names by rank: none below z5 (the cities' names are there), 11+ to z6, 10+ to z7, 8+ to z8, 5+ to z10, then all
   const railLabel = (min, f) => ['case', min == null ? only : ['all', only, ['>=', rk, min]], f, ''];
   L.push({ id: 'stn-rail', type: 'symbol', source: 'rail', 'source-layer': 'stn', filter: ['all', ['in', ['get', 'k'], ['literal', ['h', 'r', 's']]], servedBy('ks', sk)],
     layout: { 'icon-image': ['step', ['zoom'], ['case', one, glyph, hub, 'hub', ['match', ['get', 'k'], 'h', 'dot-h', 'r', 'dot-r', ['concat', 'ds|', th, '|', ['coalesce', ['get', 'c'], '']]]],
-        11, logoReady.cr ? ['case', ['all', ['!=', ['get', 'k'], 's'], inChina()], 'lg|cr', glyph] : glyph],
+        11, ['case', ['has', 'lo'], ['concat', 'lg|', ['get', 'k'], '|', th, '||', ['get', 'lo']], glyph]],
       'icon-size': ['interpolate', ['linear'], ['zoom'], 4, grow(0.6), 8, grow(0.85), 11, grow(0.8), 14, grow(1)], 'icon-allow-overlap': true, 'icon-ignore-placement': true,
       'symbol-sort-key': ['-', 0, rk],
-      'text-field': sel != null ? '' : ['step', ['zoom'], railLabel(11, nameField()), 4, railLabel(10, nameField()), 6, railLabel(8, nameField()), 8, railLabel(5, nameField()),
+      'text-field': sel != null ? '' : ['step', ['zoom'], '', 5, railLabel(11, nameField()), 6, railLabel(10, nameField()), 7, railLabel(8, nameField()), 8, railLabel(5, nameField()),
         10, railLabel(null, nameField()), 14.5, railLabel(null, nameWithBullets())],
       'text-font': ['case', hub, ['literal', ['NotoSansMedium']], ['literal', ['NotoSansRegular']]],
       'text-size': ['interpolate', ['linear'], ['zoom'], 5, ['case', hub, 12, 10.5], 10, ['case', hub, 14, 12], 16, ['case', hub, 16, 13.5]],
       'text-justify': 'auto', 'text-optional': true, 'text-max-width': 12, 'text-line-height': 1.15,
       'text-variable-anchor': ['left', 'right', 'top', 'bottom'], 'text-radial-offset': ['step', ['zoom'], 0.7, 11, 1.05] },
     paint: { 'text-color': ['case', hub, P.label, P.label2], 'text-halo-color': P.halo, 'text-halo-width': 1.8,
-      // one dot per complex below z9; below z7 only for the higher ranks
-      'icon-opacity': sel != null ? 0.35 : ['step', ['zoom'], ['case', ['any', one, ['all', rep1, ['>=', rk, 8]]], 1, 0], 6, ['case', ['any', one, ['all', rep1, ['>=', rk, 5]]], 1, 0],
+      // one dot per complex below z9; below z7 only for the higher ranks, below z5 none: the network itself is the picture
+      'icon-opacity': sel != null ? ['step', ['zoom'], 0, 7, 0.35] : ['step', ['zoom'], ['case', one, 1, 0], 5, ['case', ['any', one, ['all', rep1, ['>=', rk, 10]]], 1, 0], 6, ['case', ['any', one, ['all', rep1, ['>=', rk, 8]]], 1, 0],
         7, ['case', ['any', one, rep1], 1, 0], 9, 1] } });
   // selected line stations (always labelled): white dots, ringed in an urban line's own colour, else dark
   const sl = sel != null && D.lines[sel], ringCol = sl && !'hr'.includes(sl[0]) && sl[4] ? sl[4] : P.stnStroke;
@@ -400,20 +419,25 @@ function buildStyle() {
     layout: { 'text-field': nameField(), 'text-font': ['NotoSansMedium'], 'text-size': ['interpolate', ['linear'], ['zoom'], 6, 13, 16, 15], 'text-anchor': 'top', 'text-offset': [0, 1.3],
       'text-max-width': 12, 'text-line-height': 1.15, 'text-allow-overlap': true },
     paint: { 'text-color': P.label, 'text-halo-color': P.halo, 'text-halo-width': 2 } });
-  if (!tourist) {
-    const keep = ['any', ['!=', ['get', 'v'], 1], ['==', ['get', 'i'], selStation ?? -1], ['in', selKey, ['coalesce', ['get', 'ls'], '']]];
-    for (const l of L) if (l.source === 'rail') l.filter = ['all', keep, l.filter];
-  }
-  return {
+  L.push({ id: 'me-acc', type: 'fill', source: 'me', filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-color': P.sel, 'fill-opacity': 0.14 } });
+  L.push({ id: 'me', type: 'circle', source: 'me', filter: ['==', ['geometry-type'], 'Point'], paint: { 'circle-color': P.sel, 'circle-radius': 7, 'circle-stroke-color': '#FFFFFF', 'circle-stroke-width': 2.5 } });
+  // what is switched off: kinds of rail, tourist lines and networks (the selected line and station stay)
+  const isV = ['==', ['get', 'v'], 1], kinds = shownKinds();
+  const keep = ['any', ['==', ['get', 'i'], selStation ?? -1], ['in', selKey, ['coalesce', ['get', 'ls'], '']]];
+  const gate = f => ['any', keep, ['all', ['case', isV, tourist, f], ...(netGone.length ? [['match', ['coalesce', ['get', 'g'], -1], netOff.size > manifest.nets.length / 2 ? [-1, ...netGone] : netGone, false, true]] : [])]];      // (-1: the overview of the lowest zooms)
+  for (const l of L) if (l.source === 'rail') l.filter = ['all', gate(l['source-layer'] === 'stn' ? servedBy('ks', kinds) : modeFilter(kinds)), l.filter];
+  const st = {
     version: 8,
     glyphs: 'tpg://{fontstack}/{range}',
     sources: {
       base: { type: 'vector', url: OFM + '/planet' },
       rail: { type: 'vector', tiles: ['tp://rail/{z}/{x}/{y}'], minzoom: manifest.rail.minzoom, maxzoom: manifest.rail.maxzoom },
       cities: { type: 'geojson', data: CITY_DOTS },
+      me: { type: 'geojson', data: ME },
     },
     layers: L,
   };
+  return classic ? classic.style(st) : st;
 }
 
 // ---------------------------------------------------------------- images (badges, station icons)
@@ -431,7 +455,7 @@ function makeBadge(color, text) {
   const w = Math.max(h, Math.ceil(ctx.measureText(text).width + pad * 2));
   c.width = w + 2 * DPR; c.height = h + 2 * DPR;
   ctx.font = `700 ${fs}px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif`;
-  const r = 4.5 * DPR;
+  const r = classic ? h / 2 : 4.5 * DPR;
   ctx.fillStyle = '#FFFFFF';
   rr(ctx, 0, 0, w + 2 * DPR, h + 2 * DPR, r + DPR); ctx.fill();
   ctx.fillStyle = color; rr(ctx, DPR, DPR, w, h, r); ctx.fill();
@@ -478,9 +502,9 @@ function makeBulletRow(si) {
   ctx.font = mctx.font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   let x = DPR;
   for (const it of items) {
-    ctx.fillStyle = '#FFFFFF'; rr(ctx, x - DPR, 0, it.w + 2 * DPR, h + 2 * DPR, 5 * DPR); ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; rr(ctx, x - DPR, 0, it.w + 2 * DPR, h + 2 * DPR, classic ? h / 2 + DPR : 5 * DPR); ctx.fill();
     ctx.fillStyle = it.col;
-    if (it.t) { rr(ctx, x, DPR, it.w, h, 4 * DPR); ctx.fill(); ctx.fillStyle = textOn(it.col); ctx.fillText(it.t, x + it.w / 2, DPR + h / 2 + 0.5 * DPR); }
+    if (it.t) { rr(ctx, x, DPR, it.w, h, classic ? h / 2 : 4 * DPR); ctx.fill(); ctx.fillStyle = textOn(it.col); ctx.fillText(it.t, x + it.w / 2, DPR + h / 2 + 0.5 * DPR); }
     else { ctx.beginPath(); ctx.arc(x + it.w / 2, DPR + h / 2, it.w / 2, 0, 7); ctx.fill(); }
     x += it.w + gap;
   }
@@ -525,23 +549,37 @@ function addIcons(map, force = false) {
   set('dot-h', makeDot(P.hsr, 3.2, 1.7, P.stnFill)); set('dot-r', makeDot(P.rail, 2.8, 1.5, P.stnFill));
   set('hub', makeDot(P.stnStroke, 4.2, 2, P.stnFill)); set('ap', makeAirport());
 }
-// China Railway logo as the station icon; stays on the drawn train glyph if the image can't be used (CORS/offline)
-function loadRailLogo() {
-  const u = LOGOS.cr && LOGOS.cr.url; if (!u) return;
-  const im = new Image(); im.crossOrigin = 'anonymous'; im.referrerPolicy = 'no-referrer';
-  im.onload = () => {
-    try {
-      const sz = 22 * DPR; const [c, ctx] = canvas(sz, sz);
-      ctx.fillStyle = '#FFFFFF'; rr(ctx, 0, 0, sz, sz, 6 * DPR); ctx.fill();
-      ctx.strokeStyle = 'rgba(0,0,0,0.18)'; ctx.lineWidth = DPR; rr(ctx, 0.5 * DPR, 0.5 * DPR, sz - DPR, sz - DPR, 5.5 * DPR); ctx.stroke();
-      const pad = 3 * DPR, k = Math.min((sz - 2 * pad) / im.width, (sz - 2 * pad) / im.height), w = im.width * k, h = im.height * k;
-      ctx.drawImage(im, (sz - w) / 2, (sz - h) / 2, w, h);
-      const data = img(c);
-      if (!map.hasImage('lg|cr')) map.addImage('lg|cr', data, { pixelRatio: DPR });
-      logoReady.cr = true; applyStyle();
-    } catch (_) { /* tainted canvas: keep the glyph */ }
-  };
-  im.src = u;
+// A station's logo on the map (tiles: lo, a key of data/logos.json), an icon 'lg|kind|theme|colour|key': the plain station
+// icon until the logo has loaded, and for good if it can't be used (offline, a wordmark too wide to read at this size)
+const plates = {}, LG = 27;
+function plateIcon(id) {
+  const [, k, t, col, ...key] = id.split('|'), url = logoUrl(key.join('|')), urls = (LOGOS[key.join('|')] || {}).map || [url], s = LG * DPR, [c, ctx] = canvas(s, s), pal = t === 'D' ? PAL.dark : PAL.light;
+  const put = d => ctx.putImageData(new ImageData(d.data, d.width, d.height), Math.round((s - d.width) / 2), Math.round((s - d.height) / 2));
+  if (plates[url]) return plates[url];
+  put('hrs'.includes(k) ? makeTrainIcon({ h: HSR_BADGE, r: RAIL_BADGE, s: SUB_BADGE }[k]) : col === 'x' ? makeDot(pal.stnStroke, 6.2, 2.3, pal.stnFill) : makeDot(col, 5, 2.1, pal.stnFill));
+  if (url && plates[url] !== 0) loadPlate(url, urls).then(d => { if (d && map.hasImage(id)) map.updateImage(id, d); });
+  return img(c);
+}
+const plateP = {};
+function loadPlate(url, urls) {
+  // (Wikimedia answers a burst of requests with "429, retry after 10 s": a logo that fails is asked for again, twice,
+  // the picture itself when its thumbnail does not exist)
+  const get = n => lookup(() => new Promise((res, rej) => {
+    const im = new Image(); im.crossOrigin = 'anonymous'; im.referrerPolicy = 'no-referrer'; im.onload = () => res(im); im.onerror = rej; im.src = urls[Math.min(2 - n, urls.length - 1)];
+  })).catch(e => { if (!n) throw e; return new Promise(r => setTimeout(r, 11000 + Math.random() * 6000)).then(() => get(n - 1)); });
+  return plateP[url] ||= get(2).then(im => {
+    const s = LG * DPR, e = 1.5 * DPR, pad = 2 * DPR, [c, ctx] = canvas(s, s), w0 = im.naturalWidth || 1, h0 = im.naturalHeight || 1;
+    if (w0 / h0 > 2.4 || h0 / w0 > 2.4) return plates[url] = 0;
+    const k = (s - 2 * e - 2 * pad) / Math.max(w0, h0), w = w0 * k, h = h0 * k, [t, tx] = canvas(w, h);
+    tx.imageSmoothingQuality = ctx.imageSmoothingQuality = 'high'; tx.drawImage(im, 0, 0, t.width, t.height);
+    const d = tx.getImageData(0, 0, t.width, t.height).data; let n = 0, pale = 0;       // a white logo goes on a dark plate
+    for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 128) { n++; if (d[i] > 225 && d[i + 1] > 225 && d[i + 2] > 225) pale++; }
+    if (!n) return plates[url] = 0;
+    ctx.fillStyle = pale > 0.95 * n ? '#3A3A3C' : '#FFFFFF'; rr(ctx, e, e, s - 2 * e, s - 2 * e, 5.5 * DPR); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,0.22)'; ctx.lineWidth = DPR; rr(ctx, e, e, s - 2 * e, s - 2 * e, 5.5 * DPR); ctx.stroke();
+    ctx.drawImage(im, (s - w) / 2, (s - h) / 2, w, h);
+    return plates[url] = img(c);
+  }).catch(() => plates[url] = 0);
 }
 const STATIC_ICONS = new Set(['st-h', 'st-r', 'st-s', 'dot-h', 'dot-r', 'hub', 'ap']);
 
@@ -628,8 +666,6 @@ async function needCity(ci) {
   await need(IDX.l.filter(e => e[4] === ci).map(e => e[0]));
 }
 function loadedLines(f) { const ids = []; D.lines.forEach((l, i) => { if (f(l) && lineOn(i)) ids.push(i); }); return ids; }
-// stations in China, where rail stations show China Railway's logo (ids are contiguous per shard)
-function inChina() { return ['any', false, ...IX.shards.filter(s => /^cn\d*\.json$/.test(s[0]) && s[4]).map(s => ['all', ['>=', ['get', 'i'], s[3]], ['<', ['get', 'i'], s[3] + s[4]]])]; }
 
 // ---------------------------------------------------------------- helpers over data
 const KNAME = { h: 'High-speed railway', r: 'Railway', m: 'Metro', l: 'Light rail', s: 'Suburban rail', t: 'Tram', f: 'Funicular' };
@@ -656,7 +692,7 @@ const COUNTRY_ALIAS = { US: 'USA, United States of America, America', GB: 'UK, B
 const flag = cc => /^[A-Z]{2}$/.test(cc) ? String.fromCodePoint(...[...cc].map(c => 0x1F1A5 + c.charCodeAt(0))) : '';
 const ring = k => k === 'h' ? 'var(--hsr)' : k === 'r' ? 'var(--rail)' : k === 's' ? 'var(--sub)' : 'var(--ink)';
 function fmtDate(d) { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(d || ''); return m ? `${+m[3]} ${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m[2] - 1]} ${m[1]}` : (d || ''); }
-function lineColor(id) { const l = D.lines[id]; return !l ? P.sel : l[4] || (l[0] === 'h' ? P.hsr : P.rail); }
+function lineColor(id) { const l = D.lines[id]; return !l ? P.sel : l[4] || (TL.has(id) ? P.tour : l[0] === 'h' ? P.hsr : P.rail); }
 function badgeText(l) {
   const ref = l[3] || '';
   if (ref && ref.length <= 4) return ref;
@@ -672,6 +708,25 @@ function badgeHTML(id, cls = '', l = D.lines[id]) {
   }
   const c = l[4] || '#888888'; const t = badgeText(l);
   return `<span class="badge ${t ? '' : 'round'} ${cls}" style="background:${c};color:${textOn(c)}" aria-hidden="true">${esc(t)}</span>`;
+}
+// lines without a number of their own (commuter branches) go under their network's name, shortened: "LIRR", "NJT"
+function netTag(l) {
+  const n = (l[13] || logoName(l[14]) || lineTitle(l)).replace(/\s*\(.*\)/, '').trim(), w = n.split(/[\s–-]+/).filter(x => /^[\p{Lu}\d]/u.test(x));
+  if (n.length <= 9) return n;
+  if (w.length > 1) return w.map(x => /^[\p{Lu}\d]{2,4}$/u.test(x) ? x : x[0]).join('').slice(0, 6);
+  return n.slice(0, 7) + '…';
+}
+function transferBadges(ids, max = 6) {
+  const out = [], nets = new Map();
+  for (const i of ids) { const l = D.lines[i];
+    if (badgeText(l) && !(badgeText(l).length === 1 && !l[3])) { out.push(badgeHTML(i, 'sm')); continue; }
+    // a metro line known by its name (Victoria, Northern) keeps it; the rest go by their network
+    const own = 'ml'.includes(l[0]) ? lineTitle(l).replace(/ (Line|line|Train)$/, '') : '';
+    const t = own && own.length <= 18 ? own : netTag(l); if (!nets.has(t)) { nets.set(t, []); out.push(t); } nets.get(t).push(l); }
+  const h = out.map(x => { const g = nets.get(x); if (!g) return x;
+    const cs = new Set(g.map(l => l[4])), c = cs.size === 1 && g[0][4] || '#48484A';
+    return `<span class="badge sm" style="background:${c};color:${textOn(c)}" title="${esc(g.map(lineTitle).slice(0, 8).join(', '))}">${esc(x)}</span>`; });
+  return h.length > max ? h.slice(0, max - 1).join('') + `<span class="badge sm more">+${h.length - max + 1}</span>` : h.join('');
 }
 function cityName(ci) { const c = D.cities[ci]; return c ? (c[1] || c[0]) : ''; }
 function lineTitle(l) { return l[2] || l[1]; }
@@ -717,7 +772,6 @@ function sortLines(ids) {
 // item); one it hasn't is looked up at runtime (the item's logo image, P154). Looked-up logos are remembered in the
 // browser for 30 days.
 let LOGOS = {};
-const logoReady = {};
 const logoP = {};
 let logoCache = {};
 try { const c = JSON.parse(localStorage.getItem('ra-logos') || '{}'), old = Date.now() - 30 * 864e5; for (const k in c) if (c[k][1] > old) logoCache[k] = c[k]; } catch (_) {}
@@ -804,10 +858,18 @@ function operatorsHTML(ids) {
 
 // ---------------------------------------------------------------- panel rendering
 const body = $('#body');
-function setBody(html, expand) {
+// phones (and foldables, small tablets) start with the map alone; the menu opens from its button, and a line or station
+// tapped on the map shows it until that is closed again
+const phone = () => innerWidth <= 640, handheld = () => phone() || matchMedia('(pointer: coarse)').matches && Math.min(innerWidth, innerHeight) <= 900;
+let peek = false;      // the panel is open only for what was tapped
+// size: falsy leaves the sheet as it is, 'full' opens it, 'card' (phones: a line or station) shows its head alone, the rest a
+// swipe or tap away
+function setBody(html, size, quiet) {
   const pn = $('#panel');
-  if (pn.classList.contains('hid')) { pn.classList.remove('hid'); if (innerWidth <= 640) pn.classList.add('min'); }   // new content: show the panel again
-  if (expand) pn.classList.remove('min');
+  if (quiet) { if (peek) { peek = false; sheet('hid'); } }        // the home view never opens a hidden panel
+  else if (pn.classList.contains('hid')) { peek = handheld(); pn.classList.remove('hid'); if (phone()) pn.classList.add('min'); }
+  if (size) sheet(size === 'card' && handheld() ? 'card' : 'full');
+  else if (pn.classList.contains('card')) sheet('min');
   body.innerHTML = html; body.scrollTop = 0; $('#phead').classList.remove('scrolled');
 }
 body.addEventListener('scroll', () => $('#phead').classList.toggle('scrolled', body.scrollTop > 2));
@@ -825,6 +887,7 @@ function cityIcon(ci, big = false) {
   const name = esc(logoName(key));
   return `<span class="ico cnone${big ? ' big' : ''}">${logoImg(key, `alt="${name}" title="${name}"`, !big)}</span>`;
 }
+const GO = '<svg viewBox="0 0 9 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 1.5 7.5 7 2 12.5"/></svg>';
 const BACK = '<button class="back" data-act="back"><svg viewBox="0 0 9 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 1.5 2 7l5.5 5.5"/></svg>Back</button>';
 const CLOSE = '<button class="ibtn" data-act="close" aria-label="Close"><svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>';
 const TRAIN_SVG = '<svg viewBox="0 0 10 10" width="10" height="10" fill="currentColor"><rect x="2.3" y="0.8" width="5.4" height="6.4" rx="1.4"/><rect x="3.1" y="1.8" width="3.8" height="2" fill="#0003"/><path d="M3 7.6 2 9.4M7 7.6 8 9.4" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>';
@@ -833,26 +896,72 @@ const plural = (n, w) => `${n.toLocaleString()} ${w}${n === 1 ? '' : 's'}`;
 function renderHome() {
   nav++; view.stack = [];
   if (map) setURL();
-  const cs = D.countries.map((c, i) => [i, countryLines(i, false) + countryLines(i, true)]).filter(c => c[1] > 0).sort((a, b) => b[1] - a[1] || countryName(a[0]).localeCompare(countryName(b[0])));
+  const cs = D.countries.filter((c, i) => countryLines(i, false) + countryLines(i, true) > 0);
   const st = IX.stats;
   let h = `<div class="stats">` + [[fewer(st.urban, t => !'hr'.includes(t[0])), 'urban lines'], [fewer(st.intercity, t => 'hr'.includes(t[0])), 'intercity lines'],
     [st.stations - (tourist ? 0 : (IX.tourist || {}).n || 0), 'stations'], [cs.length, 'countries']]
     .map(([n, w]) => `<div><b>${(n || 0).toLocaleString()}</b><span>${w}</span></div>`).join('') + `</div>`;
+  h += `<div class="modes" id="modes" role="group" aria-label="Show on the map">` + MODES.map(m =>
+    `<button class="mode" role="switch" data-mode="${m.k}" aria-checked="${vis[m.k]}"><i class="ln" style="background:${m.sw}"></i><span>${m.name}</span><span class="sw2 sm" aria-hidden="true"><i></i></span></button>`).join('') + `</div>`;
   h += `<div class="opts"><span>Labels</span><div class="seg" role="group" aria-label="Label language">` +
     [['en', 'English'], ['both', 'Both'], ['local', 'Local']].map(([m, t]) => `<button data-lab="${m}" aria-pressed="${labelMode === m}">${t}</button>`).join('') + `</div></div>`;
-  if (TL.size) h += `<div class="opts"><span>Tourist lines</span><div class="seg" role="group" aria-label="Tourist lines" title="Heritage, sightseeing and seasonal excursion railways">` +
-    [['on', 'On'], ['off', 'Off']].map(([m, t]) => `<button data-tour="${m}" aria-pressed="${tourist === (m === 'on')}">${t}</button>`).join('') + `</div></div>`;
-  h += `<div class="sec">Key</div><div class="legend">
-    <i style="background:var(--hsr);height:5px"></i><span>High-speed railway</span>
-    <i style="background:var(--rail)"></i><span>Conventional railway</span>
-    <i style="background:linear-gradient(90deg,#00985F 0 50%,#E2231A 50%)"></i><span>Suburban and commuter rail</span>
-    <i style="background:linear-gradient(90deg,#E4002B 0 25%,#0057B8 25% 50%,#009A44 50% 75%,#F2A900 75%)"></i><span>Metro, light rail and tram</span></div>
-    <div class="keynote">Every line is drawn in its own colour where one is known; these are the colours of those without one. High-speed lines are the widest.</div>`;
-  h += `<div class="sec">Countries · ${cs.length}</div>`;
-  for (const [k] of cs) h += countryRow(k);
+  if (manifest.nets) h += `<button class="opts go" data-act="nets"><span>Networks</span><span class="val">${netOff.size ? (manifest.nets.length - netOff.size).toLocaleString() + ' of ' + manifest.nets.length.toLocaleString() + ' shown' : 'All shown'}${GO}</span></button>`;
+  if (classic) h += `<button class="opts go" data-act="classic"><span>Classic mode</span><span class="val">Back to the usual map${GO}</span></button>`;
   h += `<div class="note">Data from OpenStreetMap contributors, extracted ${esc(fmtDate(IX.date))}. Lines appear as mapped there; recently opened or reorganised services may differ from timetables.</div>`;
-  setBody(h);
+  setBody(h, false, true);
 }
+// ---- the Networks view: the networks on the part of the map in view, each with a switch
+const netName = n => manifest.nets[n][0], netLines = n => manifest.nets[n][3];
+function netsInView() {
+  const b = map.getBounds(), w = b.getWest(), e = b.getEast(), s = b.getSouth(), n = b.getNorth(), at = new Map(), out = new Set();
+  if (map.getZoom() < 3) return null;      // (the world overview has no lines of its own)
+  for (const f of map.querySourceFeatures('rail', { sourceLayer: 'rail' })) {
+    const g = f.properties.g; if (g == null || out.has(g)) continue;
+    const t = f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.coordinates;
+    let x0 = 999, x1 = -999, y0 = 999, y1 = -999, hit = false;
+    for (const c of t) { let prev = null; for (const p of c) {
+      if (p[0] >= w && p[0] <= e && p[1] >= s && p[1] <= n) { hit = true; break; }
+      if (prev) { x0 = Math.min(p[0], prev[0]); x1 = Math.max(p[0], prev[0]); y0 = Math.min(p[1], prev[1]); y1 = Math.max(p[1], prev[1]); if (x0 <= e && x1 >= w && y0 <= n && y1 >= s && (x0 >= w && x1 <= e || y0 >= s && y1 <= n)) { hit = true; break; } }
+      prev = p; } if (hit) break; }
+    if (hit) { out.add(g); for (const k of manifest.netsets[g]) at.set(k, 1); }
+  }
+  return [...at.keys()];
+}
+let netQ = '', netIds = [];      // what is typed in the view's search box; the networks it lists
+const netsFound = q => manifest.nets.map((_, i) => i).filter(i => norm(netName(i) + ' ' + logoName(manifest.nets[i][1]) + ' ' + countryName(manifest.nets[i][2])).includes(q));
+const netHTML = () => {
+  const q = norm(netQ), here = netsInView(), found = q && netsFound(q);
+  netIds = found || here || manifest.nets.map((_, i) => i);
+  let ids = [...netIds];
+  ids = ids.sort((a, b) => netLines(b) - netLines(a) || netName(a).localeCompare(netName(b)));
+  const total = ids.length; ids = ids.slice(0, 80);
+  let h = `<div class="sec nets"><span>${q ? 'Networks found' : here ? 'On the map now' : 'Largest networks'} · ${total.toLocaleString()}</span>` +
+    `<span class="acts"><button data-act="netall">Show all</button><button data-act="netnone">Hide ${q || here ? 'these' : 'all'}</button></span></div>`;
+  for (const i of ids) { const [name, key, k, n] = manifest.nets[i], u = logoUrl(key);
+    h += `<div class="row net${netOff.has(i) ? ' off' : ''}"><span class="ico cnone">${key && u !== '' ? logoImg(key) : ''}</span><span class="t"><b>${esc(name)}</b><span>${esc([countryName(k), plural(n, 'line')].join(' · '))}</span></span>` +
+      `<button class="only" data-only="${i}" aria-label="Show only ${esc(name)}">Only</button><button class="sw2" role="switch" data-net="${i}" aria-checked="${!netOff.has(i)}" aria-label="${esc(name)}"><i></i></button></div>`; }
+  if (!ids.length) h += `<div class="note">${q ? 'No network has that name.' : 'No rail lines in this part of the map.'}</div>`;
+  else if (total > ids.length) h += `<div class="note">${(total - ids.length).toLocaleString()} more: ${here ? 'zoom in or ' : ''}search by name.</div>`;
+  return h;
+};
+function renderNets(push = true) {
+  nav++;
+  const h = BACK + `<div class="dhead"><div><h2>Networks</h2><div class="meta">Choose whose lines the map shows</div></div>${CLOSE}</div>` +
+    `<div class="netq"><input id="nq" type="search" autocomplete="off" spellcheck="false" placeholder="Find a network" aria-label="Find a network" value="${esc(netQ)}"></div><div id="netlist">${netHTML()}</div>`;
+  if (push) pushView(['nets']);
+  setBody(h, true);
+  netsAt = netsView();
+}
+let netsAt = '';        // the view the list was made for
+function updateNets() {
+  const el = $('#netlist'); if (!el) return;
+  const f = document.activeElement, k = el.contains(f) && ['net', 'only', 'act'].find(x => f.dataset[x] != null), v = k && f.dataset[k];
+  netsAt = netsView(); el.innerHTML = netHTML();
+  if (k) { const b = el.querySelector(`[data-${k}="${v}"]`); if (b) b.focus({ preventScroll: true }); }
+}
+const netsView = () => [...map.getBounds().toArray().flat(), map.getZoom()].map(x => x.toFixed(4)).join();
+function netsChanged() { setNets(); applyStyle(); updateNets(); }
+
 function countryRow(k) {
   const c = D.countries[k], ic = countryLines(k, false), ur = countryLines(k, true);
   const sub = [alt(c[2], c[1]), ic ? ic.toLocaleString() + ' intercity' : '', ur ? ur.toLocaleString() + ' urban' : ''].filter(Boolean).join(' · ');
@@ -919,7 +1028,7 @@ function renderLine(id, push = true) {
     h += `<div class="sec">Branch · ${esc(stnName(D.stations[br[0]]))} – ${esc(stnName(D.stations[br[br.length - 1]]))}</div>` + stopList(br, col, id, false);
   }
   if (push) pushView(['line', id]);
-  setBody(h, true);
+  setBody(h, 'card');
 }
 function stopList(st, col, lineId, loop) {
   let h = `<ol class="stops${loop ? ' loop' : ''}" style="--lc:${col}">`;
@@ -928,7 +1037,7 @@ function stopList(st, col, lineId, loop) {
     const other = sortLines(allLinesAt(si).filter(x => x !== lineId));
     const urb = other.filter(x => 'mlstf'.includes(D.lines[x][0]));
     const inter = other.filter(x => 'hr'.includes(D.lines[x][0]));
-    let tx = urb.slice(0, 6).map(x => badgeHTML(x, 'sm')).join('');
+    let tx = transferBadges(urb);
     if (inter.length) {
       // the operator's logo if data/logos.json has one, else a train
       const lg = inter.map(x => LOGOS[D.lines[x][14]]).find(g => g && g.url);
@@ -952,6 +1061,7 @@ function renderStation(si, push = true) {
   const names = [...new Set(S.map(m => stnName(D.stations[m])))].filter(n => n && n !== stnName(s));
   const also = names.length ? `<div class="meta">Includes ${esc(names.slice(0, 4).join(', '))}${names.length > 4 ? ` and ${names.length - 4} more` : ''}</div>` : '';
   let h = (view.stack.length ? BACK : '') + `<div class="dhead"><span class="ico stn" style="background:${stnBg(s[4])}">${TRAIN}</span><div><h2>${esc(stnName(s))}</h2>${alt(s[0], stnName(s)) ? `<div class="nat">${esc(s[0])}</div>` : ''}<div class="meta">${esc(meta)}</div>${also}<div class="ops">${operatorsHTML(lines)}</div></div>${CLOSE}</div>`;
+  h += `<div class="cardx">${transferBadges(lines.filter(i => !'hr'.includes(D.lines[i][0])), 14)}<span class="all">${plural(lines.length, 'line')}</span></div>`;
   const rail = lines.filter(i => 'hr'.includes(D.lines[i][0])), urban = lines.filter(i => !'hr'.includes(D.lines[i][0]));
   if (rail.length) h += `<div class="sec">Rail${rail.length > 12 ? ' · ' + rail.length : ''}</div>` + byOperator(rail);
   // urban lines by city: suburban trains, then metro, light rail and trams
@@ -972,7 +1082,7 @@ function renderStation(si, push = true) {
     }
   }
   if (push) pushView(['stn', rep]);
-  setBody(h, true);
+  setBody(h, 'card');
 }
 // a long list of intercity lines (Russian and Indian stations list every train) folds each big operator's lines
 function byOperator(ids) {
@@ -1025,6 +1135,7 @@ function openView(stack) {
   else if (v[0] === 'line') selectLine(v[1], { fit: false });
   else if (v[0] === 'stn') showStation(v[1], { fly: false });
   else if (v[0] === 'choose') { clearSelection(); renderChooser(v[1]); }
+  else if (v[0] === 'nets') { clearSelection(); renderNets(); }
 }
 // the panel's Back button goes back in the browser history when the previous entry is this view stack's
 function goBack() {
@@ -1148,13 +1259,13 @@ function resultRow(e, dup) {
 async function renderResults(q) {
   const t = ++nav;
   if (!await ready(loadSearch(), t, 'Loading search…')) return;
-  const res = search(q);
-  if (!res.length) { setBody(`<div class="note">No lines, stations, cities or countries match “${esc(q)}”.</div>`); return; }
+  const res = search(q), egg = CLASSIC.test(q) ? `<button class="row" data-act="classic"><span class="ico stn" style="background:#000;color:#fff">${TRAIN}</span><span class="t"><b>Classic mode</b><span>${classic ? 'Back to the usual map' : 'The world as a New York subway map'}</span></span></button>` : '';
+  if (!res.length && !egg) { setBody(`<div class="note">No lines, stations, cities or countries match “${esc(q)}”.</div>`); return; }
   // one row per station complex, once its shard is loaded (St Pancras International and London St Pancras)
   const draw = () => {
     const seen = new Set(), rows = res.filter(e => { if (e.t !== 's' || !D.stations[e.i]) return true; const r = complexOf(e.i).rep; return !seen.has(r) && seen.add(r); });
     const dup = sameTitle(rows.filter(e => e.t === 'l').map(e => D.lines[e.i] || [0, e.e[2], e.e[1]]));
-    setBody(rows.map(e => resultRow(e, dup)).join(''));
+    setBody(egg + rows.map(e => resultRow(e, dup)).join(''));
   };
   draw();
   // colours and connections of the first results come with their shards (at most three new ones per search)
@@ -1176,10 +1287,11 @@ function lineBounds(id) {
   }
   return a;
 }
-function padding() {
+function padding(card = false) {
   const mobile = innerWidth <= 640;
+  if (card && handheld()) return { top: 60, bottom: 220, left: 30, right: mobile ? 30 : 70 };
   if (mobile) { const c = $('#panel').classList;
-    return { top: 60, bottom: c.contains('hid') ? 50 : c.contains('min') ? 150 : Math.round(innerHeight * 0.52) + 20, left: 30, right: 30 }; }
+    return { top: 60, bottom: c.contains('hid') ? 50 : c.contains('min') ? 100 : Math.round(innerHeight * 0.52) + 20, left: 30, right: 30 }; }
   return { top: 60, bottom: 60, left: $('#panel').classList.contains('hid') ? 70 : Math.min(380, innerWidth * 0.45), right: 70 };
 }
 async function selectLine(id, { fit = true } = {}) {
@@ -1192,7 +1304,7 @@ async function selectLine(id, { fit = true } = {}) {
     const b = lineBounds(id);
     if (b) {
       if (b[2] - b[0] < 0.002 && b[3] - b[1] < 0.002) map.flyTo({ center: [b[0], b[1]], zoom: 14 });
-      else map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: padding(), maxZoom: 14.5, duration: 900 });
+      else map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: padding(true), maxZoom: 14.5, duration: 900 });
     }
   }
   renderLine(id);
@@ -1226,7 +1338,7 @@ async function showStation(si, { fly = true } = {}) {
   if (fly) {
     const z = Math.max(map.getZoom(), 'hrs'.includes(s[4]) ? 12.5 : 14);
     // centred in the part of the map the panel leaves free (flyTo's padding option would stay on the map)
-    const pd = padding();
+    const pd = padding(true);
     map.flyTo({ center: [s[2], s[3]], zoom: z, offset: [(pd.left - pd.right) / 2, (pd.top - pd.bottom) / 2], duration: 800 });
   }
   renderStation(si);
@@ -1256,11 +1368,34 @@ function fitWorld(opts) {
   if (innerWidth > 640) map.fitBounds(WORLD, { padding: padding(), ...opts });
   else map.easeTo({ center: [Math.max(-150, Math.min(150, -new Date().getTimezoneOffset() / 4)), 30], zoom: 1, ...opts });
 }
-// the Home button shows the whole world, or the country whose view is open
-function home() {
-  const v = view.stack[view.stack.length - 1];
-  if (v && v[0] === 'country') fitCountry(v[1]);
-  else fitWorld({ duration: 900 });
+// the location button: jumps to where the visitor is and marks it, with a circle as wide as the fix is uncertain. The mark
+// follows while the page stays open; the position never leaves the browser
+let ME = { type: 'FeatureCollection', features: [] }, mePos = null, meWatch = null, toastT = 0;
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 5000); }
+function setMe(p) {
+  mePos = p;
+  const { longitude: x, latitude: y, accuracy: r } = p.coords, ring = [];
+  for (let i = 0; i <= 64; i++) { const a = i / 32 * Math.PI; ring.push([x + r * Math.cos(a) / (111320 * Math.cos(y * Math.PI / 180)), y + r * Math.sin(a) / 110540]); }
+  ME = { type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [ring] } }, { type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [x, y] } }] };
+  const src = map.getSource('me'); if (src) src.setData(ME);
+}
+function goToMe() {
+  const { longitude, latitude, accuracy } = mePos.coords;
+  const fit = Math.log2(Math.min(innerWidth, innerHeight) * 156543 * Math.cos(latitude * Math.PI / 180) / (accuracy * 4 || 1));     // a vague fix: its whole circle
+  map.jumpTo({ center: [longitude, latitude], zoom: Math.min(Math.max(map.getZoom(), 14), Math.max(4, fit)) });
+}
+function locate() {
+  if (!navigator.geolocation) return toast('This browser cannot tell where you are.');
+  const b = $('#locate');
+  if (mePos && Date.now() - mePos.timestamp < 60000) return goToMe();
+  b.classList.add('busy');
+  navigator.geolocation.getCurrentPosition(p => {
+    b.classList.remove('busy'); setMe(p); goToMe();
+    if (meWatch == null) meWatch = navigator.geolocation.watchPosition(setMe, () => {}, { enableHighAccuracy: true, maximumAge: 10000 });
+  }, e => {
+    b.classList.remove('busy');
+    toast(e.code === 1 ? 'Location is turned off for this site. Allow it in your browser\u2019s settings, then try again.' : 'Your location could not be found. Please try again.');
+  }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 30000 });
 }
 // route bullets under a station's label: blank until the station's lines are loaded, then redrawn
 const bulletWait = new Set(); let bulletT = 0;
@@ -1276,19 +1411,21 @@ async function drawBullets() {
   for (const si of ids) { const id = 'bs|' + si; if (map.hasImage(id)) map.removeImage(id); map.addImage(id, makeBulletRow(si), { pixelRatio: DPR }); }
 }
 
+function closeView() { clearSelection(); view.stack = []; $('#q').value = ''; $('#qclear').classList.remove('show'); renderHome(); }
 // panel clicks
 $('#panel').addEventListener('click', e => {
-  const b = e.target.closest('[data-line],[data-stn],[data-city],[data-country],[data-act],[data-lab],[data-tour],[data-mode]');
+  const b = e.target.closest('[data-line],[data-stn],[data-city],[data-country],[data-act],[data-lab],[data-net],[data-only],[data-mode]');
   if (!b) return;
   if (b.dataset.act === 'back') return goBack();
-  if (b.dataset.act === 'close') { clearSelection(); view.stack = []; $('#q').value = ''; $('#qclear').classList.remove('show'); return renderHome(); }
+  if (b.dataset.act === 'close') return closeView();
   if (b.dataset.lab) { labelMode = b.dataset.lab; try { localStorage.setItem('ra-lab', labelMode); } catch (_) {} applyStyle(); renderHome(); return; }
-  if (b.dataset.tour) {
-    tourist = b.dataset.tour === 'on'; try { localStorage.setItem('ra-tour', tourist ? 'on' : 'off'); } catch (_) {}
-    CITY_DOTS = cityDots();
-    for (const id of map.listImages()) if (id.startsWith('bs|')) map.removeImage(id);       // the bullets under the stations' names
-    applyStyle(); renderHome(); return;
-  }
+  if (b.dataset.mode) return setMode(b);
+  if (b.dataset.act === 'classic') { $('#q').value = ''; $('#qclear').classList.remove('show'); return setClassic(!classic).then(renderHome); }
+  if (b.dataset.act === 'nets') return renderNets();
+  if (b.dataset.act === 'netall') { netOff.clear(); return netsChanged(); }
+  if (b.dataset.act === 'netnone') { for (const i of netIds) netOff.add(i); return netsChanged(); }
+  if (b.dataset.net != null) { const i = +b.dataset.net; if (!netOff.delete(i)) netOff.add(i); return netsChanged(); }
+  if (b.dataset.only != null) { manifest.nets.forEach((_, i) => netOff.add(i)); netOff.delete(+b.dataset.only); return netsChanged(); }
   if (b.dataset.line != null) return selectLine(+b.dataset.line);
   if (b.dataset.stn != null) return showStation(+b.dataset.stn);
   if (b.dataset.city != null) { clearSelection(); return renderCity(+b.dataset.city, true, true); }
@@ -1297,19 +1434,23 @@ $('#panel').addEventListener('click', e => {
 $('#panel').addEventListener('keydown', e => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('li[data-stn]')) { e.preventDefault(); showStation(+e.target.dataset.stn); }
 });
-// chips
-function renderChips() {
-  $('#chips').innerHTML = MODES.map(m => `<button class="chip" data-mode="${m.k}" aria-pressed="${vis[m.k]}"><span class="sw" style="background:${m.sw}"></span>${m.name}</button>`).join('');
-}
-$('#chips').addEventListener('click', e => {
-  const b = e.target.closest('[data-mode]'); if (!b) return;
-  vis[b.dataset.mode] = !vis[b.dataset.mode];
-  b.setAttribute('aria-pressed', vis[b.dataset.mode]);
+// kinds of rail on and off
+function setMode(b) {
+  const k = b.dataset.mode; vis[k] = !vis[k];
+  b.setAttribute('aria-checked', vis[k]);
+  if (k === 'v') {
+    tourist = vis.v; try { localStorage.setItem('ra-tour', tourist ? 'on' : 'off'); } catch (_) {}
+    CITY_DOTS = cityDots();
+    for (const id of map.listImages()) if (id.startsWith('bs|')) map.removeImage(id);       // the bullets under the stations' names
+    renderHome();                                                                           // its counts
+    const f = body.querySelector('[data-mode="v"]'); if (f) f.focus({ preventScroll: true });
+  }
   applyStyle();
-});
+}
 // search
 let qt = null;
 $('#q').addEventListener('focus', () => { $('#panel').classList.remove('min'); if (IX) loadSearch().catch(() => {}); });
+$('#body').addEventListener('input', e => { if (e.target.id === 'nq') { netQ = e.target.value; updateNets(); } });
 $('#q').addEventListener('input', e => {
   const v = e.target.value; $('#qclear').classList.toggle('show', !!v);
   clearTimeout(qt);
@@ -1317,40 +1458,77 @@ $('#q').addEventListener('input', e => {
 });
 $('#q').addEventListener('keydown', e => { if (e.key === 'Enter') { const f = body.querySelector('.row'); if (f) f.click(); } if (e.key === 'Escape') { e.target.value = ''; $('#qclear').classList.remove('show'); renderHome(); } });
 $('#qclear').addEventListener('click', () => { $('#q').value = ''; $('#qclear').classList.remove('show'); renderHome(); $('#q').focus(); });
-// the mobile sheet: full (52%), min (search and chips) or hidden (a handle only, the map full screen). The grip toggles
-// full / min and shows a hidden sheet; the chevron hides it; a swipe on the sheet's head steps it down or up.
-const sheet = (st) => { const pn = $('#panel'); pn.classList.toggle('min', st === 'min'); pn.classList.toggle('hid', st === 'hid');
-  $('#phide').setAttribute('aria-expanded', String(st !== 'hid')); };
-const sheetState = () => { const c = $('#panel').classList; return c.contains('hid') ? 'hid' : c.contains('min') ? 'min' : 'full'; };
-$('#grip').addEventListener('click', () => sheet(sheetState() === 'full' ? 'min' : sheetState() === 'hid' ? 'min' : 'full'));
-$('#phide').addEventListener('click', () => sheet('hid'));
-$('#pshow').addEventListener('click', () => sheet(innerWidth <= 640 ? 'min' : 'full'));
+// the mobile sheet: full (52%), card (the head of a line or station), min (search) or hidden (the round menu button brings
+// it back). The grip toggles; the chevron hides it; a swipe on the sheet's head (on a card, anywhere) steps it down or up.
+function sheet(st) { const pn = $('#panel'); for (const c of ['min', 'hid', 'card']) pn.classList.toggle(c, st === c);
+  $('#phide').setAttribute('aria-expanded', String(st !== 'hid')); }
+const small = () => ['line', 'stn'].includes((view.stack[view.stack.length - 1] || [])[0]) ? 'card' : 'min';
+const sheetState = () => { const c = $('#panel').classList; return c.contains('hid') ? 'hid' : c.contains('card') ? 'card' : c.contains('min') ? 'min' : 'full'; };
+$('#grip').addEventListener('click', () => sheet(sheetState() === 'full' ? small() : 'full'));
+$('#body').addEventListener('click', e => { if (sheetState() === 'card' && !e.target.closest('button,a')) sheet('full'); });
+$('#phide').addEventListener('click', () => { peek = false; sheet('hid'); });
+$('#pshow').addEventListener('click', () => { peek = false; sheet('full'); });
 {
   let y0 = null;
-  const head = [$('#grip'), $('#phead')];
+  const head = [$('#grip'), $('#phead'), $('#body')];
   for (const el of head) {
-    el.addEventListener('touchstart', e => { y0 = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
+    el.addEventListener('touchstart', e => { y0 = e.touches.length === 1 && (el.id !== 'body' || sheetState() === 'card') ? e.touches[0].clientY : null; }, { passive: true });
     el.addEventListener('touchend', e => {
       if (y0 == null || !e.changedTouches.length) return;
       const dy = e.changedTouches[0].clientY - y0; y0 = null;
       if (Math.abs(dy) < 40) return;
       const st = sheetState();
-      if (dy > 0) sheet(st === 'full' ? 'min' : 'hid'); else sheet(st === 'hid' ? 'min' : 'full');
+      if (dy < 0) sheet('full'); else if (st === 'full') sheet(small()); else if (st === 'card') closeView(); else sheet('hid');
     }, { passive: true });
   }
 }
 $('#zin').addEventListener('click', () => map.zoomIn());
 $('#zout').addEventListener('click', () => map.zoomOut());
 $('#compass').addEventListener('click', () => map.easeTo({ bearing: 0, pitch: 0 }));
-$('#home').addEventListener('click', () => { clearSelection(); home(); });
+$('#locate').addEventListener('click', locate);
+
+// ---------------------------------------------------------------- Classic mode
+// an easter egg: searching "classic" offers it, the menu leaves it again
+const CLASSIC = /^\s*(classic( mode| map)?|(new york|nyc)? ?subway map|vignelli)\s*$/i;
+const loadTag = (tag, attrs) => new Promise((res, rej) => document.head.append(Object.assign(document.createElement(tag), attrs, { onload: res, onerror: rej })));
+async function setClassic(on) {
+  if (on && !window.RailClassic) {
+    try { await Promise.all([loadTag('link', { rel: 'stylesheet', href: 'classic.css?v=a2a4a72fcf' }), loadTag('script', { src: 'classic.js?v=83772702a1' })]); } catch (_) { return toast('Classic mode did not load'); }
+  }
+  classic = on ? window.RailClassic({ map, D, need, makeDot, state: () => ({ sel, dark: isDark(), lineOn }) }) : null;
+  document.documentElement.classList.toggle('classic', on);
+  try { on ? localStorage.setItem('ra-classic', '1') : localStorage.removeItem('ra-classic'); } catch (_) {}
+  for (const id of map.listImages()) if (/^bs?\|/.test(id)) map.removeImage(id);      // (bullets: round in Classic mode)
+  P = palette(); applyStyle(); addIcons(map, true);
+}
+
+// ---------------------------------------------------------------- just opened
+// data/news.json {from, until, items: [[line id, title, place, what, colour, badge]]}: written when an update adds lines or
+// stations that have just opened (tools/news.py); the card shows for that day only, and not again once closed
+async function showNews() {
+  const n = await fetchJSON('data/news.json?d=' + new Date().toISOString().slice(0, 10)), now = Date.now(), el = $('#news');
+  let seen = ''; try { seen = localStorage.getItem('ra-news'); } catch (_) {}
+  if (!(now >= Date.parse(n.from) && now < Date.parse(n.until)) || seen === n.from || !n.items.length) return;
+  el.innerHTML = `<div class="nh"><b>Just opened</b><button class="ibtn" data-x aria-label="Close">${CLOSE.replace(/^<button[^>]*>|<\/button>$/g, '')}</button></div><div class="nl">` +
+    n.items.map(([id, title, place, what, c, t]) => `<button class="row" data-line="${+id}"><span class="badge" style="background:${esc(c)};color:${textOn(c)}" aria-hidden="true">${esc(t)}</span><span class="t"><b>${esc(title)}</b><span>${esc([place, what].filter(Boolean).join(' · '))}</span></span></button>`).join('') + `</div>`;
+  el.hidden = false;
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.x != null) { el.hidden = true; try { localStorage.setItem('ra-news', n.from); } catch (_) {} return; }
+    if (handheld()) el.hidden = true;
+    selectLine(+b.dataset.line);
+  });
+}
 
 // ---------------------------------------------------------------- boot
 const cityDots = () => ({ type: 'FeatureCollection', features: D.cities.flatMap((c, i) => { const n = cityLines(i);
   return n > 0 ? [{ type: 'Feature', geometry: { type: 'Point', coordinates: [c[2], c[3]] }, properties: { ci: i, n } }] : []; }) });
 async function boot() {
-  try { const lm = localStorage.getItem('ra-lab'); if (['en', 'both', 'local'].includes(lm)) labelMode = lm; tourist = localStorage.getItem('ra-tour') !== 'off'; } catch (_) {}
+  let offKeys = new Set();
+  try { const lm = localStorage.getItem('ra-lab'); if (['en', 'both', 'local'].includes(lm)) labelMode = lm; vis.v = tourist = localStorage.getItem('ra-tour') !== 'off'; offKeys = new Set(JSON.parse(localStorage.getItem('ra-nets') || '[]')); } catch (_) {}
   const [m, ix, lg] = await Promise.all([fetchJSON('data/manifest.json'), fetchJSON('data/index.json'), fetchJSON('data/logos.json').catch(() => ({}))]);
   manifest = m; IX = ix; LOGOS = lg;
+  if (offKeys.size && m.netkeys) { m.netkeys.forEach((k, i) => { if (offKeys.has(k)) netOff.add(i); }); setNets(); }
   D.cities = IX.cities; D.countries = IX.countries;
   for (const c of D.countries) c[2] ||= nativeCountry(c[0]);
   IX.shards.forEach(([, l0, nl, s0, ns], k) => { if (nl) LR.push([l0, l0 + nl, k]); if (ns) SR.push([s0, s0 + ns, k]); });
@@ -1359,8 +1537,9 @@ async function boot() {
   for (const i of (IX.tourist || {}).stations || []) TS.add(i);
   CITY_DOTS = cityDots();
   if (IX.date) $('#date').textContent = ' · rail data ' + fmtDate(IX.date);
-  renderChips(); renderHome();
-  if (innerWidth <= 640) $('#panel').classList.add('min');
+  renderHome();
+  if (handheld()) sheet('hid');
+  showNews().catch(() => {});
   const link = location.hash;
   map = window.__map = new maplibregl.Map({
     container: 'map', style: buildStyle(), bounds: WORLD, fitBoundsOptions: { padding: padding() },
@@ -1372,6 +1551,7 @@ async function boot() {
   if (innerWidth <= 640 && !/[#&]view=/.test(location.hash)) fitWorld({ duration: 0 });
   if (!history.state) history.replaceState({ ra: [], d: 0 }, '');
   map.once('load', () => openLink(link));
+  map.on('idle', () => { if (classic) classic.draw(); if (netsAt !== netsView()) updateNets(); });     // the Networks view lists what is on the map
   map.on('styleimagemissing', e => {
     const id = e.id;
     if (id.startsWith('b|')) {
@@ -1388,6 +1568,10 @@ async function boot() {
     } else if (id.startsWith('sd|')) {
       const [, t, col] = id.split('|');
       if (!map.hasImage(id)) map.addImage(id, makeDot(col, 5, 2.1, t === 'D' ? PAL.dark.stnFill : PAL.light.stnFill), { pixelRatio: DPR });
+    } else if (id.startsWith('cl-')) {
+      if (!map.hasImage(id) && classic) map.addImage(id, classic.icon(id), { pixelRatio: DPR });
+    } else if (id.startsWith('lg|')) {
+      if (!map.hasImage(id)) map.addImage(id, plateIcon(id), { pixelRatio: DPR });
     } else if (id.startsWith('hubm|')) {
       const t = id.slice(5), pal = t === 'D' ? PAL.dark : PAL.light;
       if (!map.hasImage(id)) map.addImage(id, makeDot(pal.stnStroke, 6.2, 2.3, pal.stnFill), { pixelRatio: DPR });
@@ -1395,7 +1579,7 @@ async function boot() {
       if (!map.hasImage(id)) map.addImage(id, makePoiDot((POI_COLORS[id.slice(3)] || POI_COLORS.other)[0]), { pixelRatio: DPR });
     } else if (STATIC_ICONS.has(id)) addIcons(map);
   });
-  map.on('load', () => { addIcons(map); loadRailLogo(); $('#loading').classList.add('done'); });
+  map.on('load', () => { addIcons(map); try { if (localStorage.getItem('ra-classic')) setClassic(true).then(() => { if (!sel && selStation == null && !$('#q').value) renderHome(); }); } catch (_) {} $('#loading').classList.add('done'); });
   setTimeout(() => $('#loading').classList.add('done'), 15000);   // the rail map, even if the base map does not load
   map.on('rotate', () => { $('#compass svg').style.transform = `rotate(${-map.getBearing()}deg)`; });
   const railLayers = ['u-m', 'u-s', 'u-l', 'u-t', 'u-f', 'rail-h', 'rail-r', 'sel-line'];
@@ -1415,7 +1599,7 @@ async function boot() {
     }
     // a station only when the click is on its drawn dot (else the line under it): stations whose dot is drawn (stn-rail
     // keeps the others' dots transparent: see icon-opacity), within the dot's radius on screen, a few px more for a finger
-    const z = map.getZoom(), minRk = z < 6 ? 8 : z < 7 ? 5 : 0;
+    const z = map.getZoom(), minRk = z < 5 ? 99 : z < 6 ? 10 : z < 7 ? 8 : 0;
     const lerp = (stops) => { if (z <= stops[0]) return stops[1]; for (let i = 2; i < stops.length; i += 2) if (z <= stops[i]) {
       const t = (z - stops[i - 2]) / (stops[i] - stops[i - 2]); return stops[i - 1] + t * (stops[i + 1] - stops[i - 1]); } return stops[stops.length - 1]; };
     const radius = f => {        // the dot's outer radius in CSS px, as the style draws it
@@ -1454,7 +1638,7 @@ async function boot() {
     else renderChooser(arr);
   });
   // theme changes
-  const reTheme = () => { const want = isDark() ? PAL.dark : PAL.light; if (want !== P) { P = want; applyStyle(); addIcons(map, true); } };
+  const reTheme = () => { const want = palette(); if (want !== P) { P = want; applyStyle(); addIcons(map, true); } };
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', reTheme);
   new MutationObserver(reTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 }
