@@ -50,7 +50,9 @@ The list in the menu is key and switches in one: each kind of rail (tourist line
 an on/off switch; "Networks" below it shows and hides
 operators (NYC Subway, LIRR, Amtrak…), listing those on the map at the moment. Both are remembered in the browser. The
 location button goes to where you are. On phones the panel starts hidden, and a tapped station or line opens as a small
-card that a tap or a swipe up unfolds.
+card that a tap or a swipe up unfolds. The sheet follows the finger: half the screen, then nearly all of it; pulled down from
+the top of its list it goes back to the card, and off the screen. Dragging the map puts it down to the card. A station with
+several dots opens at the dot that was tapped, under that dot's name.
 
 An update that adds something just opened also shows a "Just opened" card (`data/news.json`, written by `tools/news.py`)
 for 24 hours.

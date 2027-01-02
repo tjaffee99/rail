@@ -3343,6 +3343,7 @@ gc.collect()
 # it as construction, the route keeps its stops): a stop with no rail of its line's kind within BARE m (a tram's: none
 # that hangs together with the line's own track) is off the line until there is track again. Lines left with under two stops, or with no track at all, stay as they are.
 BARE = 400
+BACK_ON = {'Aplerbeck', 'Dortmund-Aplerbeck'}          # trains call again (checked January 2027), OSM still has the track as being rebuilt
 def no_rails(stations):
     LIKE = {'t': ('tram', 'light_rail'), 'l': ('light_rail', 'tram', 'subway', 'monorail')}        # (or its own track, whatever that is)
     cell = lambda x, y: (math.floor(x * 100), math.floor(y * 100)); want, grid = defaultdict(set), defaultdict(list)
@@ -3381,7 +3382,7 @@ def no_rails(stations):
     cut = gone = 0
     for li in todo:
         l = lines[li]; mine = set(geometry[li]); nets = {net(w) for w in mine}; st = {x for q in [l[6]] + l[7] for x in q}
-        off = {x for x in st if not any(w in mine or k in LIKE[l[0]] and (l[0] != 't' or net(w) in nets) for k, w in rails(x))}
+        off = {x for x in st if stations[x][0] not in BACK_ON and not any(w in mine or k in LIKE[l[0]] and (l[0] != 't' or net(w) in nets) for k, w in rails(x))}
         main = [x for x in l[6] if x not in off]
         if not off or len(set(main)) < 2: continue
         log('   no rails there now:', l[0], l[2], f'({country_of(l)})', f'{len(off)} of {len(st)} stops:', ', '.join(stations[x][1] or stations[x][0] for x in l[6] if x in off)[:150])

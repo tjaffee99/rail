@@ -133,7 +133,8 @@ def colours(ls_km, sys_, L, net, named, log=print):
             for i in v:
                 km[i] += k
                 if several: mixed[i] += k
-    group = lambda i: (net[i], L[i][5] if L[i][0] not in 'hr' else -1, 't' if L[i][0] in 'tf' else 'r')
+    # (a railway whose high-speed lines go by a colour of their own, KTX or China's: "<network>|h" in netcolours.json)
+    group = lambda i: (net[i], L[i][5] if L[i][0] not in 'hr' else -1, 't' if L[i][0] in 'tf' else 'h' if L[i][0] == 'h' and net[i] + '|h' in named else 'r')
     of = defaultdict(list)
     for i in km: of[group(i)].append(i)
     out, nets, n = {}, {}, 0

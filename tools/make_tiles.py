@@ -237,7 +237,9 @@ def dijkstra(adj, dist, dst, cutoff=1e18):
 # network (shortest path over OSM nodes inside an ellipse around the two stops) and draw that
 # track as part of the line. Its own track counts when, seen along the way from one stop to the
 # other, its segments near them (sum of the distances to both at most 1.6x theirs) leave no fifth
-# of the way bare: track that only leaves one of the stops in another direction does not.
+# of the way bare: track that only leaves one of the stops in another direction does not. Nor does track that passes a stop
+# over FAR m away (a branch's stations beside the main route, a last kilometre missing at a junction).
+FAR = 700
 def stops(a, b):
     p = np.array([S[a][2:4], S[b][2:4]], np.float64); c = cosl(p[:, 1].mean())
     A, B = mxy(p, c)
@@ -265,10 +267,17 @@ def gaps(li):
     own = np.concatenate(ws or [np.zeros((0, 2))])
     sg = np.ones(len(own), bool); sg[np.cumsum([len(x) for x in ws], dtype=np.int64) - 1] = False; sg = sg[:-1]   # own[i]-own[i+1] in one way
     out = []
+    def off(i):                            # is the line's own track nowhere near this stop?
+        if not len(own): return True
+        P = np.array(S[i][2:4], np.float64); c = cosl(P[1]); O = mxy(own, c) - mxy(P[None], c); d = np.hypot(*O.T)
+        if d.min() < FAR: return False
+        p, q = O[:-1][sg], O[1:][sg]; v = q - p; t = np.clip(-(p * v).sum(1) / np.maximum((v * v).sum(1), 1e-9), 0, 1); e = p + v * t[:, None]
+        return not len(e) or np.hypot(*e.T).min() >= FAR
+    OFF = {i: off(i) for i in {i for q in stop_lists(li) for i in q}}
     for a, b in {(a, b) for q in stop_lists(li) for a, b in zip(q, q[1:])}:
-        p, c, A, B, d = stops(a, b)
-        if d < 3000: continue
-        if len(own):
+        p, c, A, B, d = stops(a, b); far = OFF[a] or OFF[b]
+        if d < (800 if far else 3000): continue
+        if len(own) and not far:
             O = mxy(own, c); near = np.hypot(*(O - A).T) + np.hypot(*(O - B).T) <= 1.6 * d
             if bare((O - A) @ (B - A) / (d * d), np.flatnonzero(sg & (near[:-1] | near[1:]))) < 0.2: continue
         if (a, b) not in _routes: _routes[(a, b)] = route(a, b)

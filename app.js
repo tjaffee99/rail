@@ -202,7 +202,7 @@ const fewer = (n, f) => { if (!tourist) for (const t of TL.values()) if (f(t)) n
 const cityLines = ci => fewer(D.cities[ci][5], t => t[1] === ci && !'hr'.includes(t[0]));
 const countryLines = (k, urban) => fewer(D.countries[k][urban ? 4 : 3], t => t[2] === k && 'hr'.includes(t[0]) !== urban);
 let sel = null;          // selected line id
-let selStation = null;
+let selStation = null, selDot = null;      // the station, and which of its dots (its lines, where it has more than one)
 let focus = null;         // the network picked on a station's pin: {nets, lines}, drawn in full while the rest is faint
 const view = { stack: [] };
 let nav = 0;             // bumped by every navigation: a view whose data arrives after the next one started is dropped
@@ -446,12 +446,14 @@ function buildStyle() {
   // label per station complex, on its main station (rep). Every station is a white dot, ringed in its line's colour if it is an
   // urban line's alone, else dark; hubs and transfers are larger. The selected station's dot is a size up, with its operators'
   // logos on a pin above it (showPin) and its name under it in bold.
-  const one = ['==', ['get', 'i'], selStation ?? -1], grow = v => ['*', v, ['case', one, 1.45, 1]];
-  const sk = tourist ? [...'hrsmltf'] : shownKinds(), rk = ['get', 'rk'], rep1 = ['==', ['get', 'rep'], 1], only = ['all', rep1, ['!', one]];
+  const mine = ['==', ['get', 'i'], selStation ?? -1], dotOf = selDot ? ['==', ['get', 'ls'], selDot] : ['!', ['has', 'as']], one = ['all', mine, dotOf];
+  // the selected place goes by one name, at the dot that was tapped
+  const named = selStation == null ? mine : ['any', mine, ['all', ['==', ['get', 'cx'], complexOf(selStation).rep], ['==', ['get', 'rep'], 1]]], grow = v => ['*', v, ['case', one, 1.45, 1]];
+  const sk = tourist ? [...'hrsmltf'] : shownKinds(), rk = ['get', 'rk'], rep1 = ['==', ['get', 'rep'], 1], only = ['all', rep1, ['!', named]];
   const railOn = vis.h || vis.r || vis.s;   // (tourist stations label themselves: they are in no hub)
   const hub = ['any', ['>=', rk, 10], ['>', ['get', 'x'], 2]];
   const own = ['case', ['all', ['==', ['get', 'k'], 's'], ['!=', ['coalesce', ['get', 'c'], '#FFFFFF'], '#FFFFFF']], ['get', 'c'], '-'];
-  const ud = ['all', ['!', ['in', ['get', 'k'], ['literal', ['h', 'r', 's']]]], servedBy('ks', sk)], uk = ['all', ud, ['!', one]];
+  const ud = ['all', ['!', ['in', ['get', 'k'], ['literal', ['h', 'r', 's']]]], servedBy('ks', sk)], uk = ['all', ud, ['!', named]];
   // if rail is switched off, metro stations inside rail hubs label themselves
   const labelled = railOn ? rep1 : ['any', rep1, ...['h', 'r', 's'].map(k => ['in', k, ['coalesce', ['get', 'kc'], '']])];
   const uLabel = (id, minzoom, extra) => ({ id, type: 'symbol', source: 'rail', 'source-layer': 'stn', minzoom, filter: ['all', uk, labelled, extra],
@@ -506,7 +508,7 @@ function buildStyle() {
     layout: { 'text-field': nameField(), 'text-font': ['NotoSansMedium'], 'text-size': ['interpolate', ['linear'], ['zoom'], 6, 11, 16, 14], 'text-variable-anchor': ['left', 'right', 'top', 'bottom'], 'text-radial-offset': 0.9, 'text-justify': 'auto', 'text-max-width': 10, 'text-line-height': 1.15, 'symbol-sort-key': ['-', 0, rk] },
     paint: { 'text-color': P.label, 'text-halo-color': P.halo, 'text-halo-width': 1.8 } });
   // the selected station: its name under it (the operators' logos go above it)
-  L.push({ id: 'sel-one-label', type: 'symbol', source: 'rail', 'source-layer': 'stn', filter: ['all', one, ['!', ['has', 'as']]],
+  L.push({ id: 'sel-one-label', type: 'symbol', source: 'rail', 'source-layer': 'stn', filter: one,
     layout: { 'text-field': ['step', ['zoom'], nameWithBullets(true), 16, nameWithBullets()], 'text-font': ['NotoSansMedium'], 'text-size': ['interpolate', ['linear'], ['zoom'], 6, 13, 16, 15], 'text-anchor': 'top', 'text-offset': [0, 1.3],
       'text-max-width': 12, 'text-line-height': 1.15, 'text-allow-overlap': true },
     paint: { 'text-color': P.label, 'text-halo-color': P.halo, 'text-halo-width': 2 } });
@@ -971,18 +973,20 @@ function fillLogos(key, url) {
     if (url) im.src = url; else im.remove();
   }
 }
-// operators of these lines as [name, logo key], one per logo, intercity operators first
+// operators of these lines as [name, logo key, one of its lines], one per logo, intercity operators first
 function operators(ids) {
   const m = new Map();
   for (const i of [...ids].sort((a, b) => 'hr'.includes(D.lines[b][0]) - 'hr'.includes(D.lines[a][0]))) {
     const l = D.lines[i], name = l[13] || logoName(l[14]), k = l[14] || name;
-    if (k && !m.has(k)) m.set(k, [name, l[14]]);
+    if (k && !m.has(k)) m.set(k, [name, l[14], i]);
   }
   return [...m.values()];
 }
+// an operator's logo and name, which open its network
+const opHTML = (i, h) => `<button class="op" data-op="${i}" title="All its lines">${h}<svg viewBox="0 0 8 12" aria-hidden="true"><path d="M2 2l4 4-4 4"/></svg></button>`;
 function operatorsHTML(ids) {
   const ops = operators(ids);
-  return ops.slice(0, 6).map(([name, key]) => `<span class="op">${logoImg(key)}${esc(name)}</span>`).join('') + (ops.length > 6 ? `<span class="op">+${ops.length - 6} more</span>` : '');
+  return ops.slice(0, 6).map(([name, key, i]) => opHTML(i, logoImg(key) + esc(name))).join('') + (ops.length > 6 ? `<span class="op">+${ops.length - 6} more</span>` : '');
 }
 
 // ---------------------------------------------------------------- panel rendering
@@ -997,9 +1001,9 @@ function setBody(html, size, quiet) {
   const pn = $('#panel');
   if (quiet) { if (peek) { peek = false; sheet('hid'); } }        // the home view never opens a hidden panel
   else if (pn.classList.contains('hid')) { peek = handheld(); pn.classList.remove('hid'); if (phone()) pn.classList.add('min'); }
+  body.innerHTML = html; body.scrollTop = 0; $('#phead').classList.remove('scrolled');
   if (size) sheet(size === 'card' && handheld() ? 'card' : 'full');
   else if (pn.classList.contains('card')) sheet('min');
-  body.innerHTML = html; body.scrollTop = 0; $('#phead').classList.remove('scrolled');
 }
 body.addEventListener('scroll', () => $('#phead').classList.toggle('scrolled', body.scrollTop > 2));
 // wait for a view's data (showing that it's loading if that takes a moment); false if it failed or another view took over
@@ -1158,7 +1162,7 @@ function renderLine(id, push = true) {
   const l = D.lines[id]; const col = lineColor(id);
   const urban = !'hr'.includes(l[0]);
   const meta = [KNAME[l[0]], TL.has(id) ? 'Tourist line' : '', urban ? cityName(l[5]) : countryName(l[12]), l[6].length ? `${l[6].length} stations` : '', l[9] ? `${l[9].toLocaleString()} km` : ''].filter(Boolean).join(' · ');
-  let h = (view.stack.length ? BACK : '') + `<div class="dhead">${badgeHTML(id)}<div><h2>${esc(lineTitle(l))}</h2>${lineAlt(l) ? `<div class="nat">${esc(l[1])}</div>` : ''}<div class="meta">${esc(meta)}</div>${termini(id) ? `<div class="meta">${esc(termini(id))}</div>` : ''}<div class="ops">${ownSign(signOf(id)) ? operatorsHTML([id]) : esc(l[13] || logoName(l[14]))}</div></div>${CLOSE}</div>`;
+  let h = (view.stack.length ? BACK : '') + `<div class="dhead">${ownSign(signOf(id)) || !(l[13] || l[14]) ? badgeHTML(id) : `<button class="opb" data-op="${id}" aria-label="${esc((l[13] || logoName(l[14])) + ': all its lines')}">${badgeHTML(id)}</button>`}<div><h2>${esc(lineTitle(l))}</h2>${lineAlt(l) ? `<div class="nat">${esc(l[1])}</div>` : ''}<div class="meta">${esc(meta)}</div>${termini(id) ? `<div class="meta">${esc(termini(id))}</div>` : ''}<div class="ops">${ownSign(signOf(id)) ? operatorsHTML([id]) : l[13] || l[14] ? opHTML(id, esc(l[13] || logoName(l[14]))) : ''}</div></div>${CLOSE}</div>`;
   if (!l[6].length) h += `<div class="note">OpenStreetMap has no station data for this line.</div>`;
   h += stopList(l[6], col, id, !!l[8]);
   for (const br of l[7]) {
@@ -1185,16 +1189,17 @@ function stopList(st, col, lineId, loop) {
 const STN_KIND = { h: 'High-speed rail', r: 'Railway', m: 'Metro', l: 'Light rail', s: 'Suburban rail', t: 'Tram', f: 'Funicular' };
 const UKIND = { m: 'metro', l: 'light rail', t: 'tram', f: 'funicular' };
 const andList = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' & ' + a[a.length - 1] : a[0] || '';
+// si: the station whose dot was tapped; its panel has the whole place's lines, under the name on that dot
 function renderStation(si, push = true) {
   const { rep, members } = complexOf(si);
-  const s = D.stations[rep], S = members.filter(m => D.stations[m]);
+  const s = D.stations[si] || D.stations[rep], S = members.filter(m => D.stations[m]);
   const lines = sortLines([...new Set(S.flatMap(m => D.stations[m][5]))].filter(i => D.lines[i] && (lineOn(i) || TS.has(rep))));
   const kinds = [...new Set(lines.map(i => D.lines[i][0]))].sort((a, b) => 'hrsmlft'.indexOf(a) - 'hrsmlft'.indexOf(b));
   const kindText = kinds.map(k => STN_KIND[k]).filter(Boolean).join(' · ') + ('hrs'.includes(s[4]) ? ' station' : '');
   const meta = [kindText, countryName(s[8])].filter(Boolean).join(' · ');
   // the other names inside the complex (St Pancras in King's Cross, Lo Wu in Luohu)
   const names = [...new Set(S.map(m => stnName(D.stations[m])))].filter(n => n && n !== stnName(s));
-  const also = names.length ? `<div class="meta">Includes ${esc(names.slice(0, 4).join(', '))}${names.length > 4 ? ` and ${names.length - 4} more` : ''}</div>` : '';
+  const also = names.length ? `<div class="meta">Also ${esc(names.slice(0, 4).join(', '))}${names.length > 4 ? ` and ${names.length - 4} more` : ''}</div>` : '';
   let h = (view.stack.length ? BACK : '') + `<div class="dhead"><div><h2>${esc(stnTitle(s, kinds.every(k => k === 't')))}</h2>${alt(s[0], stnName(s)) ? `<div class="nat">${esc(s[0])}</div>` : ''}<div class="meta">${esc(meta)}</div>${also}</div>${CLOSE}</div>`;
   h += `<div class="cardx">${transferBadges(lines.filter(i => !'hr'.includes(D.lines[i][0])), 14)}<span class="all">${plural(lines.length, 'line')}</span></div>`;
   for (const [title, ids] of stationSections(lines)) h += `<div class="sec">${esc(title)}${ids.length > 12 ? ' · ' + ids.length : ''}</div>` + (ids.every(i => 'hr'.includes(D.lines[i][0])) ? byOperator(ids) : lineRows(ids));
@@ -1207,7 +1212,7 @@ function renderStation(si, push = true) {
       h += `<button class="row" data-stn="${t}">${STN_DOT}<span class="t"><b>${esc(stnName(o))}</b><span>${esc(STN_KIND[o[4]] || '')}${n ? ' · ' + plural(n, 'line') : ''}</span></span></button>`;
     }
   }
-  if (push) pushView(['stn', rep]);
+  if (push) pushView(['stn', si]);
   setBody(h, 'card');
 }
 // the lines of a station under headings, as the station's own guide has them: high-speed trains (the Shinkansen) first, then
@@ -1508,12 +1513,13 @@ function pinPanels(lines) {
 }
 // a panel tapped: its whole network in full colour, the rest of the map faint, and its lines in the panel. ids as in pinPanels; an
 // S-Bahn or U-Bahn is its city's
+const opId = l => 'op:' + (l[14] || l[13]);          // (an operator's own lines, National Rail's or the Shinkansen's among them)
 async function showNetwork(ids, k, city = -1, { fit = true, push = true } = {}) {
   const t = ++nav;
   if (!await ready(needCountry(k), t)) return;
-  const mine = loadedLines(l => { if (l[12] !== k || city >= 0 && l[5] !== city) return false; const e = panelOf(l, -1); return ids.includes(e.key || e.name); }).filter(lineOn);
+  const mine = loadedLines(l => { if (l[12] !== k || city >= 0 && l[5] !== city) return false; const e = panelOf(l, -1); return ids.includes(e.key || e.name) || ids.includes(opId(l)); }).filter(lineOn);
   if (!mine.length) return;
-  const own = new Set(mine), e = panelOf(D.lines[mine[0]], mine[0]), all = new Map();      // its networks as the tiles know them, those that are its alone
+  const own = new Set(mine), l0 = D.lines[mine[0]], e = ids.includes(opId(l0)) ? { key: l0[14] || '', name: l0[13] || logoName(l0[14]) } : panelOf(l0, mine[0]), all = new Map();      // its networks as the tiles know them, those that are its alone
   for (const i of loadedLines(l => l[12] === k)) { const n = netOf(D.lines[i]); if (n == null) continue; if (!all.has(n)) all.set(n, []); all.get(n).push(i); }
   const nets = new Set([...all].filter(([n, ls]) => ls.every(i => own.has(i) || !lineOn(i))).map(([n]) => n)), lines = mine.filter(i => !nets.has(netOf(D.lines[i])));
   showPin(null); sel = null; selStation = null;
@@ -1581,7 +1587,7 @@ function panelArt(im) {
   }
   return out('#FFFFFF');
 }
-function showPin(si) {
+function showPin(si, dot = null) {
   const t = ++pinTok; if (pin) { pin.remove(); pin = null; }
   if (si == null) return;
   const all = pinPanels(complexOf(si).members.flatMap(m => D.stations[m] ? D.stations[m][5] : []).filter(i => D.lines[i] && (lineOn(i) || TS.has(si))));
@@ -1600,10 +1606,10 @@ function showPin(si) {
   const pns = el.querySelectorAll('.pn'), set = (i, [bg, h]) => { pns[i].classList.remove('wait'); pns[i].style.background = bg; pns[i].innerHTML = h; };
   const show = () => {
     if (t !== pinTok || pin) return;
-    pin = new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, -11] }).setLngLat([D.stations[si][2], D.stations[si][3]]).addTo(map);
+    pin = new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, -11] }).setLngLat(dot ? dot.at : [D.stations[si][2], D.stations[si][3]]).addTo(map);
     // on the station's dot, which the tiles put on its line
     const onDot = () => { if (t !== pinTok || !pin) return;
-      const f = map.querySourceFeatures('rail', { sourceLayer: 'stn', filter: ['==', ['get', 'i'], si] })[0]; if (f) pin.setLngLat(f.geometry.coordinates); };
+      const f = map.querySourceFeatures('rail', { sourceLayer: 'stn', filter: ['all', ['==', ['get', 'i'], si], dot ? ['==', ['get', 'ls'], dot.ls] : ['!', ['has', 'as']]] })[0]; if (f) pin.setLngLat(f.geometry.coordinates); };
     onDot(); map.once('idle', onDot);
     setTimeout(() => { if (t === pinTok) clearPin(el); }, 60);
   };
@@ -1628,12 +1634,11 @@ function clearPin(el) {
   if (dx || dy) map.panBy([dx, dy], { duration: 350 });
 }
 const lineless = c => /^#[0-9a-f]{6}$/i.test(c) && lum(c) < .42 ? c : '#5A5A5F';
-async function showStation(si, { fly = true } = {}) {
+async function showStation(si, { fly = true, dot = null } = {}) {
   const t = ++nav;
   if (!await ready(needStations([si]), t)) return;
-  si = complexOf(si).rep;
   const s = D.stations[si]; if (!s) return;
-  sel = null; selStation = si; focus = null; applyStyle(); showPin(si);
+  sel = null; selStation = si; selDot = dot && dot.ls; focus = null; applyStyle(); showPin(si, dot);
   if (fly) {
     const z = Math.max(map.getZoom(), 'hrs'.includes(s[4]) ? 12.5 : 14);
     // centred in the part of the map the panel leaves free (flyTo's padding option would stay on the map)
@@ -1641,6 +1646,11 @@ async function showStation(si, { fly = true } = {}) {
     map.flyTo({ center: [s[2], s[3]], zoom: z, offset: [(pd.left - pd.right) / 2, (pd.top - pd.bottom) / 2], duration: 800 });
   }
   renderStation(si);
+  // tapped where the card now lies, or under the top edge: the map moves just enough for the dot and its pin
+  if (!fly && phone()) {
+    const q = map.project(dot ? dot.at : [s[2], s[3]]), lo = innerHeight - $('#panel').offsetHeight - 40, hi = 130, y = q.y > lo ? q.y - lo : q.y < hi ? q.y - hi : 0;
+    if (y) map.panBy([0, y], { duration: 300 });
+  }
 }
 function flyCity(ids, c) {
   let a = null;
@@ -1714,8 +1724,9 @@ async function drawBullets() {
 function closeView() { clearSelection(); view.stack = []; $('#q').value = ''; $('#qclear').classList.remove('show'); renderHome(); }
 // panel clicks
 $('#panel').addEventListener('click', e => {
-  const b = e.target.closest('[data-line],[data-stn],[data-city],[data-country],[data-act],[data-lab],[data-net],[data-only],[data-mode]');
+  const b = e.target.closest('[data-line],[data-stn],[data-city],[data-country],[data-act],[data-lab],[data-net],[data-only],[data-mode],[data-op]');
   if (!b) return;
+  if (b.dataset.op) { const l = D.lines[+b.dataset.op]; return showNetwork([opId(l)], l[12]); }
   if (b.dataset.act === 'back') return goBack();
   if (b.dataset.act === 'close') return closeView();
   if (b.dataset.lab) { labelMode = b.dataset.lab; try { localStorage.setItem('ra-lab', labelMode); } catch (_) {} applyStyle(); renderHome(); return; }
@@ -1758,29 +1769,89 @@ $('#q').addEventListener('input', e => {
 });
 $('#q').addEventListener('keydown', e => { if (e.key === 'Enter') { const f = body.querySelector('.row'); if (f) f.click(); } if (e.key === 'Escape') { e.target.value = ''; $('#qclear').classList.remove('show'); renderHome(); } });
 $('#qclear').addEventListener('click', () => { $('#q').value = ''; $('#qclear').classList.remove('show'); renderHome(); $('#q').focus(); });
-// the mobile sheet: full (52%), card (the head of a line or station), min (search) or hidden (the round menu button brings
-// it back). The grip toggles; the chevron hides it; a swipe on the sheet's head (on a card, anywhere) steps it down or up.
-function sheet(st) { const pn = $('#panel'); for (const c of ['min', 'hid', 'card']) pn.classList.toggle(c, st === c);
-  $('#phide').setAttribute('aria-expanded', String(st !== 'hid')); }
-const small = () => ['line', 'stn'].includes((view.stack[view.stack.length - 1] || [])[0]) ? 'card' : 'min';
-const sheetState = () => { const c = $('#panel').classList; return c.contains('hid') ? 'hid' : c.contains('card') ? 'card' : c.contains('min') ? 'min' : 'full'; };
-$('#grip').addEventListener('click', () => sheet(sheetState() === 'full' ? small() : 'full'));
+// the mobile sheet: full (half the screen), tall (nearly all of it, phones), card (the head of a line or station), min (search)
+// or hidden (the round menu button brings it back). The grip toggles; the chevron hides it. On a phone the sheet follows
+// the finger, from its head or (at the top of its list) anywhere on it, and settles at the height it was thrown towards.
+const sheetState = () => { const c = $('#panel').classList; return ['hid', 'card', 'min', 'tall'].find(x => c.contains(x)) || 'full'; };
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let sheetMove = null;
+function sheet(st, from = null) {
+  const pn = $('#panel'), was = sheetState(), h0 = from ? from.h : was === 'hid' ? 0 : pn.offsetHeight, off = from ? from.off : 0;
+  const put = x => { for (const c of ['min', 'hid', 'card', 'tall']) pn.classList.toggle(c, x === c); $('#phide').setAttribute('aria-expanded', String(st !== 'hid')); };
+  if (was === st && !from) return put(st);
+  if (sheetMove) { sheetMove.onfinish = null; sheetMove.cancel(); sheetMove = null; } pn.classList.remove('going');
+  const go = (a, b) => { sheetMove = pn.animate([a, b], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' }); return sheetMove; };
+  const slide = phone() && !still.matches && pn.animate;
+  if (!slide) return put(st);
+  if (st === 'hid') { const m = go({ transform: `translateY(${off}px)` }, { transform: 'translateY(100%)' }); pn.classList.add('going'); m.onfinish = () => { sheetMove = null; pn.classList.remove('going'); }; return put('hid'); }
+  put(st); const h1 = pn.offsetHeight;
+  if (Math.abs(h1 - h0) > 3 || off) go({ height: h0 + 'px', maxHeight: 'none', transform: `translateY(${off}px)` }, { height: h1 + 'px', maxHeight: 'none', transform: 'none' }).onfinish = () => { sheetMove = null; };
+}
+const small = () => ['line', 'stn', 'net'].includes((view.stack[view.stack.length - 1] || [])[0]) ? 'card' : 'min';
+const lower = st => { if (st === 'card' && small() === 'card' && view.stack.length) closeView(); else { peek = false; sheet('hid'); } };
+$('#grip').addEventListener('click', () => sheet(['full', 'tall'].includes(sheetState()) ? small() : 'full'));
 $('#body').addEventListener('click', e => { if (sheetState() === 'card' && !e.target.closest('button,a')) sheet('full'); });
 $('#phide').addEventListener('click', () => { peek = false; sheet('hid'); });
 $('#pshow').addEventListener('click', () => { peek = false; sheet('full'); });
 {
-  let y0 = null;
-  const head = [$('#grip'), $('#phead'), $('#body')];
-  for (const el of head) {
-    el.addEventListener('touchstart', e => { y0 = e.touches.length === 1 && (el.id !== 'body' || sheetState() === 'card') ? e.touches[0].clientY : null; }, { passive: true });
-    el.addEventListener('touchend', e => {
-      if (y0 == null || !e.changedTouches.length) return;
-      const dy = e.changedTouches[0].clientY - y0; y0 = null;
-      if (Math.abs(dy) < 40) return;
-      const st = sheetState();
-      if (dy < 0) sheet('full'); else if (st === 'full') sheet(small()); else if (st === 'card') closeView(); else sheet('hid');
-    }, { passive: true });
-  }
+  const pn = $('#panel'); let d = null;      // the drag: where it began, the sheet's height then, the heights it can settle at
+  const heights = st => {                    // (measured with the sheet as it would be)
+    const c = pn.className, h = {}, css = pn.style.cssText; pn.style.cssText = '';
+    for (const x of [small(), 'full', 'tall']) { pn.className = x === 'full' ? '' : x; h[x] = pn.offsetHeight; }
+    pn.className = c; pn.style.cssText = css;
+    if (h.tall < h.full + 40) delete h.tall;
+    return h;
+  };
+  pn.addEventListener('touchstart', e => {
+    d = null; const st = sheetState(), t = e.touches[0];
+    if (e.touches.length !== 1 || st === 'hid' || e.target.closest('input[type=range]')) return;
+    const list = e.target.closest('#body') && (st === 'full' || st === 'tall');
+    d = { st, x: t.clientX, y: t.clientY, list, h: pn.offsetHeight, on: false, last: [[e.timeStamp, t.clientY]] };
+  }, { passive: true });
+  pn.addEventListener('touchmove', e => {
+    if (!d) return;
+    if (e.touches.length !== 1) { if (d.on) finish(0); d = null; return; }
+    const t = e.touches[0], dy = t.clientY - d.y;
+    if (!d.on) {
+      if (d.list && dy > 0 && body.scrollTop <= 0 && e.cancelable) e.preventDefault();          // (not the list's own bounce)
+      if (Math.abs(dy) < 7 && Math.abs(t.clientX - d.x) < 7) return;
+      // sideways, or a list with more above or below it: that is its own scrolling
+      if (Math.abs(t.clientX - d.x) > Math.abs(dy) || d.list && (dy < 0 || body.scrollTop > 0)) { d = null; return; }
+      d.on = true; if (document.activeElement && document.activeElement.id === 'q') document.activeElement.blur();
+      if (phone()) {
+        if (sheetMove) { sheetMove.onfinish = null; sheetMove.cancel(); sheetMove = null; }
+        d.at = heights(d.st); if (d.st !== 'full' && d.st !== 'tall' && dy < 0) pn.className = ''; d.y = t.clientY - Math.sign(dy);
+      }
+    }
+    if (e.cancelable) e.preventDefault();
+    d.last.push([e.timeStamp, t.clientY]); if (d.last.length > 6) d.last.shift();
+    if (!phone()) return;
+    const top = d.at.tall || d.at.full, lo = d.at[small()], want = d.h - (t.clientY - d.y), h = want > top ? top + (want - top) * .2 : Math.max(want, lo);
+    d.now = { h, off: Math.max(0, lo - want) };
+    pn.style.cssText = `height:${h}px;max-height:none;transition:none;transform:translateY(${d.now.off}px)`;
+  }, { passive: false });
+  const finish = v => {                      // v: how fast the finger left, px a second (down is more)
+    const { st, at, now } = d;
+    if (!at) {                               // a card or panel that stays in place (tablets, unfolded phones): up opens, down closes
+      const dy = d.last[d.last.length - 1][1] - d.y; if (Math.abs(dy) < 40) return;
+      return dy < 0 ? sheet('full') : st === 'full' ? sheet(small()) : lower(st);
+    }
+    if (!now) return;
+    const end = now.h - now.off - v * .25, lo = small(), stops = Object.entries(at).concat([['hid', 0]]);
+    let to = stops.reduce((a, b) => Math.abs(b[1] - end) < Math.abs(a[1] - end) ? b : a)[0];
+    if (Math.abs(v) > 250) {                 // a flick: at least one height on, however short
+      const on = stops.filter(x => v < 0 ? x[1] > now.h - now.off + 1 : x[1] < now.h - now.off - 1).sort((a, b) => v < 0 ? a[1] - b[1] : b[1] - a[1])[0];
+      if (on && (v < 0 ? at[to] || 0 : -(at[to] || 0)) < (v < 0 ? on[1] : -on[1])) to = on[0];
+    }
+    if (to === 'hid' && (st === 'full' || st === 'tall') && now.off < at[lo] * .5) to = lo;       // (one throw down puts it small, not away)
+    pn.style.cssText = '';
+    if (to === 'hid' && lo === 'card') { sheet('hid', now); closeView(); peek = false; } else { if (to === 'hid') peek = false; sheet(to, now); }
+  };
+  const end = e => {
+    if (d && d.on) { const a = d.last[0], b = d.last[d.last.length - 1], dt = e.timeStamp - a[0]; finish(e.type === 'touchend' && dt > 0 && e.timeStamp - b[0] < 90 ? (b[1] - a[1]) / dt * 1000 : 0); }
+    d = null;
+  };
+  pn.addEventListener('touchend', end, { passive: true }); pn.addEventListener('touchcancel', end, { passive: true });
 }
 $('#zin').addEventListener('click', () => map.zoomIn());
 $('#zout').addEventListener('click', () => map.zoomOut());
@@ -1844,7 +1915,8 @@ async function boot() {
   const link = location.hash;
   map = window.__map = new maplibregl.Map({
     container: 'map', style: buildStyle(), bounds: WORLD, fitBoundsOptions: { padding: padding() },
-    minZoom: 0.5, maxZoom: 19, maxPitch: 60, attributionControl: false, hash: 'view',
+    minZoom: 0.5, maxZoom: 19, maxPitch: 60, attributionControl: false, hash: 'view', bearingSnap: 12,
+    touchPitch: !phone(),                // (two fingers moving up a phone's screen are a zoom that slipped: the map stays flat)
     localIdeographFontFamily: '"PingFang SC","PingFang TC","Hiragino Sans GB","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",' +
       '"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans CJK JP","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif',
     fadeDuration: 150,
@@ -1852,6 +1924,8 @@ async function boot() {
   if (innerWidth <= 640 && !/[#&]view=/.test(location.hash)) fitWorld({ duration: 0 });
   if (!history.state) history.replaceState({ ra: [], d: 0 }, '');
   map.once('load', () => openLink(link));
+  // moving the map by hand puts an open sheet down to its head, out of the way
+  map.on('dragstart', e => { if (phone() && e.originalEvent && ['full', 'tall'].includes(sheetState())) { document.activeElement && document.activeElement.id === 'q' && document.activeElement.blur(); sheet(small()); } });
   map.on('idle', () => { if (classic) classic.draw(); if (netsAt !== netsView()) updateNets(); });     // the Networks view lists what is on the map
   map.on('styleimagemissing', e => {
     const id = e.id;
@@ -1947,7 +2021,8 @@ async function boot() {
       .filter(f => dist(f) <= radius(f) + slack);
     if (st.length) {
       st.sort((a, b) => dist(a) - dist(b) || (b.properties.x || 0) - (a.properties.x || 0));
-      return showStation(st[0].properties.i, { fly: false });
+      const p = st[0].properties;      // (as: a dot of its own on a line that passes further off)
+      return showStation(p.i, { fly: false, dot: p.as ? { ls: p.ls, at: st[0].geometry.coordinates } : null });
     }
     // the line under the finger, else the nearest one
     let fs = []; for (const r of [1, 3, 6, touch ? 11 : 6]) if (!fs.length) fs = map.queryRenderedFeatures(hitBox(e.point, r), { layers: layers(railLayers) });

@@ -66,7 +66,7 @@ all run in the neighbouring country a few km away is filed there (Hyesan on the 
 country most of its urban lines' stations are in, and so do its urban lines that have stations there (the
 Jerusalem Light Rail is one system).
 """
-import hashlib, json, math, os, pickle, re, sys, time
+import hashlib, json, math, os, pickle, re, sys, time, unicodedata
 from collections import Counter, defaultdict
 import numpy as np
 
@@ -196,10 +196,10 @@ def overrides(L, S, G, key, find, entries=None):
                 have = {}
                 for x in (x for i in [a] + bs for q in [L[i][6]] + L[i][7] for x in q):
                     for nm in S[x][:2]: have.setdefault(nm, x); have.setdefault(nm.casefold(), x)
-                def away(n):        # a stop only other lines have: the station of that name nearest to this line, up to 30 km away
+                def away(n):        # a stop only other lines have: the station of that name nearest to this line, up to 30 km away ("away": degrees)
                     q = [(math.hypot((S[x][2] - S[y][2]) * math.cos(math.radians(S[x][3])), S[x][3] - S[y][3]), x) for x in range(len(S))
                          if n in S[x][:2] and S[x][5] for y in set(have.values())]
-                    return min(q)[1] if q and min(q)[0] < 0.27 else None
+                    return min(q)[1] if q and min(q)[0] < o.get('away', 0.27) else None
                 pick = lambda n: have[n] if n in have else have[n.casefold()] if n.casefold() in have else away(n)
                 stops = [pick(n) for n in o['stops']]; brs = [[pick(n) for n in q] for q in o.get('branches', [])]
                 if None not in stops: stops += [None for q in brs if None in q]
@@ -325,6 +325,7 @@ def plain_station(n, cc, kind):
     if not rx or not n or kind in 'tl' or cc == 'SE' and kind == 'f' or not rx.search(n): return n
     m = rx.sub('', n).strip(' ,-–')
     return m[0].upper() + m[1:] if len(m) >= 3 and re.search(r'[^\W\d]{2}|\d km', m) else n
+NO_MACRON = str.maketrans('āīūēōĀĪŪĒŌ\u2010', 'aiueoAIUEO-')
 def plain_names(stations, lines):
     """The names above in place, in the names of the lines from A to B too; the native name as well where it was the same."""
     new = {}
@@ -333,7 +334,7 @@ def plain_names(stations, lines):
         if s[8] == 'CA' and s[4] == 'm': n = re.sub(r'^Station (?=\w)', '', n)      # Montréal: Station Lionel-Groulx
         if s[0].endswith(' спирка') and s[4] in 'rs' and 'alt' not in n and 'pirka' not in n: n += ' Halt'     # Bulgaria: Враца and Враца спирка, 1.6 km apart
         if s[8] == 'MY': n = re.sub(r'^[A-Z]{2}\d{2} (?=\w\w)', '', n)                                        # KJ37 Putra Heights
-        if s[8] == 'JP': n = plain_jr(n)                                                                      # JR East Nippori
+        if s[8] == 'JP': n = plain_jr(n).translate(NO_MACRON).replace('Kobe City Subway ', '')                 # JR East Nippori; long vowels are marked in few station names: in none
         n = ODD_NAME.get((s[8], n), n)
         if n != s[1]: new[i] = (s[0], s[1], n); s[0], s[1] = n if s[0] == s[1] else s[0], n
     for l in lines:
@@ -380,6 +381,60 @@ def apart(S, L):
             rep = max(m, key=lambda i: (rail(S[i]), len(S[i][5]), -i)) if len(m) > 1 else -1
             for i in m: S[i][7] = rep
     print('stations of one name kept apart:', cut, 'pairs,', len(group), 'complexes made again')
+
+# words that say what a place is, not which (a tram stop "Hauptbahnhof" is the station it stands at)
+STN_GENERIC = re.compile(r"(?i)^(?:(?:the|main|central|centrale?|centraal|rail|railway|train|tram|metro|subway|underground|bus|station|stop|terminal|terminus|"
+    r"hauptbahnhof|hbf|hb|bahnhof|bhf|bf|bahnhofplatz|bahnhofsplatz|bahnhofstra(?:ss|ß)e|bahnhofstr|gares?|sncf|centre|stazione|fs|centrum|estaci[oó]n?|estação|station|nord|s[uü]d|ost|west|"
+    r"hlavn[ií]|n[aá]dra[zž][ií]|nadraz[ií]|[zž]elezni[cč]n[aá]|stanica|dworzec|pkp|g[lł][oó]wny|kolodvor|glavni|p[aá]lyaudvar|gar[aăi]i?|cfr|rautatientori|de|la|du|des|vokzal|vokzalna|zh|d|i|t|eki|ekimae|mae|stantsiya|ploshchad|platz|place|new|centralen|centralstation(?:en)?|kolejowy|ra?ah|ahan)[\W_]*)+$")
+STN_AT = re.compile(r"(?i)(?<!\w)(?:hauptbahnhof|hbf|bahnhof|bhf|gare|gares|gar[aăi]i?|rautatientori|dworzec|dw|stazione|staz|n[aá]dra[zž][ií]|p[aá]lyaudvar|(?:railway|rail|train|penn|union|amtrak) station|"
+    r"estaci[oó]n?|esta[cç][aã]o|vokzal|vakzal|kolodvor|(?:[zž]elezni[cč]ka |[zž]elezni[cč]n[aá] )?stanica|balti jaam|железнодорожный вокзал|ж[./]?д[. ]*вокзал|вокзал|火车站|高铁站|(?<!\w)[东西南北]站)(?!\w)")
+STN_COMMON = set("""street avenue road square station central metro north south west east northeast northwest southeast southwest upper lower platz strasse straße
+    allee university market bridge park place plaza boulevard ulitsa ulica vulytsia prospekt prospect ploshchad plaça place hospital school depot stadium city centre center
+    airport terminal bahnhof hauptbahnhof grand great saint santa piazza viale corso calle avenida stop tram line railway college town hall hotel gare stazione estacion
+    parada mesto nádraží nadrazi stanica dworzec rynek osiedle plac most museum theatre church cemetery zavod factory koen mae machi cho guchi ekimae main gate hill port fort lake dock pier quai porta ponte puerta ville pont cite halt linia linie line metro new nova novo nove stare stary alte neue brucke brücke
+    gasse weg allee ring damm straat laan plein kirche church court house green garden gardens vale field fields mount saints rua praca largo via zone""".split())
+def same_place(a, b):
+    """Two stations of a complex are one place by name: the same name or one in the other (Shinjuku, Seibu-Shinjuku), a word in
+    common (Milano Porta Venezia, Porta Venezia M1), or one of them only says "main station"."""
+    fold = lambda n: ''.join(c for c in unicodedata.normalize('NFKD', (n or '').lower()) if not unicodedata.combining(c))
+    words = lambda n: [w for w in re.split(r'[\W_]+', fold(n)) if w]
+    for x, y in ((a[0], b[0]), (a[1], b[1])):
+        p, q = ''.join(words(x)), ''.join(words(y))
+        if p and q and (p == q or min(len(p), len(q)) >= (2 if ord(p[0]) > 0x2E7F else 4) and (p in q or q in p)): return True
+    ra, rb = a[4] in 'hrs', b[4] in 'hrs'
+    if ra != rb:
+        u = b if ra else a                                                     # the tram or metro stop "Dom/Hbf", "Gare Saint-Roch"
+        if STN_GENERIC.match(u[1] or '-') or STN_AT.search(u[1] or '') or STN_AT.search(u[0]): return True
+    if ra and rb and any(STN_GENERIC.match(s[1] or '-') for s in (a, b)): return True                       # (light rail at the "Hauptbahnhof")
+    if not ra and not rb: return False                                         # (two tram stops at one corner are two stops)
+    big = lambda s: {w[:5] for n in s[:2] for w in words(n) if len(w) >= 4 and w not in STN_COMMON}
+    return bool(big(a) & big(b))
+def places(S, L):
+    """Complexes hold what people call one station. Stations that only stand near each other (Ariake and Kokusai-Tenjijo) are
+    stations of their own, each the other's connection."""
+    group, n, cut = defaultdict(list), 0, 0
+    for i, s in enumerate(S):
+        if s[7] >= 0: group[s[7]].append(i)
+    rail = lambda s: s[4] in 'hrs'
+    for g in group.values():
+        up = {i: i for i in g}
+        def root(i):
+            while up[i] != i: i = up[i]
+            return i
+        for k, i in enumerate(g):
+            for t in g[k + 1:]:
+                if same_place(S[i], S[t]): up[root(i)] = root(t)
+        parts = defaultdict(list)
+        for i in g: parts[root(i)].append(i)
+        if len(parts) == 1: continue
+        n += 1; cut += len(parts) - 1
+        for m in parts.values():
+            rep = max(m, key=lambda i: (rail(S[i]), S[i][4] == 'h', S[i][4] == 'r', len(S[i][5]), -i)) if len(m) > 1 else -1
+            for i in m: S[i][7] = rep
+        for i in g:
+            for t in g:
+                if t != i and root(i) != root(t) and t not in S[i][6] and metres(S[i], S[t]) <= 300: S[i][6].append(t)
+    print('complexes:', len(group), '· of stations with different names:', n, '· stations of their own again:', cut)
 
 LEAN = arg('--lean', None)
 def geometry_of(name, path, network=None):
@@ -429,6 +484,11 @@ def main():
             for i, rs in rels[name].items():
                 l = parts[-1][1][0][i]; c = next((off[str(r)][0] for r in rs if str(r) in off), None)
                 if c and l is not None: l[4] = c
+            # English names set right by hand: ref/names.json by the line's first relation id
+            nms = json.load(open(os.path.join(os.path.dirname(__file__), 'ref', 'names.json')))['lines']
+            for i, rs in rels[name].items():
+                l = parts[-1][1][0][i]
+                if rs and l is not None and str(rs[0]) in nms: l[2] = nms[str(rs[0])]
             # an operator whose trains have no colours of their own (OSM's are each mapper's choice): its one colour
             one = json.load(open(os.path.join(os.path.dirname(__file__), 'ref', 'overrides.json'))).get('one_colour', {})
             for l in parts[-1][1][0]:
@@ -571,7 +631,7 @@ def main():
         s[8] = cid.get(s[8], -1)
         S2[snew[o]] = s
     L2 = [list(l) for l in L2]; S2 = [list(s) for s in S2]
-    apart(S2, L2)
+    apart(S2, L2); places(S2, L2)
     for l in L2:                         # the names as people would read them (names.py)
         if l[6] and l[12] >= 0: l[2] = tidy(l[2], l[3], l[0], ccs[l[12]], [S2[l[6][0]][1], S2[l[6][-1]][1]])
     members = defaultdict(list)          # station 9 on a complex's main station: all its members, itself included
@@ -651,6 +711,14 @@ def main():
         if l[14] in miss: l[14] = ''
     for c in C2:
         if c[7] in miss: c[7] = ''
+    # ---- a railway's trains without a colour of their own: the railway's (ref/netcolours.json, see netcolours.py)
+    nc = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ref', 'netcolours.json'))); nc = {**nc['logo'], **nc['set']}; nfill = 0
+    trips = {lnew[o] for o in l_order if tour_l is not None and o >= tour_l}        # (not the tourist lines)
+    for i, l in enumerate(L2):
+        if l[12] < 0 or l[0] not in 'hrs' or i in trips: continue
+        if l[4] and not (l[0] == 'r' and not l[3] and l[4].upper() == '#0000FF' and countries[l[12]][0] != 'GB'): continue        # (plain "blue" is the mapper's, no railway's)
+        k = l[14] or 'n:' + l[13] + '|' + countries[l[12]][0]; c = nc.get(k + '|h', nc.get(k, '')) if l[0] == 'h' else nc.get(k, ''); nfill += bool(c); l[4] = c or l[4]
+    print('lines in the colour of their railway:', nfill)
     # ---- the tourist layer: its lines [id, kind, city, country], the stations only they call at, how many of those the totals count
     tour = {lnew[o] for o in l_order if tour_l is not None and o >= tour_l}
     tstn = [i for i, s in enumerate(S2) if s[5] and set(s[5]) <= tour]; tset = set(tstn)

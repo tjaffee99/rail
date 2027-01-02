@@ -173,7 +173,7 @@ button.opts:hover{background:var(--hover)}
 #toast.show{opacity:1}
 
 /* ---------- a line or station as a small card (hand-held) ---------- */
-.grip{display:none;width:100%;height:18px;border:0;background:none;cursor:pointer;padding:0;flex:none}
+.grip{display:none;width:100%;height:22px;border:0;background:none;cursor:pointer;padding:0;flex:none}
 .grip::before{content:"";display:block;margin:7px auto 0;width:38px;height:5px;border-radius:3px;background:var(--ink3);opacity:.5}
 #panel.card{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-height:none}
 #panel.card .grip{display:block}
@@ -216,7 +216,10 @@ button.opts:hover{background:var(--hover)}
 @media (max-width:640px){
   #panel.card{bottom:0}
   #panel{left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;border-radius:16px 16px 0 0;max-height:52%;padding-bottom:env(safe-area-inset-bottom,0px);border-left:0;border-right:0;border-bottom:0}
+  #panel.tall{max-height:calc(100% - 56px - env(safe-area-inset-top,0px))}
   #panel.min{max-height:76px}
+  #panel.hid.going{display:flex}
+  .grip,.phead{touch-action:none}
   #panel.min #body{overflow:hidden}
   .pshow{left:12px;top:calc(12px + env(safe-area-inset-top,0px))}
   .phide{top:2px;width:30px;height:24px}
@@ -269,7 +272,9 @@ button.opts:hover{background:var(--hover)}
 .ico.clogo.big img{width:32px;height:32px}
 .ops{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}
 .op{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink2)}
-.op img{height:18px;width:36px;object-fit:contain;border-radius:3px}
+button.op,button.opb{border:0;background:none;padding:0;font-family:inherit;text-align:left;cursor:pointer}
+button.op{min-height:30px;margin:-5px 0}button.op:hover{color:var(--ink)}button.op svg{width:7px;height:11px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.6}
+.op img{height:18px;width:auto;min-width:18px;max-width:40px;object-fit:contain;border-radius:3px}
 img[data-lg]:not([src]){visibility:hidden}
 :root[data-theme="dark"] .op img{background:#fff;border-radius:3px;padding:1.5px 3px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .op img{background:#fff;border-radius:3px;padding:1.5px 3px}}

@@ -1216,13 +1216,6 @@
    }
   },
   {
-   "note": "Odakyu through service to the Chiyoda Line: a commuter railway, not a metro line",
-   "match": 10036862,
-   "set": {
-    "0": "s"
-   }
-  },
-  {
    "note": "trains from Şabran end at Yalama; the halt at the border is served from Derbent only",
    "match": -464533478,
    "stops": [
@@ -2955,6 +2948,525 @@
    "match": 3406000,
    "set": {
     "2": "Hokuto"
+   }
+  },
+  {
+   "note": "Japan: the Tōkaidō Main Line's own stops and track, listed a second time",
+   "match": 11680902,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Kagoshima Main Line's own stops and track, listed a second time",
+   "match": 18571185,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Keisei Main, Chiba and Chihara Lines's own stops and track, listed a second time",
+   "match": 19931515,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Ōu Main Line's own stops and track, listed a second time",
+   "match": 9087339,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Ōu Main Line's own stops and track, listed a second time",
+   "match": 9135260,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Ōu Main Line's own stops and track, listed a second time",
+   "match": 16106060,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Karasuma and Kintetsu Kyoto Lines's own stops and track, listed a second time",
+   "match": 10238281,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Odakyu Odawara Line's own stops and track, listed a second time",
+   "match": 10036862,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Shin'etsu Main Line (a track of JR East, not of the Hisui Line)'s own stops and track, listed a second time",
+   "match": 17399792,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Kagoshima and Hōhi Main Lines's own stops and track, listed a second time",
+   "match": 18571184,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Hōhi Main Line's own stops and track, listed a second time",
+   "match": 18556279,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Ban'etsu West Line's own stops and track, listed a second time",
+   "match": 1862831,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Jōetsu Line's own stops and track, listed a second time",
+   "match": 21006366,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Dosan Line's own stops and track, listed a second time",
+   "match": 12261157,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Dosan Line's own stops and track, listed a second time",
+   "match": 12261159,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Tōhoku Main Line's own stops and track, listed a second time",
+   "match": 12465875,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Tōhoku Main Line's own stops and track, listed a second time",
+   "match": 17406046,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Tōhoku Main Line's own stops and track, listed a second time",
+   "match": 17406006,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Nippō Main Line's own stops and track, listed a second time",
+   "match": 13603633,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Geibi Line's own stops and track, listed a second time",
+   "match": 1839588,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Iwate Galaxy Railway's own stops and track, listed a second time",
+   "match": 19054524,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Yamada Line's own stops and track, listed a second time",
+   "match": 19043825,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Takayama Main Line's own stops and track, listed a second time",
+   "match": 12018529,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Iida Line's own stops and track, listed a second time",
+   "match": 12018315,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Yamaguchi Line's own stops and track, listed a second time",
+   "match": 19260179,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Rapid Airport's own stops and track, listed a second time",
+   "match": 14989006,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Hapi-Line Fukui's own stops and track, listed a second time",
+   "match": 17351134,
+   "drop": true
+  },
+  {
+   "note": "Japan: the Kagoshima and Nagasaki Main Lines's own stops and track, listed a second time",
+   "match": 12616301,
+   "drop": true
+  },
+  {
+   "note": "Hitahikosan Line: its trains start at Kokura; it was mapped twice [Japan names and duplicates]",
+   "match": 1867666,
+   "merge": [
+    11539146
+   ],
+   "stops": [
+    "Kokura",
+    "Nishi-Kokura",
+    "Minami-Kokura",
+    "Jono",
+    "Ishida",
+    "Shii-Koen",
+    "Shii",
+    "Ishiharamachi",
+    "Yobuno",
+    "Saidosho",
+    "Kawara",
+    "Ippommatsu",
+    "Tagawa-Ita",
+    "Tagawa-Gotoji",
+    "Ikejiri",
+    "Buzen-Kawasaki",
+    "Nishi-Soeda",
+    "Soeda"
+   ],
+   "set": {
+    "3": "JI"
+   }
+  },
+  {
+   "note": "Uzushio: one train, mapped in three parts [Japan names and duplicates]",
+   "match": 12176976,
+   "merge": [
+    1953908,
+    12176978
+   ],
+   "stops": [
+    "Takamatsu",
+    "Ritsurin",
+    "Yashima",
+    "Shido",
+    "Orange Town",
+    "Sanuki-Tsuda",
+    "Sambommatsu",
+    "Sanuki-Shirotori",
+    "Hiketa",
+    "Itano",
+    "Ikenotani",
+    "Shozui",
+    "Tokushima"
+   ],
+   "branches": [
+    [
+     "Takamatsu",
+     "Sakaide",
+     "Utazu",
+     "Kojima",
+     "Okayama"
+    ]
+   ]
+  },
+  {
+   "note": "Narita Line: Kuzumi and Oto were only on a stray piece [Japan names and duplicates]",
+   "match": 3139193,
+   "merge": [
+    1949512
+   ],
+   "stops": [
+    "Sakura",
+    "Shisui",
+    "Narita",
+    "Kuzumi",
+    "Namegawa",
+    "Shimosa-Kozaki",
+    "Oto",
+    "Sawara",
+    "Suigo",
+    "Omigawa",
+    "Sasagawa",
+    "Shimosa-Tachibana",
+    "Shimosa-Toyosato",
+    "Shiishiba",
+    "Matsugishi",
+    "Choshi"
+   ]
+  },
+  {
+   "note": "Kagoshima Main Line: Keyakidai was missing [Japan names and duplicates]",
+   "match": 11538525,
+   "stops": [
+    "Arao",
+    "Omuta",
+    "Ginsui",
+    "Yoshino",
+    "Wataze",
+    "Minami-Setaka",
+    "Setaka",
+    "Chikugo-Funagoya",
+    "Hainuzuka",
+    "Nishimuta",
+    "Araki",
+    "Kurume",
+    "Hizen-Asahi",
+    "Tosu",
+    "Tashiro",
+    "Yayoigaoka",
+    "Kiyama",
+    "Keyakidai",
+    "Haruda",
+    "Tenpaizan",
+    "Futsukaichi",
+    "Tofurominami",
+    "Mizuki",
+    "Onojo",
+    "Kasuga",
+    "Minami-Fukuoka",
+    "Sasabaru",
+    "Takeshita",
+    "Hakata"
+   ]
+  },
+  {
+   "note": "San'yō Main Line: joins at Kamigori [Japan names and duplicates]",
+   "match": 12487154,
+   "stops": [
+    "Kobe",
+    "Hyogo",
+    "Takatori",
+    "Sumakaihinkoen",
+    "Suma",
+    "Shioya",
+    "Tarumi",
+    "Maiko",
+    "Asagiri",
+    "Akashi",
+    "Nishi-Akashi",
+    "Okubo",
+    "Uozumi",
+    "Tsuchiyama",
+    "Higashi-Kakogawa",
+    "Kakogawa",
+    "Hoden",
+    "Sone",
+    "Himeji-Bessho",
+    "Gochaku",
+    "Higashi-Himeji",
+    "Himeji",
+    "Tegarayamaheiwakoen",
+    "Agaho",
+    "Harima-Katsuhara",
+    "Aboshi",
+    "Tatsuno",
+    "Aioi",
+    "Une",
+    "Kamigori"
+   ]
+  },
+  {
+   "note": "San'yō Main Line: Okayama – Kasaoka was missing, its stations hung on the Shimonoseki end [Japan names and duplicates]",
+   "match": 12487150,
+   "stops": [
+    "Okayama",
+    "Kitanagase",
+    "Niwase",
+    "Nakasho",
+    "Kurashiki",
+    "Nishiachi",
+    "Shin-Kurashiki",
+    "Konko",
+    "Kamogata",
+    "Satosho",
+    "Kasaoka",
+    "Daimon",
+    "Higashi-Fukuyama",
+    "Fukuyama",
+    "Bingo-Akasaka",
+    "Matsunaga",
+    "Higashi-Onomichi",
+    "Onomichi",
+    "Itozaki",
+    "Mihara"
+   ],
+   "away": 0.6
+  },
+  {
+   "note": "San'yō Main Line: one line Iwakuni – Shimonoseki [Japan names and duplicates]",
+   "match": 12487146,
+   "stops": [
+    "Iwakuni",
+    "Minami-Iwakuni",
+    "Fuju",
+    "Tsuzu",
+    "Yu",
+    "Kojiro",
+    "Obatake",
+    "Yanaiminato",
+    "Yanai",
+    "Tabuse",
+    "Iwata",
+    "Shimata",
+    "Hikari",
+    "Kudamatsu",
+    "Kushigahama",
+    "Tokuyama",
+    "Shinnan-yo",
+    "Fukugawa",
+    "Heta",
+    "Tonomi",
+    "Hofu",
+    "Daido",
+    "Yotsutsuji",
+    "Shin-Yamaguchi",
+    "Kagawa",
+    "Hon-Yura",
+    "Koto",
+    "Ube",
+    "Onoda",
+    "Asa",
+    "Habu",
+    "Ozuki",
+    "Chofu",
+    "Shin-Shimonoseki",
+    "Hatabu",
+    "Shimonoseki"
+   ]
+  },
+  {
+   "note": "Shin'etsu Main Line: closed between Yokokawa and Karuizawa since 1997; Shinonoi – Nagano goes to the Shinonoi Line, whose trains run on it [Japan names and duplicates]",
+   "match": 1876844,
+   "stops": [
+    "Naoetsu",
+    "Kuroi",
+    "Saigata",
+    "Dosokohama",
+    "Katamachi",
+    "Jogehama",
+    "Kakizaki",
+    "Yoneyama",
+    "Kasashima",
+    "Omigawa",
+    "Kujiranami",
+    "Kashiwazaki",
+    "Ibarame",
+    "Yasuda",
+    "Kitajo",
+    "Echigo-Hirota",
+    "Nagatori",
+    "Tsukayama",
+    "Echigo-Iwatsuka",
+    "Raikoji",
+    "Maekawa",
+    "Miyauchi",
+    "Nagaoka",
+    "Kita-Nagaoka",
+    "Oshikiri",
+    "Mitsuke",
+    "Obiori",
+    "Tokoji",
+    "Sanjo",
+    "Higashi-Sanjo",
+    "Honai",
+    "Kamo",
+    "Hanyuda",
+    "Tagami",
+    "Yashiroda",
+    "Furutsu",
+    "Niitsu",
+    "Satsukino",
+    "Ogikawa",
+    "Kameda",
+    "Echigo-Ishiyama",
+    "Niigata"
+   ]
+  },
+  {
+   "note": "Shinonoi Line: its trains run to Nagano [Japan names and duplicates]",
+   "match": 15936496,
+   "stops": [
+    "Nagano",
+    "Amori",
+    "Kawanakajima",
+    "Imai",
+    "Shinonoi",
+    "Inariyama",
+    "Obasute",
+    "Kamuriki",
+    "Hijiri-Kogen",
+    "Sakakita",
+    "Nishijo",
+    "Akashina",
+    "Tazawa",
+    "Matsumoto",
+    "Minami-Matsumoto",
+    "Hirata",
+    "Murai",
+    "Hirooka",
+    "Shiojiri"
+   ]
+  },
+  {
+   "note": "Takayama Main Line: its line code [Japan names and duplicates]",
+   "match": 1864328,
+   "set": {
+    "3": "CG"
+   }
+  },
+  {
+   "note": "Iida Line: its line code [Japan names and duplicates]",
+   "match": 1868056,
+   "set": {
+    "3": "CD"
+   }
+  },
+  {
+   "note": "Kagoshima Main Line, not Nagasaki [Japan names and duplicates]",
+   "match": 10143675,
+   "set": {
+    "1": "JR鹿児島本線"
+   }
+  },
+  {
+   "note": "Kagoshima Main Line, not Nagasaki [Japan names and duplicates]",
+   "match": 11538525,
+   "set": {
+    "1": "JR鹿児島本線: 荒尾 – 博多"
+   }
+  },
+  {
+   "note": "Seibu's own line [Japan names and duplicates]",
+   "match": 10961873,
+   "set": {
+    "13": "Seibu Railway",
+    "14": "wd:Q83543"
+   }
+  },
+  {
+   "note": "Almaty-2 – Shymkent: one train, drawn and listed by Almaty-2 – Atyrau and Aktobe – Almaty-2 with all their stops",
+   "match": 6104251,
+   "drop": true
+  },
+  {
+   "note": "the last 29 km, Khavaran – Tabriz, are not built yet",
+   "match": 15974330,
+   "stops": [
+    "Mianeh",
+    "Zaviyeh",
+    "Neghlan",
+    "Turkmanchay",
+    "Shahriyar",
+    "Tekmeh Dash",
+    "Bostanabad",
+    "Enab",
+    "Tabriz-Khavaran"
+   ],
+   "set": {
+    "2": "Mianeh–Khavaran Railway (Tabriz)"
+   }
+  },
+  {
+   "note": "one railway, Phultala – Mongla; it does not go to Khulna station",
+   "match": -636029054,
+   "merge": [
+    -636029052
+   ],
+   "stops": [
+    "Phultala Junction",
+    "Arangghata",
+    "Mohammad Nagar",
+    "Katakhali",
+    "Chulkati Bazar",
+    "Bhaga",
+    "Digraj",
+    "Mongla"
+   ],
+   "set": {
+    "2": "Khulna–Mongla Railway"
    }
   }
  ],

@@ -135,6 +135,9 @@ stations (New York's three 28th Streets), not an interchange; `except` lists the
 `tools/world/ref/colours.json` holds official line colours where OpenStreetMap has another or none: `{relation id: [colour,
 line, source]}`, from the operators' timetable feeds (GTFS `route_color`) or English Wikipedia's tables of a system's lines.
 
+`tools/world/ref/names.json` holds English line names set by hand, by the line's first relation id (Japan's: long vowels with
+macrons, no service words left over from OSM, "(Local)" / "(Rapid)" where a line has both).
+
 `tools/world/names.py` tidies the English names of lines: working titles ("Linia kolejowa nr 7: A – B" is "Line 7: A – B"), letters left
 hanging, numbers given twice, the railways' own train numbers. Run as a script it lists what it would change.
 
@@ -269,7 +272,9 @@ What is drawn (make_tiles.py):
   shorter one) into systems; the lines of one system on a track are one strand. Groups of suburban lines with track of their own, and
   the networks in `METRO` there, keep a strand per colour, as metros and light rail do; trams on a track are one strand. A strand has
   the colour of its network: the one most of its lines have, else that of its logo (`tools/world/netcolours.py` writes
-  `ref/netcolours.json`). A line that hardly shares track keeps its own colour.
+  `ref/netcolours.json`). A line that hardly shares track keeps its own colour. assemble.py gives the same colour to a
+  railway's trains that have none of their own (kinds h r s), as the railway publishes no line colours; "<network>|h" in
+  "set" is for its high-speed lines alone (China's stay in the site's blue).
 - **Lines reach their stops.** build_world.py `no_rails()` takes tram and light rail stops off a line where OSM has no rails of
   their kind within 400 m any more (a route cut short for works or for good), and `fill_urban()` draws the track between two stops
   that the route relation leaves out. Here, `onto()` leads a railway line to each of its stops that is over 250 m from its track, by
@@ -303,6 +308,9 @@ All optional and backward compatible; the site works without them.
 
 ## Accepted changes (v2.1, coordinator)
 
+- a complex holds one station under one name (or names with a word in common, or "Hauptbahnhof" and the like): `places()` in
+  assemble.py makes stations that only stand near each other (Ariake, Kokusai-Tenjijo) stations of their own, each listed as
+  the other's connection.
 - **station 9 `members`** (proposed above) is accepted: assemble.py writes it on every complex main station.
 - **Shard file names** stay `<iso>.json` / `<iso><n>.json`.
 - **`data/logos.json` `{name, wiki}`** entries are accepted.
