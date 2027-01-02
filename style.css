@@ -193,6 +193,10 @@ button.opts:hover{background:var(--hover)}
 #news .badge{min-width:30px}
 
 /* ---------- map controls ---------- */
+/* said on the map while networks are switched off */
+#nethid{position:absolute;left:50%;transform:translateX(-50%);top:calc(16px + env(safe-area-inset-top,0px));z-index:4;display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:1px solid var(--panel-edge);border-radius:18px;background:var(--panel);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:var(--shadow);color:var(--ink);font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
+#nethid[hidden]{display:none}
+#nethid b{color:var(--accent);font-weight:600}
 .ctl{position:absolute;right:16px;top:calc(16px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:10px;z-index:4}
 .ctl .grp{display:flex;flex-direction:column;background:var(--panel);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--panel-edge);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
 .ctl button{width:40px;height:40px;border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}

@@ -59,6 +59,9 @@ The data files keep their names between updates, so the page asks for them by th
 (`?v=`, made from `data/manifest.json` and `data/index.json`), checks every tile chunk it reads, and loads again when there
 is a newer map: on coming back to it after five minutes or more, or when a chunk is not what it should be.
 
+Networks switched off in the Networks view stay off between visits (`ra-off` in the browser's storage); while any are, a chip on the
+map says how many, and brings them back. A click on lines drawn side by side as a ribbon lists all of them.
+
 The map position and the open view are kept in the URL (`#view=zoom/lat/lng&line=<id>-<name>`,
 or `stn=`, `city=`, `cc=<ISO code>`), so links are shareable; each view is a browser history
 entry, so Back and Forward work. A link whose id no longer matches its name (after a data

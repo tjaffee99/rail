@@ -1178,9 +1178,14 @@ for i, s in enumerate(S):
     mz = ((10 if props['x'] <= 1 else 9) if k not in RAILK else 9 if rep != i else 0 if i in MAIN and rk >= 13 else
           2 if i in MAIN and rk >= 12 else 3 if rk >= 11 else 5 if rk >= 10 else 6 if rk >= 8 else 7 if rk >= 5 else 9)
     stn_feats.append((s[2], s[3], props, mz))
+_away = defaultdict(set)           # a station's own dot is not on the lines that have one of their own there (as 1): a line's view names each stop once
+for j, _, _, ls in ASIDE: _away[j] |= set(ls)
+for j, v in _away.items():
+    p = stn_feats[j][2]; on = [x for x in p['ls'].split('|') if x and int(x) not in v]
+    if on: p['ls'] = '|' + '|'.join(on) + '|'
 for j, x, y, ls in ASIDE:
     a, b, p, _ = stn_feats[j]; k = min((L[li][0] for li in ls), key='hrsmlft'.index); i = p['i']
-    stn_feats.append((a, b, {**p, 'k': k, 'rk': 0, 'rep': 0, 'ls': '|' + '|'.join(map(str, sorted(ls))) + '|', 'ks': ''.join(sorted({L[li][0] for li in ls})), 'g': netset(ls)}, 10)); STN.append(i)
+    stn_feats.append((a, b, {**p, 'k': k, 'rk': 0, 'rep': 0, 'as': 1, 'ls': '|' + '|'.join(map(str, sorted(ls))) + '|', 'ks': ''.join(sorted({L[li][0] for li in ls})), 'g': netset(ls)}, 10)); STN.append(i)
 SX, SY = np.r_[SX, [x for _, x, _, _ in ASIDE]], np.r_[SY, [y for _, _, y, _ in ASIDE]]
 SP = [p for _, _, p, _ in stn_feats]
 SZ = np.array([f[3] for f in stn_feats], np.int64)

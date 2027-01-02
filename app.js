@@ -185,10 +185,15 @@ let tourist = true;
 const netOff = new Set();
 let netGone = [], netUnder = [];   // the sets that are hidden; those whose drawn line is, but not another one on that track
 function setNets() {
-  netGone = []; netUnder = []; offKeys = new Set([...netOff].map(i => (manifest.netkeys || [])[i]));
+  hiddenChip(); netGone = []; netUnder = []; offKeys = new Set([...netOff].map(i => (manifest.netkeys || [])[i]));
   if (!manifest.nets) return;
-  try { netOff.size ? localStorage.setItem('ra-nets', JSON.stringify([...netOff].map(i => manifest.netkeys[i]))) : localStorage.removeItem('ra-nets'); } catch (_) {}
+  try { netOff.size ? localStorage.setItem('ra-off', JSON.stringify([...netOff].map(i => manifest.netkeys[i]))) : localStorage.removeItem('ra-off'); } catch (_) {}
   if (netOff.size) manifest.netsets.forEach((t, g) => { if (t.every(n => netOff.has(n))) netGone.push(g); else if (netOff.has(t[0])) netUnder.push(g); });
+}
+// while networks are off the map says so, with a way to have them back: the choice is kept between visits
+function hiddenChip() {
+  const el = $('#nethid'), off = netOff.size, on = (manifest.nets || []).length - off; el.hidden = !off;
+  if (off) el.innerHTML = `<span>${on < off ? (on ? `Only ${plural(on, 'network')} shown` : 'All networks hidden') : `${plural(off, 'network')} hidden`}</span><b>Show all</b>`;
 }
 const TL = new Map(), TS = new Set();   // tourist line -> [kind, city, country]; stations only such lines call at
 const lineOn = i => tourist || !TL.has(i);
@@ -501,7 +506,7 @@ function buildStyle() {
     layout: { 'text-field': nameField(), 'text-font': ['NotoSansMedium'], 'text-size': ['interpolate', ['linear'], ['zoom'], 6, 11, 16, 14], 'text-variable-anchor': ['left', 'right', 'top', 'bottom'], 'text-radial-offset': 0.9, 'text-justify': 'auto', 'text-max-width': 10, 'text-line-height': 1.15, 'symbol-sort-key': ['-', 0, rk] },
     paint: { 'text-color': P.label, 'text-halo-color': P.halo, 'text-halo-width': 1.8 } });
   // the selected station: its name under it (the operators' logos go above it)
-  L.push({ id: 'sel-one-label', type: 'symbol', source: 'rail', 'source-layer': 'stn', filter: one,
+  L.push({ id: 'sel-one-label', type: 'symbol', source: 'rail', 'source-layer': 'stn', filter: ['all', one, ['!', ['has', 'as']]],
     layout: { 'text-field': ['step', ['zoom'], nameWithBullets(true), 16, nameWithBullets()], 'text-font': ['NotoSansMedium'], 'text-size': ['interpolate', ['linear'], ['zoom'], 6, 13, 16, 15], 'text-anchor': 'top', 'text-offset': [0, 1.3],
       'text-max-width': 12, 'text-line-height': 1.15, 'text-allow-overlap': true },
     paint: { 'text-color': P.label, 'text-halo-color': P.halo, 'text-halo-width': 2 } });
@@ -1781,6 +1786,7 @@ $('#zin').addEventListener('click', () => map.zoomIn());
 $('#zout').addEventListener('click', () => map.zoomOut());
 $('#compass').addEventListener('click', () => map.easeTo({ bearing: 0, pitch: 0 }));
 $('#locate').addEventListener('click', locate);
+$('#nethid').addEventListener('click', () => { netOff.clear(); netsChanged(); });
 
 // ---------------------------------------------------------------- Classic mode
 // an easter egg: searching "classic" offers it, the menu leaves it again
@@ -1820,7 +1826,8 @@ const cityDots = () => ({ type: 'FeatureCollection', features: D.cities.flatMap(
   return n > 0 ? [{ type: 'Feature', geometry: { type: 'Point', coordinates: [c[2], c[3]] }, properties: { ci: i, n } }] : []; }) });
 async function boot() {
   let offKeys = new Set();
-  try { const lm = localStorage.getItem('ra-lab'); if (['en', 'both', 'local'].includes(lm)) labelMode = lm; vis.v = tourist = localStorage.getItem('ra-tour') !== 'off'; offKeys = new Set(JSON.parse(localStorage.getItem('ra-nets') || '[]')); } catch (_) {}
+  try { localStorage.removeItem('ra-nets');       // (from when nothing on the map said that networks were hidden)
+  const lm = localStorage.getItem('ra-lab'); if (['en', 'both', 'local'].includes(lm)) labelMode = lm; vis.v = tourist = localStorage.getItem('ra-tour') !== 'off'; offKeys = new Set(JSON.parse(localStorage.getItem('ra-off') || '[]')); } catch (_) {}
   const [[t, v], lg] = await Promise.all([tables(), fetchJSON('data/logos.json').catch(() => ({}))]);
   const m = manifest = JSON.parse(t[0]); IX = JSON.parse(t[1]); LOGOS = lg; dataV = v; freshAt = Date.now();
   if (offKeys.size && m.netkeys) { m.netkeys.forEach((k, i) => { if (offKeys.has(k)) netOff.add(i); }); setNets(); }
@@ -1884,6 +1891,27 @@ async function boot() {
   const stnLayers = ['stn-u', 'stn-u1', 'stn-rail', 'sel-stn'];
   const hitBox = (p, r) => [[p.x - r, p.y - r], [p.x + r, p.y + r]];
   const layers = l => l.filter(x => map.getLayer(x));
+  // Lines on one track are drawn side by side from the same middle line (o: how far beside it, in strands; pair: high-speed and
+  // other trains). A click on one of them means the track: the strands whose middle line passes the click as far off as the
+  // one that was hit, the same way
+  const beside = f => f.properties.w != null || f.properties.pair != null;
+  const passing = (f, p) => {
+    let best = [1e9, 0]; const g = f.geometry;
+    for (const c of g.type === 'LineString' ? [g.coordinates] : g.coordinates) {
+      let a = map.project(c[0]);
+      for (let i = 1; i < c.length; i++) {
+        const b = map.project(c[i]), x = b.x - a.x, y = b.y - a.y, n = x * x + y * y, t = n ? Math.max(0, Math.min(1, ((p.x - a.x) * x + (p.y - a.y) * y) / n)) : 0;
+        const d = Math.hypot(a.x + t * x - p.x, a.y + t * y - p.y); if (n && d < best[0]) best = [d, Math.atan2(y, x)];
+        a = b;
+      }
+    }
+    return best;
+  };
+  const ribbonAt = (p, hit) => {
+    const at = hit.filter(beside).map(f => passing(f, p)), R = Math.max(...at.map(x => x[0])) + 4;
+    return map.queryRenderedFeatures(hitBox(p, Math.max(R, 30)), { layers: layers(railLayers) }).filter(beside).filter(f => {
+      const [d, w] = passing(f, p); return at.some(([d0, w0]) => Math.abs(d - d0) < 2.5 && Math.abs(Math.sin(w - w0)) < 0.35); });
+  };
   map.on('mousemove', e => {
     const f = map.queryRenderedFeatures(hitBox(e.point, 5), { layers: layers([...stnLayers, ...railLayers, 'city-dot']) });
     map.getCanvasContainer().classList.toggle('pointer', f.some(x => x.properties.l !== -1));   // not the overview's lines (l -1)
@@ -1923,6 +1951,7 @@ async function boot() {
     }
     // the line under the finger, else the nearest one
     let fs = []; for (const r of [1, 3, 6, touch ? 11 : 6]) if (!fs.length) fs = map.queryRenderedFeatures(hitBox(e.point, r), { layers: layers(railLayers) });
+    if (fs.some(beside)) fs = fs.concat(ribbonAt(e.point, fs));
     const ids = new Set();
     for (const f of fs) {
       const ls = String(f.properties.ls || '').split('|').filter(Boolean).map(Number);
