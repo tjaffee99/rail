@@ -73,7 +73,7 @@ if [ ! -s "$W/served.json.gz" ]; then
 fi
 
 # the site as it is: its ids (state/ids.json.gz from the last build, else rebuilt from the published data) and lines
-if [ ! -s "$W/prev/ids.json" ]; then
+if [ ! -s "$W/prev/ids.json" ] || [ state/ids.json.gz -nt "$W/prev/ids.json" ]; then   # (also after a deploy from the same work dir)
   python3 tools/site_state.py data "$W/prev"
   if [ -s state/ids.json.gz ]; then gunzip -c state/ids.json.gz > "$W/prev/ids.json"; fi
 fi
