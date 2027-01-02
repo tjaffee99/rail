@@ -793,6 +793,7 @@ def aside(near=SNAP, far=900):
     for q, ls in enumerate(LS):
         for li in ls: by[li].append(q)
     G = {li: shapely.multilinestrings(F[q]) for li, q in by.items()}
+    moved = 0
     for j, i in enumerate(STN):
         ls = [li for li in S[i][5] if li in G]
         if not ls: continue
@@ -802,8 +803,10 @@ def aside(near=SNAP, far=900):
             z = next((z for z in put if shapely.distance(G[li], shapely.points(*z[0])) / m < 60), None)
             if z: z[1].append(li)
             else: put.append((shapely.get_coordinates(shapely.shortest_line(G[li], P))[0], [li]))
+        if put and sum(len(v) for _, v in put) == len(ls):           # (none of its lines at the station's own place: its dot moves to where most are)
+            k = max(range(len(put)), key=lambda k: len(put[k][1])); (SX[j], SY[j]), _ = put.pop(k); moved += 1
         ASIDE.extend((j, *z, v) for z, v in put)
-    log('dots of a station on lines that pass it at a distance:', len(ASIDE))
+    log('dots of a station on lines that pass it at a distance:', len(ASIDE), '· moved to its line:', moved)
 aside()
 SHOWN, NETCOL = shared.colours(list(zip((regular(ls) for ls in LS), (shapely.length(F) / ribbons.metre(shapely.get_y(shapely.get_point(F, 0))) / 1000).tolist())), SYS, L, NK, NETC, log)
 trim()
