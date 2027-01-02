@@ -245,10 +245,12 @@ Layers and properties:
 - `stn`: `i` id · `n` English name · `z` native name · `k` kind · `x` lines at the complex · `c` ring colour · `rk` rank 0–13 ·
   `ls` line ids · `ks` kinds at this node · `kc` kinds at the complex · `cx` complex main id · `rep` 1 on the complex's main station
 - `rail`, z10+: `o` `w` a strand's place right of the feature's direction and its width, both in strand widths (the site's `RB`
-  says how wide one is) · `n` how many looks of train a bundled feature stands for (drawn a little thicker)
+  says how wide one is) · `m` 1 on a strand several lines share (drawn a
+  little thicker; one feature per kind of train, on top of each other) · `b` its lines' badges, "ref~hex,ref~hex,+N" · `nn` name of
+  the network, for labels along shared track
 - `stn`, z10+, on a ribbon: `ca` the ribbon's direction in degrees from north, `cl` `ch` where the strands that call there begin and
   end across it: the site draws a capsule across them
-- `link`, z12: straight links between the dots of one station, `a` `b` their kinds, `ga` `gb` their network sets, `cx` the complex
+- `link`, z12: straight links between the dots of one station that are under 120 m apart, `a` `b` their kinds, `ga` `gb` their network sets, `cx` the complex
 - `v` 1 on both: only tourist lines use the track / call at the station (absent otherwise)
 - `g` on both: index into the manifest's `netsets`, the networks (operators) whose lines use the track / call at the station;
   `c2` / `r2` colour and badge of the next line on the track, for when the first one's network is hidden
@@ -261,9 +263,13 @@ What is drawn (make_tiles.py):
   on the track of the most important of them. A second run (`mix`) does the same for lines of any look that run beside each other
   for 800 m or more.
 - **Ribbons.** `ribbons.py` then cleans that network up (stubs, links that lead back, second ways through a station's points,
-  ends a few cm apart), leads each line's end to its last station's dot, and close up gives each colour on a track its own strand:
-  same order and width all along, easing over where a strand joins or leaves. At z10-11 the trains of a kind are one strand, from
-  z12 every line has its own (more than 16 kinds of train on one track are one).
+  ends a few cm apart, loose ends), leads each line to the dots of its stations, and gives each strand on a track its place: same
+  order and width all along, easing over where a strand joins or leaves.
+- **Shared track.** `shared.py` groups the railway lines that run on the same OSM track (two lines share at least 1 km and 5% of the
+  shorter one) into systems; the lines of one system on a track are one strand. Groups of suburban lines with track of their own, and
+  the networks in `METRO` there, keep a strand per colour, as metros and light rail do; trams on a track are one strand. A strand has
+  the colour of its network: the one most of its lines have, else that of its logo (`tools/world/netcolours.py` writes
+  `ref/netcolours.json`). A line that hardly shares track keeps its own colour.
 - **Turning loops** at the ends of tram and light rail lines are drawn where OSM has them (`TURN`).
 - **Station dots on the lines.** `centre()` moves each dot onto the nearest drawn track of its own lines (at most 250 m), to the
   crossing of two lines where there is one.

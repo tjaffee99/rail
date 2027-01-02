@@ -7,10 +7,10 @@ metres and parallel, if the two look the same (kind and colour) or its own OSM t
 (mix) then does the same for lines that look different but run together for a while: tools/ribbons.py draws those side by
 side. Where a line leaves the shared track, a slanted link joins the two.
 
-    one_track(seg, L, tour, log, mix) -> [(frozenset of lines, coords array)]
+    one_track(seg, L, tour, log, mix, look) -> [(frozenset of lines, coords array)]
       seg   list of (way's coords, its node refs, lines on each segment: one frozenset or a list of them,
             frozenset of the lines whose OSM track the way is)
-      L     the lines of full.json; tour: the tourist lines
+      L     the lines of full.json; tour: the tourist lines; look(line): what it is taken for (kind and colour)
 """
 import gc, math, multiprocessing as mp
 from collections import defaultdict
@@ -103,7 +103,7 @@ def _decide(x, y, s_, ie, il, irank, ilook, na, nb, nl, I):
     moved[back] = False
     return moved, best
 
-def one_track(seg, L, tour=frozenset(), log=print, mix=False):
+def one_track(seg, L, tour=frozenset(), log=print, mix=False, look=None):
     global _P, _Q, NEAR, WIDE, SHORT, BRIEF
     NEAR, WIDE, SHORT, BRIEF = MIXED if mix else ALIKE
     # the pieces: segments cut to PIECE, each with its way, place in it and set of lines
@@ -131,7 +131,7 @@ def one_track(seg, L, tour=frozenset(), log=print, mix=False):
     # items: the lines on a piece that look the same; the best of them gives its rank
     order = sorted({li for s in sets for li in s}, key=lambda li: (li in tour, KINDS.index(L[li][0]), -(L[li][9] or 0), li))
     rank = {li: r for r, li in enumerate(order)}
-    looks, lk = {}, lambda li: (L[li][0], (L[li][4] or '').upper())
+    looks, lk = {}, look or (lambda li: (L[li][0], (L[li][4] or '').upper()))
     subs, subid, per = [], {}, []                                   # a set of lines -> its items: (subset, look, rank)
     for s in sets:
         g = defaultdict(list)

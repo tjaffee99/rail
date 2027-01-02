@@ -140,8 +140,12 @@ The map's sources and credits are on the About page in the menu (`renderAbout`).
 
 ## Busy stations
 
-Lines on one track run side by side as a ribbon, each strand the same width and in the same order all along (`tools/ribbons.py`).
-A station's marker is one capsule across the lines that stop there, and the markers of one station are joined by a short link.
+Railway and tram lines that share track in real life are one line on the map, in their network's colour; clicking it lists them
+("5 Lines"). `tools/shared.py` works out which do. What has its own track stays apart (the Shinkansen beside the JR lines), and metros,
+light rail and suburban lines known by their colour (S-Bahn Berlin, the RER, London Overground) keep their colours and run side by
+side as a ribbon, each strand the same width and in the same order all along (`tools/ribbons.py`).
+Small badges on a shared track name its lines in their own colours.
+A station's marker is one capsule across the lines that stop there, and markers of one station less than 120 m apart are joined by a short link.
 Zoomed out the trains of a kind are one line. Under a busy station's name are its networks' logos, and from zoom 16 its lines.
 Selecting a station fades every line that doesn't stop there.
 

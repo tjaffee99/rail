@@ -13,7 +13,7 @@ window.RailClassic = ({ map, D, need, makeDot, lift, state }) => {
              hsr:'#2F7BFF', rail:'#FF7A33', tour:'#B98A55', track:'#55585F', hsrText:'#8DB7FF', railText:'#FFA273', casing:'#1B1B1B', label:'#FFFFFF', label2:'#A8A8A8', halo:'rgba(22,22,22,0.9)',
              city:'#FFFFFF', town:'#8E8E8E', building:'#272727', buildingEdge:'#303030', wood:'#1A291D', sand:'#262420', ice:'#2A2C2E', road2:'#333333', path:'#3C3C3C', poi:'#8E8E95', waterLabel:'#5E7F90', stnFill:'#FFFFFF', stnStroke:'#000000', sel:'#2F7BFF', dimOp:0.22 },
   };
-  const DROP = /^(badges|rail-name)/;
+  const DROP = /^(badges|rail-name|net-name)/;
   const WIDER = { 'rail-r': 1.15, 'rail-h': 1.3, 'rail-r-case': 1.15, 'rail-h-case': 1.25, 'rail-p-case': 1.25, 'rib-case': 1.2, 'u-t': 1.25, 'u-l': 1.3, 'u-s': 1.3, 'u-m': 1.4, 'u-case': 1.15, 'sel-line': 1.7, 'sel-case': 1.6 };
   // the numbers an expression over the zoom gives, times f
   const times = (e, f) => typeof e === 'number' ? e * f : !Array.isArray(e) ? e :

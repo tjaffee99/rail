@@ -20,8 +20,12 @@ EARTH = 40075016.7
 WIDE = 5.0               # strands: a ribbon is at most this wide; the strands of a fuller one get thinner
 THIN = {5: 0.65, 6: 0.65}        # the widths of trams and funiculars (key[0])
 WAY = 130                 # m
+GAP = 150                # m
+YARD = 220               # m: ... for the trains of one rail system
 TINY = 12                # m
 EASE = 160               # m: a strand changes its place over twice this
+RUNG = 150               # m
+ALONG = 130              # m
 STUB = 700               # m: the longest stub tidy() takes away
 FAR = 600                # m: a line's end this close to its last station's dot is led there
 
@@ -77,10 +81,9 @@ def _ends(F, ls, only=None):
             if only is None or li in only: at[(a, li)].append((q, 0)); at[(b, li)].append((q, 1))
     return at, na, nb
 
-def tidy(F, ls, ends, log=print):
-    """Without the stubs one_track.py leaves where a line changes from one track to another: bits under STUB m that lead off a
-    line's way and end nowhere. ends as in reach()."""
-    # a link ends somewhere along the track it leads to: cut that there
+def node(F, ls, count=False):
+    """The parts cut where a line comes onto them: joining parts end to end (merged) hides the places where another part of one
+    of their lines ends, and the line would seem to end there."""
     at, na, nb = _ends(F, ls); pt = {}
     for (n, li), v in at.items():
         if len(v) == 1: pt.setdefault(n, (v[0], set()))[1].add(li)
@@ -99,7 +102,13 @@ def tidy(F, ls, ends, log=print):
             g = np.vstack([oldp, c[k], [p]]) if x is not None else np.vstack([oldp, c[k]])
             if len(g) > 1 and np.abs(np.diff(g, axis=0)).sum() > 0: G.append(shapely.linestrings(g)); S.append(s)
             if x is not None: old, oldp = x, np.array([p])
-    F = np.empty(len(G), object); F[:] = G; ls = S; M = metre(shapely.get_y(shapely.get_point(F, 0))); ln = shapely.length(F) / M; gone = 0
+    F = np.empty(len(G), object); F[:] = G
+    return (F, S, len(split)) if count else (F, S)
+
+def tidy(F, ls, ends, log=print):
+    """Without the stubs one_track.py leaves where a line changes from one track to another: bits under STUB m that lead off a
+    line's way and end nowhere. ends as in reach()."""
+    F, ls, split = node(F, ls, True); M = metre(shapely.get_y(shapely.get_point(F, 0))); ln = shapely.length(F) / M; gone = 0
     for _ in range(3):
         at, na, nb = _ends(F, ls); loose = defaultdict(list); off = defaultdict(set)
         for (n, li), v in at.items():
@@ -107,7 +116,7 @@ def tidy(F, ls, ends, log=print):
         for li, v in loose.items():
             E = np.array([shapely.get_coordinates(F[q])[-1 if e else 0] for q, e in v]); keep = set()
             if li in ends:
-                D = np.array(ends[li]); m = float(metre(E[0, 1])); d = np.hypot(E[:, None, 0] - D[None, :, 0], E[:, None, 1] - D[None, :, 1]) / m
+                D = np.array(ends[li]); m = metre(D[:, 1]); d = np.hypot(E[:, None, 0] - D[None, :, 0], E[:, None, 1] - D[None, :, 1]) / m
                 keep = {int(i) for i, x in zip(d.argmin(0), d.min(0)) if x < FAR}
             for i, (q, e) in enumerate(v):
                 if i in keep: continue
@@ -147,7 +156,7 @@ def tidy(F, ls, ends, log=print):
                     links[(tuple(A), tuple(c[1 - e]))] |= lines; busy |= {(q, 0), (b, eb)}; back += 1
         if not cut: break
         F, ls = change(F, ls, cut, {}, links)
-    log(f'track cut where a line changes onto it: {len(split):,}; stubs left out: {gone:,}; links turned round: {back:,}')
+    log(f'track cut where a line changes onto it: {split:,}; stubs left out: {gone:,}; links turned round: {back:,}')
     ks = {}; of = np.array([ks.setdefault(s, len(ks)) for s in ls])
     return merged(F, of, list(ks))
 
@@ -168,8 +177,9 @@ def change(F, ls, cut, give, links):
     F = np.empty(len(G), object); F[:] = G
     return F, S
 
-def reach(F, ls, ends, log=print):
-    """ends: line -> [(x, y) of the dots it ends at]."""
+def reach(F, ls, ends, log=print, look=None):
+    """ends: line -> [(x, y) of the dots it ends at]; lines of one look follow one way in from as far as ALONG m beside it."""
+    F, ls = node(F, ls)
     at, na, nb = _ends(F, ls, ends)
     loose = defaultdict(list)
     for (n, li), v in at.items():
@@ -182,13 +192,13 @@ def reach(F, ls, ends, log=print):
     walk = defaultdict(list)                              # dot -> the lines' ways in, from their ends
     for li, v in loose.items():
         used = set()
-        E = np.array([coords(q)[-1 if e else 0] for _, q, e in v]); D = np.array(ends[li]); m = float(metre(E[0, 1]))
-        d = np.hypot(E[:, None, 0] - D[None, :, 0], E[:, None, 1] - D[None, :, 1]) / m
+        E = np.array([coords(q)[-1 if e else 0] for _, q, e in v]); D = np.array(ends[li]); md = metre(D[:, 1])      # (metres are those at the dot)
+        d = np.hypot(E[:, None, 0] - D[None, :, 0], E[:, None, 1] - D[None, :, 1]) / md
         for i, j in sorted(((i, j) for i in range(len(v)) for j in range(len(D)) if d[i, j] < FAR), key=lambda t: d[t]):
             if i in used or ('d', j) in used: continue
             used |= {i, ('d', j)}
             # the line from its end inwards, over as many parts as twice FAR takes
-            n, q, e = v[i]; path, src, tot, seen = [], [], 0.0, set()
+            n, q, e = v[i]; path, src, tot, seen, m = [], [], 0.0, set(), float(md[j])
             while True:
                 seen.add(q); c = coords(q)[::-1] if e else coords(q)
                 k = np.hypot(*np.diff(c, axis=0).T) / m
@@ -200,10 +210,10 @@ def reach(F, ls, ends, log=print):
             p = np.concatenate(path); s = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))] / m
             walk[ends[li][j]].append((li, p, s, src, tot, m))
     def point(p, s, t): return np.array([np.interp(t, s, p[:, 0]), np.interp(t, s, p[:, 1])])
-    def span(src, a, b):                                  # the stretch a to b of a way in -> (part, from, to) along the parts
-        for q, e, x, y in src:
-            lo, hi = max(a, x) - x, min(b, y) - x
-            if hi > lo: yield (q, lo, hi) if not e else (q, y - x - hi, y - x - lo)
+    def span(src, a, b, m):                               # the stretch a to b of a way in -> (part, from, to) along the parts,
+        for q, e, x, y in src:                            # in metres as change() takes them: those at the part's first point
+            lo, hi = max(a, x) - x, min(b, y) - x; f = m / float(metre(coords(q)[0, 1]))
+            if hi > lo: yield (q, lo * f, hi * f) if not e else (q, (y - x - hi) * f, (y - x - lo) * f)
     def bend(A, u, D, m):                                 # a curve from A, leaving along u, to D
         h = math.hypot(*(D - A)) / m; B = A + u * m * min(0.5 * h, 0.9 * max(float((D - A) @ u) / m, 0.0)); t = np.linspace(0, 1, 9)[:, None]
         z = np.round((1 - t) ** 2 * A + 2 * t * (1 - t) * B + t ** 2 * D, 12); z[0], z[-1] = A, D
@@ -222,13 +232,13 @@ def reach(F, ls, ends, log=print):
                 lp, ls_, lsrc, ltot = lead[1], lead[2], lead[3], lead[4]
                 t = np.arange(0, min(tot, 2 * FAR), 15.0); x = np.column_stack([np.interp(t, s, p[:, 0]), np.interp(t, s, p[:, 1])])
                 gl = shapely.linestrings(lp); pp = shapely.points(x); far = shapely.distance(pp, gl) / m; pos = shapely.line_locate_point(gl, pp) / m
-                wide = np.flatnonzero(far > np.where(t < 500, 220, 90)); run = np.flatnonzero((far < 45) & (pos > lead[5] + 5) & (pos < ltot - 60) & (t > 0))
+                wide = np.flatnonzero(far > np.where(t < 500, 220, 90)); run = np.flatnonzero((far < (ALONG if look and look(li) == look(lead[0]) else 45)) & (pos > lead[5] + 5) & (pos < ltot - 60) & (t > 0))
                 run = run[run < wide[0]] if len(wide) else run
                 if len(run):
                     k = run[-1]; a = float(t[k]); b = float(pos[k]); cut2 = a + 2.5 * float(far[k])
                     if cut2 < tot and b > lead[5] + 5:
-                        for q1, x1, x2 in span(src, 0, cut2): cut[q1].append((li, x1, x2))
-                        for q1, x1, x2 in span(lsrc, lead[5], b): give[q1].append((li, x1, x2))
+                        for q1, x1, x2 in span(src, 0, cut2, m): cut[q1].append((li, x1, x2))
+                        for q1, x1, x2 in span(lsrc, lead[5], b, m): give[q1].append((li, x1, x2))
                         A, B = np.round(point(p, s, cut2), 12), np.round(point(lp, ls_, b), 12)
                         if far[k] > 0.5: links[(tuple(A), tuple(B))].add(li)
                         if lead[6]: links[lead[6]].add(li)
@@ -240,7 +250,7 @@ def reach(F, ls, ends, log=print):
             r = (D - Q) / m; ahead = float(r @ u); side = abs(float(r[0] * u[1] - r[1] * u[0]))
             sc = sq if off < 1.5 else min(sq + max(0.0, 1.6 * side - ahead) + 0.25 * off, 0.7 * tot)
             A = np.round(point(p, s, sc), 12) if sc > 0 else p[0]; z = None
-            for q1, x1, x2 in span(src, 0, sc): cut[q1].append((li, x1, x2))
+            for q1, x1, x2 in span(src, 0, sc, m): cut[q1].append((li, x1, x2))
             if off >= 1.5:
                 u = point(p, s, max(sc - 15, 0)) - point(p, s, min(sc + 15, tot)); u = u / (math.hypot(*u) or 1)
                 z = bend(A, u, D, m); links[z].add(li)
@@ -288,39 +298,199 @@ def smooth(F, ls, log=print):
     ks = {}; of = np.array([ks.setdefault(s, len(ks)) for s in ls])
     return merged(F, of, list(ks))
 
+def prune(F, ls, dots, log=print):
+    """Loose ends of a line, short of its stations, that other steps have left: up to STUB m go, unless they lead to a station."""
+    F, ls = node(F, ls)
+    M = metre(shapely.get_y(shapely.get_point(F, 0))); ln = shapely.length(F) / M; na, nb, N = _nodes(F); ls = [set(s) for s in ls]; n = 0
+    xy = np.zeros((N, 2)); xy[na] = shapely.get_coordinates(shapely.get_point(F, 0)); xy[nb] = shapely.get_coordinates(shapely.get_point(F, -1))
+    at = defaultdict(set); total = Counter(); by = defaultdict(set)
+    for q, s in enumerate(ls):
+        for li in s: at[int(na[q]), li].add(q); at[int(nb[q]), li].add(q); total[li] += ln[q]; by[li].add(q)
+    todo = [k for k, v in at.items() if len(v) == 1]; gone = Counter()
+    while todo:
+        x, li = k = todo.pop()
+        if len(at[k]) != 1: continue
+        q = next(iter(at[k])); D = dots.get(li)
+        if na[q] == nb[q] or not D or gone[li] + ln[q] > min(STUB, 0.25 * total[li]): continue
+        y = int(nb[q] if na[q] == x else na[q]); P = shapely.points(D)
+        if len(at[y, li]) < 2: continue
+        d = shapely.distance(F[q], P) / M[q]; to = (d < 500) & (shapely.distance(shapely.points(xy[y]), P) / M[q] > d + 30)
+        if to.any() and (shapely.distance(shapely.multilinestrings(F[sorted(by[li] - {q})]), P[to]) / M[q] > d[to] + 30).any(): continue   # (the way to a station)
+        ls[q].discard(li); by[li].discard(q); at[k].discard(q); at[y, li].discard(q); gone[li] += ln[q]; n += 1; todo.append((y, li))
+    log(f'loose ends taken out: {n:,}')
+    k = np.array([bool(s) for s in ls]); ls = [frozenset(s) for s in ls if s]; ks = {}; of = np.array([ks.setdefault(s, len(ks)) for s in ls])
+    return merged(F[k], of, list(ks))
+
+def regain(F, ls, ends, calls, look, log=print):
+    """A line that other steps have left away from a station where it ends (30 m) or calls (150 m) goes there over the track of its like."""
+    F, ls = node(F, ls)
+    M = metre(shapely.get_y(shapely.get_point(F, 0))); ln = shapely.length(F) / M; na, nb, N = _nodes(F); ls = [set(s) for s in ls]; n = left = 0
+    by, g, tree = defaultdict(list), defaultdict(list), shapely.STRtree(F)
+    for q, s in enumerate(ls):
+        g[int(na[q])].append(q); g[int(nb[q])].append(q)
+        for li in s: by[li].append(q)
+    alike = [{look(li) for li in s} for s in ls]
+    for li, D in calls.items():
+        if not by[li]: continue
+        k, P, m, last = look(li), shapely.points(D), float(M[by[li][0]]), set(ends.get(li, ()))
+        d = shapely.distance(shapely.multilinestrings(F[by[li]]), P) / m; lim = np.array([30 if tuple(p) in last else 150 for p in D])
+        for j in np.flatnonzero((d > lim) & (d < 2500)).tolist():
+            best, came, heap, end, to = {}, {}, [], None, {int(x) for q in by[li] for x in (na[q], nb[q])}
+            for q in sorted(tree.query(P[j], predicate='dwithin', distance=40 * m).tolist()):         # (from the track at the station)
+                if k not in alike[q]: continue
+                s_ = float(shapely.line_locate_point(F[q], P[j]) / M[q])
+                for x, t in ((int(na[q]), s_), (int(nb[q]), ln[q] - s_)):
+                    if t < best.get(x, 1e9): best[x] = t; came[x] = (q if t > 30 else None, None); heapq.heappush(heap, (t, x))
+            while heap:
+                e, x = heapq.heappop(heap)
+                if e > best[x]: continue
+                if x in to: end = x; break
+                for q in g[x]:
+                    if k not in alike[q]: continue
+                    y = int(nb[q] if na[q] == x else na[q]); t = e + ln[q]
+                    if t < 1.6 * d[j] + 300 and t < best.get(y, 1e9): best[y] = t; came[y] = (q, x); heapq.heappush(heap, (t, y))
+            if end is None: left += 1; continue
+            while end is not None:
+                q, end = came[end]
+                if q is not None and li not in ls[q]: ls[q].add(li); by[li].append(q)
+            n += 1
+    log(f'lines led back to a station of theirs: {n:,}; not: {left:,}')
+    ls = [frozenset(s) for s in ls]; ks = {}; of = np.array([ks.setdefault(s, len(ks)) for s in ls])
+    return merged(F, of, list(ks))
+
+def mend(F, ls, like, log=print):
+    """A line in several pieces, from a loose end of one to another: over track of its kind (like[line]) if that leads there, else
+    straight across if they are less than GAP m apart."""
+    F, ls = node(F, ls); M = metre(shapely.get_y(shapely.get_point(F, 0))); ln = shapely.length(F) / M; na, nb, N = _nodes(F); ls = [set(s) for s in ls]
+    by, g, links, n = defaultdict(list), defaultdict(list), defaultdict(set), Counter()
+    xy = np.zeros((N, 2)); xy[na] = shapely.get_coordinates(shapely.get_point(F, 0)); xy[nb] = shapely.get_coordinates(shapely.get_point(F, -1))
+    for q, s in enumerate(ls):
+        g[int(na[q])].append(q); g[int(nb[q])].append(q)
+        for li in s: by[li].append(q)
+    kinds = [{like[li] for li in s} for s in ls]
+    for li, Q in by.items():
+        up = {}
+        def top(x):
+            while up.setdefault(x, x) != x: up[x] = up[up[x]]; x = up[x]
+            return x
+        deg = Counter()
+        for q in Q: up[top(int(na[q]))] = top(int(nb[q])); deg[int(na[q])] += 1; deg[int(nb[q])] += 1
+        of = defaultdict(list)
+        for q in Q: of[top(int(na[q]))].append(q)
+        if len(of) < 2: continue
+        part = {c: shapely.multilinestrings(F[v]) for c, v in of.items()}; m = float(M[Q[0]]); pair = []
+        for x in deg:
+            if deg[x] > 1: continue
+            p = shapely.points(xy[x])
+            for c, h in part.items():
+                if c != top(x) and (d := float(shapely.distance(p, h)) / m) < 1500: pair.append((d, x, c))
+        for d, x, c in sorted(pair):
+            if top(x) == top(c): continue
+            to = {int(y) for v, w in of.items() if top(v) == top(c) for q in w for y in (na[q], nb[q])}
+            best, came, heap, end = {x: 0.0}, {}, [(0.0, x)], None
+            while heap:
+                e, y = heapq.heappop(heap)
+                if e > best[y]: continue
+                if y in to: end = y; break
+                for q in g[y]:
+                    if like[li] not in kinds[q]: continue
+                    z = int(nb[q] if na[q] == y else na[q]); t = e + ln[q]
+                    if t < 1.5 * d + 250 and t < best.get(z, 1e9): best[z] = t; came[z] = (q, y); heapq.heappush(heap, (t, z))
+            if end is not None:
+                while end != x: q, end = came[end]; ls[q].add(li)
+                n['over track'] += 1
+            elif d < GAP:
+                p = shapely.get_coordinates(shapely.shortest_line(shapely.points(xy[x]), part[c])); p[0] = xy[x]; links[tuple(map(tuple, p))].add(li); n['across'] += 1
+            else: continue
+            up[top(x)] = top(c)
+    log(f'gaps in a line closed: {n["over track"]:,} over other track, {n["across"]:,} straight across')
+    F, ls = change(F, [frozenset(s) for s in ls], {}, {}, links); ks = {}; of = np.array([ks.setdefault(s, len(ks)) for s in ls])
+    return merged(F, of, list(ks))
+
+def slant(F, ls, log=print):
+    """A line that changes over to the track beside it straight across (a rung of up to RUNG m) does so at an angle instead."""
+    F, ls = node(F, ls)
+    na, nb, N = _nodes(F); M = metre(shapely.get_y(shapely.get_point(F, 0))); ln = shapely.length(F) / M; at = defaultdict(list)
+    short = [q for q in range(len(F)) if 12 < ln[q] < RUNG]; near = {int(x) for q in short for x in (na[q], nb[q])}
+    for q, s in enumerate(ls):
+        for n, e in ((int(na[q]), 0), (int(nb[q]), 1)):
+            if n in near: at[n].append((q, e))
+    def on(q, e, t): return shapely.get_coordinates(shapely.line_interpolate_point(F[q], (t if e == 0 else ln[q] - t) * M[q]))[0]
+    unit = lambda v: v / (math.hypot(*v) or 1)
+    out = lambda q, e: unit(on(q, e, min(60, ln[q])) - on(q, e, 0))                 # the way a part runs from its end
+    cut, links, n = defaultdict(list), defaultdict(set), 0
+    for q in short:
+        a, b = int(na[q]), int(nb[q])
+        if a == b: continue
+        v = unit(on(q, 1, 0) - on(q, 0, 0)); go = defaultdict(set)
+        for li in ls[q]:
+            p = [[x for x in at[m] if x[0] != q and li in ls[x[0]]] for m in (a, b)]
+            if not p[0] or not p[1] or len(p[0]) > 1 < len(p[1]): continue
+            one = 0 if len(p[0]) == 1 else 1; y = p[one][0]; u = out(*y)              # (at a fork, from the way that leads straight on)
+            x = max(p[1 - one], key=lambda w: float(-out(*w) @ u)); go[(y, x, one, len(p[1 - one]) > 1) if one == 0 else (x, y, one, len(p[0]) > 1)].add(li)
+        for (x, y, one, fork), v_ in go.items():
+            ux, uy = out(*x), out(*y); side = ln[q]
+            if x[0] == y[0] or float(-ux @ uy) < 0.7 or abs(float(v @ uy)) > 0.75 or abs(float(v @ ux)) > 0.75: continue       # (a turn, or a slant already)
+            long, e, far, near_ = (*y, x, 0) if (one == 1 if fork else ln[y[0]] >= ln[x[0]]) else (*x, y, 1)      # the change is drawn out along the longer one
+            t = min(3.5 * side, 0.6 * ln[long])
+            if t < side: continue
+            for li in v_: cut[q].append((li, 0.0, float(ln[q]))); cut[long].append((li, 0.0, t) if e == 0 else (li, float(ln[long] - t), float(ln[long])))
+            A, B = on(q, near_, 0), np.round(on(long, e, t), 12); links[(tuple(A), tuple(B))] |= v_; n += 1
+    F, S = change(F, ls, cut, defaultdict(list), links)
+    log(f'steps across to another track made slants: {n:,}')
+    ks = {}; of = np.array([ks.setdefault(s, len(ks)) for s in S])
+    return merged(F, of, list(ks))
+
 def one_way(F, ls, look, dots, log=print):
     """Lines that look the same (look[line]) and take two ways past each other, such as through a station's points, take one:
     the one most of them take, if it stays within WAY m of the other and has none of their stations (dots: line -> points) on it.
     Then bits of a line that hang together with nothing else of it go."""
+    F, ls = node(F, ls)
     M = metre(shapely.get_y(shapely.get_point(F, 0))); ln = shapely.length(F) / M; na, nb, N = _nodes(F); ls = [set(s) for s in ls]; moved = 0
-    for _ in range(3):
+    for _ in range(8):
         G = defaultdict(lambda: defaultdict(list)); n = 0
         for q, s in enumerate(ls):
             for k in {look[li] for li in s}: G[k][int(na[q])].append(q); G[k][int(nb[q])].append(q)
         for k, g in G.items():
-            if k is None: continue
+            if k is None or not any(len(v) > 2 for v in g.values()): continue
             have = lambda q: sum(look[li] == k for li in ls[q])
-            todo = sorted({q for v in g.values() if len(v) > 2 for q in v if ln[q] < 1500 and na[q] != nb[q] and len(g[int(na[q])]) > 2 and len(g[int(nb[q])]) > 2}, key=lambda q: (have(q), -ln[q]))
-            for q in todo:
-                mine = {li for li in ls[q] if look[li] == k}
-                if not mine: continue
-                a, b, most = int(na[q]), int(nb[q]), 1.3 * ln[q] + 60; best, came, heap = {a: 0.0}, {}, [(0.0, a)]
+            way_ = WAY if len(k) != 2 or isinstance(k[1], str) else YARD
+            # the stretches between forks, each of one part or several
+            todo, seen = [], set()
+            for a, v in g.items():
+                if len(v) < 3: continue
+                for q in v:
+                    if q in seen: continue
+                    Q, x, d = [q], int(nb[q] if na[q] == a else na[q]), ln[q]
+                    while len(g[x]) == 2 and d < 2500:
+                        p = g[x][0] if g[x][1] == Q[-1] else g[x][1]
+                        if p in Q: break
+                        Q.append(p); d += ln[p]; x = int(nb[p] if na[p] == x else na[p])
+                    seen.update(Q)
+                    if d < 2500 and x != a and len(g[x]) > 2: todo.append((max(have(p) for p in Q), -d, a, x, Q))
+            for _, d, a, b, Q in sorted(todo, key=lambda t: t[:4]):
+                mine = {p: {li for li in ls[p] if look[li] == k} for p in Q}; top_ = max(map(len, mine.values()))
+                if not all(mine.values()): continue
+                most = 1.3 * -d + 60; best, came, heap, own = {a: 0.0}, {}, [(0.0, a)], set(Q)
                 while heap:
                     d, x = heapq.heappop(heap)
                     if x == b or d > best[x]: break
                     for p in g[x]:
-                        if p == q or not any(look[li] == k for li in ls[p]): continue
+                        if p in own or not any(look[li] == k for li in ls[p]): continue
                         y = int(nb[p] if na[p] == x else na[p]); e = d + ln[p]
                         if e <= most and e < best.get(y, 1e9): best[y] = e; came[y] = (p, x); heapq.heappush(heap, (e, y))
                 if b not in came: continue
                 way, x = [], b
                 while x != a: p, x = came[x]; way.append(p)
-                if min(have(p) for p in way) < len(mine): continue
-                if shapely.hausdorff_distance(F[q], shapely.multilinestrings(F[way])) > WAY * M[q]: continue
-                near = [P for li in mine for P in dots.get(li, ())]
-                if near and any(shapely.distance(F[q], shapely.points(near)) < 15 * M[q]): continue
-                ls[q] -= mine; n += 1
-                for p in way: ls[p] |= mine
+                if min(have(p) for p in way) < 0.3 * top_: continue
+                f, t = shapely.multilinestrings(F[Q]), shapely.multilinestrings(F[way]); m = M[Q[0]]
+                if shapely.hausdorff_distance(f, t) > way_ * m: continue
+                all_ = set().union(*mine.values()); near = shapely.points([P for li in all_ for P in dots.get(li, ())] or [(9, 9)])
+                df, dt = shapely.distance(f, near) / m, shapely.distance(t, near) / m
+                if ((df < 15) & (dt > 15) | (df < 300) & (dt > df + 100)).any(): continue       # (a station on this way only)
+                for p in Q: ls[p] -= mine[p]
+                for p in way: ls[p] |= all_
+                n += 1
         moved += n
         if not n: break
     # what hangs together, line by line

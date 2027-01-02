@@ -230,11 +230,11 @@ function buildStyle() {
   const inStn = calls.length ? ['any', ...calls.map(i => ['in', '|' + i + '|', ['coalesce', ['get', 'ls'], '']])] : null;
   const inNet = sel == null && focus && ['any', ['match', ['coalesce', ['get', 'g'], -1], [-1, ...focus.sets], true, false], ...focus.lines.map(i => ['in', '|' + i + '|', ['coalesce', ['get', 'ls'], '']])];
   // a strand of a ribbon (tools/ribbons.py: lines side by side on one track) is w strand widths wide and o of them to the right
-  // of the track; several lines drawn as one (n) are a little thicker
+  // of the track; one over another of a different kind (m) is as wide as that
   const rib = ['has', 'w'], at = (ws, z) => { let i = 0; while (i < ws.length - 1 && ws[i + 1][0] <= z) i++; if (i === ws.length - 1 || z <= ws[0][0]) return ws[i][1];
     const [a, v] = ws[i], [b, u] = ws[i + 1]; return v + (u - v) * (1.5 ** (z - a) - 1) / (1.5 ** (b - a) - 1); };
   const wide = (ws, f) => W([...new Set([...ws.map(x => x[0]), ...RB.map(x => x[0])])].sort((a, b) => a - b).map(z => [z, f(at(ws, z), at(RB, z), z)]));
-  const thick = ws => wide(ws, (w, b) => { const v = ['case', rib, ['*', b, ['get', 'w']], ['has', 'n'], w * 1.35, w]; return inNet ? ['*', ['case', inNet, 1.5, 1], v] : v; });
+  const thick = ws => wide(ws, (w, b) => { const v = ['case', rib, ['*', b, ['get', 'w']], ['has', 'm'], b * 1.12, w]; return inNet ? ['*', ['case', inNet, 1.5, 1], v] : v; });
   const side = ws => wide(ws, (w, b) => ['*', b, ['coalesce', ['get', 'o'], 0]]);
   const fade = (v, w) => inNet ? ['case', inNet, v, w] : v, dim = sel == null ? inStn ? ['case', inStn, 1, P.dimOp + 0.12] : fade(1, P.dimOp) : P.dimOp;
   const L = [];
@@ -391,6 +391,13 @@ function buildStyle() {
   const ref = under(['coalesce', ['get', 'r'], ''], 'r', '');
   L.push({ id: 'badges', type: 'symbol', source: 'rail', 'source-layer': 'rail', minzoom: 12, filter: ['all', modeFilter(['m', 'l', 's']), ['!=', ref, ''], ['<=', ['length', ref], 5], ['!', ['in', '.', ref]]],
     layout: { 'symbol-placement': 'line', 'symbol-spacing': 420, 'icon-image': ['concat', 'b|', ['get', 'k'], '|', ['to-string', ['coalesce', ['get', 'g'], -1]], '|', under(['get', 'c'], 'c'), '|', ref], 'icon-rotation-alignment': 'viewport', 'icon-size': 1, 'icon-padding': 4, visibility: sel == null ? 'visible' : 'none' }, paint: { 'icon-opacity': fade(1, 0.2) } });
+  // on track that several lines share: their numbers in a row (b), or the name of the network that runs there (nn)
+  L.push({ id: 'badges-many', type: 'symbol', source: 'rail', 'source-layer': 'rail', minzoom: 12, filter: ['all', modeFilter(['s', 't']), ['has', 'b'], ['any', ['==', ['get', 'k'], 's'], ['>=', ['zoom'], 13.5]]],
+    layout: { 'symbol-placement': 'line', 'symbol-spacing': 460, 'icon-image': ['concat', 'bm|', ['get', 'k'], '|', ['to-string', ['coalesce', ['get', 'g'], -1]], '|', ['get', 'b']], 'icon-rotation-alignment': 'viewport', 'icon-padding': 6, visibility: sel == null ? 'visible' : 'none' }, paint: { 'icon-opacity': fade(1, 0.2) } });
+  L.push({ id: 'net-name', type: 'symbol', source: 'rail', 'source-layer': 'rail', minzoom: 12.5, filter: ['has', 'nn'],
+    layout: { visibility: sel == null ? 'visible' : 'none', 'symbol-placement': 'line', 'symbol-spacing': 620, 'text-field': ['get', 'nn'], 'text-font': ['NotoSansMedium'], 'text-size': ['interpolate', ['linear'], ['zoom'], 12.5, 11, 16, 13],
+      'text-max-angle': 28, 'text-letter-spacing': 0.02, 'text-padding': 8 },
+    paint: { 'text-color': lifted(under(['coalesce', ['get', 'c'], P.rail], 'c', P.rail)), 'text-halo-color': P.halo, 'text-halo-width': 2, 'text-opacity': fade(1, 0.25) } });
   // Stations, in placement order (top first): the selected station, the selected line's stations, rail stations
   // (by rank), town and city names below z12, metro dots (always drawn; later labels avoid them), metro labels. One
   // label per station complex, on its main station (rep). Every station is a white dot, ringed in its line's colour if it is an
@@ -494,6 +501,15 @@ function makeBadge(g) {
   if (!g) return img(canvas(1, 1)[0]);
   const h = 17 * DPR, e = 1.2 * DPR, [c, ctx] = canvas(RailSigns.width(g, h) + 2 * e, h + 2 * e);
   ctx.fillStyle = '#FFFFFF'; RailSigns.outline(ctx, g, e, e, h, e); ctx.fill(); RailSigns.draw(ctx, g, e, e, h);
+  return img(c);
+}
+// ... and several in a row: "4~0B7A3B,13~FFD200,+3"
+function makeBadges(k, net, list) {
+  const h = 15 * DPR, e = 1.2 * DPR, gap = 1.6 * DPR, gs = list.split(',').map(t => { const [ref, c] = t.split('~');
+    return (c && RailSigns.of({ cc: (D.countries[net[2]] || [''])[0], net: net[0] + ' ' + logoName(net[1]), k, ref: latinRef(ref), col: '#' + c }, !!classic)) || { s: 'rect', c: c ? '#' + c : '#8E8E93', t: ref }; });
+  const ws = gs.map(g => RailSigns.width(g, h)), [c, ctx] = canvas(ws.reduce((a, b) => a + b, 0) + gap * (gs.length - 1) + 2 * e, h + 2 * e); let x = e;
+  for (const [i, g] of gs.entries()) { ctx.fillStyle = '#FFFFFF'; RailSigns.outline(ctx, g, x, e, h, e); ctx.fill(); x += ws[i] + gap; } x = e;
+  for (const [i, g] of gs.entries()) { RailSigns.draw(ctx, g, x, e, h); x += ws[i] + gap; }
   return img(c);
 }
 function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
@@ -1174,7 +1190,7 @@ async function renderChooser(ids) {
   const t = ++nav;
   if (!await ready(need(ids), t)) return;
   ids = sortLines(ids.filter(i => D.lines[i]));
-  let h = `<div class="dhead"><div><h2>${ids.length} lines here</h2><div class="meta">Choose one to see its route and stations</div></div>${CLOSE}</div>`;
+  let h = `<div class="dhead"><div><h2>${ids.length} Lines</h2></div>${CLOSE}</div>`;
   h += lineRows(ids, true);
   pushView(['choose', ids]);
   setBody(h, true);
@@ -1703,7 +1719,7 @@ const CLASSIC = /^\s*(classic( mode| map)?|(new york|nyc)? ?subway map|vignelli)
 const loadTag = (tag, attrs) => new Promise((res, rej) => document.head.append(Object.assign(document.createElement(tag), attrs, { onload: res, onerror: rej })));
 async function setClassic(on) {
   if (on && !window.RailClassic) {
-    try { await Promise.all([loadTag('link', { rel: 'stylesheet', href: 'classic.css?v=7815b30642' }), loadTag('script', { src: 'classic.js?v=1284744253' })]); } catch (_) { return toast('Classic mode did not load'); }
+    try { await Promise.all([loadTag('link', { rel: 'stylesheet', href: 'classic.css?v=7815b30642' }), loadTag('script', { src: 'classic.js?v=773f63c241' })]); } catch (_) { return toast('Classic mode did not load'); }
   }
   classic = on ? window.RailClassic({ map, D, need, makeDot, lift, state: () => ({ sel, dark: isDark(), lineOn }) }) : null;
   document.documentElement.classList.toggle('classic', on);
@@ -1766,6 +1782,9 @@ async function boot() {
     if (id.startsWith('b|')) {
       const [, k, g, col, ref] = id.split('|'), net = manifest.nets && manifest.netsets[g] ? manifest.nets[manifest.netsets[g][0]] : ['', '', -1];
       if (!map.hasImage(id)) map.addImage(id, makeBadge(RailSigns.of({ cc: (D.countries[net[2]] || [''])[0], net: net[0] + ' ' + logoName(net[1]), k, ref: latinRef(ref), col }, !!classic)), { pixelRatio: DPR });
+    } else if (id.startsWith('bm|')) {
+      const [, k, g, list] = id.split('|'), net = manifest.nets && manifest.netsets[g] ? manifest.nets[manifest.netsets[g][0]] : ['', '', -1];
+      if (!map.hasImage(id)) map.addImage(id, makeBadges(k, net, list), { pixelRatio: DPR });
     } else if (id.startsWith('cap|')) {
       const [, t, lo, hi, col] = id.split('|'), pal = t === 'D' ? PAL.dark : PAL.light;
       if (!map.hasImage(id)) map.addImage(id, makeCapsule(+lo, +hi, dotRing(col, pal), pal.stnFill), { pixelRatio: DPR });
@@ -1833,7 +1852,8 @@ async function boot() {
       st.sort((a, b) => dist(a) - dist(b) || (b.properties.x || 0) - (a.properties.x || 0));
       return showStation(st[0].properties.i, { fly: false });
     }
-    const fs = map.queryRenderedFeatures(hitBox(e.point, 6), { layers: layers(railLayers) });
+    // the line under the finger, else the nearest one
+    let fs = []; for (const r of [1, 3, 6, touch ? 11 : 6]) if (!fs.length) fs = map.queryRenderedFeatures(hitBox(e.point, r), { layers: layers(railLayers) });
     const ids = new Set();
     for (const f of fs) {
       const ls = String(f.properties.ls || '').split('|').filter(Boolean).map(Number);

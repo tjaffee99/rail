@@ -25,7 +25,8 @@ Every line in full.json is drawn along its OSM ways, cut to the stretch between 
         g the set of networks on it (manifest.json netsets) · c2 r2 colour and badge with the drawn line's network hidden
         v 1: only lines run for tourists use it (full.json "tourist"), so the site can hide it. Where another line runs,
         its feature is the one drawn, the tourist line only in its ls.
-        o w a strand's place beside the track and its width, n looks of train in one line (z10+; see tools/ribbons.py)
+        o w a strand's place beside the track and its width (z10+; see tools/ribbons.py) · m 1 a strand several lines share
+        b badges of its lines "ref~hex,ref~hex,+N" · nn network name along shared track (see tools/shared.py)
   link  a line between two dots of one station (z12): a b their kinds, ga gb their network sets, cx the complex
   stn   ca cl ch the capsule across a ribbon's strands (z10+): its direction, from and to · i station id · n / z names · b second name in "Both" mode · k kind · x lines at the station complex
         c ring colour · rk rank · ls line ids · ks kinds at this node · kc kinds at the complex
@@ -617,7 +618,7 @@ log(f'lines cut to one track between their end stops: {cut}, {cutkm:.0f} km of t
 # ... and lines that look the same share one of a corridor's tracks (tools/one_track.py)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from one_track import one_track
-import ribbons
+import ribbons, shared
 orig = defaultdict(set)                                             # way -> the lines whose OSM track it is
 for li, ws in line_ways.items():
     for w in ws: orig[w].add(li)
@@ -633,11 +634,30 @@ for w in {**way_lines, **part}:
     else: ls = frozenset(ls)
     seg.append((c, rf, ls, frozenset(orig[w]) if w in orig else ls))
 del line_ways, way_lines, part, orig
+# one colour for those no eye tells apart: each, commonest first, is taken for a known one of nearly the same shade
+HUE, _seen = {}, {}
+for c, _ in Counter((L[i][4] or '').upper() for i in range(len(L)) if visible(i)).most_common():
+    v = tuple(int(c[k:k + 2], 16) for k in (1, 3, 5)) if re.fullmatch('#[0-9A-F]{6}', c) else None
+    _seen[c] = next((d for d, u in _seen.items() if v and re.fullmatch('#[0-9A-F]{6}', d) and sum(abs(a - int(d[k:k + 2], 16)) for a, k in zip(v, (1, 3, 5))) < 30), c)
+HUE = {i: _seen[(L[i][4] or '').upper()] for i in range(len(L)) if visible(i)}
+# the lines drawn as one where they share track (tools/shared.py)
+SYS = shared.Systems(seg, L, CT, HUE)
+def net_keys():
+    vis, name_key = [i for i in range(len(L)) if visible(i)], defaultdict(Counter)
+    for i in vis:
+        if L[i][13] and L[i][14]: name_key[L[i][13]][L[i][14]] += 1
+    def key(i):
+        l = L[i]
+        if l[14]: return l[14]
+        if l[13]: return next(iter(name_key[l[13]])) if len(name_key.get(l[13], ())) == 1 else 'n:' + l[13] + '|' + CT[l[12]][0]
+        return f"o:{l[5] if l[0] not in 'hr' else -1}|{'r' if l[0] in 'hrs' else l[0]}|{CT[l[12]][0]}"
+    return {i: key(i) for i in vis}
+NK = net_keys()
 settle()
-TRACK = one_track(seg, L, TOUR, log)
+TRACK = one_track(seg, L, TOUR, log, look=SYS.look)
 del seg
 trim()
-TRACK = one_track(ribbons.again(TRACK), L, TOUR, log, mix=True)
+TRACK = one_track(ribbons.again(TRACK), L, TOUR, log, mix=True, look=SYS.look)
 F, LS = ribbons.parts(TRACK, merc)
 del TRACK
 
@@ -697,12 +717,17 @@ for li in range(len(L)):
             if q[0] != q[-1]: ENDS[li].update((SX[at[x]], SY[at[x]]) for x in (q[0], q[-1]) if x in at)
 ENDS = {li: sorted(v) for li, v in ENDS.items() if v}
 F, LS = ribbons.smooth(*ribbons.tidy(F, LS, ENDS, log), log)       # (ends that should meet do, from here on)
-F, LS = ribbons.smooth(*ribbons.reach(F, LS, ENDS, log), log)
+F, LS = ribbons.smooth(*ribbons.reach(F, LS, ENDS, log, SYS.look), log)
 CALLS = defaultdict(list)                                          # line -> its stations' dots
 for j, i in enumerate(STN):
     for li in S[i][5]: CALLS[li].append((SX[j], SY[j]))
-F, LS = ribbons.one_way(F, LS, [(l[0], (l[4] or '').upper()) if l[0] in 'hrs' else None for l in L], CALLS, log)
-F, LS = ribbons.smooth(F, LS, log)
+F, LS = ribbons.one_way(F, LS, [SYS.look(i) if visible(i) and l[0] in 'hrst' else None for i, l in enumerate(L)], CALLS, log)
+F, LS = ribbons.slant(*ribbons.prune(*ribbons.smooth(F, LS, log), CALLS, log), log)
+F, LS = ribbons.regain(*ribbons.prune(F, LS, CALLS, log), ENDS, CALLS, SYS.look, log)
+F, LS = ribbons.smooth(*ribbons.mend(F, LS, ['r' if l[0] in 'hrs' else l[0] for l in L], log), log)
+_nc = os.path.join(ROOT, 'tools', 'world', 'ref', 'netcolours.json')
+NETC = json.load(open(_nc)) if os.path.exists(_nc) else {}; NETC = {**NETC.get('logo', {}), **NETC.get('set', {})}
+SHOWN = shared.colours(list(zip((regular(ls) for ls in LS), (shapely.length(F) / ribbons.metre(shapely.get_y(shapely.get_point(F, 0))) / 1000).tolist())), SYS, L, NK, NETC, log)
 trim()
 
 # ---------------------------------------------------------------- rail features
@@ -710,7 +735,8 @@ trim()
 # once for its intercity lines and once for its urban lines. The urban feature, drawn above, keeps its line's colour
 # on track it shares with intercity trains; the intercity line's name is not written there. Every intercity line is drawn
 # in its own kind all along its track: where high-speed and other intercity trains share track (a TGV among TER trains
-# west of Rennes, a Mini-shinkansen), each kind gets a feature of its own (pair 1), and the site draws the two side by side.
+# west of Rennes, a Mini-shinkansen), each kind gets a feature of its own, high-speed drawn over the other; if they only run
+# beside each other (a Shinkansen and JR's other trains) the two are a pair (pair 1), which the site draws side by side.
 URBAN_COLOUR = {'s': '#1E8C73', 'm': '#D0453A', 'l': '#D98E04', 't': '#B83280', 'f': '#7C5C3B'}   # lines without one
 SPECIAL = re.compile(r'(?i)special|event|game|stadium|concert|festival|fair\b|expo\b|holiday|christmas|charter|seasonal|excursion|'
                      r'weekend|saturday|sunday|night|nacht|nuit|nocturn|ночн|臨時|深夜')
@@ -719,8 +745,8 @@ def add(ls, q):
     on = regular(ls); tour = frozenset(ls) - frozenset(on)     # (a tourist line along other lines is in their ls, not drawn)
     ic = frozenset(i for i in on if L[i][0] in 'hr')
     if ic:
-        k = {L[i][0] for i in ic}
-        groups[(ic | tour if tour else ic, k.pop() if len(k) == 1 else 'hr', len(ic) < len(on))].append(q)
+        k = {L[i][0] for i in ic}; one = any({L[i][0] for i in v} >= {'h', 'r'} for v in SYS.of(on).values())
+        groups[(ic | tour if tour else ic, k.pop() if len(k) == 1 else 'h+r' if one else 'hr', len(ic) < len(on))].append(q)
     if len(ic) < len(on): groups[((frozenset(on) - ic) | tour if tour and not ic else frozenset(on) - ic, None, False)].append(q)
 for q, ls in enumerate(LS): add(ls, q)
 
@@ -754,17 +780,6 @@ F, fg = shapely.get_parts(merged, return_index=True)
 # networks: the lines of one operator or system (its logo key, else its name; without either the city's or country's
 # other lines of a kind), which the site can hide. manifest.json "nets": [name, logo key, country, lines], "netsets":
 # the distinct sets of them on a piece of track (its drawn line's network first) or at a station; features name one as g
-def net_keys():
-    vis, name_key = [i for i in range(len(L)) if visible(i)], defaultdict(Counter)
-    for i in vis:
-        if L[i][13] and L[i][14]: name_key[L[i][13]][L[i][14]] += 1
-    def key(i):
-        l = L[i]
-        if l[14]: return l[14]
-        if l[13]: return next(iter(name_key[l[13]])) if len(name_key.get(l[13], ())) == 1 else 'n:' + l[13] + '|' + CT[l[12]][0]
-        return f"o:{l[5] if l[0] not in 'hr' else -1}|{'r' if l[0] in 'hrs' else l[0]}|{CT[l[12]][0]}"
-    return {i: key(i) for i in vis}
-NK = net_keys()
 nlines = defaultdict(list)
 for i, k in NK.items(): nlines[k].append(i)
 def net_name(k, ls):
@@ -787,27 +802,40 @@ def netset(ls, first=None):
     f = NID[NK[first]] if first is not None else None; t = sorted({NID[NK[i]] for i in ls} - {f})
     return NSETS.setdefault(tuple(t if f is None else [f] + t), len(NSETS))
 TOURC = '#B5702F'                  # a tourist line without a colour of its own (the site's --tour)
-def colour(i, other): return L[i][4] or (TOURC if i in TOUR else other)
-def props(ls, wk):
-    on = regular(ls); prim, k = primary(on, wk)
-    p = {'l': prim, 'ls': '|' + '|'.join(str(i) for i in sorted(ls)) + '|', 'k': k}
+def colour(i, other): return SHOWN.get(i, L[i][4]) or (TOURC if i in TOUR else other)
+NKM = Counter()                    # the size of a network
+for i, k in NK.items(): NKM[k] += L[i][9] or LEN[i] or 1
+def merges(i): return L[i][0] in 'hrtf' or L[i][0] == 's' and SYS.sys.get(i) not in SYS.apart      # drawn as one with those it shares track with
+def lead(ls, prim):                # whose colour a stretch has: the biggest network's, so that it holds along the track
+    v = [i for i in ls if L[i][0] == L[prim][0]]
+    return max(v, key=lambda i: (NKM[NK[i]], NK[i], bool(colour(i, '')), L[i][9] or 0)) if merges(prim) and v else prim
+def chips(ls):                     # the line numbers on a stretch, each in its colour: "4~0B7A3B,13~FFD200,+3"
+    d = {}
+    for i in sorted(ls, key=lambda i: (len(badge(i)), badge(i))):
+        if badge(i): d.setdefault(badge(i), (L[i][4] or colour(i, URBAN_COLOUR[L[i][0]])).lstrip('#'))
+    v = [f'{r}~{c}' for r, c in d.items()]
+    return ','.join(v if len(v) <= 5 else v[:4] + [f'+{len(v) - 4}'])
+def props(ls, wk, every=None):     # ls: the lines drawn here, of kind wk if given; every: with those of the other kinds in the same strand
+    on = regular(ls); prim, k = primary(on, wk); top = lead(on, prim)
+    p = {'l': prim, 'ls': '|' + '|'.join(str(i) for i in sorted(every or ls)) + '|', 'k': k}
     if prim in TOUR: p['v'] = 1
-    p['g'] = netset(ls, prim)
-    rest = {i for i in on if NK[i] != NK[prim]}        # what shows once the drawn line's network is hidden
+    p['g'] = netset(ls, top)
+    rest = {i for i in on if NK[i] != NK[top]}        # what shows once the drawn line's network is hidden
     if rest:
-        q, _ = primary(rest, k if k in 'hr' else None); c2 = colour(q, URBAN_COLOUR.get(L[q][0], ''))
+        q, _ = primary(rest, k if k in 'hr' else None); q = lead(rest, q); c2 = colour(q, URBAN_COLOUR.get(L[q][0], ''))
         if c2: p['c2'] = c2
         if k not in 'hr' and badge(q): p['r2'] = badge(q)
     if k not in 'hr':
-        p['c'] = colour(prim, URBAN_COLOUR[k])
+        p['c'] = colour(top, URBAN_COLOUR[k])
         if badge(prim): p['r'] = badge(prim)
-    else:          # intercity in its line's own colour where one is known (else the site's kind colour): the drawn line's,
-        cols = Counter(L[i][4].upper() for i in on if L[i][0] == k and L[i][4])        # else the commonest on the stretch
-        if colour(prim, '') or cols: p['c'] = colour(prim, '') or cols.most_common(1)[0][0]
+    else:          # intercity in its network's or line's own colour where one is known (else the site's kind colour)
+        cols = Counter(colour(i, '').upper() for i in on if L[i][0] == k and colour(i, ''))
+        if colour(top, '') or cols and not merges(top): p['c'] = colour(top, '') or cols.most_common(1)[0][0]
     return p
 keys = list(groups)
-GP = [[props(keys[j][0], keys[j][1])] if keys[j][1] != 'hr' else
-      [dict(props({i for i in keys[j][0] if (L[i][0] if i not in TOUR else 'r') == k}, k), pair=1) for k in 'hr'] for j in has]
+def kind_of(ls, k): return {i for i in ls if (L[i][0] if i not in TOUR else 'r') == k}
+GP = [[props(keys[j][0], keys[j][1])] if len(keys[j][1] or '') < 2 else
+      [dict(props(kind_of(keys[j][0], k), k), **({'pair': 1} if keys[j][1] == 'hr' else {})) for k in 'hr'] for j in has]
 # The site draws a pair's high-speed half on the right of the feature's direction, so pairs side by side (the tracks
 # of a double line) or one after another must run the same way. Starting from the longest, each takes the direction of
 # its neighbours (pieces within about 25 m that run in much the same direction); one with none runs along its high-speed
@@ -823,7 +851,7 @@ def tangent(g, at, e=2e-6):
          shapely.get_coordinates(shapely.line_interpolate_point(g, np.maximum(s - e, 0))))
     return t / np.maximum(np.hypot(*t.T), 1e-15)[:, None]
 n = np.array([len(GP[g]) for g in fg.tolist()], np.int64)
-ix = np.flatnonzero(n == 2); P = F[ix]
+ix = np.flatnonzero([ 'pair' in GP[g][0] for g in fg.tolist()]); P = F[ix]
 a, b = shapely.STRtree(P).query(P, predicate='dwithin', distance=1e-6); a, b = a[a < b], b[a < b]
 sl = shapely.shortest_line(P[a], P[b])
 dot = (tangent(P[a], shapely.get_point(sl, 0)) * tangent(P[b], shapely.get_point(sl, 1))).sum(1)
@@ -843,63 +871,47 @@ for r in np.argsort(-shapely.length(P)).tolist():
 back = way < 0
 F[ix[back]] = shapely.reverse(F[ix[back]])
 F, FP = np.repeat(F, n), [p for g in fg.tolist() for p in GP[g]]
-SHARED = np.repeat(np.array([keys[has[g]][2] for g in fg.tolist()], bool), n)
-LOOKS = {}                                    # a stretch's lines of a kind -> how many different colours they have
-def looks(p):
-    t = (p['ls'], p['k'])
-    if t not in LOOKS: LOOKS[t] = len({HUE[i] for i in map(int, p['ls'].split('|')[1:-1]) if L[i][0] == p['k']})
-    return LOOKS[t]
-# one colour for those no eye tells apart: each, commonest first, is taken for a known one of nearly the same shade
-HUE, _seen = {}, {}
-for c, _ in Counter((L[i][4] or '').upper() for i in range(len(L)) if visible(i)).most_common():
-    v = tuple(int(c[k:k + 2], 16) for k in (1, 3, 5)) if re.fullmatch('#[0-9A-F]{6}', c) else None
-    _seen[c] = next((d for d, u in _seen.items() if v and re.fullmatch('#[0-9A-F]{6}', d) and sum(abs(a - int(d[k:k + 2], 16)) for a, k in zip(v, (1, 3, 5))) < 30), c)
-HUE = {i: _seen[(L[i][4] or '').upper()] for i in range(len(L)) if visible(i)}
-for p in FP:
-    if p['k'] in 'hr' and looks(p) > 2: p['n'] = looks(p)          # several lines in one: the site draws it a little thicker
+SHARED = np.array([keys[has[g]][2] or keys[has[g]][1] == 'h+r' and p['k'] == 'r' for g in fg.tolist() for p in GP[g]], bool)
 del WAYS, G, IX, XY, REF, groups, gws, merged, P, sl, nb
-log('rail features', len(F), '·', sum(p['k'] in 'hr' for p in FP), 'intercity ·', int(2 * (n == 2).sum()), 'in pairs,', int(back.sum()), 'pairs turned')
+log('rail features', len(F), '·', sum(p['k'] in 'hr' for p in FP), 'intercity ·', 2 * len(ix), 'in pairs,', int(back.sum()), 'pairs turned')
 
-# Close up (z10+) the lines of different colours on a track run side by side as a ribbon (tools/ribbons.py): each strand
+# Close up (z10+) a stretch has a strand for each system of trains that share track, and for each colour of a metro, light rail
+# or separate suburban network (tools/shared.py); several strands run side by side as a ribbon (tools/ribbons.py): each
 # is a feature of its own on the ribbon's track, moved o strand widths to the right of the feature's direction and w
-# strand widths wide. At z10-11 the trains of a kind are still one strand, at z12 every line has its own, and a strand
-# that leaves a ribbon eases from its place in it to the middle of its own track.
-ORDER = 'hrsmltf'
-def strands(one):
-    def f(ls):
-        on = regular(ls); d = defaultdict(set)
-        for i in on: d[(ORDER.index(L[i][0]), '' if L[i][0] in one else HUE[i])].add(i)
-        few = [k for k in d if k[0] < 2]                                    # more than 16 kinds of train are one strand after all
-        for o in (0, 1):
-            ks = [k for k in few if k[0] == o]
-            if len(ks) > 16: d[(o, '')] = set().union(*(d.pop(k) for k in ks))
-        rest = frozenset(ls) - frozenset(on)
-        if rest: d[min(d)] |= rest
-        return {k: frozenset(v) for k, v in d.items()}
-    return f
-def ribbon_tier(one, taper):
-    out, g, places, eased = ribbons.ribbons(PARTS, LS, strands(one), taper, log)
+# strand widths wide. From z12 a strand that leaves a ribbon eases from its place in it to the middle of its own track. A strand
+# of several kinds is a feature for each of them, one over the other (m 1: all as wide), so that the site can hide some.
+def strands(ls):
+    on = frozenset(regular(ls)); d = SYS.of(on); rest = frozenset(ls) - on
+    return {**d, min(d): d[min(d)] | rest} if rest else d
+def ribbon_tier(taper):
+    out, g, places, eased = ribbons.ribbons(PARTS, LS, strands, taper, log)
     memo, by, geo = {}, defaultdict(list), [x[0] for x in out]
     for j, (_, k, ls, o, w, n, q) in enumerate(out):
         urban = any(L[i][0] not in 'hr' for i in regular(LS[q]))
         by[(k, ls, o, w, bool(n > 1 or o or w != 1), urban, k == min(places[q]))].append(j)
     ks = list(by); geo_ = np.empty(len(geo), object); geo_[:] = geo
     f, kk = ribbons.merged(geo_[np.array([j for k in ks for j in by[k]], np.int64)], np.repeat(np.arange(len(ks)), [len(by[k]) for k in ks]), ks, directed=True)
-    fp, shared = [], []
-    for k, ls, o, w, rib, urban, first in kk:
-        t = (k, ls, o, w, rib)
+    lng = shapely.length(f) / ribbons.metre(shapely.get_y(shapely.get_point(f, 0))); fp, shared, of = [], [], []
+    for j, (k, ls, o, w, rib, urban, first) in enumerate(kk):
+        t = (k, ls, o, w, rib, bool(lng[j] < 400))
         if t not in memo:
-            p = props(ls, ORDER[k[0]] if k[0] < 2 else None)
-            if p['k'] in 'hr' and looks(p) > 2 and not k[1]: p['n'] = looks(p)
-            if rib: p['o'] = o; p['w'] = w
-            memo[t] = p
-        fp.append(memo[t]); shared.append(urban or not first)
-    lng = shapely.length(f) / ribbons.metre(shapely.get_y(shapely.get_point(f, 0)))
-    for j in np.flatnonzero(lng < 400).tolist():                 # (no badge on a short bit of a strand)
-        if 'r' in fp[j] and 'o' in fp[j]: fp[j] = {k: v for k, v in fp[j].items() if k not in ('r', 'r2')}
-    return f, fp, np.array(shared, bool), g, places, eased
-TIER = {2: ribbon_tier('hrtf', False)[:3]}
-F3, FP3, SHARED3, PARTS, PLACES, EASED = ribbon_tier('', True)
+            on = regular(ls); kinds = [x for x in 'hrs' if any(L[i][0] == x for i in on)] if k[0] <= 1 else ['']
+            memo[t] = ps = []
+            for x in kinds:
+                p = props(frozenset(i for i in ls if L[i][0] == x or i not in on) if len(kinds) > 1 else ls, x if x and x in 'hr' else None, ls)
+                if rib: p['o'] = o; p['w'] = w
+                if len(kinds) > 1: p['m'] = 1
+                if merges(p['l']) and p['k'] in 'st':
+                    p.pop('r', None); p.pop('r2', None); b = chips([i for i in on if L[i][0] == p['k']])
+                    if b: p['b'] = b
+                if taper and x == kinds[-1] and p['k'] in 'hrs' and merges(p['l']) and 'b' not in p: p['nn'] = NETS[NID[NK[lead(on, p['l'])]]][0]
+                if t[-1] and ('o' in p or 'nn' in p or 'b' in p):                 # (no badge or name on a short bit)
+                    for y in ('r', 'r2', 'b', 'nn'): p.pop(y, None)
+                ps.append(p)
+        for p in memo[t]: fp.append(p); shared.append(urban or not first or p is not memo[t][0]); of.append(j)
+    return f[np.array(of, np.int64)], fp, np.array(shared, bool), g, places, eased
+TIER = {2: ribbon_tier(False)[:3]}
+F3, FP3, SHARED3, PARTS, PLACES, EASED = ribbon_tier(True)
 log('strands at z10-11', len(TIER[2][0]), '· at z12', len(F3))
 
 # the overview (z0-2): the intercity network of each kind merged into one, so it simplifies without gaps at junctions
@@ -1103,9 +1115,11 @@ def across():
         t = tangent(PARTS[q:q + 1], P[j:j + 1], 20 * float(m[j]))[0]
         SP[j].update(ca=round(math.degrees(math.atan2(t[0], -t[1]))) % 360, cl=round(lo * 4) / 4, ch=round(hi * 4) / 4); wide += hi - lo > 1.1
     log('stations on a ribbon', sum('ca' in p for p in SP), '· across several strands', wide)
-STRANDS = [strands('')(s) for s in LS]
+STRANDS = [strands(s) for s in LS]
 across()
-# the dots of one station, joined by the shortest links between them
+# the dots of one station that all but touch, joined by a link; those farther apart (up to NEXT m) stay dots: a long link
+# looks like a track
+NEXT = 120
 def joined():
     by, out = defaultdict(list), []
     for j, p in enumerate(SP): by[p['cx']].append(j)
@@ -1114,7 +1128,7 @@ def joined():
         x, y = SX[v], SY[v]; m = float(ribbons.metre(y[0])); d = np.hypot(x[:, None] - x, y[:, None] - y) / m; i, todo = [0], set(range(1, len(v)))
         while todo:
             f, t = min(((f, t) for f in i for t in todo), key=lambda e: d[e]); i.append(t); todo.discard(t)
-            if 15 < d[f, t] < (150 if {SP[v[f]]['k'], SP[v[t]]['k']} & {'t', 'f'} else 600): out.append((np.array([[x[f], y[f]], [x[t], y[t]]]), {'l': -1, 'ls': '', 'k': 'w', 'a': SP[v[f]]['ks'], 'b': SP[v[t]]['ks'], 'ga': SP[v[f]]['g'], 'gb': SP[v[t]]['g'], 'cx': cx}))
+            if 15 < d[f, t] < NEXT: out.append((np.array([[x[f], y[f]], [x[t], y[t]]]), {'l': -1, 'ls': '', 'k': 'w', 'a': SP[v[f]]['ks'], 'b': SP[v[t]]['ks'], 'ga': SP[v[f]]['g'], 'gb': SP[v[t]]['g'], 'cx': cx}))
     return out
 LINK = joined()
 f = np.empty(len(F3) + len(LINK), object); f[:len(F3)] = F3; f[len(F3):] = [shapely.linestrings(c) for c, _ in LINK]
