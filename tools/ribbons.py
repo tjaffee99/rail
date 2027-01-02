@@ -105,9 +105,10 @@ def node(F, ls, count=False):
     F = np.empty(len(G), object); F[:] = G
     return (F, S, len(split)) if count else (F, S)
 
-def tidy(F, ls, ends, log=print):
+def tidy(F, ls, ends, log=print, calls={}):
     """Without the stubs one_track.py leaves where a line changes from one track to another: bits under STUB m that lead off a
-    line's way and end nowhere. ends as in reach()."""
+    line's way and end nowhere. ends as in reach(); calls: line -> the dots of all its stations (where it turns back at one on a
+    spur, that stays)."""
     F, ls, split = node(F, ls, True); M = metre(shapely.get_y(shapely.get_point(F, 0))); ln = shapely.length(F) / M; gone = 0
     for _ in range(3):
         at, na, nb = _ends(F, ls); loose = defaultdict(list); off = defaultdict(set)
@@ -127,6 +128,10 @@ def tidy(F, ls, ends, log=print):
                     if len(nx) > 2: way = n; break
                     q, e = next((x for x in nx if x[0] != q), (None, None))
                     if q is None: break
+                if way is not None and tot <= STUB and li in calls:
+                    D = calls[li]; m = metre(float(E[i][1])); g = shapely.multilinestrings(F[sorted(set(tail))])
+                    D = [p for p in D if math.hypot(p[0] - E[i][0], p[1] - E[i][1]) < 2 * STUB * m]
+                    if D and ((shapely.distance(g, shapely.points(D)) < 100 * m) & (shapely.distance(shapely.points(shapely.get_coordinates(F[q])[0 if e else -1]), shapely.points(D)) > 200 * m)).any(): continue
                 if way is not None and tot <= STUB:
                     for x in tail: off[x].add(li)
         if not off: break

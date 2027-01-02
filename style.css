@@ -73,12 +73,12 @@ body{margin:0;background:var(--land);color:var(--ink);font:14px/1.35 -apple-syst
 .badge i{font-style:normal}
 /* a line's mark: its sign, or its network's logo on a tile with a bar of the line's colour; one width in every list */
 .mark{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;width:51px;height:28px}
-.mark:has(.tile){justify-content:flex-start}
 .mark .ln{width:30px;height:6px;border-radius:3px}.mark.sm .ln{width:16px;height:5px}
 .mark u{flex:none;width:5px;height:27px;border-radius:2.5px}
 .mark .sign{max-width:51px;object-fit:contain}
 .tile{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:42px;height:27px;box-sizing:border-box;padding:2px;border-radius:6px;background:#fff;box-shadow:0 0 0 1px var(--panel-edge);overflow:hidden}
 .tile img{width:100%;height:100%;object-fit:contain}
+.tile.sq{width:27px}.tile.full{padding:0}.tile.full.cnone{padding:2px}
 .tile i{font-style:normal;font-weight:700;font-size:10px;letter-spacing:-.02em;color:#3A3A3C;white-space:nowrap}
 .tile i.long{font-size:7.5px;letter-spacing:-.03em}
 .tile.clogo i{display:none}
@@ -89,9 +89,11 @@ body{margin:0;background:var(--land);color:var(--ink);font:14px/1.35 -apple-syst
 .mark.sm{width:auto;height:18px;gap:2px}
 .mark.sm u{width:4px;height:16px;border-radius:2px}
 .mark.sm .tile{width:25px;height:18px;padding:1px;border-radius:4px}
+.mark.sm .tile.sq{width:18px}.mark.sm .tile.full{padding:0}
 .mark.sm .tile i{font-size:8px}.mark.sm .tile i.long{font-size:5.5px}
 .dhead .mark{width:auto;height:40px;gap:6px}
 .dhead .mark .tile{width:54px;height:40px;padding:3px;border-radius:9px}
+.dhead .mark .tile.sq{width:40px}.dhead .mark .tile.full{padding:0}
 .dhead .mark .tile i{font-size:14px}.dhead .mark .tile i.long{font-size:11px}
 .dhead .mark u{width:7px;height:40px;border-radius:3.5px}
 .dhead .mark .sign{max-width:72px}
@@ -251,7 +253,7 @@ button.opts:hover{background:var(--hover)}
 .sign.sm{height:18px}
 .dhead .sign{height:38px}
 .cardx .sign.sm{height:24px}
-.cardx .mark.sm{height:24px;gap:3px}.cardx .mark.sm .tile{width:33px;height:24px;padding:2px;border-radius:6px}.cardx .mark.sm .tile i{font-size:9.5px}.cardx .mark.sm .tile i.long{font-size:7px}.cardx .mark.sm u{width:5px;height:22px}
+.cardx .mark.sm{height:24px;gap:3px}.cardx .mark.sm .tile{width:33px;height:24px;padding:2px;border-radius:6px}.cardx .mark.sm .tile.sq{width:24px}.cardx .mark.sm .tile.full{padding:0}.cardx .mark.sm .tile i{font-size:9.5px}.cardx .mark.sm .tile i.long{font-size:7px}.cardx .mark.sm u{width:5px;height:22px}
 .logo.pop{height:26px;max-width:84px;box-shadow:none;border-radius:5px;padding:2px 6px}
 .logo.pop+.logo.pop{border-left:1px solid #e5e5ea;border-radius:0}
 .ico.cnone{width:28px;height:28px}

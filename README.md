@@ -55,6 +55,10 @@ card that a tap or a swipe up unfolds.
 An update that adds something just opened also shows a "Just opened" card (`data/news.json`, written by `tools/news.py`)
 for 24 hours.
 
+The data files keep their names between updates, so the page asks for them by the version of the map it belongs to
+(`?v=`, made from `data/manifest.json` and `data/index.json`), checks every tile chunk it reads, and loads again when there
+is a newer map: on coming back to it after five minutes or more, or when a chunk is not what it should be.
+
 The map position and the open view are kept in the URL (`#view=zoom/lat/lng&line=<id>-<name>`,
 or `stn=`, `city=`, `cc=<ISO code>`), so links are shareable; each view is a browser history
 entry, so Back and Forward work. A link whose id no longer matches its name (after a data
@@ -122,7 +126,8 @@ their operator's logo in lists (a high-speed / rail badge when there is none). O
 hand-checked logos of China's operators: a Wikimedia image URL, or the English Wikipedia
 article whose infobox logo is used. The main operators' logos that are free files on Commons have a copy in `data/logos`
 (named after the key, `:` as `_`, or `c_` / `w_` and the MD5 of the file's name on Commons / on the Wikipedia that shows it under fair use, as this noncommercial site does, or `x_` and the MD5 of the address for one from the operator's own site; `SOURCES.tsv` says where each is from; `tools/logo_urls.py` puts the path into `data/logos.json` as `file`). Looked-up logos are cached in the browser for 30 days,
-and any logo that fails to load is simply left out. China Railway's logo is the rail station
+and any logo that fails to load is simply left out. A wide logo has a square or round mark in its place where there is one
+(`tools/world/ref/square.json`, applied by `tools/logo_urls.py`; `sq` in `logos.json` marks those that suit a square tile). China Railway's logo is the rail station
 icon in China; elsewhere the fallback icon is a drawn train.
 
 Every station on the map is a dot. The selected one gets a pin with a panel for each operator (`pinPanels`, `brand` and
@@ -144,7 +149,8 @@ Railway and tram lines that share track in real life are one line on the map, in
 ("5 Lines"). `tools/shared.py` works out which do. What has its own track stays apart (the Shinkansen beside the JR lines), and metros,
 light rail and suburban lines known by their colour (S-Bahn Berlin, the RER, London Overground) keep their colours and run side by
 side as a ribbon, each strand the same width and in the same order all along (`tools/ribbons.py`).
-Small badges on a shared track name its lines in their own colours.
+Small badges on a shared track name its lines in their own colours. A suburban line keeps its own colour there whatever expresses run over it, and in
+Japan every line is a strand in its own colour (the Chūō line's orange beside the yellow local), with the expresses on it.
 A station's marker is one capsule across the lines that stop there, and markers of one station less than 120 m apart are joined by a short link.
 Zoomed out the trains of a kind are one line. Under a busy station's name are its networks' logos, and from zoom 16 its lines.
 Selecting a station fades every line that doesn't stop there.

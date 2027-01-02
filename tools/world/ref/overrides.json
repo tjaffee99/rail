@@ -2655,6 +2655,307 @@
     "三园路",
     "城铁汤逊湖"
    ]
+  },
+  {
+   "note": "Liuzhou line 1: never finished, its piers are being taken down (2024)",
+   "match_cn": "柳州轨道交通1号线|l",
+   "drop": true
+  },
+  {
+   "note": "Liuzhou line 2: never finished",
+   "match_cn": "柳州轨道交通2号线|l",
+   "drop": true
+  },
+  {
+   "note": "Changsha line 2: the west extension opened 4 September 2026 without Shaojiawan and Changsha West, which are to follow (look again)",
+   "match_cn": "长沙地铁二号线|m",
+   "stops": [
+    "光达",
+    "长沙火车南",
+    "杜花路",
+    "沙湾公园",
+    "长沙大道",
+    "人民东路",
+    "万家丽广场",
+    "锦泰广场",
+    "长沙火车站",
+    "袁家岭",
+    "迎宾路口",
+    "芙蓉广场",
+    "五一广场",
+    "湘江中路",
+    "橘子洲",
+    "溁湾镇",
+    "西湖公园",
+    "金星路",
+    "望城坡",
+    "梅溪湖东",
+    "文化艺术中心",
+    "麓云路",
+    "梅溪湖西",
+    "中塘",
+    "漕龙桥",
+    "莫家洲",
+    "桥头铺",
+    "注田洲",
+    "车田湾",
+    "真人桥",
+    "华龙",
+    "龙虎岭"
+   ]
+  },
+  {
+   "note": "Isfahan line 1 ends at Soffeh (Defa'-e Moqaddas); the railway station is not reached yet",
+   "match": 5587340,
+   "stops": [
+    "دفاع مقدس (صفه)",
+    "کوی امام",
+    "کارگر",
+    "دانشگاه",
+    "آزادی",
+    "شریعتی",
+    "سی و سه پل",
+    "انقلاب",
+    "امام حسین",
+    "تختی",
+    "شهدا",
+    "شهید باهنر",
+    "شهید چمران",
+    "کاوه",
+    "جابر",
+    "شهید علیخانی",
+    "شهید مفتح",
+    "گلستان",
+    "بهارستان",
+    "قدس"
+   ]
+  },
+  {
+   "note": "Alexandria tram 7: Al Wardian - El Amari is disused track",
+   "match": 331279,
+   "stops": [
+    "El Amari",
+    "الشهداء",
+    "Moharam Bek",
+    "El Gamla",
+    "نزهة"
+   ]
+  },
+  {
+   "note": "Almería station is closed for works: trains end at Huércal-Viator (look again in 2027)",
+   "match": 6641023,
+   "stops": [
+    "Huércal-Viator",
+    "Gádor",
+    "Fiñana",
+    "Guadix",
+    "Moreda",
+    "Cabra del Santo Cristo-Alicún",
+    "Jódar - Úbeda",
+    "Linares-Baeza",
+    "Vilches",
+    "Madrid-Puerta de Atocha-Almudena Grandes"
+   ]
+  },
+  {
+   "note": "Almería station is closed for works: trains end at Huércal-Viator (look again in 2027)",
+   "match": 6641022,
+   "stops": [
+    "Granada",
+    "Iznalloz",
+    "Benalúa",
+    "Guadix",
+    "Fiñana",
+    "Gérgal",
+    "Gádor",
+    "Huércal-Viator"
+   ]
+  },
+  {
+   "note": "Saltsjöbanan: buses between Saltsjö-Järla and Henriksdal/Slussen until 2028 at the earliest (look again)",
+   "match": 251489,
+   "stops": [
+    "Saltsjö-Järla",
+    "Lillängen",
+    "Storängen",
+    "Saltsjö-Duvnäs",
+    "Östervik",
+    "Fisksätra",
+    "Igelboda",
+    "Neglinge",
+    "Ringvägen",
+    "Saltsjöbaden"
+   ],
+   "set": {
+    "1": "Saltsjöbanan",
+    "2": "Saltsjöbanan"
+   }
+  },
+  {
+   "note": "Kolkata: only routes 5 and 25 still run (Tram 1)",
+   "match": 2575578,
+   "drop": true
+  },
+  {
+   "note": "Kolkata: only routes 5 and 25 still run (Tram 11)",
+   "match": 2575704,
+   "drop": true
+  },
+  {
+   "note": "Kolkata: only routes 5 and 25 still run (Tram 15/12)",
+   "match": 2753086,
+   "drop": true
+  },
+  {
+   "note": "Kolkata: only routes 5 and 25 still run (Tram 36)",
+   "match": 9133787,
+   "drop": true
+  },
+  {
+   "note": "Kolkata: only routes 5 and 25 still run (Tram 20/17)",
+   "match": 2753057,
+   "drop": true
+  },
+  {
+   "note": "Kolkata: only routes 5 and 25 still run (Tram 20/12)",
+   "match": 2753104,
+   "drop": true
+  },
+  {
+   "note": "Kolkata: only routes 5 and 25 still run (Tram 20)",
+   "match": 2729623,
+   "drop": true
+  },
+  {
+   "note": "Kolkata: only routes 5 and 25 still run (Tram 10)",
+   "match": 2575690,
+   "drop": true
+  },
+  {
+   "note": "Kolkata: only routes 5 and 25 still run (Tram 26)",
+   "match": 2753106,
+   "drop": true
+  },
+  {
+   "note": "Kolkata: only routes 5 and 25 still run (Tram 22)",
+   "match": 2753158,
+   "drop": true
+  },
+  {
+   "note": "Kolkata: only routes 5 and 25 still run (Tram 6)",
+   "match": 2575679,
+   "drop": true
+  },
+  {
+   "note": "Kolkata: only routes 5 and 25 still run (Tram 21)",
+   "match": 2753105,
+   "drop": true
+  },
+  {
+   "note": "Kolkata: only routes 5 and 25 still run (Tram 8)",
+   "match": 2753155,
+   "drop": true
+  },
+  {
+   "note": "Kolkata: only routes 5 and 25 still run (Tram 24/29)",
+   "match": 2824960,
+   "drop": true
+  },
+  {
+   "note": "Kolkata: only routes 5 and 25 still run (Tram 12)",
+   "match": 2576323,
+   "drop": true
+  },
+  {
+   "note": "Kolkata: only routes 5 and 25 still run (Tram 17)",
+   "match": 2753056,
+   "drop": true
+  },
+  {
+   "note": "Japan: names and codes as the railways have them",
+   "match": 9069256,
+   "set": {
+    "2": "JR Central Chūō Main Line",
+    "3": "CF"
+   }
+  },
+  {
+   "note": "Japan: names and codes as the railways have them",
+   "match": 12015470,
+   "set": {
+    "2": "JR Central Tōkaidō Main Line: Atami – Toyohashi"
+   }
+  },
+  {
+   "note": "Japan: names and codes as the railways have them",
+   "match": 12015474,
+   "set": {
+    "2": "JR Central Tōkaidō Main Line: Toyohashi – Maibara"
+   }
+  },
+  {
+   "note": "Japan: names and codes as the railways have them",
+   "match": 332866,
+   "set": {
+    "2": "JR East Chūō Main Line",
+    "3": "JC"
+   }
+  },
+  {
+   "note": "Japan: names and codes as the railways have them",
+   "match": 9892401,
+   "set": {
+    "13": "Nagoya Rinkai Rapid Transit"
+   }
+  },
+  {
+   "note": "Japan: names and codes as the railways have them",
+   "match": 19148300,
+   "set": {
+    "2": "JR Special Rapid: Hokuriku – Kosei – Tōkaidō – San’yō Lines"
+   }
+  },
+  {
+   "note": "Japan: names and codes as the railways have them",
+   "match": 1934849,
+   "set": {
+    "2": "Kinugawa"
+   }
+  },
+  {
+   "note": "Japan: names and codes as the railways have them",
+   "match": 18659004,
+   "set": {
+    "2": "Yakumo"
+   }
+  },
+  {
+   "note": "Japan: names and codes as the railways have them",
+   "match": 14095725,
+   "set": {
+    "2": "Hōjō Railway Hōjō Line"
+   }
+  },
+  {
+   "note": "Japan: names and codes as the railways have them",
+   "match": 10138178,
+   "set": {
+    "2": "Sonic"
+   }
+  },
+  {
+   "note": "Japan: names and codes as the railways have them",
+   "match": 5457969,
+   "set": {
+    "2": "Chōkai Sanroku Line"
+   }
+  },
+  {
+   "note": "Japan: names and codes as the railways have them",
+   "match": 3406000,
+   "set": {
+    "2": "Hokuto"
+   }
   }
  ],
  "logos": {

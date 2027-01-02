@@ -270,6 +270,12 @@ What is drawn (make_tiles.py):
   the networks in `METRO` there, keep a strand per colour, as metros and light rail do; trams on a track are one strand. A strand has
   the colour of its network: the one most of its lines have, else that of its logo (`tools/world/netcolours.py` writes
   `ref/netcolours.json`). A line that hardly shares track keeps its own colour.
+- **Lines reach their stops.** build_world.py `no_rails()` takes tram and light rail stops off a line where OSM has no rails of
+  their kind within 400 m any more (a route cut short for works or for good), and `fill_urban()` draws the track between two stops
+  that the route relation leaves out. Here, `onto()` leads a railway line to each of its stops that is over 250 m from its track, by
+  the shortest way on the rail network (a break in the mapped track of up to 600 m is crossed straight), and a line that
+  passes its station at 250-900 m (London's Stratford International) gets a dot of that station on its own track (`aside()`).
+  Ways a relation still lists that its trains no longer use: `ref/nodes.json` `ways_off`.
 - **Turning loops** at the ends of tram and light rail lines are drawn where OSM has them (`TURN`).
 - **Station dots on the lines.** `centre()` moves each dot onto the nearest drawn track of its own lines (at most 250 m), to the
   crossing of two lines where there is one.

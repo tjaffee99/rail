@@ -884,6 +884,10 @@ FORCE_NODE = {247141462: {'monorail': 'yes'}, 2118852163: {'monorail': 'yes', 'h
               1937775773: {'name': 'San Agustín Lower'}, 1937775775: {'name': 'San Agustín Upper'},
               2118702244: {'name': 'Cordillera Lower'}, 2118702237: {'name': 'Cordillera Upper'},
               1766513276: {'name': 'Espíritu Santo Lower'}, 1766513275: {'name': 'Espíritu Santo Upper'}}
+# ways a relation still lists that its trains no longer use (ref/nodes.json "ways_off" {relation: [way, ...]}: Alexandria's
+# tram 7 west and north of El Amari, where the track between is disused)
+for rid, ws in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ref', 'nodes.json'))).get('ways_off', {}).items():
+    if int(rid) in RELS: RELS[int(rid)]['members'] = [m for m in RELS[int(rid)]['members'] if m[0] != 'w' or m[1] not in ws]
 for n, tags in FORCE_NODE.items():
     if n in NODES: NODES[n] = (NODES[n][0], NODES[n][1], {k: v for k, v in (NODES[n][2] | tags).items() if v})
 # running services OSM has no route relation for (ref/add.json, checked by hand or by an audit): made here from their
@@ -896,7 +900,7 @@ for rid, a in _ADD.items():
                                                              # for works, its track mapped as under construction meanwhile
     for r in a.get('replaces', ()): RELS.pop(r, None)        # (Sonceboz - Moutier, to Sept 2027): drawn here until it reopens
     for j, c in enumerate(a.get('track', ())):
-        _made += 1; WAYS[_made] = ({'railway': 'rail', 'usage': 'branch'}, np.array(c, dtype=float), np.array([-_made * 1000 - k for k in range(len(c))], dtype=np.int64)); a['ways'].append(_made)
+        _made += 1; WAYS[_made] = ({'railway': a.get('rails', 'rail'), 'usage': 'branch'}, np.array(c, dtype=float), np.array([-_made * 1000 - k for k in range(len(c))], dtype=np.int64)); a['ways'].append(_made)
     for i, n in enumerate(a['stops']):
         if isinstance(n, dict):
             _made += 1; NODES[_made] = (n['lon'], n['lat'], {'railway': 'station', 'public_transport': 'station', a['tags']['route']: 'yes'} | {k: v for k, v in n.items() if k not in ('lon', 'lat')})
@@ -3335,6 +3339,59 @@ with open(os.path.join(OUT, 'rejected.tsv'), 'w') as f:
 del _snap, SGRID, STOPGRID, MAIN_NEAR, KEY_WAYS, _len, ROUTES, R, units, clusters, NODES, _nm
 for r in RELS.values(): r['members'] = None
 gc.collect()
+# trams do not run where their rails are up (Bucharest, Turin and Osijek rebuild whole lines; mappers take the track off or tag
+# it as construction, the route keeps its stops): a stop with no rail of its line's kind within BARE m (a tram's: none
+# that hangs together with the line's own track) is off the line until there is track again. Lines left with under two stops, or with no track at all, stay as they are.
+BARE = 400
+def no_rails(stations):
+    LIKE = {'t': ('tram', 'light_rail'), 'l': ('light_rail', 'tram', 'subway', 'monorail')}        # (or its own track, whatever that is)
+    cell = lambda x, y: (math.floor(x * 100), math.floor(y * 100)); want, grid = defaultdict(set), defaultdict(list)
+    todo = [li for li, l in enumerate(lines) if l[0] in LIKE and geometry[li] and not l[10] and sum(WAYS[w][0].get('railway') in LIKE['l'] for w in geometry[li]) > len(geometry[li]) / 2]
+    for li in todo:
+        for q in [lines[li][6]] + lines[li][7]:
+            for x in q:
+                i, j = cell(*stations[x][2:4])
+                for a in (-1, 0, 1):
+                    for b in (-1, 0, 1): want[i + a, j + b].add(x)
+    own = {w for li in todo for w in geometry[li]}
+    for w, (t, xy, _) in WAYS.items():
+        k = t.get('railway')
+        if k not in LIKE['l'] and w not in own or len(xy) < 2: continue
+        xy = np.asarray(xy, np.float64)
+        if (cell(*xy[0]) not in want and cell(*xy[-1]) not in want) and np.ptp(xy, 0).max() < 0.01: continue
+        n = np.maximum(np.ceil(np.abs(np.diff(xy, axis=0)).max(1) / 0.0008).astype(int), 1)             # (a point every 80 m or so)
+        r = np.repeat(np.arange(len(n)), n); f = np.concatenate([np.arange(k_) / k_ for k_ in n.tolist()])[:, None]
+        for x, y in np.r_[xy[r] + (xy[r + 1] - xy[r]) * f, xy[-1:]].tolist():
+            if cell(x, y) in want: grid[cell(x, y)].append((x, y, k, w))
+    near = {}
+    def rails(x):
+        if x not in near:
+            lon, lat = stations[x][2:4]; c = math.cos(math.radians(lat)); i, j = cell(lon, lat)
+            near[x] = [(k, w) for a in (-1, 0, 1) for b in (-1, 0, 1) for u, v, k, w in grid.get((i + a, j + b), ()) if math.hypot((u - lon) * 111320 * c, (v - lat) * 110540) < BARE]
+        return near[x]
+    up = {}
+    def top(x):
+        while up.setdefault(x, x) != x: up[x] = up[up[x]]; x = up[x]
+        return x
+    for w, (t, _, r) in WAYS.items():
+        if t.get('railway') in LIKE['t'] or w in own:
+            a = top(int(r[0])) if len(r) else 0
+            for x in r[1:].tolist(): up[top(x)] = a
+    net = lambda w: top(int(WAYS[w][2][0]))
+    cut = gone = 0
+    for li in todo:
+        l = lines[li]; mine = set(geometry[li]); nets = {net(w) for w in mine}; st = {x for q in [l[6]] + l[7] for x in q}
+        off = {x for x in st if not any(w in mine or k in LIKE[l[0]] and (l[0] != 't' or net(w) in nets) for k, w in rails(x))}
+        main = [x for x in l[6] if x not in off]
+        if not off or len(set(main)) < 2: continue
+        log('   no rails there now:', l[0], l[2], f'({country_of(l)})', f'{len(off)} of {len(st)} stops:', ', '.join(stations[x][1] or stations[x][0] for x in l[6] if x in off)[:150])
+        l[6] = [x for i, x in enumerate(main) if not i or main[i - 1] != x]; l[7] = [b for b in ([x for x in q if x not in off] for q in l[7]) if len(b) > 1]
+        for x in off:
+            if li in stations[x][5]: stations[x][5].remove(li)
+        cut += 1; gone += len(off)
+    log(f'tram and light rail stops without rails now: {gone} off {cut} lines')
+country_of = lambda l: l[5]
+no_rails(stations)
 keep = [i for i, s in enumerate(stations) if s[5]]
 new = {o: n for n, o in enumerate(keep)}
 S = []
@@ -3356,7 +3413,7 @@ def fill_urban():
     cell = lambda x, y: (math.floor(x * 50), math.floor(y * 50))
     far = []
     for li, l in enumerate(lines):
-        if l[0] not in ON or not geometry[li]: continue
+        if l[0] not in ON or l[10]: continue
         st = sorted({x for q in [l[6]] + l[7] for x in q})
         if not st: continue
         k = np.array([111320 * math.cos(math.radians(S[st[0]][3])), 110540]); P = np.array([S[x][2:4] for x in st], np.float64) * k
@@ -3396,7 +3453,7 @@ def fill_urban():
         if v[0].get('railway') in ('subway', 'light_rail', 'tram', 'monorail') and len(v[2]) > 1 and v[0].get('service') not in ('yard', 'spur', 'siding'):
             for x, y in v[1].tolist() if want else ():
                 if cell(x, y) in want: grid[cell(x, y)].add(w)
-    n = legs = 0
+    n = legs = 0; bridge = {}
     for li, off, cut in far:
         add = set(); own = set(geometry[li])
         for q in [lines[li][6]] + lines[li][7]:
@@ -3411,18 +3468,41 @@ def fill_urban():
                     xy, rf = xy.tolist(), rf.tolist(); pos.update(zip(rf, xy))
                     for u, v, g, h in zip(rf, rf[1:], xy, xy[1:]): z = m(g, h) * (1 if w in own else 1.15); G[u].append((v, z, w)); G[v].append((u, z, w))
                 A = {u: m(p, (x0, y0)) for u, p in pos.items()}; B = {u: m(p, (x1, y1)) for u, p in pos.items()}
-                if not pos or min(A.values()) > 300 or min(B.values()) > 300: continue
-                dist = {u: 2 * z for u, z in A.items() if z < min(A.values()) + 60}; goal = {u for u, z in B.items() if z < min(B.values()) + 60}
-                h = [(z, u) for u, z in dist.items()]; heapq.heapify(h); prev = {}; lim = (2 * m((x0, y0), (x1, y1)) + 1500) if a in off or b in off else 1.7 * m((x0, y0), (x1, y1)) + 700
-                while h:
-                    z, u = heapq.heappop(h)
-                    if z > dist[u]: continue
-                    if z > lim: break
-                    if u in goal:
-                        while u in prev: u, w = prev[u]; add.add(w)
-                        legs += 1; break
-                    for v, e, w in G[u]:
-                        if z + e < dist.get(v, 1e18): dist[v] = z + e; prev[v] = (u, w); heapq.heappush(h, (z + e, v))
+                if not pos or min(A.values()) > (800 if lines[li][0] == 'm' else 300) or min(B.values()) > (800 if lines[li][0] == 'm' else 300): continue
+                lim = (2 * m((x0, y0), (x1, y1)) + 1500) if a in off or b in off else 1.7 * m((x0, y0), (x1, y1)) + 700
+                # (where it finds none: also over breaks of up to 150 m in the mapped track, which make_tiles.py closes; a metro's
+                # of up to 900 m, drawn straight, by the stop: Madrid's line 10 at Santiago Bernabéu)
+                # First from the track nearest to the stop, then from any by it (at an interchange the nearest is another line's).
+                loose = [u for u, v in G.items() if len({x for x, *_ in v}) == 1]
+                for jump, by in ((0, 60), (0, 300), (150, 300), (900, 300)) if lines[li][0] == 'm' else ((0, 60), (0, 300), (150, 300)):
+                    goal = {u for u, z in B.items() if z < min(B.values()) + by}
+                    if jump:
+                        if jump > 150:
+                            for k_, (z, q_) in enumerate(((A, a), (B, b))):
+                                if min(z.values()) > 150: u = -10 ** 12 - q_; pos[u] = list(S[q_][2:4]); G[u]; z[u] = 0; loose.append(u)
+                            goal = {u for u, z in B.items() if z < min(B.values()) + by}
+                        for i, u in enumerate(loose):
+                            for v in loose[i + 1:]:
+                                z = m(pos[u], pos[v])
+                                if z < jump: G[u].append((v, 3 * z, None)); G[v].append((u, 3 * z, None))
+                    dist = {u: 2 * z for u, z in A.items() if z < min(A.values()) + by}; h = [(z, u) for u, z in dist.items()]; heapq.heapify(h); prev = {}; got = False
+                    while h:
+                        z, u = heapq.heappop(h)
+                        if z > dist[u]: continue
+                        if z > lim: break
+                        if u in goal:
+                            while u in prev:
+                                v, w = prev[u]
+                                if w is None and m(pos[u], pos[v]) > 140:
+                                    w = ('new', *sorted((u, v)))
+                                    if w not in bridge: bridge[w] = -(7 * 10 ** 14 + len(bridge)); WAYS[bridge[w]] = ({'railway': 'subway'}, np.array([pos[u], pos[v]], float), np.array([u, v], np.int64))
+                                    w = bridge[w]
+                                if w is not None: add.add(w)
+                                u = v
+                            legs += 1; got = True; break
+                        for v, e, w in G[u]:
+                            if z + e < dist.get(v, 1e18): dist[v] = z + e; prev[v] = (u, w); heapq.heappush(h, (z + e, v))
+                    if got: break
         add -= set(geometry[li])
         if add: geometry[li] = list(geometry[li]) + sorted(add); n += 1; log('   track filled in:', lines[li][2], f'({len(off)} stops off its own, {len(cut)} gaps, {len(add)} ways)')
     log(f'urban lines with track filled in between stops: {n} of {len(far)}, {legs} legs')

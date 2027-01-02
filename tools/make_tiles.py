@@ -383,6 +383,65 @@ for li, (added, drop) in zip(todo, par('joins', joins, todo, lambda li: digest(w
             if not way_lines[w]: del way_lines[w]
         dropped += 1
 log('line pieces joined along the rail network:', joined, f'({bridged} straight across breaks in the data)', '· stray pieces without a station left out:', dropped)
+
+# Relations also stop short of a station, or pass by it on other track: where a stop is over AWAY m from its line's track and
+# rail track is at it, the line goes there by the shortest way over the network; at a stop on its way also out again by
+# another way, if there is one (else the trains turn back there).
+AWAY, BREAK = 250, 600
+def reached(adj, dist, cutoff):
+    ptr, nbr, wt, _ = adj; dist = dict(dist); h = [(d, u) for u, d in dist.items()]; heapq.heapify(h)
+    while h:
+        d, u = heapq.heappop(h)
+        if d > dist[u]: continue
+        for j in range(ptr[u], ptr[u + 1]):
+            v, nd = nbr[j], d + wt[j]
+            if nd < dist.get(v, 1e18) and nd < cutoff: dist[v] = nd; heapq.heappush(h, (nd, v))
+    return list(dist)
+def onto(li):
+    ws = {w for w in line_ways[li] if known(w)}; out = []
+    if not ws: return out
+    st = list(dict.fromkeys(x for q in stop_lists(li) for x in q)); last = {x for q in stop_lists(li) for x in (q[0], q[-1])}
+    far = []; A = np.concatenate([coords(w)[:-1] for w in ws]); B = np.concatenate([coords(w)[1:] for w in ws])
+    for x in st:
+        p = np.array([S[x][2:4]], np.float64); c = cosl(float(p[0, 1])); at = mxy(p, c)[0]
+        a = mxy(A, c) - at; v = mxy(B, c) - at - a; t = np.clip(-(a * v).sum(1) / np.maximum((v ** 2).sum(1), 1e-6), 0, 1)
+        d = float(np.hypot(*(a + v * t[:, None]).T).min())
+        if AWAY < d < 25000: far.append((d, x, c))
+    for d, x, c in sorted(far):
+        r = 2.5 * d + 4000; lon, lat = S[x][2:4]; rx, ry = r / (111320 * c), r / 110540
+        g = graph(cells(lon - rx, lat - ry, lon + rx, lat + ry), c, True)
+        if g is None: continue
+        ids, pos, adj = g; at = mxy(np.array([[lon, lat]], np.float64), c)[0]; dx = np.hypot(*(pos - at).T)
+        if dx.min() > 400: continue
+        own = np.flatnonzero(np.isin(ids, np.concatenate([refs(w) for w in ws if known(w)])) & (dx > 200))
+        if not len(own): continue
+        for by in (dx.min() + 60, 500):              # (the track nearest to the stop may be another railway's, not joined to ours)
+            src = {int(i): 2 * float(dx[i]) for i in np.flatnonzero(dx < by)}; one = dijkstra(adj, src, set(own.tolist()), r)
+            if one is not None: break
+        if one is None:                              # a break in the mapped track between them: straight across, up to BREAK m
+            from scipy.spatial import cKDTree
+            A, B = reached(adj, src, r), reached(adj, {int(i): 0.0 for i in own}, r); e, k = cKDTree(pos[B]).query(pos[A])
+            e = e + 0.3 * dx[A]; n = int(e.argmin()); a_, b_ = A[n], B[int(k[n])]
+            if np.hypot(*(pos[a_] - pos[b_])) > BREAK: continue
+            one = dijkstra(adj, src, {a_}) | dijkstra(adj, {int(i): 0.0 for i in own}, {b_})
+            out.append(('bridge', np.column_stack([pos[[a_, b_]][:, 0] / (111320 * c), pos[[a_, b_]][:, 1] / 110540]), int(ids[a_]), int(ids[b_])))
+        if not one: continue
+        out.append(sorted(one)); new = set(one)
+        if x not in last:                            # on, by other track than it came
+            ptr, nbr, wt, wy = adj; wt = [t * (30 if y in one else 1) for t, y in zip(wt, wy)]
+            on = np.isin(ids, np.concatenate([refs(w) for w in one])); hit = pos[own[on[own]]]
+            to = [int(i) for i in own if not len(hit) or np.hypot(*(hit - pos[i]).T).min() > 600]
+            two = dijkstra((ptr, nbr, wt, wy), src, set(to), r) if to else None
+            if two and not two & one: out.append(sorted(two)); new |= two
+        ws |= new
+    return out
+todo = [li for li in line_ways if L[li][0] in 'hrs' and L[li][6]]; led = Counter()
+for li, got in zip(todo, par('onto', onto, todo, lambda li: digest(ways_sig(line_ways[li]), stop_sig(li)), 4)):
+    for ws in got:
+        if ws and ws[0] == 'bridge': w = -1 - bridged; bridged += 1; WAYS[w] = (ws[1], {'railway': 'rail'}, np.array(ws[2:], np.int64)); ws = [w]
+        for w in ws: way_lines[w].add(li); line_ways[li].add(w)
+        led[li] += 1
+log('lines led to a stop off their track:', len(led), '·', sum(led.values()), 'ways in and out')
 del GRID, _routes
 
 # ---------------------------------------------------------------- ends
@@ -716,18 +775,37 @@ for li in range(len(L)):
         for q in stop_lists(li):
             if q[0] != q[-1]: ENDS[li].update((SX[at[x]], SY[at[x]]) for x in (q[0], q[-1]) if x in at)
 ENDS = {li: sorted(v) for li, v in ENDS.items() if v}
-F, LS = ribbons.smooth(*ribbons.tidy(F, LS, ENDS, log), log)       # (ends that should meet do, from here on)
-F, LS = ribbons.smooth(*ribbons.reach(F, LS, ENDS, log, SYS.look), log)
 CALLS = defaultdict(list)                                          # line -> its stations' dots
 for j, i in enumerate(STN):
     for li in S[i][5]: CALLS[li].append((SX[j], SY[j]))
+F, LS = ribbons.smooth(*ribbons.tidy(F, LS, ENDS, log, CALLS), log)       # (ends that should meet do, from here on)
+F, LS = ribbons.smooth(*ribbons.reach(F, LS, ENDS, log, SYS.look), log)
 F, LS = ribbons.one_way(F, LS, [SYS.look(i) if visible(i) and l[0] in 'hrst' else None for i, l in enumerate(L)], CALLS, log)
 F, LS = ribbons.slant(*ribbons.prune(*ribbons.smooth(F, LS, log), CALLS, log), log)
 F, LS = ribbons.regain(*ribbons.prune(F, LS, CALLS, log), ENDS, CALLS, SYS.look, log)
 F, LS = ribbons.smooth(*ribbons.mend(F, LS, ['r' if l[0] in 'hrs' else l[0] for l in L], log), log)
 _nc = os.path.join(ROOT, 'tools', 'world', 'ref', 'netcolours.json')
 NETC = json.load(open(_nc)) if os.path.exists(_nc) else {}; NETC = {**NETC.get('logo', {}), **NETC.get('set', {})}
-SHOWN = shared.colours(list(zip((regular(ls) for ls in LS), (shapely.length(F) / ribbons.metre(shapely.get_y(shapely.get_point(F, 0))) / 1000).tolist())), SYS, L, NK, NETC, log)
+# a line that passes its station at some distance (Stratford's high speed platforms, 370 m from the rest): a dot of the station's on it too
+ASIDE = []                                                         # (place in STN, x, y, lines)
+def aside(near=SNAP, far=900):
+    by = defaultdict(list)
+    for q, ls in enumerate(LS):
+        for li in ls: by[li].append(q)
+    G = {li: shapely.multilinestrings(F[q]) for li, q in by.items()}
+    for j, i in enumerate(STN):
+        ls = [li for li in S[i][5] if li in G]
+        if not ls: continue
+        P, m = shapely.points(SX[j], SY[j]), float(ribbons.metre(SY[j])); d = shapely.distance(np.array([G[li] for li in ls], object), P) / m; put = []
+        for e, li in sorted(zip(d.tolist(), ls)):
+            if not near < e < far: continue
+            z = next((z for z in put if shapely.distance(G[li], shapely.points(*z[0])) / m < 60), None)
+            if z: z[1].append(li)
+            else: put.append((shapely.get_coordinates(shapely.shortest_line(G[li], P))[0], [li]))
+        ASIDE.extend((j, *z, v) for z, v in put)
+    log('dots of a station on lines that pass it at a distance:', len(ASIDE))
+aside()
+SHOWN, NETCOL = shared.colours(list(zip((regular(ls) for ls in LS), (shapely.length(F) / ribbons.metre(shapely.get_y(shapely.get_point(F, 0))) / 1000).tolist())), SYS, L, NK, NETC, log)
 trim()
 
 # ---------------------------------------------------------------- rail features
@@ -745,8 +823,9 @@ def add(ls, q):
     on = regular(ls); tour = frozenset(ls) - frozenset(on)     # (a tourist line along other lines is in their ls, not drawn)
     ic = frozenset(i for i in on if L[i][0] in 'hr')
     if ic:
+        su = [v for v in SYS.of(on).values() if len({L[i][0] for i in v} & {'r', 's'}) == 2]; over = (frozenset(i for i in su[0] if L[i][0] == 's') if len(su) == 1 else len(ic) < len(on))
         k = {L[i][0] for i in ic}; one = any({L[i][0] for i in v} >= {'h', 'r'} for v in SYS.of(on).values())
-        groups[(ic | tour if tour else ic, k.pop() if len(k) == 1 else 'h+r' if one else 'hr', len(ic) < len(on))].append(q)
+        groups[(ic | tour if tour else ic, k.pop() if len(k) == 1 else 'h+r' if one else 'hr', over)].append(q)
     if len(ic) < len(on): groups[((frozenset(on) - ic) | tour if tour and not ic else frozenset(on) - ic, None, False)].append(q)
 for q, ls in enumerate(LS): add(ls, q)
 
@@ -819,23 +898,26 @@ def props(ls, wk, every=None):     # ls: the lines drawn here, of kind wk if giv
     on = regular(ls); prim, k = primary(on, wk); top = lead(on, prim)
     p = {'l': prim, 'ls': '|' + '|'.join(str(i) for i in sorted(every or ls)) + '|', 'k': k}
     if prim in TOUR: p['v'] = 1
-    p['g'] = netset(ls, top)
+    p['g'] = netset(ls, top); at = shared.at(on, k, top, SYS, L, CT, NETCOL) if merges(top) else None
     rest = {i for i in on if NK[i] != NK[top]}        # what shows once the drawn line's network is hidden
     if rest:
         q, _ = primary(rest, k if k in 'hr' else None); q = lead(rest, q); c2 = colour(q, URBAN_COLOUR.get(L[q][0], ''))
         if c2: p['c2'] = c2
         if k not in 'hr' and badge(q): p['r2'] = badge(q)
     if k not in 'hr':
-        p['c'] = colour(top, URBAN_COLOUR[k])
+        p['c'] = at or colour(top, URBAN_COLOUR[k])
         if badge(prim): p['r'] = badge(prim)
     else:          # intercity in its network's or line's own colour where one is known (else the site's kind colour)
         cols = Counter(colour(i, '').upper() for i in on if L[i][0] == k and colour(i, ''))
-        if colour(top, '') or cols and not merges(top): p['c'] = colour(top, '') or cols.most_common(1)[0][0]
+        if at or colour(top, '') or cols and not merges(top): p['c'] = at or colour(top, '') or cols.most_common(1)[0][0]
     return p
 keys = list(groups)
+def under(p, over):                # an intercity feature over a suburban line's (over: its lines), as one with it: in its colour
+    if p['k'] == 'r' and over and over is not True: p['c'] = props(over, None)['c']
+    return p
 def kind_of(ls, k): return {i for i in ls if (L[i][0] if i not in TOUR else 'r') == k}
-GP = [[props(keys[j][0], keys[j][1])] if len(keys[j][1] or '') < 2 else
-      [dict(props(kind_of(keys[j][0], k), k), **({'pair': 1} if keys[j][1] == 'hr' else {})) for k in 'hr'] for j in has]
+GP = [[under(props(keys[j][0], keys[j][1]), keys[j][2])] if len(keys[j][1] or '') < 2 else
+      [dict(under(props(kind_of(keys[j][0], k), k), keys[j][2]), **({'pair': 1} if keys[j][1] == 'hr' else {})) for k in 'hr'] for j in has]
 # The site draws a pair's high-speed half on the right of the feature's direction, so pairs side by side (the tracks
 # of a double line) or one after another must run the same way. Starting from the longest, each takes the direction of
 # its neighbours (pieces within about 25 m that run in much the same direction); one with none runs along its high-speed
@@ -871,7 +953,7 @@ for r in np.argsort(-shapely.length(P)).tolist():
 back = way < 0
 F[ix[back]] = shapely.reverse(F[ix[back]])
 F, FP = np.repeat(F, n), [p for g in fg.tolist() for p in GP[g]]
-SHARED = np.array([keys[has[g]][2] or keys[has[g]][1] == 'h+r' and p['k'] == 'r' for g in fg.tolist() for p in GP[g]], bool)
+SHARED = np.array([bool(keys[has[g]][2]) or keys[has[g]][1] == 'h+r' and p['k'] == 'r' for g in fg.tolist() for p in GP[g]], bool)
 del WAYS, G, IX, XY, REF, groups, gws, merged, P, sl, nb
 log('rail features', len(F), '·', sum(p['k'] in 'hr' for p in FP), 'intercity ·', 2 * len(ix), 'in pairs,', int(back.sum()), 'pairs turned')
 
@@ -908,6 +990,9 @@ def ribbon_tier(taper):
                 if t[-1] and ('o' in p or 'nn' in p or 'b' in p):                 # (no badge or name on a short bit)
                     for y in ('r', 'r2', 'b', 'nn'): p.pop(y, None)
                 ps.append(p)
+            if kinds[-1] == 's':
+                for p in ps:
+                    if p['k'] == 'r': p['c'] = ps[-1]['c']
         for p in memo[t]: fp.append(p); shared.append(urban or not first or p is not memo[t][0]); of.append(j)
     return f[np.array(of, np.int64)], fp, np.array(shared, bool), g, places, eased
 TIER = {2: ribbon_tier(False)[:3]}
@@ -1093,6 +1178,10 @@ for i, s in enumerate(S):
     mz = ((10 if props['x'] <= 1 else 9) if k not in RAILK else 9 if rep != i else 0 if i in MAIN and rk >= 13 else
           2 if i in MAIN and rk >= 12 else 3 if rk >= 11 else 5 if rk >= 10 else 6 if rk >= 8 else 7 if rk >= 5 else 9)
     stn_feats.append((s[2], s[3], props, mz))
+for j, x, y, ls in ASIDE:
+    a, b, p, _ = stn_feats[j]; k = min((L[li][0] for li in ls), key='hrsmlft'.index); i = p['i']
+    stn_feats.append((a, b, {**p, 'k': k, 'rk': 0, 'rep': 0, 'ls': '|' + '|'.join(map(str, sorted(ls))) + '|', 'ks': ''.join(sorted({L[li][0] for li in ls})), 'g': netset(ls)}, 10)); STN.append(i)
+SX, SY = np.r_[SX, [x for _, x, _, _ in ASIDE]], np.r_[SY, [y for _, _, y, _ in ASIDE]]
 SP = [p for _, _, p, _ in stn_feats]
 SZ = np.array([f[3] for f in stn_feats], np.int64)
 # A station on a ribbon has its dot across the strands that call there: ca the way the ribbon runs (degrees from north),

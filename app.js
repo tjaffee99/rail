@@ -796,7 +796,8 @@ function trainBrand(l) {
 // logo has its short name on the tile.
 function tile(key, name, lazy = true) {
   const u = key ? logoUrl(key) : '';
-  return `<span class="tile${u === '' ? '' : ' cnone'}">${u === '' ? '' : logoImg(key, 'alt=""', lazy)}<i${name.length > 6 ? ' class="long"' : ''}>${esc(name)}</i></span>`;
+  const q = u && LOGOS[key] ? LOGOS[key].sq : 0;      // a square or round mark; 2: coloured to its edge
+  return `<span class="tile${q ? q === 2 ? ' sq full' : ' sq' : ''}${u === '' ? '' : ' cnone'}">${u === '' ? '' : logoImg(key, 'alt=""', lazy)}<i${name.length > 6 ? ' class="long"' : ''}>${esc(name)}</i></span>`;
 }
 const markOf = (inner, c, cls = '') => `<span class="mark ${cls}" aria-hidden="true">${inner}${c ? `<u style="background:${c}"></u>` : ''}</span>`;
 const opMark = (name, key, cls = '', lazy = true) => markOf(tile(key, name || logoName(key) ? netTag(Object.assign([], { 13: name || '', 14: key || '' })) : '', lazy), '', cls);
@@ -1191,16 +1192,7 @@ function renderStation(si, push = true) {
   const also = names.length ? `<div class="meta">Includes ${esc(names.slice(0, 4).join(', '))}${names.length > 4 ? ` and ${names.length - 4} more` : ''}</div>` : '';
   let h = (view.stack.length ? BACK : '') + `<div class="dhead"><div><h2>${esc(stnTitle(s, kinds.every(k => k === 't')))}</h2>${alt(s[0], stnName(s)) ? `<div class="nat">${esc(s[0])}</div>` : ''}<div class="meta">${esc(meta)}</div>${also}</div>${CLOSE}</div>`;
   h += `<div class="cardx">${transferBadges(lines.filter(i => !'hr'.includes(D.lines[i][0])), 14)}<span class="all">${plural(lines.length, 'line')}</span></div>`;
-  const rail = lines.filter(i => 'hr'.includes(D.lines[i][0])), urban = lines.filter(i => !'hr'.includes(D.lines[i][0]));
-  if (rail.length) h += `<div class="sec">Rail${rail.length > 12 ? ' · ' + rail.length : ''}</div>` + byOperator(rail);
-  // urban lines by city: suburban trains, then metro, light rail and trams
-  const byCity = new Map(); for (const i of urban) { const c = cityName(D.lines[i][5]); if (!byCity.has(c)) byCity.set(c, []); byCity.get(c).push(i); }
-  for (const [c, ids] of byCity) {
-    const sub = ids.filter(i => D.lines[i][0] === 's'), other = ids.filter(i => D.lines[i][0] !== 's');
-    if (sub.length) h += `<div class="sec">${esc(c ? c + ' suburban & commuter rail' : 'Suburban & commuter rail')}</div>` + lineRows(sub);
-    const what = andList([...new Set(other.map(i => UKIND[D.lines[i][0]]))]);
-    if (other.length) h += `<div class="sec">${esc(c ? c + ' ' + what : what.replace(/^./, x => x.toUpperCase()))}</div>` + lineRows(other);
-  }
+  for (const [title, ids] of stationSections(lines)) h += `<div class="sec">${esc(title)}${ids.length > 12 ? ' · ' + ids.length : ''}</div>` + (ids.every(i => 'hr'.includes(D.lines[i][0])) ? byOperator(ids) : lineRows(ids));
   const inComplex = new Set(members);
   const near = [...new Set(S.flatMap(m => D.stations[m][6]))].filter(t => D.stations[t] && !inComplex.has(t) && complexOf(t).rep !== rep && (tourist || !TS.has(t)));
   if (near.length) {
@@ -1212,6 +1204,45 @@ function renderStation(si, push = true) {
   }
   if (push) pushView(['stn', rep]);
   setBody(h, 'card');
+}
+// the lines of a station under headings, as the station's own guide has them: high-speed trains (the Shinkansen) first, then
+// other trains, then the city's suburban trains, metro, light rail and trams. In Japan the lines of a railway stay together under its
+// name, JR's first, and the named expresses, which run over those lines, have a heading of their own.
+const isJP = l => (D.countries[l[12]] || [])[0] === 'JP', COMPANY = /,? *\b(Company|Corporation|Co\.|Ltd\.?|Inc\.?|Kabushiki ?gaisha)(?=,| |$)/gi;
+const opShort = o => SHORT[o] || (o || '').replace(COMPANY, '').replace(/[, ]+$/, '');
+const opKey = o => opShort(o).replace(/ (Electric )?(Railways?|Railroad)$/, '');
+const isExpress = l => l[0] === 'r' && !/線|ライン|快速|–|系統/.test(l[1]) && !/\b(Lines?|Rapid|Local)\b/.test(l[2] || '');
+function stationSections(lines) {
+  const out = [], put = (t, ids) => { if (ids.length) out.push([t, ids]); }, kind = (ids, ks) => ids.filter(i => ks.includes(D.lines[i][0]));
+  const jp = lines.filter(i => isJP(D.lines[i])), rest = lines.filter(i => !isJP(D.lines[i]));
+  put('Shinkansen', kind(jp, 'h').sort((a, b) => /shinkansen/i.test(lineTitle(D.lines[b])) - /shinkansen/i.test(lineTitle(D.lines[a]))));
+  put('High-speed rail', byRailway(kind(rest, 'h')));
+  const own = jp.filter(i => D.lines[i][0] !== 'h'), ex = own.filter(i => isExpress(D.lines[i])), ops = new Map();
+  for (const i of own) if (!ex.includes(i)) { const o = D.lines[i][13] || logoName(D.lines[i][14]), k = opKey(o), g = ops.get(k) || { t: '', ids: [] }; if (opShort(o).length > g.t.length) g.t = opShort(o); g.ids.push(i); ops.set(k, g); }
+  const rank = g => /^JR /.test(g.t) ? 0 : g.ids.some(i => 'rs'.includes(D.lines[i][0])) ? 1 : g.ids.some(i => D.lines[i][0] === 'm') ? 2 : 3;
+  const groups = [...ops.values()].sort((a, b) => rank(a) - rank(b) || b.ids.length - a.ids.length || collate.compare(a.t, b.t)), jr = groups.filter(g => !rank(g));
+  for (const g of jr) put(g.t, byCode(g.ids));
+  put('Limited expresses', byRailway(ex));
+  for (const g of groups) if (rank(g)) put(g.t || 'Other lines', byCode(g.ids));
+  put('Rail', byRailway(kind(rest, 'r')));
+  const byCity = new Map(); for (const i of kind(rest, 'smltf')) { const c = cityName(D.lines[i][5]); if (!byCity.has(c)) byCity.set(c, []); byCity.get(c).push(i); }
+  for (const [c, ids] of byCity) {
+    const other = kind(ids, 'mltf'), what = andList([...new Set(other.map(i => UKIND[D.lines[i][0]]))]);
+    put(c ? c + ' suburban & commuter rail' : 'Suburban & commuter rail', kind(ids, 's'));
+    put(c ? c + ' ' + what : what.replace(/^./, x => x.toUpperCase()), other);
+  }
+  return out;
+}
+// by the line's letter or number; lines without one after those, the longest first
+function byCode(ids) {
+  const code = i => D.lines[i][3] || (signOf(i) || {}).t || '';
+  return ids.sort((a, b) => { const A = D.lines[a], B = D.lines[b], x = code(a), y = code(b); return !x - !y || collate.compare(x, y) || (B[9] || 0) - (A[9] || 0) || collate.compare(lineTitle(A), lineTitle(B)); });
+}
+// the railway with the most lines here first, and each one's lines together
+function byRailway(ids) {
+  const n = new Map(), o = i => opKey(D.lines[i][13] || logoName(D.lines[i][14])); for (const i of ids) n.set(o(i), (n.get(o(i)) || 0) + 1);
+  const at = new Map(byCode(ids).map((i, k) => [i, k]));
+  return ids.sort((a, b) => o(a) === o(b) ? at.get(a) - at.get(b) : n.get(o(b)) - n.get(o(a)) || collate.compare(o(a), o(b)));
 }
 // a long list of intercity lines (Russian and Indian stations list every train) folds each big operator's lines
 function byOperator(ids) {
@@ -1468,7 +1499,7 @@ function pinPanels(lines) {
     const p = { ...e, ids: [id], k: l[12], city: e.mark ? l[5] : -1, n: 1, r: rank(k), c: e.c || l[4] || '' }; m.set(id, p); named.set(e.name, p); if (pic) named.set(pic, p);
   }
   const w = e => e.n + (e.r <= 1 ? 5 : 0);
-  return [...m.values()].sort((a, b) => (a.key === 'shinkansen') - (b.key === 'shinkansen') || w(b) - w(a));
+  return [...m.values()].sort((a, b) => (b.key === 'shinkansen') - (a.key === 'shinkansen') || w(b) - w(a));
 }
 // a panel tapped: its whole network in full colour, the rest of the map faint, and its lines in the panel. ids as in pinPanels; an
 // S-Bahn or U-Bahn is its city's

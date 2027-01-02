@@ -52,5 +52,13 @@ for k, v in g.items():      # by the key, the same file's under another key, or 
     c = commons(v.get('url') or '')
     for n_ in (name(k), c and by.get(c), copy(c, v.get('url') or '')):
         if have(n_): v['file'] = f'data/logos/{n_}.png'; own += 1; break
+# a square or round mark instead of a wide logo, where there is one (ref/square.json: made and looked at by hand): the site shows
+# the logos on square tiles. `sq`: 1 a logo that suits one, 2 a picture coloured to its edge, which fills it
+S = json.load(open(os.path.join(ROOT, 'tools/world/ref/square.json')))
+for v in g.values():
+    f = os.path.basename(v.get('file') or '')
+    if f in S['from']: f = S['from'][f][0]; v['file'] = f'data/logos/{f}'
+    v.pop('sq', 0)
+    if f in S['sq']: v['sq'] = S['sq'][f]
 print('logos with a copy on the site:', own)
 json.dump(g, open(p, 'w'), ensure_ascii=False, separators=(',', ':')); print('bitmap logos with a direct address:', n)
