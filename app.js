@@ -7,6 +7,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 // The rail network is a pre-built vector tileset packed into a few binary chunk
 // files (see data/manifest.json); the base map is streamed from OpenFreeMap.
 let manifest = null;
+const MAGIC = 0x314b5054;
 const chunkCache = new Map(), fileCache = new Map();   // chunks and whole files read lately, most recent last
 // a promise from a small cache: made on a miss, moved to the end on a hit, dropped when it fails or grows old
 function cached(m, key, max, make) {
@@ -22,18 +23,49 @@ function parseChunk(buf, off) {
   for (let i = 0; i < n; i++) { const o = 8 + i * 12; idx.set(dv.getUint32(o, true), [base + dv.getUint32(o + 4, true), dv.getUint32(o + 8, true)]); }
   return { buf, idx };
 }
+// whether these bytes are a chunk, whole: its first word is MAGIC, and its tiles fill it to the last byte
+function isChunk(buf) {
+  if (buf.byteLength < 8) return false;
+  const dv = new DataView(buf), n = dv.getUint32(4, true); let end = 8 + n * 12;
+  if (dv.getUint32(0, true) !== MAGIC || end > buf.byteLength) return false;
+  for (let i = 0; i < n; i++) end = Math.max(end, 8 + n * 12 + dv.getUint32(12 + i * 12, true) + dv.getUint32(16 + i * 12, true));
+  return end === buf.byteLength;
+}
+// The map's files keep their names from one update to the next, so a page opened before an update would read the new ones
+// with the old table of contents, and whole regions would come out empty at some zooms. So: every data file is asked
+// for by the version of the map it belongs to (dataV, made from the two tables of contents), and the page loads again
+// when there is a newer one: looked for when it is returned to after a while, and when a chunk is not what it should be.
+let dataV = '', freshAt = 0, freshP = null, freshT = 0;
+const ver = file => file + (dataV ? '?v=' + dataV : '');
+async function tables() {
+  const t = await Promise.all(['data/manifest.json', 'data/index.json'].map(u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })));
+  let a = 0xdeadbeef, b = 0x41c6ce57;
+  for (const x of t) for (let i = 0; i < x.length; i++) { const c = x.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+  return [t, (a >>> 0).toString(36) + (b >>> 0).toString(36)];
+}
+function freshen(wait) {
+  if (!dataV || freshP || Date.now() - freshAt < wait) return;
+  freshAt = Date.now();
+  freshP = tables().then(([, v]) => {
+    if (v === dataV) return;
+    let done = ''; try { done = sessionStorage.getItem('ra-v'); sessionStorage.setItem('ra-v', v); } catch (_) {}
+    if (done !== v) location.reload();                       // (once for each version; the address keeps the view and what is open)
+  }).catch(() => {}).finally(() => { freshP = null; });
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) freshen(300000); });
+addEventListener('pageshow', e => { if (e.persisted) freshen(300000); });
 function fetchBuf(url, init) {
   return fetch(url, init).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); });
 }
-const loadFile = fn => cached(fileCache, fn, 8, () => fetchBuf('data/tiles/' + fn));
+const loadFile = fn => cached(fileCache, fn, 8, () => fetchBuf(ver('data/tiles/' + fn)));
 // a chunk is read by its byte range (GitHub Pages answers 206); a server that sends the whole file instead
 // (python's http.server) is asked for whole files from then on, and the chunk copied out of the file. The first
 // request finds out which it is.
 let ranged = null, probe = null;
-async function chunkBytes([fn, off, len]) {
+async function chunkBytes([fn, off, len], cache = 'default') {
   if (ranged === null && probe) await probe.catch(() => {});
   if (ranged !== false) {
-    const p = fetch('data/tiles/' + fn, { headers: { Range: `bytes=${off}-${off + len - 1}` } });
+    const p = fetch(ver('data/tiles/' + fn), { cache, headers: { Range: `bytes=${off}-${off + len - 1}` } });
     if (ranged === null) probe = p;
     const r = await p;
     if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -46,7 +78,13 @@ async function chunkBytes([fn, off, len]) {
 function loadChunk(src, key) {
   const info = manifest[src].chunks[key];
   if (!info) return Promise.resolve(null);
-  return cached(chunkCache, src + '/' + key, 64, () => chunkBytes(info).then(buf => parseChunk(buf, 0)));
+  return cached(chunkCache, src + '/' + key, 64, async () => {
+    let buf = await chunkBytes(info);
+    if (!isChunk(buf)) buf = await chunkBytes(info, 'reload');        // (the browser's own copy is the wrong one)
+    if (isChunk(buf)) return parseChunk(buf, 0);
+    freshen(0); clearTimeout(freshT); freshT = setTimeout(() => freshen(0), 60000);
+    throw new Error('not a chunk: ' + key);
+  });
 }
 // chunk of a tile (tools/world/FORMAT.md): by zoom group ("g" chunks: the tiles of zooms zmin-zmax under one
 // ancestor tile at zoom az); older manifests key low zooms by their ancestor at lz ("L") and the rest at rz
@@ -641,7 +679,7 @@ function shardOf(R, id) {
 function loadShard(k) {
   shardUse[k] = nav;
   if (!shardP[k]) evict();
-  return shardP[k] ||= fetchJSON('data/net/' + IX.shards[k][0]).then(d => {
+  return shardP[k] ||= fetchJSON(ver('data/net/' + IX.shards[k][0])).then(d => {
     d.lines.forEach((l, i) => { if (!l[14] && l[12] >= 0) { const cc = '|' + D.countries[l[12]][0]; l[14] = ['l:' + l[1], l[13] ? 'n:' + l[13] : l[0] === 'r' ? 'r:' : l[5] >= 0 ? 'y:' + cityName(l[5]) : ''].map(k => k + cc).find(k => LOGOS[k]) || ''; } D.lines[d.l0 + i] = l; });
     d.stations.forEach((s, i) => { D.stations[d.s0 + i] = s; if (s[7] >= 0) { if (!COMPLEX.has(s[7])) COMPLEX.set(s[7], []); COMPLEX.get(s[7]).push(d.s0 + i); } });
     loaded.add(k);
@@ -1291,7 +1329,7 @@ function norm(s, fold = true) {
 let IDX = null, idxP = null, idxUsed = 0;
 function loadSearch() {
   idxUsed = Date.now();
-  return idxP ||= fetchJSON('data/search.json').then(async d => {
+  return idxP ||= fetchJSON(ver('data/search.json')).then(async d => {
     const X = { l: d.l, s: d.s, t: [], i: [], a: [], b: [], x: [], r: [], w: [], e: [] };
     const add = (t, i, a, b, x, r, w, e) => { X.t.push(t); X.i.push(i); X.a.push(a); X.b.push(b === a ? a : b); X.x.push(x); X.r.push(r); X.w.push(w); X.e.push(e); };
     const lg = Math.log10, cn = D.cities.map((c, i) => norm(cityName(i)));
@@ -1752,8 +1790,8 @@ const cityDots = () => ({ type: 'FeatureCollection', features: D.cities.flatMap(
 async function boot() {
   let offKeys = new Set();
   try { const lm = localStorage.getItem('ra-lab'); if (['en', 'both', 'local'].includes(lm)) labelMode = lm; vis.v = tourist = localStorage.getItem('ra-tour') !== 'off'; offKeys = new Set(JSON.parse(localStorage.getItem('ra-nets') || '[]')); } catch (_) {}
-  const [m, ix, lg] = await Promise.all([fetchJSON('data/manifest.json'), fetchJSON('data/index.json'), fetchJSON('data/logos.json').catch(() => ({}))]);
-  manifest = m; IX = ix; LOGOS = lg;
+  const [[t, v], lg] = await Promise.all([tables(), fetchJSON('data/logos.json').catch(() => ({}))]);
+  const m = manifest = JSON.parse(t[0]); IX = JSON.parse(t[1]); LOGOS = lg; dataV = v; freshAt = Date.now();
   if (offKeys.size && m.netkeys) { m.netkeys.forEach((k, i) => { if (offKeys.has(k)) netOff.add(i); }); setNets(); }
   D.cities = IX.cities; D.countries = IX.countries;
   for (const c of D.countries) c[2] ||= nativeCountry(c[0]);
